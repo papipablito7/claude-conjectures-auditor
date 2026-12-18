@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Dossier: CONJ-322 — The cytokinesis protein MITD1 may promote motif-specific mRNA excision events in human cells</title>
+  <style>
+    :root {
+      --navy: #0f1f3d;
+      --navy-soft: #1b3159;
+      --slate-900: #111827;
+      --slate-700: #374151;
+      --slate-500: #6b7280;
+      --slate-200: #e5e7eb;
+      --slate-100: #f3f4f6;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --green-bg: #ecfdf5;
+      --green-fg: #065f46;
+      --green-bd: #10b981;
+      --yellow-bg: #fffbeb;
+      --yellow-fg: #92400e;
+      --yellow-bd: #f59e0b;
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+      --red-bd: #ef4444;
+      --blue-bg: #eff6ff;
+      --blue-fg: #1d4ed8;
+      --blue-bd: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 16px 28px;
+      border-bottom: 4px solid #3b82f6;
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      font-size: 15px;
+      text-transform: uppercase;
+    }
+    .brand span { color: #93c5fd; font-weight: 500; }
+    .topbar-meta { font-size: 12.5px; color: #cbd5e1; }
+    .topbar a { color: #bfdbfe; }
+
+    .container {
+      max-width: 1180px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 2px rgba(15, 31, 61, 0.04);
+    }
+
+    h1 { font-size: 23px; margin: 0 0 8px; color: var(--navy); line-height: 1.28; }
+    h2 {
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy-soft);
+      border-bottom: 2px solid var(--slate-200);
+      padding-bottom: 6px;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 14.5px; color: var(--slate-900); margin: 14px 0 6px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-GREEN { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-YELLOW { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-RED { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-PASS { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-WARN { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-FAIL { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-NA { background: var(--slate-100); color: var(--slate-500); border-color: var(--slate-200); }
+    .badge-info { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); font-weight: 600; }
+
+    .pill-link {
+      display: inline-block;
+      padding: 2px 8px;
+      margin: 2px 4px 2px 0;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+      border: 1px solid var(--blue-bd);
+    }
+    .pill-link:hover { background: #dbeafe; text-decoration: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--navy-soft);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    tr:hover td { background: #f9fafb; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+
+    .kpi-box {
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 11.5px; text-transform: uppercase; color: var(--slate-500); font-weight: 700; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 26px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; background: #2563eb; border-radius: 999px; }
+    .bar-fill-green { background: #10b981; }
+    .bar-fill-yellow { background: #f59e0b; }
+    .bar-fill-red { background: #ef4444; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 6px;
+      border-left: 4px solid;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .alert-RED { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
+    .alert-YELLOW { background: var(--yellow-bg); border-color: var(--yellow-bd); color: var(--yellow-fg); }
+    .alert-GREEN { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-fg); }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .muted { color: var(--slate-500); }
+    ul { margin: 6px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 5px; }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto 36px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      .topbar { background: #0f1f3d !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; break-inside: avoid; border: 1px solid #d1d5db; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        Claude Conjectures Auditor <span>| R&amp;D &amp; Regulatory Preliminary Audit</span>
+      </div>
+      <div class="topbar-meta">
+  <a href="../index.html" class="no-print">&larr; Portfolio Dashboard</a> &nbsp;|&nbsp;
+        Generated 2026-12-18 22:39:36 UTC · v0.1.0
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+  <!-- Executive Header Card -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+      <div style="flex:1; min-width:300px;">
+        <div class="mono muted" style="margin-bottom:4px;">
+          DOSSIER ID: <strong>CONJ-322</strong>
+          · Catalog I &gt; Chapter III: Novelties and oddities in splicing
+· Catalog Version: 2026-12-17        </div>
+        <h1>The cytokinesis protein MITD1 may promote motif-specific mRNA excision events in human cells</h1>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="badge badge-info">Homo sapiens</span>
+          <span class="badge badge-info">rna_splicing</span>
+            <span class="badge badge-info">Human Clinical Scope</span>
+            <span class="badge badge-NA">Invertebrates</span>
+            <span class="badge badge-NA">Vertebrates</span>
+            <span class="badge badge-NA">Humans</span>
+            <span class="badge badge-NA">RNA editing</span>
+            <span class="badge badge-NA">RNA processing</span>
+            <span class="badge badge-NA">DNA/RNA binding</span>
+            <span class="badge badge-NA">RNA editing and modification</span>
+            <span class="badge badge-NA">Splicing and RNA processing</span>
+            <a class="pill-link" href="https://conjectures.claude.com/genome-gazing/322" target="_blank" rel="noopener">Official Anthropic Catalog Entry &#8599;</a>
+        </div>
+      </div>
+
+      <div style="text-align:right; min-width:230px;">
+        <span class="badge badge-YELLOW" style="font-size:13.5px; padding:7px 14px;">
+&#9650;          YELLOW
+        </span>
+        <div style="margin-top:8px;">
+          <span style="font-size:32px; font-weight:800; color:#0f1f3d;">84.0</span>
+          <span class="muted" style="font-size:15px;">/ 100</span>
+        </div>
+        <div class="muted" style="font-size:12px;">Evidence &amp; Traceability Index</div>
+      </div>
+    </div>
+
+    <div class="alert alert-YELLOW" style="margin-top:16px; margin-bottom:0;">
+      <strong>YELLOW — Expert Review Required (In Silico / Partial Evidence)</strong><br>
+      Biologically plausible and traceable in public databases, but requires domain-expert review and bench validation before treating the mechanism as established (computational-only evidence, partial annotation, or minor prior-art overlap).
+    </div>
+
+  </section>
+
+  <!-- Hard Flags (if any) -->
+  <section class="card">
+    <h2>Triggered Audit Flags &amp; Regulatory Cautions</h2>
+      <div class="alert alert-YELLOW">
+        <strong>[YELLOW · IN_SILICO_ONLY] Computational-only hypothesis awaiting wet-lab proof</strong><br>
+        No wet-lab validation has been performed yet; classified for expert review per regulatory rubric.
+      </div>
+  </section>
+
+  <!-- Section 1: Claim vs Verified Primary Evidence -->
+  <section class="card">
+    <h2>1. Original Claude Conjecture vs. Verified Database Evidence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Audit Dimension</th>
+          <th style="width:41%;">Original Claim (Anthropic Catalog)</th>
+          <th style="width:41%;">Independent Verification Findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Hypothesis &amp; Mechanism</strong></td>
+          <td>
+            <p style="margin:0 0 8px;">Animal mRNAs occasionally carry deletions that conventional splicing does not explain, as though the RNA had been cut and resealed. If the conjecture is correct, MITD1, a protein that binds the membrane-remodeling complex ESCRT-III during cell division, would have a role in cutting mRNA. A single experiment suggests that one class of these deletions may depend on MITD1 in human T24 bladder cancer cells. MITD1 could select the cut sites, either by cleaving the RNA directly or by guiding a nuclease. A protein that helps cells to divide would then also alter their mRNAs.</p>
+            <p style="margin:0;" class="muted"><strong>Proposed mechanism:</strong> Some mRNA deletions are made by cutting and resealing [1][2], as in the unconventional splicing of XBP1 [3], but the origin of many others is unclear [4][5]. MITD1 is not known to cut RNA, although its phospholipase D-like domain [6][7] has a proposed catalytic site that resembles one in a predicted bacterial nuclease [8]. RNA-seq data now link MITD1 to a rare class of deletions, termed scars, that share a sequence motif at their inferred cut sites (Fig. 1a). MITD1 variants were associated with fewer scars in cattle and hens (Fig. 1c), and with fewer deletions in a fly noncoding RNA. More directly, each of three MITD1 siRNAs reduced scars in one unreplicated experiment with human T24 cells. The knockdown cells had an estimated 8.5–17.5 scars per million reads from a gene panel, compared with 161 with control siRNA and 70 without transfection (Fig. 1b). In T24 cells, scar formation may thus depend on MITD1 (Fig. 1b, c).</p>
+          </td>
+          <td>
+            <p style="margin:0 0 8px;"><strong>Literature scan:</strong>
+              6 independent PubMed / Europe PMC hits evaluated
+              (0 contradiction signals,
+              0 prior-art overlaps).
+            </p>
+            <p style="margin:0;"><strong>Anthropic wet-lab disclosure:</strong>
+                Computational / archival reanalysis only (no wet-lab validation reported).
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Target Genes &amp; Proteins</strong></td>
+          <td>
+            <ul>
+                <li>
+                  <strong>MITD1</strong>
+ (MITD1 and mRNA deletions) · GenBank/RefSeq: <span class="mono">GCF_000001635.27</span>                </li>
+            </ul>
+              <div class="muted" style="font-size:12px; margin-top:6px;">
+                <strong>Primary repository accessions cited (25):</strong>
+                <span class="mono">DRP019574, DRP020215, ERP157054, ERR6053084, ERR6053088, ERR6053089, ERR6053092, GCA_964194185.1, GCF_000001635.27, GCF_000147115.1, GCF_036323735.1, GCF_049350105.2…</span>
+              </div>
+          </td>
+          <td>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed #e5e7eb;">
+                <strong>MITD1</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">well_characterized</span><br>
+                  UniProt: <a class="pill-link" href="https://www.uniprot.org/uniprotkb/Q8WV92" target="_blank" rel="noopener">Q8WV92</a>
+                  (Swiss-Prot Reviewed,
+                  Score: 5/5)
+                    <a class="pill-link" href="https://alphafold.ebi.ac.uk/entry/Q8WV92" target="_blank" rel="noopener">AlphaFoldDB</a>
+<br>
+                  <span class="muted">MIT domain-containing protein 1</span><br>
+                  NCBI Gene: <a class="pill-link" href="https://www.ncbi.nlm.nih.gov/gene/129531" target="_blank" rel="noopener">MITD1 (ID: 129531)</a>
+ · Chr 2<br>
+                <span class="muted" style="font-size:12.5px;">Well-annotated Swiss-Prot / NCBI Gene entry; conjecture proposes a non-canonical or secondary mechanism beyond standard annotation.</span>
+              </div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Human Clinical Relevance (ClinVar)</strong></td>
+          <td>
+              Human biology / translational relevance scope enabled.
+          </td>
+          <td>
+              <strong>Gene:</strong> MITD1 ·
+              Total ClinVar submissions: <strong>177</strong>
+              (Pathogenic: <strong>44</strong>,
+              Likely Pathogenic: <strong>17</strong>,
+              VUS: 152)<br>
+                <a class="pill-link" href="https://www.ncbi.nlm.nih.gov/clinvar/?term=MITD1%5Bgene%5D" target="_blank" rel="noopener">ClinVar Records &#8599;</a>
+              <div class="muted" style="margin-top:4px; font-size:12.5px;">ClinVar lists 44 pathogenic and 17 likely pathogenic variants for MITD1, confirming established human clinical relevance.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Computational Evidence &amp; Limitations Noted by Anthropic</strong></td>
+          <td>
+            <strong>Bioinformatic evidence:</strong>
+            <ul>
+                <li>Deletions away from splice sites were counted as scars if the inferred cut at each end lay after G or U and before A or C (the scar motif). In T24 bladder cancer cells, a panel of genes yielded an estimated 161 scars per million reads with control siRNA and 70 without transfection. The MITD1 siRNAs, which left about 20–40% of their target mRNA, reduced the rate to 8.5–17.5 scars per million (Fig. 2a, b). A separate count of exact junctions on 38 </li>
+                <li>Several laboratory stocks of Drosophila carry a retrotransposon in the first intron of the fly MITD1 gene (CG14985). Homozygotes retain a median of about 9% of the spliced mRNA, so these low-MITD1 flies allow the effect of MITD1 loss to be tested without siRNAs. The test used the long noncoding RNA CR34335, whose deletions lack the mammalian scar motif and were therefore counted regardless of sequence. In flies of other genotypes, 153 of 85,347 C</li>
+                <li>In cattle, the MITD1 allele Lys247Gln (human numbering) was first associated with fewer scars in 203 cows and was then retested in 127 blood samples from four other studies. In this retest, the scar rate fell by about a third with each copy of the allele (rate ratio 0.67, 95% interval 0.57–0.80; Fig. 3a). This effect was larger than in any of 10,000 permutations and did not extend to control junctions, which are deletions without the scar motif (</li>
+                <li>The nucleotide after the inferred cut is A or C in human scars but mostly A in mouse scars. Near its putative active site, MITD1 also differs between the two species at one loop and five residues, one of which (residue 127) is histidine in humans and glutamine in mice. Across 21 mammals and birds, species with histidine shared the human preference, and those with glutamine (and chicken, with asparagine) shared the mouse preference, although the p</li>
+            </ul>
+          </td>
+          <td>
+            <strong>Limitations disclosed by Anthropic:</strong>
+            <ul>
+                <li>The decrease could reflect off-target siRNA effects or mycoplasma nucleases, because rescue was untested and each condition was one mycoplasma-positive sample. CRISPR interference against MITD1 did not significantly reduce scars in K562 cells (7 versus 9.0 expected without an effect).</li>
+                <li>A variant in a linked gene could explain the decrease in deletions, because all low-MITD1 stocks share one haplotype. Deletion frequency in the single RNA tested varied 40-fold even among wild-type tissues and stocks.</li>
+                <li>The lower scar rates could reflect linked variants, including those in the neighboring gene MRPL30. The association was not confirmed in one of four cattle studies, nor in deer mice, broilers, pigs, rats or ducks.</li>
+                <li>Residue 127 could track the nucleotide preference through shared ancestry alone. Its predictive score among the 29 amniotes chosen independently of this residue was matched or exceeded in 147 of 200 random evolutionary histories.</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Score Breakdown & Audit Checklist -->
+  <section class="card">
+    <h2>2. Evidence &amp; Traceability Score Breakdown</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Weighted Scoring Dimensions</h3>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Citation Traceability &amp; Integrity</strong>
+              <span>
+                  <strong>100.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +25.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 100.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">12/12 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 1.00).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Database Grounding &amp; Novelty Gap</strong>
+              <span>
+                  <strong>72.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +18.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-yellow"
+                     style="width: 72.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Target is already well-annotated in UniProtKB/NCBI Gene; proposed mechanism must be verified as a genuine novel secondary function.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Literature Novelty (Prior Art &amp; Refutation)</strong>
+              <span>
+                  <strong>92.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +23.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 92.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Scanned 6 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Human Clinical Relevance (ClinVar)</strong>
+              <span>
+                  <strong>90.0</strong>/100
+                  <span class="muted">(w=15% &rarr; +13.5)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 90.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">High translational relevance: 44 pathogenic and 17 likely pathogenic ClinVar variants linked to MITD1.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Experimental Maturity (In Silico vs. Wet-Lab)</strong>
+              <span>
+                  <strong>45.0</strong>/100
+                  <span class="muted">(w=10% &rarr; +4.5)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-yellow"
+                     style="width: 45.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+          </div>
+      </div>
+
+      <div>
+        <h3>Regulatory Audit Checklist</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Status</th>
+              <th>Verification Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td class="mono"><strong>CIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Declared PMIDs/DOIs/PMCIDs resolve in official registries without retractions</div>
+                  <div class="muted" style="font-size:12px;">12/12 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 1.00).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>DB-01</strong></td>
+                <td><span class="badge badge-WARN">WARN</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Target gene/protein verified in UniProtKB / NCBI Gene with documented annotation status</div>
+                  <div class="muted" style="font-size:12px;">Target is already well-annotated in UniProtKB/NCBI Gene; proposed mechanism must be verified as a genuine novel secondary function.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>LIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Independent PubMed &amp; Europe PMC/bioRxiv scan shows no refutation or duplicate prior discovery</div>
+                  <div class="muted" style="font-size:12px;">Scanned 6 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>CLIN-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Human gene checked against ClinVar for pathogenic variants and disease associations</div>
+                  <div class="muted" style="font-size:12px;">High translational relevance: 44 pathogenic and 17 likely pathogenic ClinVar variants linked to MITD1.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>EXP-01</strong></td>
+                <td><span class="badge badge-WARN">WARN</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Distinguishes purely computational predictions from preliminary wet-lab supported claims</div>
+                  <div class="muted" style="font-size:12px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Citation Verification -->
+  <section class="card">
+    <h2>3. Declared Citation Traceability Audit (12 References)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:13%;">Status</th>
+          <th style="width:32%;">Cited Reference &amp; Claimed Finding</th>
+          <th style="width:35%;">Resolved Official Metadata</th>
+          <th style="width:20%;">Direct Audit Links</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Nemudraia et al. 2024, Science. “Repair of CRISPR-guided RNA breaks enables site-specific RNA excision in human cells.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Site-specific RNA breaks made by type III CRISPR-Csm complexes were repaired in human cells, yielding programmable deletions in transcripts</div>
+            </td>
+            <td>
+                <div><strong>Repair of CRISPR-guided RNA breaks enables site-specific RNA excision in human cells</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Science (New York, N.Y.)
+ (2024)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/38662916/" target="_blank" rel="noopener">PMID: 38662916</a>
+                <a class="pill-link" href="https://doi.org/10.1126/science.adk5518" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Asanović &amp; Martinez 2026, Cell Mol Life Sci. “Enzymology of the metazoan tRNA ligase complex: a lifetime in cycles.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> This review of the metazoan tRNA ligase complex described SOS splicing as transposon excision from mRNAs by unknown endonucleases followed by RTCB-mediated ligation into functional transcripts</div>
+            </td>
+            <td>
+                <div><strong>Enzymology of the metazoan tRNA ligase complex: a lifetime in cycles</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Cellular and molecular life sciences : CMLS
+ (2026)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/41964657/" target="_blank" rel="noopener">PMID: 41964657</a>
+                <a class="pill-link" href="https://doi.org/10.1007/s00018-026-06133-0" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Le Thomas et al. 2021, Nature Communications. “Decoding non-canonical mRNA decay by the endoplasmic-reticulum stress sensor IRE1α.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Recombinant human IRE1α kinase-endoribonuclease excised the 26-nt XBP1u intron at two stem-loop endomotifs, with RtcB exon ligation described from prior work; phospho-oligomers also degraded endomotif-lacking mRNAs</div>
+            </td>
+            <td>
+                <div><strong>Decoding non-canonical mRNA decay by the endoplasmic-reticulum stress sensor IRE1α</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature communications
+ (2021)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/34911951/" target="_blank" rel="noopener">PMID: 34911951</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41467-021-27597-7" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Abebrese et al. 2017, PLoS ONE. “Identification of human short introns.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Screening human cell-line RNA-Seq data identified thousands of putative 10–70-nucleotide introns in mRNAs and lncRNAs, many non-canonical and enriched for IRE1 cleavage motifs</div>
+            </td>
+            <td>
+                <div><strong>Identification of human short introns</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  PloS one
+ (2017)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/28520720/" target="_blank" rel="noopener">PMID: 28520720</a>
+                <a class="pill-link" href="https://doi.org/10.1371/journal.pone.0175393" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Panteleev et al. 2020, bioRxiv. “Translate the untranslated: excising as a novel post-splicing event.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Studying human CIRBP mRNA processing, the preprint described low-accuracy post-splicing deletions of variable-length regions, implicating U-rich stretches and their binding proteins</div>
+            </td>
+            <td>
+                <div><strong>Translate the untranslated: excising as a novel post-splicing event</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  bioRxiv / Preprint
+ (2020)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://doi.org/10.1101/2020.02.07.938738" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Hadders et al. 2012, Proceedings of the National Academy of Sciences. “ESCRT-III binding protein MITD1 is involved in cytokinesis and has an unanticipated PLD fold that binds membranes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Crystal structures showed dimeric MITD1 with an N-terminal MIT domain binding ESCRT-III and an unanticipated C-terminal phospholipase D-like domain that bound membranes</div>
+            </td>
+            <td>
+                <div><strong>ESCRT-III binding protein MITD1 is involved in cytokinesis and has an unanticipated PLD fold that binds membranes</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Proceedings of the National Academy of Sciences of the United States of America
+ (2012)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/23045692/" target="_blank" rel="noopener">PMID: 23045692</a>
+                <a class="pill-link" href="https://doi.org/10.1073/pnas.1206839109" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Dong et al. 2022, Cells. “Pan-Cancer Analysis of the Prognostic and Immunotherapeutic Value of MITD1.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> This pan-cancer analysis of MITD1 noted, citing earlier work, that its C-terminal phospholipase D-like domain might confer catalytic activity, and found overexpression reduced breast cancer cell proliferation</div>
+            </td>
+            <td>
+                <div><strong>Pan-Cancer Analysis of the Prognostic and Immunotherapeutic Value of MITD1</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Cells
+ (2022)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/36291174/" target="_blank" rel="noopener">PMID: 36291174</a>
+                <a class="pill-link" href="https://doi.org/10.3390/cells11203308" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Li et al. 2025, Nucleic Acids Research. “Unveiling the multifaceted domain polymorphism of the Menshen antiphage system.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Likened the catalytic site of a predicted bacterial nuclease domain to MITD1’s and raised the hypothesis that MITD1 is an enzyme</div>
+            </td>
+            <td>
+                <div><strong>Unveiling the multifaceted domain polymorphism of the Menshen antiphage system</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nucleic acids research
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/40347139/" target="_blank" rel="noopener">PMID: 40347139</a>
+                <a class="pill-link" href="https://doi.org/10.1093/nar/gkaf357" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Tabata et al. 2016, Cell Reports. “Unique Requirement for ESCRT Factors in Flavivirus Particle Formation on the Endoplasmic Reticulum.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Several ESCRT proteins were recruited to flavivirus replication sites on the endoplasmic reticulum, and depleting specific ones sharply reduced release of dengue and Japanese encephalitis viruses</div>
+            </td>
+            <td>
+                <div><strong>Unique Requirement for ESCRT Factors in Flavivirus Particle Formation on the Endoplasmic Reticulum</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Cell reports
+ (2016)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/27545892/" target="_blank" rel="noopener">PMID: 27545892</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.celrep.2016.07.068" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Zoladek et al. 2025, Proceedings of the National Academy of Sciences. “MITD1 is a brain-specific interferon-inducible factor that inhibits flavivirus replication.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Human MITD1 inhibited flavivirus RNA replication by sequestering specific ESCRT-III proteins and was essential for the anti-flavivirus activity of type I interferon in human microglial-like cells</div>
+            </td>
+            <td>
+                <div><strong>MITD1 is a brain-specific interferon-inducible factor that inhibits flavivirus replication</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Proceedings of the National Academy of Sciences of the United States of America
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/40112111/" target="_blank" rel="noopener">PMID: 40112111</a>
+                <a class="pill-link" href="https://doi.org/10.1073/pnas.2502064122" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Moncan et al. 2023, Cellular and Molecular Life Sciences. “Insights into the structure and function of the RNA ligase RtcB.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A review described RTCB as a human RNA ligase whose activity is essential for XBP1 splicing and for the maturation of specific intron-containing tRNAs</div>
+            </td>
+            <td>
+                <div><strong>Insights into the structure and function of the RNA ligase RtcB</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Cellular and molecular life sciences : CMLS
+ (2023)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/37935993/" target="_blank" rel="noopener">PMID: 37935993</a>
+                <a class="pill-link" href="https://doi.org/10.1007/s00018-023-05001-5" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Schlor et al. 2025, Chemical Science. “Potent inhibitors of the human RNA ligase Rlig1 highlights its role in RNA integrity maintenance under oxidative cellular stress.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Human HEK293 cells deficient in RLIG1, which joins 5′-phosphate to 3′-hydroxyl RNA ends, showed reduced viability and RNA integrity under oxidative stress, suggesting a role in RNA repair</div>
+            </td>
+            <td>
+                <div><strong>Potent inhibitors of the human RNA ligase Rlig1 highlights its role in RNA integrity maintenance under oxidative cellular stress</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Chemical science
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/39845873/" target="_blank" rel="noopener">PMID: 39845873</a>
+                <a class="pill-link" href="https://doi.org/10.1039/d4sc06542e" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Independent Literature / Prior Art Scan -->
+  <section class="card">
+    <h2>4. Independent Literature Scan (PubMed &amp; Europe PMC / Preprints)</h2>
+    <p class="muted" style="margin-top:0;">
+      Independent publications and preprints retrieved excluding papers already cited in the Anthropic conjecture card.
+    </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:16%;">Signal</th>
+            <th style="width:46%;">Publication / Preprint</th>
+            <th style="width:20%;">Audit Rationale</th>
+            <th style="width:18%;">Links</th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 2 cites                </div>
+              </td>
+              <td>
+                <strong>Insights into the mechanisms of drug resistance in renal cell carcinoma: from multi-omics perspective</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Li J, Hu J, Yang Y, Zhang H, Liu Y, Fang Y, Qu L, Lin A, Luo P, Jiang A, Wang L. · International journal of surgery (London, England)
+ (2026)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/41632003/" target="_blank" rel="noopener">PMID: 41632003</a>
+                  <a class="pill-link" href="https://doi.org/10.1097/js9.0000000000004600" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 11 cites                </div>
+              </td>
+              <td>
+                <strong>Genome-wide association study for stayability at different calvings in Nellore beef cattle</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Silva DO, Fernandes Júnior GA, Fonseca LFS, Mota LFM, Bresolin T, Carvalheiro R, de Albuquerque LG. · BMC genomics
+ (2024)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/38254039/" target="_blank" rel="noopener">PMID: 38254039</a>
+                  <a class="pill-link" href="https://doi.org/10.1186/s12864-024-10020-y" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 7 cites                </div>
+              </td>
+              <td>
+                <strong>SNRPD2 Is a Novel Substrate for the Ubiquitin Ligase Activity of the Salmonella Type III Secretion Effector SlrP</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Bullones-Bolaños A, Araujo-Garrido JL, Fernández-García J, Romero F, Bernal-Bayard J, Ramos-Morales F. · Biology
+ (2022)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/36290420/" target="_blank" rel="noopener">PMID: 36290420</a>
+                  <a class="pill-link" href="https://doi.org/10.3390/biology11101517" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 3 cites                </div>
+              </td>
+              <td>
+                <strong>DNA Microarray-Based Global Gene Expression Profiling in Human Amniotic Epithelial Cells Predicts the Potential of Microalgae-Derived Squalene for the Nervous System and Metabolic Health</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Ferdousi F, Furuya K, Sasaki K, Zheng YW, Oda T, Isoda H. · Biomedicines
+ (2021)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/35052729/" target="_blank" rel="noopener">PMID: 35052729</a>
+                  <a class="pill-link" href="https://doi.org/10.3390/biomedicines10010048" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 25 cites                </div>
+              </td>
+              <td>
+                <strong>Differential Expression and Bioinformatics Analysis of CircRNA in PDGF-BB-Induced Vascular Smooth Muscle Cells</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Tian J, Fu Y, Li Q, Xu Y, Xi X, Zheng Y, Yu L, Wang Z, Yu B, Tian J. · Frontiers in genetics
+ (2020)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/32547599/" target="_blank" rel="noopener">PMID: 32547599</a>
+                  <a class="pill-link" href="https://doi.org/10.3389/fgene.2020.00530" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 24 cites                </div>
+              </td>
+              <td>
+                <strong>Interplay between human nucleolar GNL1 and RPS20 is critical to modulate cell proliferation</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Krishnan R, Boddapati N, Mahalingam S. · Scientific reports
+ (2018)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/30061673/" target="_blank" rel="noopener">PMID: 30061673</a>
+                  <a class="pill-link" href="https://doi.org/10.1038/s41598-018-29802-y" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+        </tbody>
+      </table>
+  </section>
+
+  <!-- Section 5: Protein / Gene Detailed Annotations -->
+  <section class="card">
+    <h2>5. Detailed Protein &amp; Gene Database Profiles (UniProtKB &amp; NCBI Gene)</h2>
+      <div style="border:1px solid #e5e7eb; border-radius:6px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">MITD1</strong>
+            <span class="muted">(Homo sapiens)</span>
+          </div>
+          <div>
+<a class="pill-link" href="https://www.uniprot.org/uniprotkb/Q8WV92" target="_blank" rel="noopener">UniProt: Q8WV92</a><a class="pill-link" href="https://alphafold.ebi.ac.uk/entry/Q8WV92" target="_blank" rel="noopener">AlphaFoldDB</a><a class="pill-link" href="https://www.ncbi.nlm.nih.gov/gene/129531" target="_blank" rel="noopener">NCBI Gene: 129531</a>          </div>
+        </div>
+          <p style="margin:8px 0 4px;"><strong>UniProt Function:</strong> Required for efficient abscission at the end of cytokinesis, together with components of the ESCRT-III complex</p>
+          <p style="margin:6px 0 4px;"><strong>NCBI Gene Summary:</strong> Abscission, the separation of daughter cells at the end of cytokinesis, is effected by endosomal sorting complexes required for transport III (ESCRT-III). The protein encoded by this gene functions as a homodimer, with the N-termini binding to a subset of ESCRT-III subunits and the C-termini binding to membranes. The encoded protein regulates ESCRT-III activity and is required for proper cytokinesis. Several transcript variants encoding different isoforms have been found for this gene. [provided by RefSeq, Feb 2016]</p>
+          <p style="margin:6px 0 4px; font-size:12.5px;"><strong>InterPro Domains:</strong> IPR007330: MIT_dom · IPR036181: MIT_dom_sf · IPR052817: MIT_domain_contain_protein1 · IPR032341: MITD1_C · IPR038113: MITD1_C_sf · IPR045331: MITD1_N</p>
+          <p style="margin:4px 0 0; font-size:12.5px;" class="muted"><strong>GO Terms:</strong> GO:0070062: C:extracellular exosome · GO:0031902: C:late endosome membrane · GO:0016020: C:membrane · GO:0030496: C:midbody · GO:0042802: F:identical protein binding · GO:0035091: F:phosphatidylinositol binding · GO:0019904: F:protein domain specific binding · GO:0061952: P:midbody abscission · GO:0000281: P:mitotic cytokinesis · GO:0032091: P:negative regulation of protein binding</p>
+      </div>
+  </section>
+
+  <!-- Section 6: Wet-Lab Validation Roadmap -->
+  <section class="card">
+    <h2>6. Conclusion &amp; Required Wet-Lab Validation Plan</h2>
+    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:10px;">
+      <span class="badge badge-info">Recommended Stage: Initial Functional Wet-Lab Validation</span>
+      <span class="badge badge-NA">Estimated Complexity: High (RNA biology, direct RNA sequencing, immunopeptidomics, 6–12 months)</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Priority Bench Experiments</h3>
+        <ol style="margin:6px 0 8px 20px; padding:0;">
+            <li style="margin-bottom:6px;">Prove intracellular religation (ruling out post-lysis ligation and RT template switching) using spike-in synthetic pre-cleaved RNA reporters added immediately at lysis + RNase-free direct ligation controls.</li>
+            <li style="margin-bottom:6px;">Perform orthogonal RT-independent detection (Northern blot, splint-ligation probe assay, or targeted Nanopore direct RNA sequencing with synthetic positive/negative spike-ins) in poly(I:C) / 2-5A stimulated WT vs. RNASEL-KO and RTCB-KO cells.</li>
+            <li style="margin-bottom:6px;">Test whether religated junction transcripts yield detectable non-genomic peptides via targeted immunopeptidomics (HLA-I elution + PRM-MS) and ribosome profiling with harringtonine/lactimidomycin initiation trapping.</li>
+            <li style="margin-bottom:6px;">Validate disease specificity in matched purified neutrophil cohorts (interferon-high lupus vs. viral infection vs. healthy controls) with rigorous DNase/RNase-inhibitor processing. Leverage known clinical/genetic variation in MITD1 (ClinVar) to stratify donor cohorts.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Mandatory Controls</h3>
+        <ul>
+            <li>In vitro RNase A / RNase L cleaved naked RNA spiked into lysis buffer as a post-lysis chimera &amp; RT template-switching control.</li>
+            <li>RNASEL catalytically dead mutant (H672N) and double RTCB/RNA ligase depletion.</li>
+            <li>Synthetic RNA molecules containing exact UU/UA deletion junctions to calibrate sequencing/MS sensitivity.</li>
+        </ul>
+        <h3>Falsification Criteria (Go / No-Go)</h3>
+        <ul>
+            <li>Spike-in cleaved RNA generates equivalent UU/UA junction rates during extraction/library preparation, demonstrating a technical artifact.</li>
+            <li>Targeted HLA immunopeptidomics and reporter assays find zero translation across deletion junctions in living cells.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Reproducibility & Audit Trail -->
+  <section class="card">
+    <h2>7. Reproducibility &amp; Query Audit Trail</h2>
+    <div class="mono muted" style="font-size:12px; margin-bottom:8px;">
+      Run ID: #270 ·
+      Audited UTC: 2026-12-18 22:21:19 UTC ·
+      Input SHA-256: b49fb8ebf5b2a6b9619db4ca6c273767a824fad41f8f1d7b64ed5e6e12d01236
+    </div>
+    <details>
+      <summary style="cursor:pointer; font-weight:600; color:#1b3159;">
+        Inspect exact API queries executed (6 calls)
+      </summary>
+      <ul class="mono" style="margin-top:8px; font-size:12px; color:#374151;">
+          <li>EuropePMC batch citation lookup: 9 DOIs, 3 PMCIDs, 0 PMIDs</li>
+          <li>PubMed search: (&#34;MITD1&#34;[Title/Abstract]) AND (&#34;RNA editing&#34; OR &#34;RNA processing&#34; OR &#34;DNA/RNA binding&#34;)</li>
+          <li>EuropePMC search (incl. preprints): (&#34;MITD1&#34;) AND (&#34;RNA editing&#34; OR &#34;RNA processing&#34; OR &#34;DNA/RNA binding&#34;)</li>
+          <li>UniProtKB search: gene=MITD1 org=Homo sapiens</li>
+          <li>NCBI Gene lookup: symbol=MITD1 id=None org=Homo sapiens</li>
+          <li>NCBI ClinVar search: MITD1[gene]</li>
+      </ul>
+    </details>
+  </section>
+  </main>
+
+  <footer>
+    Reproducible scientific audit generated by <strong>Claude Conjectures Auditor v0.1.0</strong>.
+    All external identifiers resolve directly to authoritative public registries (PubMed, Europe PMC, Crossref, UniProtKB, NCBI Gene, ClinVar).
+  </footer>
+</body>
+</html>

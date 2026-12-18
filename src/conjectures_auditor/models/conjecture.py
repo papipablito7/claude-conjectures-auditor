@@ -112,6 +112,10 @@ class ConjectureInput(BaseModel):
     )
     limitations_noted_by_anthropic: list[str] = Field(default_factory=list)
     targets: list[TargetEntity] = Field(..., min_length=1)
+    data_accessions: list[str] = Field(
+        default_factory=list,
+        description="Public repository accessions cited in catalog data blocks (RefSeq, SRA, GEO, BioProject, PRIDE, PDB, Ensembl).",
+    )
     cited_references: list[CitedReference] = Field(default_factory=list)
     search_keywords: list[str] = Field(
         ...,

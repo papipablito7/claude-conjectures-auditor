@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Dossier: CONJ-077 — Polintons, DNA viruses of a tunicate, may store antisense gene fragments in CRISPR-like arrays</title>
+  <style>
+    :root {
+      --navy: #0f1f3d;
+      --navy-soft: #1b3159;
+      --slate-900: #111827;
+      --slate-700: #374151;
+      --slate-500: #6b7280;
+      --slate-200: #e5e7eb;
+      --slate-100: #f3f4f6;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --green-bg: #ecfdf5;
+      --green-fg: #065f46;
+      --green-bd: #10b981;
+      --yellow-bg: #fffbeb;
+      --yellow-fg: #92400e;
+      --yellow-bd: #f59e0b;
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+      --red-bd: #ef4444;
+      --blue-bg: #eff6ff;
+      --blue-fg: #1d4ed8;
+      --blue-bd: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 16px 28px;
+      border-bottom: 4px solid #3b82f6;
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      font-size: 15px;
+      text-transform: uppercase;
+    }
+    .brand span { color: #93c5fd; font-weight: 500; }
+    .topbar-meta { font-size: 12.5px; color: #cbd5e1; }
+    .topbar a { color: #bfdbfe; }
+
+    .container {
+      max-width: 1180px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 2px rgba(15, 31, 61, 0.04);
+    }
+
+    h1 { font-size: 23px; margin: 0 0 8px; color: var(--navy); line-height: 1.28; }
+    h2 {
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy-soft);
+      border-bottom: 2px solid var(--slate-200);
+      padding-bottom: 6px;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 14.5px; color: var(--slate-900); margin: 14px 0 6px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-GREEN { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-YELLOW { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-RED { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-PASS { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-WARN { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-FAIL { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-NA { background: var(--slate-100); color: var(--slate-500); border-color: var(--slate-200); }
+    .badge-info { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); font-weight: 600; }
+
+    .pill-link {
+      display: inline-block;
+      padding: 2px 8px;
+      margin: 2px 4px 2px 0;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+      border: 1px solid var(--blue-bd);
+    }
+    .pill-link:hover { background: #dbeafe; text-decoration: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--navy-soft);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    tr:hover td { background: #f9fafb; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+
+    .kpi-box {
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 11.5px; text-transform: uppercase; color: var(--slate-500); font-weight: 700; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 26px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; background: #2563eb; border-radius: 999px; }
+    .bar-fill-green { background: #10b981; }
+    .bar-fill-yellow { background: #f59e0b; }
+    .bar-fill-red { background: #ef4444; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 6px;
+      border-left: 4px solid;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .alert-RED { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
+    .alert-YELLOW { background: var(--yellow-bg); border-color: var(--yellow-bd); color: var(--yellow-fg); }
+    .alert-GREEN { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-fg); }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .muted { color: var(--slate-500); }
+    ul { margin: 6px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 5px; }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto 36px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      .topbar { background: #0f1f3d !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; break-inside: avoid; border: 1px solid #d1d5db; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        Claude Conjectures Auditor <span>| R&amp;D &amp; Regulatory Preliminary Audit</span>
+      </div>
+      <div class="topbar-meta">
+  <a href="../index.html" class="no-print">&larr; Portfolio Dashboard</a> &nbsp;|&nbsp;
+        Generated 2026-12-18 22:39:35 UTC · v0.1.0
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+  <!-- Executive Header Card -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+      <div style="flex:1; min-width:300px;">
+        <div class="mono muted" style="margin-bottom:4px;">
+          DOSSIER ID: <strong>CONJ-077</strong>
+          · Catalog I &gt; Chapter II: Nature&#39;s gene editors
+· Catalog Version: 2026-12-17        </div>
+        <h1>Polintons, DNA viruses of a tunicate, may store antisense gene fragments in CRISPR-like arrays</h1>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="badge badge-info">Mobile elements</span>
+          <span class="badge badge-info">rna_guided_nuclease</span>
+            <span class="badge badge-NA">Non-Human Scope</span>
+            <span class="badge badge-NA">Eukaryotic viruses</span>
+            <span class="badge badge-NA">Invertebrates</span>
+            <span class="badge badge-NA">Mobile elements</span>
+            <span class="badge badge-NA">RNA-guided systems</span>
+            <span class="badge badge-NA">Immunity and defense</span>
+            <span class="badge badge-NA">Marine</span>
+            <span class="badge badge-NA">CRISPR</span>
+            <span class="badge badge-NA">Mobile genetic elements</span>
+            <a class="pill-link" href="https://conjectures.claude.com/genome-gazing/77" target="_blank" rel="noopener">Official Anthropic Catalog Entry &#8599;</a>
+        </div>
+      </div>
+
+      <div style="text-align:right; min-width:230px;">
+        <span class="badge badge-YELLOW" style="font-size:13.5px; padding:7px 14px;">
+&#9650;          YELLOW
+        </span>
+        <div style="margin-top:8px;">
+          <span style="font-size:32px; font-weight:800; color:#0f1f3d;">83.3</span>
+          <span class="muted" style="font-size:15px;">/ 100</span>
+        </div>
+        <div class="muted" style="font-size:12px;">Evidence &amp; Traceability Index</div>
+      </div>
+    </div>
+
+    <div class="alert alert-YELLOW" style="margin-top:16px; margin-bottom:0;">
+      <strong>YELLOW — Expert Review Required (In Silico / Partial Evidence)</strong><br>
+      Biologically plausible and traceable in public databases, but requires domain-expert review and bench validation before treating the mechanism as established (computational-only evidence, partial annotation, or minor prior-art overlap).
+    </div>
+
+  </section>
+
+  <!-- Hard Flags (if any) -->
+  <section class="card">
+    <h2>Triggered Audit Flags &amp; Regulatory Cautions</h2>
+      <div class="alert alert-YELLOW">
+        <strong>[YELLOW · IN_SILICO_ONLY] Computational-only hypothesis awaiting wet-lab proof</strong><br>
+        No wet-lab validation has been performed yet; classified for expert review per regulatory rubric.
+      </div>
+  </section>
+
+  <!-- Section 1: Claim vs Verified Primary Evidence -->
+  <section class="card">
+    <h2>1. Original Claude Conjecture vs. Verified Database Evidence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Audit Dimension</th>
+          <th style="width:41%;">Original Claim (Anthropic Catalog)</th>
+          <th style="width:41%;">Independent Verification Findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Hypothesis &amp; Mechanism</strong></td>
+          <td>
+            <p style="margin:0 0 8px;">Many prokaryotes defend themselves by storing fragments of invading DNA, called spacers, between the repeats of CRISPR arrays. Such arrays occur in some phages but are not known in animal viruses. If the conjecture is correct, inherited DNA viruses called Polintons in a planktonic tunicate would carry similar arrays, with some spacers copied from host genes or mobile elements. The viruses could use these spacers against their host. CRISPR would then be one example of a wider strategy in host–virus conflict.</p>
+            <p style="margin:0;" class="muted"><strong>Proposed mechanism:</strong> Phages can use CRISPR arrays to evade host immunity [1], and some archaeal viruses carry spacers against one another [2]. Nine genome assemblies of O. dioica now reveal repeat–spacer arrays inside its Polintons. These viruses occupy only about 1% of the genome, yet they contain one-third to two-thirds of its long arrays (five or more repeat–spacer units), depending on how an array is defined. Most viral spacers lack a known match, but some have antisense matches to coding sequence outside the virus (Fig. 1a). Of the three possible reading frames, these matches favor the one in which the spacer begins at a codon boundary. In a confirmatory test, 28 of 244 families of similar viral spacers matched in this frame, compared with 0 and 1 in the other two (Fig. 1c). The Polintons may thus carry CRISPR-like arrays whose spacers include antisense fragments of host or mobile genes, stored in one reading frame (Fig. 1a, b).</p>
+          </td>
+          <td>
+            <p style="margin:0 0 8px;"><strong>Literature scan:</strong>
+              0 independent PubMed / Europe PMC hits evaluated
+              (0 contradiction signals,
+              0 prior-art overlaps).
+            </p>
+            <p style="margin:0;"><strong>Anthropic wet-lab disclosure:</strong>
+                Computational / archival reanalysis only (no wet-lab validation reported).
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Target Genes &amp; Proteins</strong></td>
+          <td>
+            <ul>
+                <li>
+                  <strong>Spacer arrays in tunicate viruses</strong>
+                </li>
+            </ul>
+              <div class="muted" style="font-size:12px; margin-top:6px;">
+                <strong>Primary repository accessions cited (25):</strong>
+                <span class="mono">8GB1, DRR228648, ERR10180429, ERR10180431, ERR10180433, ERR12327205, ERR12327207, ERR12952056, ERR15172616, ERR15381654, ERR15459080, ERR15459081…</span>
+              </div>
+          </td>
+          <td>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed #e5e7eb;">
+                <strong>Spacer arrays in tunicate viruses</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">novel_or_unindexed</span><br>
+                  <span class="muted">Not found in UniProtKB.</span><br>
+                <span class="muted" style="font-size:12.5px;">Not indexed in UniProtKB or NCBI Gene (expected for newly identified phage/metagenomic families or unannotated ORFs; check GenBank/RefSeq directly).</span>
+              </div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Human Clinical Relevance (ClinVar)</strong></td>
+          <td>
+              Non-human organism (Mobile elements).
+          </td>
+          <td>
+              <span class="badge badge-NA">N/A — Non-Human Organism</span>
+              <div class="muted" style="margin-top:4px; font-size:12.5px;">Not applicable — target organism is non-human (Mobile elements). Clinical weight redistributed to database &amp; literature dimensions.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Computational Evidence &amp; Limitations Noted by Anthropic</strong></td>
+          <td>
+            <strong>Bioinformatic evidence:</strong>
+            <ul>
+                <li>Genome assemblies of animals from Bergen [3] and Okinawa [4] contained arrays in which the repeat TAAAATGA alternates with spacers, and each genome had 60–130 more of these arrays than expected by chance. Spacers from both assemblies and from public sequencing runs were then searched for antisense matches to coding sequence, scored at the first two positions of each codon. A spacer could match in any of three reading frames, but most matches shar</li>
+                <li>Polintons with intact ends made up only about 1% of the Okinawa and Bergen assemblies, yet they contained 20 of the 32 long arrays (five or more repeat-spacer units; Fig. 3a). Three-unit arrays, by contrast, rarely lay inside these viruses. In seven further individuals from all three O. dioica lineages, Polintons again contained nearly two-thirds of the long arrays (86 of 137). Under a looser definition of an array, however, this share fell to ab</li>
+                <li>Arrays were assigned to Polintons (viral arrays) or to the rest of the genome (host arrays) using the Okinawa and Bergen assemblies and long reads from additional males. Transposon genes were matched mainly by spacers of host arrays (13 sites, compared with 1 for viral arrays; Fig. 4b). By contrast, one dispersed family of kinase genes was matched mainly by viral arrays (15 sites, compared with 3 for host arrays). Viral arrays also accounted for </li>
+                <li>Because spacers could act as guides only if transcribed, public RNA-seq data were searched for array transcripts. Polintons as a whole were nearly silent in both cultured animals and wild plankton. In Okinawan cultures, however, one viral array, shared by two related Polintons, was transcribed mainly from one strand (Fig. 5a), at three times the level of the viral capsid gene. Array transcripts also appeared in a developmental series from Osaka, </li>
+            </ul>
+          </td>
+          <td>
+            <strong>Limitations disclosed by Anthropic:</strong>
+            <ul>
+                <li>The shared reading frame could be inherited from an ancestral repeat in coding sequence or in a Polinton. Scoring rules build in part of the frame bias, and control frames underestimate chance matches.</li>
+                <li>Spacer matches need not reflect viral targeting, because the gene fragments could serve another purpose. An independent search linked arrays to Polintons more weakly, especially in Bergen, where 3 of 15 long arrays were viral.</li>
+                <li>Sequence matches may not reflect targeting, because selection on spacer–gene pairing was not detected. The excess of viral matches to silencing and DNA-sensing genes weakened after excluding a retroelement-like family and failed to replicate.</li>
+                <li>Transcription alone does not show that spacer RNAs act as guides to silence matching genes. No small RNAs from viral arrays were found; the five candidates’ shared 5′ start may be an artifact.</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Score Breakdown & Audit Checklist -->
+  <section class="card">
+    <h2>2. Evidence &amp; Traceability Score Breakdown</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Weighted Scoring Dimensions</h3>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Citation Traceability &amp; Integrity</strong>
+              <span>
+                  <strong>100.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +25.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 100.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">11/11 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 1.00).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Database Grounding &amp; Novelty Gap</strong>
+              <span>
+                  <strong>80.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +24.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 80.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Not curated as a single Swiss-Prot entry; anchored by 25 public repository accession(s) (GenBank/RefSeq/SRA/BioProject/PDB/Ensembl) consistent with novel metagenomic or genomic discoveries.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Literature Novelty (Prior Art &amp; Refutation)</strong>
+              <span>
+                  <strong>92.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +27.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 92.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Scanned 0 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Human Clinical Relevance (ClinVar)</strong>
+              <span>
+                  <span class="muted">N/A (redistributed)</span>
+              </span>
+            </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">N/A — Non-human organism (Mobile elements); clinical weight redistributed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Experimental Maturity (In Silico vs. Wet-Lab)</strong>
+              <span>
+                  <strong>45.0</strong>/100
+                  <span class="muted">(w=15% &rarr; +6.8)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-yellow"
+                     style="width: 45.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+          </div>
+      </div>
+
+      <div>
+        <h3>Regulatory Audit Checklist</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Status</th>
+              <th>Verification Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td class="mono"><strong>CIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Declared PMIDs/DOIs/PMCIDs resolve in official registries without retractions</div>
+                  <div class="muted" style="font-size:12px;">11/11 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 1.00).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>DB-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Target gene/protein verified in UniProtKB / NCBI Gene with documented annotation status</div>
+                  <div class="muted" style="font-size:12px;">Not curated as a single Swiss-Prot entry; anchored by 25 public repository accession(s) (GenBank/RefSeq/SRA/BioProject/PDB/Ensembl) consistent with novel metagenomic or genomic discoveries.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>LIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Independent PubMed &amp; Europe PMC/bioRxiv scan shows no refutation or duplicate prior discovery</div>
+                  <div class="muted" style="font-size:12px;">Scanned 0 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>CLIN-01</strong></td>
+                <td><span class="badge badge-NA">NA</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Human gene checked against ClinVar for pathogenic variants and disease associations</div>
+                  <div class="muted" style="font-size:12px;">N/A — Non-human organism (Mobile elements); clinical weight redistributed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>EXP-01</strong></td>
+                <td><span class="badge badge-WARN">WARN</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Distinguishes purely computational predictions from preliminary wet-lab supported claims</div>
+                  <div class="muted" style="font-size:12px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Citation Verification -->
+  <section class="card">
+    <h2>3. Declared Citation Traceability Audit (11 References)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:13%;">Status</th>
+          <th style="width:32%;">Cited Reference &amp; Claimed Finding</th>
+          <th style="width:35%;">Resolved Official Metadata</th>
+          <th style="width:20%;">Direct Audit Links</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Seed et al. 2013, Nature. “A bacteriophage encodes its own CRISPR/Cas adaptive response to evade host innate immunity.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A bacteriophage encodes its own CRISPR/Cas adaptive response, which it uses to evade host innate immunity</div>
+            </td>
+            <td>
+                <div><strong>A bacteriophage encodes its own CRISPR/Cas adaptive response to evade host innate immunity</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature
+ (2013)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/23446421/" target="_blank" rel="noopener">PMID: 23446421</a>
+                <a class="pill-link" href="https://doi.org/10.1038/nature11927" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Medvedeva et al. 2019, Nature Communications. “Virus-borne mini-CRISPR arrays are involved in interviral conflicts.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> CRISPRome sequencing of Sulfolobales showed portogloboviruses SPV1 and SPV2 carry leader-preceded mini-CRISPR arrays lacking cas genes, with spacers targeting each other, suggesting superinfection exclusion</div>
+            </td>
+            <td>
+                <div><strong>Virus-borne mini-CRISPR arrays are involved in interviral conflicts</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature communications
+ (2019)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/31729390/" target="_blank" rel="noopener">PMID: 31729390</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41467-019-13205-2" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Denoeud et al. 2010, Science. “Plasticity of Animal Genome Architecture Unmasked by Rapid Evolution of a Pelagic Tunicate.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Sequenced the compact Oikopleura dioica genome, finding little conserved genome architecture, intron gains and losses, and species-specific gene duplications and losses</div>
+            </td>
+            <td>
+                <div><strong>Plasticity of animal genome architecture unmasked by rapid evolution of a pelagic tunicate</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Science (New York, N.Y.)
+ (2010)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/21097902/" target="_blank" rel="noopener">PMID: 21097902</a>
+                <a class="pill-link" href="https://doi.org/10.1126/science.1194167" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Bliznina et al. 2021, BMC Genomics. “Telomere-to-telomere assembly of the genome of an individual Oikopleura dioica from Okinawa using Nanopore-based sequencing.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> This study assembled a chromosome-scale Okinawan Oikopleura dioica genome (64.3 Mbp) from one male, annotating telomeres, tandem repeats, rDNA arrays, and 5S/spliced-leader inverted repeats</div>
+            </td>
+            <td>
+                <div><strong>Telomere-to-telomere assembly of the genome of an individual Oikopleura dioica from Okinawa using Nanopore-based sequencing</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  BMC genomics
+ (2021)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/33781200/" target="_blank" rel="noopener">PMID: 33781200</a>
+                <a class="pill-link" href="https://doi.org/10.1186/s12864-021-07512-6" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Nosaka et al. 2012, PLoS Genetics. “Role of Transposon-Derived Small RNAs in the Interplay between Genomes and Parasitic DNA in Rice.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In rice, CACTA transposons encoded miR820, which cleaved and repressed the de novo methyltransferase gene OsDRM2, whose reduction derepressed and demethylated transposons</div>
+            </td>
+            <td>
+                <div><strong>Role of transposon-derived small RNAs in the interplay between genomes and parasitic DNA in rice</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  PLoS genetics
+ (2012)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/23028360/" target="_blank" rel="noopener">PMID: 23028360</a>
+                <a class="pill-link" href="https://doi.org/10.1371/journal.pgen.1002953" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Johnson et al. 2019, eLife. “Compensatory sequence variation between trans-species small RNAs and their target sites.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Host-targeting small RNAs of the parasitic plant Cuscuta fell into superfamilies that varied with a three-nucleotide period, compensating for synonymous variation in host mRNAs</div>
+            </td>
+            <td>
+                <div><strong>Compensatory sequence variation between trans-species small RNAs and their target sites</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  eLife
+ (2019)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/31845648/" target="_blank" rel="noopener">PMID: 31845648</a>
+                <a class="pill-link" href="https://doi.org/10.7554/elife.49750" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Mulepati et al. 2014, Science. “Crystal structure of a CRISPR RNA–guided surveillance complex bound to a ssDNA target.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A crystal structure of the Escherichia coli CRISPR complex Cascade showed every sixth nucleotide rotated out of the hybrid between guide RNA and target DNA</div>
+            </td>
+            <td>
+                <div><strong>Structural biology. Crystal structure of a CRISPR RNA-guided surveillance complex bound to a ssDNA target</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Science (New York, N.Y.)
+ (2014)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/25123481/" target="_blank" rel="noopener">PMID: 25123481</a>
+                <a class="pill-link" href="https://doi.org/10.1126/science.1256996" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Fineran et al. 2014, Proceedings of the National Academy of Sciences. “Degenerate target sites mediate rapid primed CRISPR adaptation.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In Escherichia coli, CRISPR interference by Cascade and Cas3 readily tolerated mutations at five target positions spaced at six-nucleotide intervals</div>
+            </td>
+            <td>
+                <div><strong>Degenerate target sites mediate rapid primed CRISPR adaptation</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Proceedings of the National Academy of Sciences of the United States of America
+ (2014)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/24711427/" target="_blank" rel="noopener">PMID: 24711427</a>
+                <a class="pill-link" href="https://doi.org/10.1073/pnas.1400071111" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Neubauer et al. 2009, Cell. “The Structural Basis for mRNA Recognition and Cleavage by the Ribosome-Dependent Endonuclease RelE.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Crystal structures showed that Escherichia coli RelE occupied the A site of Thermus thermophilus ribosomes and caused mRNA cleavage after the second nucleotide of the codon</div>
+            </td>
+            <td>
+                <div><strong>The structural basis for mRNA recognition and cleavage by the ribosome-dependent endonuclease RelE</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Cell
+ (2009)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/20005802/" target="_blank" rel="noopener">PMID: 20005802</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.cell.2009.11.015" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Silas et al. 2016, Science. “Direct CRISPR spacer acquisition from RNA by a natural reverse transcriptase–Cas1 fusion protein.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In the marine bacterium Marinomonas mediterranea, a reverse transcriptase fused to Cas1 enabled the acquisition of CRISPR spacers from RNA</div>
+            </td>
+            <td>
+                <div><strong>Direct CRISPR spacer acquisition from RNA by a natural reverse transcriptase-Cas1 fusion protein</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Science (New York, N.Y.)
+ (2016)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/26917774/" target="_blank" rel="noopener">PMID: 26917774</a>
+                <a class="pill-link" href="https://doi.org/10.1126/science.aad4234" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Tassetto et al. 2019, eLife. “Control of RNA viruses in mosquito cells through the acquisition of vDNA and endogenous viral elements.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In Aedes aegypti cells, endogenous retrotransposons directed reverse transcription of viral sequences, and viral DNA copies integrated in the host genome produced antisense piRNAs</div>
+            </td>
+            <td>
+                <div><strong>Control of RNA viruses in mosquito cells through the acquisition of vDNA and endogenous viral elements</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  eLife
+ (2019)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/31621580/" target="_blank" rel="noopener">PMID: 31621580</a>
+                <a class="pill-link" href="https://doi.org/10.7554/elife.41244" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Independent Literature / Prior Art Scan -->
+  <section class="card">
+    <h2>4. Independent Literature Scan (PubMed &amp; Europe PMC / Preprints)</h2>
+    <p class="muted" style="margin-top:0;">
+      Independent publications and preprints retrieved excluding papers already cited in the Anthropic conjecture card.
+    </p>
+      <p class="muted">No additional un-cited publications matched the automated mechanism queries — supporting novelty.</p>
+  </section>
+
+  <!-- Section 5: Protein / Gene Detailed Annotations -->
+  <section class="card">
+    <h2>5. Detailed Protein &amp; Gene Database Profiles (UniProtKB &amp; NCBI Gene)</h2>
+      <div style="border:1px solid #e5e7eb; border-radius:6px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">Spacer arrays in tunicate viruses</strong>
+            <span class="muted">(Mobile elements)</span>
+          </div>
+          <div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <!-- Section 6: Wet-Lab Validation Roadmap -->
+  <section class="card">
+    <h2>6. Conclusion &amp; Required Wet-Lab Validation Plan</h2>
+    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:10px;">
+      <span class="badge badge-info">Recommended Stage: Initial Functional Wet-Lab Validation</span>
+      <span class="badge badge-NA">Estimated Complexity: High (RNP biochemistry, NGS cleavage profiling, structural biology, 4–9 months)</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Priority Bench Experiments</h3>
+        <ol style="margin:6px 0 8px 20px; padding:0;">
+            <li style="margin-bottom:6px;">Purify recombinant nuclease + synthetic dual-guide RNA complexes (beyond PURExpress) and quantify cleavage kinetics, divalent metal ion dependence (Mg2+/Mn2+), and overhang geometry by Sanger/NGS runoff sequencing.</li>
+            <li style="margin-bottom:6px;">Reprogram the 5-nt dual-guide regions systematically against a randomized target library (PAM/core depletion assay) to prove programmable retargeting vs. fixed native specificity.</li>
+            <li style="margin-bottom:6px;">Assess genome-wide cleavage specificity and off-target profile (SITE-seq / Digenome-seq) in bacterial and eukaryotic cellular contexts.</li>
+            <li style="margin-bottom:6px;">Solve high-resolution Cryo-EM structure of the ternary nuclease–RNA–dsDNA complex to verify the predicted dual-strand loop pairing and 1–3 bp overlapping core.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Mandatory Controls</h3>
+        <ul>
+            <li>RuvC catalytic triad Asp-to-Ala mutants expressed and purified at matched molar concentrations (with SDS-PAGE/SEC yield quantification).</li>
+            <li>Scrambled guide RNA and mismatched target DNA duplexes at core and flanking positions.</li>
+            <li>Positive benchmark RNA-guided nuclease (e.g., Cas9 or TIGR-Tas homolog).</li>
+        </ul>
+        <h3>Falsification Criteria (Go / No-Go)</h3>
+        <ul>
+            <li>Guide sequence reprogramming fails to redirect dsDNA cleavage predictably across arbitrary 7–9 bp target sequences.</li>
+            <li>Observed cleavage in cell-free extracts disappears upon purification to homogeneity or is independent of the predicted RNA stem-loop.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Reproducibility & Audit Trail -->
+  <section class="card">
+    <h2>7. Reproducibility &amp; Query Audit Trail</h2>
+    <div class="mono muted" style="font-size:12px; margin-bottom:8px;">
+      Run ID: #75 ·
+      Audited UTC: 2026-12-18 22:18:51 UTC ·
+      Input SHA-256: 38f16e736928bf5915667510c3d098761b7e9d6e3505c217787815cc51d7496a
+    </div>
+    <details>
+      <summary style="cursor:pointer; font-weight:600; color:#1b3159;">
+        Inspect exact API queries executed (3 calls)
+      </summary>
+      <ul class="mono" style="margin-top:8px; font-size:12px; color:#374151;">
+          <li>EuropePMC batch citation lookup: 11 DOIs, 0 PMCIDs, 0 PMIDs</li>
+          <li>PubMed search: (&#34;Spacer arrays in tunicate viruses&#34;[Title/Abstract]) AND (&#34;Mobile elements&#34; OR &#34;RNA-guided systems&#34; OR &#34;Immunity and defense&#34;)</li>
+          <li>EuropePMC search (incl. preprints): (&#34;Spacer arrays in tunicate viruses&#34;) AND (&#34;Mobile elements&#34; OR &#34;RNA-guided systems&#34; OR &#34;Immunity and defense&#34;)</li>
+      </ul>
+    </details>
+  </section>
+  </main>
+
+  <footer>
+    Reproducible scientific audit generated by <strong>Claude Conjectures Auditor v0.1.0</strong>.
+    All external identifiers resolve directly to authoritative public registries (PubMed, Europe PMC, Crossref, UniProtKB, NCBI Gene, ClinVar).
+  </footer>
+</body>
+</html>

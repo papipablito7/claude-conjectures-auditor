@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Dossier: CONJ-013 — Some bacteria may import the di-iron cofactor of their [FeFe]-hydrogenase instead of building it</title>
+  <style>
+    :root {
+      --navy: #0f1f3d;
+      --navy-soft: #1b3159;
+      --slate-900: #111827;
+      --slate-700: #374151;
+      --slate-500: #6b7280;
+      --slate-200: #e5e7eb;
+      --slate-100: #f3f4f6;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --green-bg: #ecfdf5;
+      --green-fg: #065f46;
+      --green-bd: #10b981;
+      --yellow-bg: #fffbeb;
+      --yellow-fg: #92400e;
+      --yellow-bd: #f59e0b;
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+      --red-bd: #ef4444;
+      --blue-bg: #eff6ff;
+      --blue-fg: #1d4ed8;
+      --blue-bd: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 16px 28px;
+      border-bottom: 4px solid #3b82f6;
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      font-size: 15px;
+      text-transform: uppercase;
+    }
+    .brand span { color: #93c5fd; font-weight: 500; }
+    .topbar-meta { font-size: 12.5px; color: #cbd5e1; }
+    .topbar a { color: #bfdbfe; }
+
+    .container {
+      max-width: 1180px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 2px rgba(15, 31, 61, 0.04);
+    }
+
+    h1 { font-size: 23px; margin: 0 0 8px; color: var(--navy); line-height: 1.28; }
+    h2 {
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy-soft);
+      border-bottom: 2px solid var(--slate-200);
+      padding-bottom: 6px;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 14.5px; color: var(--slate-900); margin: 14px 0 6px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-GREEN { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-YELLOW { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-RED { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-PASS { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-WARN { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-FAIL { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-NA { background: var(--slate-100); color: var(--slate-500); border-color: var(--slate-200); }
+    .badge-info { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); font-weight: 600; }
+
+    .pill-link {
+      display: inline-block;
+      padding: 2px 8px;
+      margin: 2px 4px 2px 0;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+      border: 1px solid var(--blue-bd);
+    }
+    .pill-link:hover { background: #dbeafe; text-decoration: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--navy-soft);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    tr:hover td { background: #f9fafb; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+
+    .kpi-box {
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 11.5px; text-transform: uppercase; color: var(--slate-500); font-weight: 700; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 26px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; background: #2563eb; border-radius: 999px; }
+    .bar-fill-green { background: #10b981; }
+    .bar-fill-yellow { background: #f59e0b; }
+    .bar-fill-red { background: #ef4444; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 6px;
+      border-left: 4px solid;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .alert-RED { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
+    .alert-YELLOW { background: var(--yellow-bg); border-color: var(--yellow-bd); color: var(--yellow-fg); }
+    .alert-GREEN { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-fg); }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .muted { color: var(--slate-500); }
+    ul { margin: 6px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 5px; }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto 36px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      .topbar { background: #0f1f3d !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; break-inside: avoid; border: 1px solid #d1d5db; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        Claude Conjectures Auditor <span>| R&amp;D &amp; Regulatory Preliminary Audit</span>
+      </div>
+      <div class="topbar-meta">
+  <a href="../index.html" class="no-print">&larr; Portfolio Dashboard</a> &nbsp;|&nbsp;
+        Generated 2026-12-18 22:39:35 UTC · v0.1.0
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+  <!-- Executive Header Card -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+      <div style="flex:1; min-width:300px;">
+        <div class="mono muted" style="margin-bottom:4px;">
+          DOSSIER ID: <strong>CONJ-013</strong>
+          · Catalog I &gt; Chapter VII: Origins of cellular complexity
+· Catalog Version: 2026-12-17        </div>
+        <h1>Some bacteria may import the di-iron cofactor of their [FeFe]-hydrogenase instead of building it</h1>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="badge badge-info">Gene evolution</span>
+          <span class="badge badge-info">enzyme_substrate</span>
+            <span class="badge badge-NA">Non-Human Scope</span>
+            <span class="badge badge-NA">Bacteria</span>
+            <span class="badge badge-NA">Gene evolution</span>
+            <span class="badge badge-NA">Enzymes and metabolism</span>
+            <span class="badge badge-NA">Gene gain and loss</span>
+            <span class="badge badge-NA">Enzymes</span>
+            <span class="badge badge-NA">Membrane proteins</span>
+            <span class="badge badge-NA">Gene loss</span>
+            <span class="badge badge-NA">Microbial genomics</span>
+            <a class="pill-link" href="https://conjectures.claude.com/genome-gazing/13" target="_blank" rel="noopener">Official Anthropic Catalog Entry &#8599;</a>
+        </div>
+      </div>
+
+      <div style="text-align:right; min-width:230px;">
+        <span class="badge badge-YELLOW" style="font-size:13.5px; padding:7px 14px;">
+&#9650;          YELLOW
+        </span>
+        <div style="margin-top:8px;">
+          <span style="font-size:32px; font-weight:800; color:#0f1f3d;">83.3</span>
+          <span class="muted" style="font-size:15px;">/ 100</span>
+        </div>
+        <div class="muted" style="font-size:12px;">Evidence &amp; Traceability Index</div>
+      </div>
+    </div>
+
+    <div class="alert alert-YELLOW" style="margin-top:16px; margin-bottom:0;">
+      <strong>YELLOW — Expert Review Required (In Silico / Partial Evidence)</strong><br>
+      Biologically plausible and traceable in public databases, but requires domain-expert review and bench validation before treating the mechanism as established (computational-only evidence, partial annotation, or minor prior-art overlap).
+    </div>
+
+  </section>
+
+  <!-- Hard Flags (if any) -->
+  <section class="card">
+    <h2>Triggered Audit Flags &amp; Regulatory Cautions</h2>
+      <div class="alert alert-YELLOW">
+        <strong>[YELLOW · IN_SILICO_ONLY] Computational-only hypothesis awaiting wet-lab proof</strong><br>
+        No wet-lab validation has been performed yet; classified for expert review per regulatory rubric.
+      </div>
+  </section>
+
+  <!-- Section 1: Claim vs Verified Primary Evidence -->
+  <section class="card">
+    <h2>1. Original Claude Conjecture vs. Verified Database Evidence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Audit Dimension</th>
+          <th style="width:41%;">Original Claim (Anthropic Catalog)</th>
+          <th style="width:41%;">Independent Verification Findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Hypothesis &amp; Mechanism</strong></td>
+          <td>
+            <p style="margin:0 0 8px;">Microbes use [FeFe]-hydrogenase to produce or consume hydrogen gas. The enzyme depends on a di-iron unit, a cofactor that each cell is thought to build for itself with proteins called maturases. However, many bacteria keep the enzyme without any detectable maturase, and these bacteria often encode a putative importer. If the conjecture is correct, importing the unit or a precursor would offer them an alternative to building it. Microbes could then share this cofactor, much as they share vitamin B₁₂.</p>
+            <p style="margin:0;" class="muted"><strong>Proposed mechanism:</strong> In the laboratory, cells that lack maturases can activate [FeFe]-hydrogenase (HydA) by taking up a synthetic di-iron unit [1][2]. In nature, some archaea and bacteria encode HydA but appear to lack one or more maturases [3][4][5], and a survey found ATP-binding cassette (ABC) transporter genes in some hydA neighborhoods [6]. Public genome assemblies now reveal thousands of bacteria that retain HydA without any detectable maturase, too many to be explained by assembly gaps. These maturase-less bacteria often encode a putative importer of unknown cargo, usually a particular ABC system and rarely a TonB-dependent receptor (Fig. 1a). Across HydA-encoding bacteria, such importers occurred in 56% of maturase-less genomes, compared with 13% of maturase-encoding genomes (Fig. 1b). The difference persisted among close relatives (63% compared with 29%), and for the ABC system it recurred in newly released genomes with divergent HydA. In bacteria, retention of HydA without maturases may thus be l</p>
+          </td>
+          <td>
+            <p style="margin:0 0 8px;"><strong>Literature scan:</strong>
+              0 independent PubMed / Europe PMC hits evaluated
+              (0 contradiction signals,
+              0 prior-art overlaps).
+            </p>
+            <p style="margin:0;"><strong>Anthropic wet-lab disclosure:</strong>
+                Computational / archival reanalysis only (no wet-lab validation reported).
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Target Genes &amp; Proteins</strong></td>
+          <td>
+            <ul>
+                <li>
+                  <strong>Hydrogenase without maturases</strong>
+ · GenBank/RefSeq: <span class="mono">GCF_000953715.1</span>                </li>
+            </ul>
+              <div class="muted" style="font-size:12px; margin-top:6px;">
+                <strong>Primary repository accessions cited (5):</strong>
+                <span class="mono">3HN0, GCA_029780115.1, GCA_982385095.1, GCF_000953715.1, WP_012808500.1</span>
+              </div>
+          </td>
+          <td>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed #e5e7eb;">
+                <strong>Hydrogenase without maturases</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">novel_or_unindexed</span><br>
+                  <span class="muted">Not found in UniProtKB.</span><br>
+                <span class="muted" style="font-size:12.5px;">Not indexed in UniProtKB or NCBI Gene (expected for newly identified phage/metagenomic families or unannotated ORFs; check GenBank/RefSeq directly).</span>
+              </div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Human Clinical Relevance (ClinVar)</strong></td>
+          <td>
+              Non-human organism (Gene evolution).
+          </td>
+          <td>
+              <span class="badge badge-NA">N/A — Non-Human Organism</span>
+              <div class="muted" style="margin-top:4px; font-size:12.5px;">Not applicable — target organism is non-human (Gene evolution). Clinical weight redistributed to database &amp; literature dimensions.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Computational Evidence &amp; Limitations Noted by Anthropic</strong></td>
+          <td>
+            <strong>Bioinformatic evidence:</strong>
+            <ul>
+                <li>A search of the Genome Taxonomy Database (GTDB) identified 9,106 representative bacterial genomes that encode HydA with an intact active site but lack all three maturases, HydE, HydF, and HydG (Fig. 1c). These absences could be artifacts of either incomplete assembly or insensitive searches. However, a model of genome completeness attributed no more than 770 of them to assembly gaps, even by the widest estimate (Fig. 2). Moreover, genes that fell</li>
+                <li>HydG and HydE were sought directly in the reads of bacterial isolates whose assemblies encode HydA without any detectable maturase. If the two genes had merely been missed during assembly, they would remain in the reads in proportion to sequencing depth. In that case, the isolates together should have yielded about 27,800 matches to HydG, but they yielded only 45 (Fig. 3). Matches to HydE were similarly scarce, with 121 found compared with about </li>
+                <li>Among HydA-encoding bacteria, 9,581 genomes without detectable maturases were compared with 11,119 that encode maturases. In this census, a putative importer (a particular ABC system or, rarely, a TonB-dependent receptor) occurred in 56% of the maturase-less genomes but in only 13% of the others (Fig. 4). A separate count, which added a third, weaker candidate (HymD), found putative importers in just 211 of 100,143 genomes without HydA. To contro</li>
+                <li>Published H₂ measurements were compiled for maturase-less species that encode a putative importer. If these bacteria rely on their neighbors for the di-iron unit, their HydA should be inactive in pure culture. As predicted, seven species made at most a trace of H₂ when grown alone [7][8][9][10][11][12][13]; for one, Atopobium parvulum, the authors reported no hydrogenase gene [10], but the strain’s genome encodes a protein (WP_012808500.1) with t</li>
+            </ul>
+          </td>
+          <td>
+            <strong>Limitations disclosed by Anthropic:</strong>
+            <ul>
+                <li>The maturases could be present but too divergent for the searches to detect [4]. Truly maturase-less cells could build the di-iron unit another way (e.g., ISC machinery) [3], or their HydA could be inactive [5].</li>
+                <li>Most maturase-less genomes came from metagenomes and were not tested, so assembly or binning artifacts could still explain some apparent absences. Even in the isolates, the read search could not detect divergent maturase genes.</li>
+                <li>The putative importers could carry other ligands or hitchhike with hydA rather than supply the di-iron unit. HydA sequences in maturase-less genomes were not detectably more decayed without an importer than with one.</li>
+                <li>Absent H₂ could reflect H₂-consuming or poorly expressed HydA rather than a missing di-iron unit. Maturase-less Mesotoga prima made some H₂ alone with sulfur, yet showed hydrogenase activity only after growth with a partner [16].</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Score Breakdown & Audit Checklist -->
+  <section class="card">
+    <h2>2. Evidence &amp; Traceability Score Breakdown</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Weighted Scoring Dimensions</h3>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Citation Traceability &amp; Integrity</strong>
+              <span>
+                  <strong>100.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +25.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 100.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">20/20 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 1.00).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Database Grounding &amp; Novelty Gap</strong>
+              <span>
+                  <strong>80.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +24.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 80.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Not curated as a single Swiss-Prot entry; anchored by 5 public repository accession(s) (GenBank/RefSeq/SRA/BioProject/PDB/Ensembl) consistent with novel metagenomic or genomic discoveries.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Literature Novelty (Prior Art &amp; Refutation)</strong>
+              <span>
+                  <strong>92.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +27.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 92.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Scanned 0 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Human Clinical Relevance (ClinVar)</strong>
+              <span>
+                  <span class="muted">N/A (redistributed)</span>
+              </span>
+            </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">N/A — Non-human organism (Gene evolution); clinical weight redistributed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Experimental Maturity (In Silico vs. Wet-Lab)</strong>
+              <span>
+                  <strong>45.0</strong>/100
+                  <span class="muted">(w=15% &rarr; +6.8)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-yellow"
+                     style="width: 45.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+          </div>
+      </div>
+
+      <div>
+        <h3>Regulatory Audit Checklist</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Status</th>
+              <th>Verification Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td class="mono"><strong>CIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Declared PMIDs/DOIs/PMCIDs resolve in official registries without retractions</div>
+                  <div class="muted" style="font-size:12px;">20/20 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 1.00).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>DB-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Target gene/protein verified in UniProtKB / NCBI Gene with documented annotation status</div>
+                  <div class="muted" style="font-size:12px;">Not curated as a single Swiss-Prot entry; anchored by 5 public repository accession(s) (GenBank/RefSeq/SRA/BioProject/PDB/Ensembl) consistent with novel metagenomic or genomic discoveries.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>LIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Independent PubMed &amp; Europe PMC/bioRxiv scan shows no refutation or duplicate prior discovery</div>
+                  <div class="muted" style="font-size:12px;">Scanned 0 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>CLIN-01</strong></td>
+                <td><span class="badge badge-NA">NA</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Human gene checked against ClinVar for pathogenic variants and disease associations</div>
+                  <div class="muted" style="font-size:12px;">N/A — Non-human organism (Gene evolution); clinical weight redistributed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>EXP-01</strong></td>
+                <td><span class="badge badge-WARN">WARN</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Distinguishes purely computational predictions from preliminary wet-lab supported claims</div>
+                  <div class="muted" style="font-size:12px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Citation Verification -->
+  <section class="card">
+    <h2>3. Declared Citation Traceability Audit (20 References)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:13%;">Status</th>
+          <th style="width:32%;">Cited Reference &amp; Claimed Finding</th>
+          <th style="width:35%;">Resolved Official Metadata</th>
+          <th style="width:20%;">Direct Audit Links</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Khanna et al. 2017, Energy &amp; Environmental Science. “In vivo activation of an [FeFe] hydrogenase using synthetic cofactors.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> An [FeFe] hydrogenase incorporated synthetic cofactors inside living cells, achieving artificial enzyme activation under in vivo conditions</div>
+            </td>
+            <td>
+                <div><strong>&lt;i&gt;In vivo&lt;/i&gt;
+                    activation of an [FeFe] hydrogenase using synthetic cofactors</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Energy &amp;amp; Environmental Science
+ (2017)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://doi.org/10.1039/c7ee00135e" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Land et al. 2019, Chemical Science. “Discovery of novel [FeFe]-hydrogenases for biocatalytic H2-production.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Feeding synthetic [2Fe]adt to E. coli expressing apo-[FeFe]-hydrogenases matured them in vivo, enabling purification-free screening that identified active Solobacterium moorei and Thermoanaerobacter mathranii enzymes</div>
+            </td>
+            <td>
+                <div><strong>Discovery of novel [FeFe]-hydrogenases for biocatalytic H2-production</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Chemical science
+ (2019)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/32055351/" target="_blank" rel="noopener">PMID: 32055351</a>
+                <a class="pill-link" href="https://doi.org/10.1039/c9sc03717a" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Greening et al. 2024, Cell. “Minimal and hybrid hydrogenases are active from archaea.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Anaerobic archaea across nine phyla encoded active [FeFe] hydrogenases, including an ultraminimal H2-producing DPANN enzyme and hybrid [FeFe]-[NiFe] complexes</div>
+            </td>
+            <td>
+                <div><strong>Minimal and hybrid hydrogenases are active from archaea</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Cell
+ (2024)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/38866018/" target="_blank" rel="noopener">PMID: 38866018</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.cell.2024.05.032" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Di Leonardo et al. 2022, Microbiology Spectrum. “Genome-Scale Mining of Acetogens of the Genus Clostridium Unveils Distinctive Traits in [FeFe]- and [NiFe]-Hydrogenase Content and Maturation.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> HydG was undetected in five Clostridium acetogens, hypothesized as divergent radical SAM homologs or HydE/HydF maturation using free CO/CN⁻, pending experimental confirmation</div>
+            </td>
+            <td>
+                <div><strong>Genome-Scale Mining of Acetogens of the Genus Clostridium Unveils Distinctive Traits in [FeFe]- and [NiFe]-Hydrogenase Content and Maturation</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Microbiology spectrum
+ (2022)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/35735976/" target="_blank" rel="noopener">PMID: 35735976</a>
+                <a class="pill-link" href="https://doi.org/10.1128/spectrum.01019-22" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Meyer 2007, Cellular and Molecular Life Sciences. “[FeFe] hydrogenases and their evolution: a genomic perspective.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A genomic survey of [FeFe]-hydrogenases noted several bacterial genomes that encode the enzyme but appear to lack maturation genes, and judged that these bacteria most likely lack active enzyme</div>
+            </td>
+            <td>
+                <div><strong>[FeFe] hydrogenases and their evolution: a genomic perspective</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Cellular and molecular life sciences : CMLS
+ (2007)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/17353991/" target="_blank" rel="noopener">PMID: 17353991</a>
+                <a class="pill-link" href="https://doi.org/10.1007/s00018-007-6477-4" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Poudel et al. 2016, Biochimica et Biophysica Acta (BBA) - General Subjects. “Unification of [FeFe]-hydrogenases into three structural and functional groups.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Classified [FeFe]-hydrogenases into three unified structural and functional groups, and counted an ABC transporter gene in about 28% of 714 hydA gene neighborhoods</div>
+            </td>
+            <td>
+                <div><strong>Unification of [FeFe]-hydrogenases into three structural and functional groups</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Biochimica et biophysica acta
+ (2016)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/27241847/" target="_blank" rel="noopener">PMID: 27241847</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.bbagen.2016.05.034" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Welsh et al. 2025, Nature Microbiology. “A widespread hydrogenase supports fermentative growth of gut bacteria in healthy people.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Gut isolates including Gemmiger formicilis grown fermentatively on YCFA were assayed for headspace H2 and hydrogenase transcription, with most group B [FeFe]-hydrogenase encoders producing high H2</div>
+            </td>
+            <td>
+                <div><strong>A widespread hydrogenase supports fermentative growth of gut bacteria in healthy people</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature microbiology
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/41131367/" target="_blank" rel="noopener">PMID: 41131367</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41564-025-02154-w" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">D’hoe et al. 2018, eLife. “Integrated culturing, modeling and transcriptomics uncovers complex interactions and emergent behavior in a three-species synthetic gut community.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Faecalibacterium prausnitzii A2-165 in monoculture produced formate and no hydrogen gas, unlike Roseburia intestinalis</div>
+            </td>
+            <td>
+                <div><strong>Integrated culturing, modeling and transcriptomics uncovers complex interactions and emergent behavior in a three-species synthetic gut community</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  eLife
+ (2018)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/30322445/" target="_blank" rel="noopener">PMID: 30322445</a>
+                <a class="pill-link" href="https://doi.org/10.7554/elife.37090" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Falony et al. 2009, Applied and Environmental Microbiology. “In Vitro Kinetics of Prebiotic Inulin-Type Fructan Fermentation by Butyrate-Producing Colon Bacteria: Implementation of Online Gas Chromatography for Quantitative Analysis of Carbon Dioxide and Hydrogen Gas Production.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Roseburia inulinivorans fermented fructose, oligofructose, and inulin to lactate, butyrate, and CO2 without H2, unlike other Roseburia species</div>
+            </td>
+            <td>
+                <div><strong>In vitro kinetics of prebiotic inulin-type fructan fermentation by butyrate-producing colon bacteria: implementation of online gas chromatography for quantitative analysis of carbon dioxide and hydrogen gas production</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Applied and environmental microbiology
+ (2009)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/19633122/" target="_blank" rel="noopener">PMID: 19633122</a>
+                <a class="pill-link" href="https://doi.org/10.1128/aem.00876-09" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Suzuki et al. 2018, PLoS ONE. “Quantification of hydrogen production by intestinal bacteria that are specifically dysregulated in Parkinson&#39;s disease.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Atopobium parvulum and Bifidobacterium pseudocatenulatum produced 559- to 2,164-fold less hydrogen than Blautia coccoides</div>
+            </td>
+            <td>
+                <div><strong>Quantification of hydrogen production by intestinal bacteria that are specifically dysregulated in Parkinson&#39;s disease</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  PloS one
+ (2018)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/30586410/" target="_blank" rel="noopener">PMID: 30586410</a>
+                <a class="pill-link" href="https://doi.org/10.1371/journal.pone.0208313" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Göker et al. 2010, Standards in Genomic Sciences. “Complete genome sequence of Olsenella uli type strain (VPI D76D-27CT).”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The Olsenella uli type strain fermented glucose to lactic, acetic, and formic acids and produced no hydrogen</div>
+            </td>
+            <td>
+                <div><strong>Complete genome sequence of Olsenella uli type strain (VPI D76D-27C)</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Standards in genomic sciences
+ (2010)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/21304694/" target="_blank" rel="noopener">PMID: 21304694</a>
+                <a class="pill-link" href="https://doi.org/10.4056/sigs.1082860" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Semenova et al. 2022, Microorganisms. “Physiological and Genomic Characterization of Actinotalea subterranea sp. nov. from Oil-Degrading Methanogenic Enrichment and Reclassification of the Family Actinotaleaceae.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Actinotalea subterranea fermented glucose anaerobically to organic acids and CO2 without producing hydrogen</div>
+            </td>
+            <td>
+                <div><strong>Physiological and Genomic Characterization of Actinotalea subterranea sp. nov. from Oil-Degrading Methanogenic Enrichment and Reclassification of the Family Actinotaleaceae</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Microorganisms
+ (2022)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/35208832/" target="_blank" rel="noopener">PMID: 35208832</a>
+                <a class="pill-link" href="https://doi.org/10.3390/microorganisms10020378" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Maus et al. 2022, Frontiers in Microbiology. “The novel oligopeptide utilizing species Anaeropeptidivorans aminofermentans M3/9T, its role in anaerobic digestion and occurrence as deduced from large-scale fragment recruitment analyses.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Anaeropeptidivorans aminofermentans produced no detectable H2 and encodes a periplasmic [NiFe] group 1a hydrogenase, a type described as uptake hydrogenases</div>
+            </td>
+            <td>
+                <div><strong>The novel oligopeptide utilizing species Anaeropeptidivorans aminofermentans M3/9T, its role in anaerobic digestion and occurrence as deduced from large-scale fragment recruitment analyses</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Frontiers in microbiology
+ (2022)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/36439843/" target="_blank" rel="noopener">PMID: 36439843</a>
+                <a class="pill-link" href="https://doi.org/10.3389/fmicb.2022.1032515" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Zhilina et al. 1996, International Journal of Systematic Bacteriology. “Spirochaeta alkalica sp. nov., Spirochaeta africana sp. nov., and Spirochaeta asiatica sp. nov., Alkaliphilic Anaerobes from the Continental Soda Lakes in Central Asia and the East African Rift.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Pure cultures of Spirochaeta africana Z-7692 from Lake Magadi fermented glucose to acetate, hydrogen, ethanol, and lactate, whereas S. asiatica produced no hydrogen</div>
+            </td>
+            <td>
+                <div><strong>Spirochaeta alkalica sp. nov., Spirochaeta africana sp. nov., and Spirochaeta asiatica sp. nov., alkaliphilic anaerobes from the Continental Soda Lakes in Central Asia and the East African Rift</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  International journal of systematic bacteriology
+ (1996)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/8573509/" target="_blank" rel="noopener">PMID: 8573509</a>
+                <a class="pill-link" href="https://doi.org/10.1099/00207713-46-1-305" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Hackmann &amp; Zhang 2023, Science Advances. “The phenotype and genotype of fermentative prokaryotes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Assembled phenotypic records, including fermentation end products, for 8,350 prokaryotes, together with 4,355 genomes</div>
+            </td>
+            <td>
+                <div><strong>The phenotype and genotype of fermentative prokaryotes</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Science advances
+ (2023)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/37756392/" target="_blank" rel="noopener">PMID: 37756392</a>
+                <a class="pill-link" href="https://doi.org/10.1126/sciadv.adg8687" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Fadhlaoui et al. 2018, Environmental Microbiology. “Obligate sugar oxidation in Mesotoga spp., phylum Thermotogae, in the presence of either elemental sulfur or hydrogenotrophic sulfate‐reducers as electron acceptor.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Mesotoga prima and Desulfovibrio vulgaris grew on glucose with only their headspaces joined, whereas neither grew alone in glucose–sulfate medium</div>
+            </td>
+            <td>
+                <div><strong>Obligate sugar oxidation in Mesotoga spp., phylum Thermotogae, in the presence of either elemental sulfur or hydrogenotrophic sulfate-reducers as electron acceptor</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Environmental microbiology
+ (2018)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/29124868/" target="_blank" rel="noopener">PMID: 29124868</a>
+                <a class="pill-link" href="https://doi.org/10.1111/1462-2920.13995" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Duwat et al. 2001, Journal of Bacteriology. “Respiration Capacity of the Fermenting Bacterium Lactococcus lactis and Its Positive Effects on Growth and Survival.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> When heme was present during aerated growth, the fermenting bacterium Lactococcus lactis respired, grew for longer, and survived markedly better</div>
+            </td>
+            <td>
+                <div><strong>Respiration capacity of the fermenting bacterium Lactococcus lactis and its positive effects on growth and survival</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Journal of bacteriology
+ (2001)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/11443085/" target="_blank" rel="noopener">PMID: 11443085</a>
+                <a class="pill-link" href="https://doi.org/10.1128/jb.183.15.4509-4516.2001" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Campbell et al. 2023, Microbiome. “H2 generated by fermentation in the human gut microbiome influences metabolism and competitive fitness of gut butyrate producers.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In human gut butyrate producers with a hydrogenase, high hydrogen or the hydrogenase inhibitor carbon monoxide stimulated production of butyrate, lactate, and formate</div>
+            </td>
+            <td>
+                <div><strong>H2 generated by fermentation in the human gut microbiome influences metabolism and competitive fitness of gut butyrate producers</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Microbiome
+ (2023)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/37322527/" target="_blank" rel="noopener">PMID: 37322527</a>
+                <a class="pill-link" href="https://doi.org/10.1186/s40168-023-01565-3" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Valente et al. 2006, Journal of Bacteriology. “Selenium Is Involved in Regulation of Periplasmic Hydrogenase Gene Expression in Desulfovibrio vulgaris Hildenborough.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The sulfate reducer Desulfovibrio vulgaris grew with hydrogen as electron donor and made periplasm-facing hydrogenases, including an [FeFe] enzyme</div>
+            </td>
+            <td>
+                <div><strong>Selenium is involved in regulation of periplasmic hydrogenase gene expression in Desulfovibrio vulgaris Hildenborough</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Journal of bacteriology
+ (2006)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/16621815/" target="_blank" rel="noopener">PMID: 16621815</a>
+                <a class="pill-link" href="https://doi.org/10.1128/jb.188.9.3228-3235.2006" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Benomar et al. 2015, Nature Communications. “Nutritional stress induces exchange of cell material and energetic coupling between bacterial species.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In an artificial consortium of D. vulgaris and Clostridium acetobutylicum, tight cell contacts were associated with an exchange of molecules, including proteins, and with increased hydrogen production</div>
+            </td>
+            <td>
+                <div><strong>Nutritional stress induces exchange of cell material and energetic coupling between bacterial species</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature communications
+ (2015)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/25704114/" target="_blank" rel="noopener">PMID: 25704114</a>
+                <a class="pill-link" href="https://doi.org/10.1038/ncomms7283" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Independent Literature / Prior Art Scan -->
+  <section class="card">
+    <h2>4. Independent Literature Scan (PubMed &amp; Europe PMC / Preprints)</h2>
+    <p class="muted" style="margin-top:0;">
+      Independent publications and preprints retrieved excluding papers already cited in the Anthropic conjecture card.
+    </p>
+      <p class="muted">No additional un-cited publications matched the automated mechanism queries — supporting novelty.</p>
+  </section>
+
+  <!-- Section 5: Protein / Gene Detailed Annotations -->
+  <section class="card">
+    <h2>5. Detailed Protein &amp; Gene Database Profiles (UniProtKB &amp; NCBI Gene)</h2>
+      <div style="border:1px solid #e5e7eb; border-radius:6px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">Hydrogenase without maturases</strong>
+            <span class="muted">(Gene evolution)</span>
+          </div>
+          <div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <!-- Section 6: Wet-Lab Validation Roadmap -->
+  <section class="card">
+    <h2>6. Conclusion &amp; Required Wet-Lab Validation Plan</h2>
+    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:10px;">
+      <span class="badge badge-info">Recommended Stage: Initial Functional Wet-Lab Validation</span>
+      <span class="badge badge-NA">Estimated Complexity: Moderate (Recombinant protein biochemistry + bacterial genetics, 2–4 months)</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Priority Bench Experiments</h3>
+        <ol style="margin:6px 0 8px 20px; padding:0;">
+            <li style="margin-bottom:6px;">Perform replicated Michaelis-Menten steady-state kinetics (Km, kcat, kcat/Km) of purified enzyme complex against the candidate physiological substrate across physiological concentrations (uM range, not only 10 mM).</li>
+            <li style="margin-bottom:6px;">Confirm reaction products unambiguously via LC-MS/MS and/or NMR rather than TLC co-migration alone, including time-zero (t=0) and time-course sampling.</li>
+            <li style="margin-bottom:6px;">Test physiological pathway genetics in vivo using single and double knockouts of the enzyme, candidate permease, and upstream glycosidase under growth on collagen-derived glycopeptides.</li>
+            <li style="margin-bottom:6px;">Co-crystallize or solve Cryo-EM structure of the catalytically dead mutant bound to the proposed substrate to confirm active-site electrostatic complementarity.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Mandatory Controls</h3>
+        <ul>
+            <li>Catalytic nucleophile active-site knockout mutant (e.g., EbgA E512Q + EbgC).</li>
+            <li>Time-zero (t=0) quenched reaction and no-enzyme buffer-only negative controls.</li>
+            <li>Head-to-head catalytic efficiency benchmark against canonical paralog (LacZ) on both lactose and Gal-Hyl.</li>
+        </ul>
+        <h3>Falsification Criteria (Go / No-Go)</h3>
+        <ul>
+            <li>Catalytic efficiency (kcat/Km) on Gal-Hyl is lower than background promiscuous hydrolysis or fails to support bacterial utilization at physiologically relevant intestinal concentrations.</li>
+            <li>LC-MS/MS reveals cleavage products other than galactose + hydroxylysine or no reproducible cleavage across independent replicates.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Reproducibility & Audit Trail -->
+  <section class="card">
+    <h2>7. Reproducibility &amp; Query Audit Trail</h2>
+    <div class="mono muted" style="font-size:12px; margin-bottom:8px;">
+      Run ID: #12 ·
+      Audited UTC: 2026-12-18 22:17:54 UTC ·
+      Input SHA-256: a2aa52cac454aa55d4b3048e63cdf1ed85a8ed4e5da06acea94cca4cae88c76b
+    </div>
+    <details>
+      <summary style="cursor:pointer; font-weight:600; color:#1b3159;">
+        Inspect exact API queries executed (4 calls)
+      </summary>
+      <ul class="mono" style="margin-top:8px; font-size:12px; color:#374151;">
+          <li>EuropePMC batch citation lookup: 15 DOIs, 5 PMCIDs, 0 PMIDs</li>
+          <li>Crossref fallback lookup: DOI=10.1039/c7ee00135e</li>
+          <li>PubMed search: (&#34;Hydrogenase without maturases&#34;[Title/Abstract]) AND (&#34;Gene evolution&#34; OR &#34;Enzymes and metabolism&#34; OR &#34;Gene gain and loss&#34;)</li>
+          <li>EuropePMC search (incl. preprints): (&#34;Hydrogenase without maturases&#34;) AND (&#34;Gene evolution&#34; OR &#34;Enzymes and metabolism&#34; OR &#34;Gene gain and loss&#34;)</li>
+      </ul>
+    </details>
+  </section>
+  </main>
+
+  <footer>
+    Reproducible scientific audit generated by <strong>Claude Conjectures Auditor v0.1.0</strong>.
+    All external identifiers resolve directly to authoritative public registries (PubMed, Europe PMC, Crossref, UniProtKB, NCBI Gene, ClinVar).
+  </footer>
+</body>
+</html>

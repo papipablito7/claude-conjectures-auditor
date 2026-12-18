@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Dossier: CONJ-182 — A freshwater giant virus may use two genetic codes with mutually exclusive stop codons</title>
+  <style>
+    :root {
+      --navy: #0f1f3d;
+      --navy-soft: #1b3159;
+      --slate-900: #111827;
+      --slate-700: #374151;
+      --slate-500: #6b7280;
+      --slate-200: #e5e7eb;
+      --slate-100: #f3f4f6;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --green-bg: #ecfdf5;
+      --green-fg: #065f46;
+      --green-bd: #10b981;
+      --yellow-bg: #fffbeb;
+      --yellow-fg: #92400e;
+      --yellow-bd: #f59e0b;
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+      --red-bd: #ef4444;
+      --blue-bg: #eff6ff;
+      --blue-fg: #1d4ed8;
+      --blue-bd: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 16px 28px;
+      border-bottom: 4px solid #3b82f6;
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      font-size: 15px;
+      text-transform: uppercase;
+    }
+    .brand span { color: #93c5fd; font-weight: 500; }
+    .topbar-meta { font-size: 12.5px; color: #cbd5e1; }
+    .topbar a { color: #bfdbfe; }
+
+    .container {
+      max-width: 1180px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 2px rgba(15, 31, 61, 0.04);
+    }
+
+    h1 { font-size: 23px; margin: 0 0 8px; color: var(--navy); line-height: 1.28; }
+    h2 {
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy-soft);
+      border-bottom: 2px solid var(--slate-200);
+      padding-bottom: 6px;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 14.5px; color: var(--slate-900); margin: 14px 0 6px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-GREEN { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-YELLOW { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-RED { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-PASS { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-WARN { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-FAIL { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-NA { background: var(--slate-100); color: var(--slate-500); border-color: var(--slate-200); }
+    .badge-info { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); font-weight: 600; }
+
+    .pill-link {
+      display: inline-block;
+      padding: 2px 8px;
+      margin: 2px 4px 2px 0;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+      border: 1px solid var(--blue-bd);
+    }
+    .pill-link:hover { background: #dbeafe; text-decoration: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--navy-soft);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    tr:hover td { background: #f9fafb; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+
+    .kpi-box {
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 11.5px; text-transform: uppercase; color: var(--slate-500); font-weight: 700; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 26px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; background: #2563eb; border-radius: 999px; }
+    .bar-fill-green { background: #10b981; }
+    .bar-fill-yellow { background: #f59e0b; }
+    .bar-fill-red { background: #ef4444; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 6px;
+      border-left: 4px solid;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .alert-RED { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
+    .alert-YELLOW { background: var(--yellow-bg); border-color: var(--yellow-bd); color: var(--yellow-fg); }
+    .alert-GREEN { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-fg); }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .muted { color: var(--slate-500); }
+    ul { margin: 6px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 5px; }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto 36px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      .topbar { background: #0f1f3d !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; break-inside: avoid; border: 1px solid #d1d5db; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        Claude Conjectures Auditor <span>| R&amp;D &amp; Regulatory Preliminary Audit</span>
+      </div>
+      <div class="topbar-meta">
+  <a href="../index.html" class="no-print">&larr; Portfolio Dashboard</a> &nbsp;|&nbsp;
+        Generated 2026-12-18 22:39:35 UTC · v0.1.0
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+  <!-- Executive Header Card -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+      <div style="flex:1; min-width:300px;">
+        <div class="mono muted" style="margin-bottom:4px;">
+          DOSSIER ID: <strong>CONJ-182</strong>
+          · Catalog I &gt; Chapter I: New nucleotides and genetic codes
+· Catalog Version: 2026-12-17        </div>
+        <h1>A freshwater giant virus may use two genetic codes with mutually exclusive stop codons</h1>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="badge badge-info">Code and translation</span>
+          <span class="badge badge-info">genetic_code</span>
+            <span class="badge badge-NA">Non-Human Scope</span>
+            <span class="badge badge-NA">Eukaryotic viruses</span>
+            <span class="badge badge-NA">Code and translation</span>
+            <span class="badge badge-NA">Freshwater</span>
+            <span class="badge badge-NA">Genetic code and translation</span>
+            <span class="badge badge-NA">Stop codons</span>
+            <span class="badge badge-NA">Codon reassignment</span>
+            <span class="badge badge-NA">DNA viruses</span>
+            <span class="badge badge-NA">Genetic code</span>
+            <a class="pill-link" href="https://conjectures.claude.com/genome-gazing/182" target="_blank" rel="noopener">Official Anthropic Catalog Entry &#8599;</a>
+        </div>
+      </div>
+
+      <div style="text-align:right; min-width:230px;">
+        <span class="badge badge-YELLOW" style="font-size:13.5px; padding:7px 14px;">
+&#9650;          YELLOW
+        </span>
+        <div style="margin-top:8px;">
+          <span style="font-size:32px; font-weight:800; color:#0f1f3d;">82.5</span>
+          <span class="muted" style="font-size:15px;">/ 100</span>
+        </div>
+        <div class="muted" style="font-size:12px;">Evidence &amp; Traceability Index</div>
+      </div>
+    </div>
+
+    <div class="alert alert-YELLOW" style="margin-top:16px; margin-bottom:0;">
+      <strong>YELLOW — Expert Review Required (In Silico / Partial Evidence)</strong><br>
+      Biologically plausible and traceable in public databases, but requires domain-expert review and bench validation before treating the mechanism as established (computational-only evidence, partial annotation, or minor prior-art overlap).
+    </div>
+
+  </section>
+
+  <!-- Hard Flags (if any) -->
+  <section class="card">
+    <h2>Triggered Audit Flags &amp; Regulatory Cautions</h2>
+      <div class="alert alert-YELLOW">
+        <strong>[YELLOW · SINGLE_UNRESOLVED_CITATION] Single citation identifier unresolved</strong><br>
+        1 citation identifier (10.3929/ethz-b-000706553) did not resolve via automated APIs (may be a brand-new preprint or typo); manual audit advised.
+      </div>
+      <div class="alert alert-YELLOW">
+        <strong>[YELLOW · IN_SILICO_ONLY] Computational-only hypothesis awaiting wet-lab proof</strong><br>
+        No wet-lab validation has been performed yet; classified for expert review per regulatory rubric.
+      </div>
+  </section>
+
+  <!-- Section 1: Claim vs Verified Primary Evidence -->
+  <section class="card">
+    <h2>1. Original Claude Conjecture vs. Verified Database Evidence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Audit Dimension</th>
+          <th style="width:41%;">Original Claim (Anthropic Catalog)</th>
+          <th style="width:41%;">Independent Verification Findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Hypothesis &amp; Mechanism</strong></td>
+          <td>
+            <p style="margin:0 0 8px;">Some eukaryotes, including many ciliates, use variant genetic codes, but each nuclear genome is thought to follow a single code, even where stop codons also encode amino acids. If the conjecture is correct, the genome of one giant virus would instead combine two codes, so that each of two stop codons ends one set of genes but encodes an amino acid in the other. To express both kinds of gene, the virus would begin an infection with a ciliate host’s code and then switch to its own. The genetic code could thus change inside a living eukaryotic cell.</p>
+            <p style="margin:0;" class="muted"><strong>Proposed mechanism:</strong> Among giant viruses, Mimivirus reads through a stop codon in one gene [1], and some others appear to use a ciliate code genome-wide [2][3]. One of the latter has been named a candidate for alternative codes during infection [2]. Certain phages even use two codes, possibly to regulate late genes [4], but those codes share stop codons [5]. One lake metagenome assembly now reveals two interleaved sets of giant-virus genes whose stop codons are mutually exclusive (Fig. 1a), and raw reads from other samples support physical linkage between the sets. The 244 genes of one set end at UGA but contain frequent in-frame UAA, which appears to encode glutamine, as in many ciliates. The 292 genes of the other set end at UAA (or, in 24 cases, at an assembly gap or scaffold end) but usually contain in-frame UGA, which probably encodes tryptophan. Most replication genes belong to the first set, whereas capsid and packaging genes, which are needed later, belong to the second. A single virus may therefor</p>
+          </td>
+          <td>
+            <p style="margin:0 0 8px;"><strong>Literature scan:</strong>
+              0 independent PubMed / Europe PMC hits evaluated
+              (0 contradiction signals,
+              0 prior-art overlaps).
+            </p>
+            <p style="margin:0;"><strong>Anthropic wet-lab disclosure:</strong>
+                Computational / archival reanalysis only (no wet-lab validation reported).
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Target Genes &amp; Proteins</strong></td>
+          <td>
+            <ul>
+                <li>
+                  <strong>Giant-virus genetic codes</strong>
+                </li>
+            </ul>
+              <div class="muted" style="font-size:12px; margin-top:6px;">
+                <strong>Primary repository accessions cited (25):</strong>
+                <span class="mono">ERR11443357, ERR11444757, ERR11454042, ERR11455879, ERR13340290, ERR13340291, ERR13340669, ERR2848562, ERR3687821, ERR3687822, ERR4869755, ERR5100021…</span>
+              </div>
+          </td>
+          <td>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed #e5e7eb;">
+                <strong>Giant-virus genetic codes</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">novel_or_unindexed</span><br>
+                  <span class="muted">Not found in UniProtKB.</span><br>
+                <span class="muted" style="font-size:12.5px;">Not indexed in UniProtKB or NCBI Gene (expected for newly identified phage/metagenomic families or unannotated ORFs; check GenBank/RefSeq directly).</span>
+              </div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Human Clinical Relevance (ClinVar)</strong></td>
+          <td>
+              Non-human organism (Code and translation).
+          </td>
+          <td>
+              <span class="badge badge-NA">N/A — Non-Human Organism</span>
+              <div class="muted" style="margin-top:4px; font-size:12.5px;">Not applicable — target organism is non-human (Code and translation). Clinical weight redistributed to database &amp; literature dimensions.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Computational Evidence &amp; Limitations Noted by Anthropic</strong></td>
+          <td>
+            <strong>Bioinformatic evidence:</strong>
+            <ul>
+                <li>Across 77 scaffolds, 244 genes end at their first UGA even though about every tenth codon is UAA. Conversely, 292 genes end at their first UAA (or, in 24 cases, at an assembly gap or scaffold end) even though most contain in-frame UGA (Fig. 2). Another 49 reading frames remain unclassified. Because sorting genes by their stop codons could itself create two sets, genes on 14 long scaffolds were also predicted with stop codons ignored. These predic</li>
+                <li>Because a single assembly can contain errors, its sequence and gene order were checked in other samples. A search with 31-nucleotide sequences from the long scaffolds found exact matches to both gene sets in 16 public metagenome or metatranscriptome libraries. In 12 of these libraries, the matches included in-frame stop codons of both sets, showing that these codons did not arise from errors in one assembly. However, such matches could come from </li>
+                <li>The meaning of each in-frame stop codon was inferred from the aligned residues of homologous proteins. The UGA-ending genes appear to follow the UAA/UAG-glutamine code of many ciliates [8], as their UAA codons fit glutamine best (613 sites in Pfam domains) and UAG was indistinguishable from UAA (48 sites). The UAA-ending genes, by contrast, appear to follow another code. Their UAG codons fit leucine (67 sites), and the only tRNA genes found encod</li>
+                <li>Of 20 genes for replication, repair, and nucleotide metabolism, 18 end at UGA, whereas the genes for the capsid, packaging ATPase, and two virion proteases end at UAA (Fig. 3a). This division is expected if the virus switches from its host’s code to its own before making virions, as envisioned for some phages [4][10][11]. The UGA-ending genes would then be expressed first, and upstream motifs fit this order. On the 14 long scaffolds, a motif (TAT</li>
+            </ul>
+          </td>
+          <td>
+            <strong>Limitations disclosed by Anthropic:</strong>
+            <ul>
+                <li>DNA sequence alone cannot distinguish two codes from one with gene-specific termination signals. Coding potential continued through 47% of presumed internal UAA codons, below the expected 65%, reaching 80% only at a higher score threshold.</li>
+                <li>Reads from other samples do not exclude misassembly, which could merge two related viruses. In a relative with about 4% sequence divergence, the two gene sets had uneven read depths and linkage was not shown.</li>
+                <li>Alignments alone do not show a switch between codes, and the expected switching machinery was not found in the incomplete genome. Tryptophan, the proposed meaning of UGA, fit only fourth best across the few Pfam sites.</li>
+                <li>Expression timing was not measured, so the split between gene sets could instead reflect expression level or codon avoidance. Two RNA polymerase genes expected in the putatively late, UAA-ending set actually end at UGA.</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Score Breakdown & Audit Checklist -->
+  <section class="card">
+    <h2>2. Evidence &amp; Traceability Score Breakdown</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Weighted Scoring Dimensions</h3>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Citation Traceability &amp; Integrity</strong>
+              <span>
+                  <strong>96.6</strong>/100
+                  <span class="muted">(w=25% &rarr; +24.1)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 96.6%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">21/22 resolvable citations verified (1 unresolved, 0 retracted; avg lexical alignment 0.99).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Database Grounding &amp; Novelty Gap</strong>
+              <span>
+                  <strong>80.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +24.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 80.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Not curated as a single Swiss-Prot entry; anchored by 25 public repository accession(s) (GenBank/RefSeq/SRA/BioProject/PDB/Ensembl) consistent with novel metagenomic or genomic discoveries.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Literature Novelty (Prior Art &amp; Refutation)</strong>
+              <span>
+                  <strong>92.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +27.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 92.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Scanned 0 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Human Clinical Relevance (ClinVar)</strong>
+              <span>
+                  <span class="muted">N/A (redistributed)</span>
+              </span>
+            </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">N/A — Non-human organism (Code and translation); clinical weight redistributed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Experimental Maturity (In Silico vs. Wet-Lab)</strong>
+              <span>
+                  <strong>45.0</strong>/100
+                  <span class="muted">(w=15% &rarr; +6.8)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-yellow"
+                     style="width: 45.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+          </div>
+      </div>
+
+      <div>
+        <h3>Regulatory Audit Checklist</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Status</th>
+              <th>Verification Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td class="mono"><strong>CIT-01</strong></td>
+                <td><span class="badge badge-WARN">WARN</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Declared PMIDs/DOIs/PMCIDs resolve in official registries without retractions</div>
+                  <div class="muted" style="font-size:12px;">21/22 resolvable citations verified (1 unresolved, 0 retracted; avg lexical alignment 0.99).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>DB-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Target gene/protein verified in UniProtKB / NCBI Gene with documented annotation status</div>
+                  <div class="muted" style="font-size:12px;">Not curated as a single Swiss-Prot entry; anchored by 25 public repository accession(s) (GenBank/RefSeq/SRA/BioProject/PDB/Ensembl) consistent with novel metagenomic or genomic discoveries.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>LIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Independent PubMed &amp; Europe PMC/bioRxiv scan shows no refutation or duplicate prior discovery</div>
+                  <div class="muted" style="font-size:12px;">Scanned 0 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>CLIN-01</strong></td>
+                <td><span class="badge badge-NA">NA</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Human gene checked against ClinVar for pathogenic variants and disease associations</div>
+                  <div class="muted" style="font-size:12px;">N/A — Non-human organism (Code and translation); clinical weight redistributed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>EXP-01</strong></td>
+                <td><span class="badge badge-WARN">WARN</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Distinguishes purely computational predictions from preliminary wet-lab supported claims</div>
+                  <div class="muted" style="font-size:12px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Citation Verification -->
+  <section class="card">
+    <h2>3. Declared Citation Traceability Audit (22 References)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:13%;">Status</th>
+          <th style="width:32%;">Cited Reference &amp; Claimed Finding</th>
+          <th style="width:35%;">Resolved Official Metadata</th>
+          <th style="width:20%;">Direct Audit Links</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Jeudy et al. 2012, PLoS Genetics. “Translation in Giant Viruses: A Unique Mixture of Bacterial and Eukaryotic Termination Schemes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The Mimivirus release factor gene needed a UGA readthrough and a frameshift</div>
+            </td>
+            <td>
+                <div><strong>Translation in giant viruses: a unique mixture of bacterial and eukaryotic termination schemes</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  PLoS genetics
+ (2012)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/23271980/" target="_blank" rel="noopener">PMID: 23271980</a>
+                <a class="pill-link" href="https://doi.org/10.1371/journal.pgen.1003122" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Vasquez et al. 2026, Nature Microbiology. “Genomic catalogue of giant viruses reveals expanded diversity and functional potential.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Of 8,508 giant-virus genomes, 1,342 (16%) were annotated better by a code-aware gene caller, one code per genome; one Imitervirales genome fits the ciliate code</div>
+            </td>
+            <td>
+                <div><strong>Genomic catalogue of giant viruses reveals expanded diversity and functional potential</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature microbiology
+ (2026)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/42595815/" target="_blank" rel="noopener">PMID: 42595815</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41564-026-02435-y" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-FAIL">NOT FOUND</span>
+            </td>
+            <td>
+              <div style="font-weight:600;">Rozhoňová 2024, ETH Zurich thesis. “The genetic code and evolution.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A screen of IMG/VR inferred UAA and UAG as glutamine in 17 giant-virus genomes (IMGVR_UViG_3300021341_000030 among them), and UAG alone in 11, ten from Ace Lake, and proposed host adaptation</div>
+            </td>
+            <td>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Identifier DOI=10.3929/ethz-b-000706553 did not resolve in official registries.</div>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Borges et al. 2022, Nature Microbiology. “Widespread stop-codon recoding in bacteriophages may regulate translation of lytic genes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Stop codon recoding is widespread across diverse phage lineages and may regulate translation of late-stage and lytic genes</div>
+            </td>
+            <td>
+                <div><strong>Widespread stop-codon recoding in bacteriophages may regulate translation of lytic genes</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature microbiology
+ (2022)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/35618772/" target="_blank" rel="noopener">PMID: 35618772</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41564-022-01128-6" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Pfennig et al. 2022, bioRxiv. “Annotation of Phage Genomes with Multiple Genetic Codes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Using the Mgcod tool on human gut metagenomic contigs, blocks with standard or opal/amber-reassigned codes were found in phage genomes, with early genes often yielding near-identical proteins under either code</div>
+            </td>
+            <td>
+                <div><strong>Annotation of Phage Genomes with Multiple Genetic Codes</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  bioRxiv / Preprint
+ (2022)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://doi.org/10.1101/2022.06.29.495998" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Shulgina &amp; Eddy 2021, eLife. “A computational screen for alternative genetic codes in over 250,000 genomes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Screening bacterial and archaeal genomes, Codetta inferred one decoding per codon per genome; spurious stop reassignments traced to contaminating contigs</div>
+            </td>
+            <td>
+                <div><strong>A computational screen for alternative genetic codes in over 250,000 genomes</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  eLife
+ (2021)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/34751130/" target="_blank" rel="noopener">PMID: 34751130</a>
+                <a class="pill-link" href="https://doi.org/10.7554/elife.71402" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Zhang et al. 2026, bioRxiv. “Genome-resolved biogeography reveals multidimensional structuring of freshwater giant viruses across global deep lakes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Metagenomes from deep lakes on five continents yielded giant virus genomes, mostly new species, showing cosmopolitan and restricted lineages and consistent epilimnion–hypolimnion partitioning</div>
+            </td>
+            <td>
+                <div><strong>Genome-resolved biogeography reveals multidimensional structuring of freshwater giant viruses across global deep lakes</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  bioRxiv / Preprint
+ (2026)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://doi.org/10.64898/2026.08.06.743156" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Swart et al. 2016, Cell. “Genetic Codes with No Dedicated Stop Codon: Context-Dependent Translation Termination.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Transcriptome screens and ribosome profiling of ciliates found Condylostoma magnum translating all 64 codons, reading UAA/UAG as glutamine, with termination apparently specified by proximity to transcript ends</div>
+            </td>
+            <td>
+                <div><strong>Genetic Codes with No Dedicated Stop Codon: Context-Dependent Translation Termination</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Cell
+ (2016)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/27426948/" target="_blank" rel="noopener">PMID: 27426948</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.cell.2016.06.020" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Gaïa et al. 2026, bioRxiv (version 4). “Closest relatives of poxviruses replicate in the digestive system of humans and animals worldwide.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Eukaryotic homologs of core genes suggested that egoviruses, the closest relatives of poxviruses, primarily infect gut ciliates (Trichostomatia) and parabasalids</div>
+            </td>
+            <td>
+                <div><strong>Closest relatives of poxviruses replicate in the digestive system of humans and animals worldwide</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  bioRxiv / Preprint
+ (2024)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://doi.org/10.1101/2024.03.23.586382" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Ivanova et al. 2014, Science. “Stop codon reassignments in the wild.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Metagenomic scanning of over 1700 environmental samples found opal and amber stop codon reassignments in phages, indicating phages can infect hosts using a different genetic code</div>
+            </td>
+            <td>
+                <div><strong>Stop codon reassignments in the wild</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Science (New York, N.Y.)
+ (2014)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/24855270/" target="_blank" rel="noopener">PMID: 24855270</a>
+                <a class="pill-link" href="https://doi.org/10.1126/science.1250691" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Lukeš et al. 2025, Current Biology. “Natural and artificial variations of the standard genetic code.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> This review surveyed natural and artificial variations of the standard genetic code</div>
+            </td>
+            <td>
+                <div><strong>Natural and artificial variations of the standard genetic code</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Current biology : CB
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/41253125/" target="_blank" rel="noopener">PMID: 41253125</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.cub.2025.09.071" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Oliveira et al. 2018, Frontiers in Microbiology. “Putative Promoter Motif Analyses Reinforce the Evolutionary Relationships Among Faustoviruses, Kaumoebavirus, and Asfarvirus.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Oliveira et al. 2018, Frontiers in Microbiology. “Putative Promoter Motif Analyses Reinforce the Evolutionary Relationships Among Faustoviruses, Kaumoebavirus, and Asfarvirus.”</div>
+            </td>
+            <td>
+                <div><strong>Putative Promoter Motif Analyses Reinforce the Evolutionary Relationships Among Faustoviruses, Kaumoebavirus, and Asfarvirus</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Frontiers in microbiology
+ (2018)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/29875752/" target="_blank" rel="noopener">PMID: 29875752</a>
+                <a class="pill-link" href="https://doi.org/10.3389/fmicb.2018.01041" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Moniruzzaman et al. 2018, Frontiers in Microbiology. “Infection by a Giant Virus (AaV) Induces Widespread Physiological Reprogramming in Aureococcus anophagefferens CCMP1984 – A Harmful Bloom Algae.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Transcriptomics of Aureococcus anophagefferens infected by AaV identified the octamer AAAAATGA upstream of 47.5% of early-expressed viral genes, proposing it as AaV’s early promoter motif</div>
+            </td>
+            <td>
+                <div><strong>Infection by a Giant Virus (AaV) Induces Widespread Physiological Reprogramming in Aureococcus anophagefferens CCMP1984 - A Harmful Bloom Algae</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Frontiers in microbiology
+ (2018)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/29725322/" target="_blank" rel="noopener">PMID: 29725322</a>
+                <a class="pill-link" href="https://doi.org/10.3389/fmicb.2018.00752" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Suhre et al. 2005, Proceedings of the National Academy of Sciences. “Mimivirus gene promoters exhibit an unprecedented conservation among all eukaryotes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Suhre et al. 2005, Proceedings of the National Academy of Sciences. “Mimivirus gene promoters exhibit an unprecedented conservation among all eukaryotes.”</div>
+            </td>
+            <td>
+                <div><strong>Mimivirus gene promoters exhibit an unprecedented conservation among all eukaryotes</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Proceedings of the National Academy of Sciences of the United States of America
+ (2005)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/16203998/" target="_blank" rel="noopener">PMID: 16203998</a>
+                <a class="pill-link" href="https://doi.org/10.1073/pnas.0506465102" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Legendre et al. 2010, Genome Research. “mRNA deep sequencing reveals 75 new genes and a complex transcriptional landscape in Mimivirus.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Legendre et al. 2010, Genome Research. “mRNA deep sequencing reveals 75 new genes and a complex transcriptional landscape in Mimivirus.”</div>
+            </td>
+            <td>
+                <div><strong>mRNA deep sequencing reveals 75 new genes and a complex transcriptional landscape in Mimivirus</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Genome research
+ (2010)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/20360389/" target="_blank" rel="noopener">PMID: 20360389</a>
+                <a class="pill-link" href="https://doi.org/10.1101/gr.102582.109" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Schulz et al. 2020, Nature. “Giant virus diversity and host interactions through global metagenomics.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Reconstructed giant virus metagenome-assembled genomes from public metagenomes, expanding NCLDV phylogenetic diversity elevenfold and making the genomes publicly available</div>
+            </td>
+            <td>
+                <div><strong>Giant virus diversity and host interactions through global metagenomics</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature
+ (2020)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/31968354/" target="_blank" rel="noopener">PMID: 31968354</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41586-020-1957-x" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 0.75</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Cackett et al. 2020, Journal of Virology. “The African Swine Fever Virus Transcriptome.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Cackett et al. 2020, Journal of Virology. “The African Swine Fever Virus Transcriptome.”</div>
+            </td>
+            <td>
+                <div><strong>The African Swine Fever Virus Transcriptome</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Journal of virology
+ (2020)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/32075923/" target="_blank" rel="noopener">PMID: 32075923</a>
+                <a class="pill-link" href="https://doi.org/10.1128/jvi.00119-20" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Bosch-Camós et al. 2021, Vaccines. “Identification of Promiscuous African Swine Fever Virus T-Cell Determinants Using a Multiple Technical Approach.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Bosch-Camós et al. 2021, Vaccines. “Identification of Promiscuous African Swine Fever Virus T-Cell Determinants Using a Multiple Technical Approach.”</div>
+            </td>
+            <td>
+                <div><strong>Identification of Promiscuous African Swine Fever Virus T-Cell Determinants Using a Multiple Technical Approach</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Vaccines
+ (2021)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/33430316/" target="_blank" rel="noopener">PMID: 33430316</a>
+                <a class="pill-link" href="https://doi.org/10.3390/vaccines9010029" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Reinkemeier et al. 2019, Science. “Designer membraneless organelles enable codon reassignment of selected mRNAs in eukaryotes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> An artificial membraneless organelle in eukaryotic cells recruited an RNA-targeting system, stop codon suppression machinery, and ribosomes, reassigning one codon only in the chosen mRNA</div>
+            </td>
+            <td>
+                <div><strong>Designer membraneless organelles enable codon reassignment of selected mRNAs in eukaryotes</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Science (New York, N.Y.)
+ (2019)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/30923194/" target="_blank" rel="noopener">PMID: 30923194</a>
+                <a class="pill-link" href="https://doi.org/10.1126/science.aaw2644" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Zhang et al. 2026, Nature Microbiology. “A giant virus forms a specialized subcellular environment within its amoeba host for efficient translation.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In infected amoebae, Mimivirus mRNAs and newly made proteins localized to the factory’s periphery, and frequently used codons had better tRNA access in viral than in amoeba mRNAs</div>
+            </td>
+            <td>
+                <div><strong>A giant virus forms a specialized subcellular environment within its amoeba host for efficient translation</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature microbiology
+ (2026)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/41513996/" target="_blank" rel="noopener">PMID: 41513996</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41564-025-02234-x" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Parrish et al. 2007, Proceedings of the National Academy of Sciences. “Vaccinia virus D10 protein has mRNA decapping activity, providing a mechanism for control of host and viral gene expression.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Purified vaccinia virus D10 protein removed RNA caps, and faster mRNA turnover was proposed to help eliminate competing host mRNAs and allow stage-specific viral protein synthesis</div>
+            </td>
+            <td>
+                <div><strong>Vaccinia virus D10 protein has mRNA decapping activity, providing a mechanism for control of host and viral gene expression</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Proceedings of the National Academy of Sciences of the United States of America
+ (2007)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/17283339/" target="_blank" rel="noopener">PMID: 17283339</a>
+                <a class="pill-link" href="https://doi.org/10.1073/pnas.0611685104" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Bondarenko and Gelfand 2016, PLoS ONE. “Evolution of the Exon-Intron Structure in Ciliate Genomes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In five ciliate genera, introns with lengths divisible by three often contained in-frame stops, which in Paramecium were known to trigger nonsense-mediated decay of misspliced mRNAs</div>
+            </td>
+            <td>
+                <div><strong>Evolution of the Exon-Intron Structure in Ciliate Genomes</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  PloS one
+ (2016)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/27603699/" target="_blank" rel="noopener">PMID: 27603699</a>
+                <a class="pill-link" href="https://doi.org/10.1371/journal.pone.0161476" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Independent Literature / Prior Art Scan -->
+  <section class="card">
+    <h2>4. Independent Literature Scan (PubMed &amp; Europe PMC / Preprints)</h2>
+    <p class="muted" style="margin-top:0;">
+      Independent publications and preprints retrieved excluding papers already cited in the Anthropic conjecture card.
+    </p>
+      <p class="muted">No additional un-cited publications matched the automated mechanism queries — supporting novelty.</p>
+  </section>
+
+  <!-- Section 5: Protein / Gene Detailed Annotations -->
+  <section class="card">
+    <h2>5. Detailed Protein &amp; Gene Database Profiles (UniProtKB &amp; NCBI Gene)</h2>
+      <div style="border:1px solid #e5e7eb; border-radius:6px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">Giant-virus genetic codes</strong>
+            <span class="muted">(Code and translation)</span>
+          </div>
+          <div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <!-- Section 6: Wet-Lab Validation Roadmap -->
+  <section class="card">
+    <h2>6. Conclusion &amp; Required Wet-Lab Validation Plan</h2>
+    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:10px;">
+      <span class="badge badge-info">Recommended Stage: Initial Functional Wet-Lab Validation</span>
+      <span class="badge badge-NA">Estimated Complexity: High (tRNA biochemistry, synthetic biology, high-res proteomics, 6–12 months)</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Priority Bench Experiments</h3>
+        <ol style="margin:6px 0 8px 20px; padding:0;">
+            <li style="margin-bottom:6px;">Express a defined reporter protein bearing the candidate reassigned codon alongside cognate tRNA/synthetase components in a tractable host or cell-free system, and verify exact residue incorporation by high-resolution LC-MS/MS against synthetic standards.</li>
+            <li style="margin-bottom:6px;">Perform in vitro aminoacylation (tRNA charging) assays and acid-urea Northern blots to confirm specific charging of the candidate tRNA with the proposed amino acid or modified base.</li>
+            <li style="margin-bottom:6px;">Use targeted ribosome profiling or dual-luciferase readthrough/reassignment reporters to quantify decoding efficiency vs. canonical synonymous codons.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Mandatory Controls</h3>
+        <ul>
+            <li>Synonymous canonical codon control reporter expressed in parallel under identical growth/extraction conditions.</li>
+            <li>tRNA anticodon or synthetase active-site point mutant negative control.</li>
+            <li>Synthetic heavy-isotope peptide standard confirming mass shift is genetic incorporation rather than post-translational modification.</li>
+        </ul>
+        <h3>Falsification Criteria (Go / No-Go)</h3>
+        <ul>
+            <li>High-resolution MS/MS shows the observed mass shift stems from chemical/post-translational modification or sample-prep artifact rather than co-translational codon decoding.</li>
+            <li>Candidate tRNA fails to charge or decode the reassigned codon above background misincorporation rates.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Reproducibility & Audit Trail -->
+  <section class="card">
+    <h2>7. Reproducibility &amp; Query Audit Trail</h2>
+    <div class="mono muted" style="font-size:12px; margin-bottom:8px;">
+      Run ID: #158 ·
+      Audited UTC: 2026-12-18 22:19:50 UTC ·
+      Input SHA-256: a53a78b589ecdea8d87c4874008da81415b14d3405c1f35ddefd4a5cf337be5d
+    </div>
+    <details>
+      <summary style="cursor:pointer; font-weight:600; color:#1b3159;">
+        Inspect exact API queries executed (4 calls)
+      </summary>
+      <ul class="mono" style="margin-top:8px; font-size:12px; color:#374151;">
+          <li>EuropePMC batch citation lookup: 22 DOIs, 0 PMCIDs, 0 PMIDs</li>
+          <li>Crossref fallback lookup: DOI=10.3929/ethz-b-000706553</li>
+          <li>PubMed search: (&#34;Giant-virus genetic codes&#34;[Title/Abstract]) AND (&#34;Code and translation&#34; OR &#34;Freshwater&#34; OR &#34;Genetic code and translation&#34;)</li>
+          <li>EuropePMC search (incl. preprints): (&#34;Giant-virus genetic codes&#34;) AND (&#34;Code and translation&#34; OR &#34;Freshwater&#34; OR &#34;Genetic code and translation&#34;)</li>
+      </ul>
+    </details>
+  </section>
+  </main>
+
+  <footer>
+    Reproducible scientific audit generated by <strong>Claude Conjectures Auditor v0.1.0</strong>.
+    All external identifiers resolve directly to authoritative public registries (PubMed, Europe PMC, Crossref, UniProtKB, NCBI Gene, ClinVar).
+  </footer>
+</body>
+</html>

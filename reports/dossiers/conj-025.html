@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Dossier: CONJ-025 — The human noncoding RNA LINC03112 may encode a peptide conserved across jawed vertebrates</title>
+  <style>
+    :root {
+      --navy: #0f1f3d;
+      --navy-soft: #1b3159;
+      --slate-900: #111827;
+      --slate-700: #374151;
+      --slate-500: #6b7280;
+      --slate-200: #e5e7eb;
+      --slate-100: #f3f4f6;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --green-bg: #ecfdf5;
+      --green-fg: #065f46;
+      --green-bd: #10b981;
+      --yellow-bg: #fffbeb;
+      --yellow-fg: #92400e;
+      --yellow-bd: #f59e0b;
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+      --red-bd: #ef4444;
+      --blue-bg: #eff6ff;
+      --blue-fg: #1d4ed8;
+      --blue-bd: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 16px 28px;
+      border-bottom: 4px solid #3b82f6;
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      font-size: 15px;
+      text-transform: uppercase;
+    }
+    .brand span { color: #93c5fd; font-weight: 500; }
+    .topbar-meta { font-size: 12.5px; color: #cbd5e1; }
+    .topbar a { color: #bfdbfe; }
+
+    .container {
+      max-width: 1180px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 2px rgba(15, 31, 61, 0.04);
+    }
+
+    h1 { font-size: 23px; margin: 0 0 8px; color: var(--navy); line-height: 1.28; }
+    h2 {
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy-soft);
+      border-bottom: 2px solid var(--slate-200);
+      padding-bottom: 6px;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 14.5px; color: var(--slate-900); margin: 14px 0 6px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-GREEN { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-YELLOW { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-RED { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-PASS { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-WARN { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-FAIL { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-NA { background: var(--slate-100); color: var(--slate-500); border-color: var(--slate-200); }
+    .badge-info { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); font-weight: 600; }
+
+    .pill-link {
+      display: inline-block;
+      padding: 2px 8px;
+      margin: 2px 4px 2px 0;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+      border: 1px solid var(--blue-bd);
+    }
+    .pill-link:hover { background: #dbeafe; text-decoration: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--navy-soft);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    tr:hover td { background: #f9fafb; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+
+    .kpi-box {
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 11.5px; text-transform: uppercase; color: var(--slate-500); font-weight: 700; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 26px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; background: #2563eb; border-radius: 999px; }
+    .bar-fill-green { background: #10b981; }
+    .bar-fill-yellow { background: #f59e0b; }
+    .bar-fill-red { background: #ef4444; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 6px;
+      border-left: 4px solid;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .alert-RED { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
+    .alert-YELLOW { background: var(--yellow-bg); border-color: var(--yellow-bd); color: var(--yellow-fg); }
+    .alert-GREEN { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-fg); }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .muted { color: var(--slate-500); }
+    ul { margin: 6px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 5px; }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto 36px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      .topbar { background: #0f1f3d !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; break-inside: avoid; border: 1px solid #d1d5db; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        Claude Conjectures Auditor <span>| R&amp;D &amp; Regulatory Preliminary Audit</span>
+      </div>
+      <div class="topbar-meta">
+  <a href="../index.html" class="no-print">&larr; Portfolio Dashboard</a> &nbsp;|&nbsp;
+        Generated 2026-12-18 22:39:35 UTC · v0.1.0
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+  <!-- Executive Header Card -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+      <div style="flex:1; min-width:300px;">
+        <div class="mono muted" style="margin-bottom:4px;">
+          DOSSIER ID: <strong>CONJ-025</strong>
+          · Catalog I &gt; Chapter VIII: Animal and human biology
+· Catalog Version: 2026-12-17        </div>
+        <h1>The human noncoding RNA LINC03112 may encode a peptide conserved across jawed vertebrates</h1>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="badge badge-info">Homo sapiens</span>
+          <span class="badge badge-info">uncharacterized_gene</span>
+            <span class="badge badge-info">Human Clinical Scope</span>
+            <span class="badge badge-NA">Vertebrates</span>
+            <span class="badge badge-NA">Humans</span>
+            <span class="badge badge-NA">Gene evolution</span>
+            <span class="badge badge-NA">Gene gain and loss</span>
+            <span class="badge badge-NA">Microproteins</span>
+            <span class="badge badge-NA">Mammals</span>
+            <span class="badge badge-NA">Fishes</span>
+            <span class="badge badge-NA">Genome evolution</span>
+            <a class="pill-link" href="https://conjectures.claude.com/genome-gazing/25" target="_blank" rel="noopener">Official Anthropic Catalog Entry &#8599;</a>
+        </div>
+      </div>
+
+      <div style="text-align:right; min-width:230px;">
+        <span class="badge badge-YELLOW" style="font-size:13.5px; padding:7px 14px;">
+&#9650;          YELLOW
+        </span>
+        <div style="margin-top:8px;">
+          <span style="font-size:32px; font-weight:800; color:#0f1f3d;">89.8</span>
+          <span class="muted" style="font-size:15px;">/ 100</span>
+        </div>
+        <div class="muted" style="font-size:12px;">Evidence &amp; Traceability Index</div>
+      </div>
+    </div>
+
+    <div class="alert alert-YELLOW" style="margin-top:16px; margin-bottom:0;">
+      <strong>YELLOW — Expert Review Required (In Silico / Partial Evidence)</strong><br>
+      Biologically plausible and traceable in public databases, but requires domain-expert review and bench validation before treating the mechanism as established (computational-only evidence, partial annotation, or minor prior-art overlap).
+    </div>
+
+  </section>
+
+  <!-- Hard Flags (if any) -->
+  <section class="card">
+    <h2>Triggered Audit Flags &amp; Regulatory Cautions</h2>
+      <div class="alert alert-YELLOW">
+        <strong>[YELLOW · IN_SILICO_ONLY] Computational-only hypothesis awaiting wet-lab proof</strong><br>
+        No wet-lab validation has been performed yet; classified for expert review per regulatory rubric.
+      </div>
+  </section>
+
+  <!-- Section 1: Claim vs Verified Primary Evidence -->
+  <section class="card">
+    <h2>1. Original Claude Conjecture vs. Verified Database Evidence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Audit Dimension</th>
+          <th style="width:41%;">Original Claim (Anthropic Catalog)</th>
+          <th style="width:41%;">Independent Verification Findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Hypothesis &amp; Mechanism</strong></td>
+          <td>
+            <p style="margin:0 0 8px;">The human RNA LINC03112 is annotated as noncoding, yet one of its exons contains a short, conserved open reading frame (ORF). In fishes and birds, the same ORF lies upstream of the gene DHRSX and might regulate that gene’s translation. If the conjecture is correct, the ORF would, beyond any such role, encode a peptide that has barely changed since humans and fishes diverged. Other RNAs annotated as noncoding could encode similarly ancient peptides.</p>
+            <p style="margin:0;" class="muted"><strong>Proposed mechanism:</strong> An alternative first exon of human LINC03112 [1] contains a 42-codon open reading frame (ORF) whose counterparts in fishes and birds are under purifying selection [2]. Genome comparisons now show that, unlike most short human ORFs predicted in an earlier survey [3], this ORF is conserved across jawed vertebrates. In a set of 706 nonprimate species with an intact ORF, 595 encoded exactly the predicted human peptide (Fig. 1a). This peptide has barely changed even at cod and eel loci that no longer have an adjacent dhrsx gene to regulate. RNA-seq of human brain also placed the ORF’s exon in a transcript separate from DHRSX mRNA. Consistent with translation, ribosome footprints matched the ORF’s reading frame in rats and mice, although they did so only partly in human cells and favored an overlapping ORF in monkeys. The LINC03112 exon may thus encode a peptide that jawed vertebrates have conserved for a role beyond regulating DHRSX.</p>
+          </td>
+          <td>
+            <p style="margin:0 0 8px;"><strong>Literature scan:</strong>
+              0 independent PubMed / Europe PMC hits evaluated
+              (0 contradiction signals,
+              0 prior-art overlaps).
+            </p>
+            <p style="margin:0;"><strong>Anthropic wet-lab disclosure:</strong>
+                Computational / archival reanalysis only (no wet-lab validation reported).
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Target Genes &amp; Proteins</strong></td>
+          <td>
+            <ul>
+                <li>
+                  <strong>LINC03112</strong>
+ (Putative 42-aa conserved microprotein encoded by LINC03112) · UniProt: <span class="mono">A0AAV1H1H8</span> · Ensembl: <span class="mono">ENSG00000289007</span>                </li>
+                <li>
+                  <strong>DHRSX</strong>
+ (Dehydrogenase/reductase SDR family member on chromosome X)                </li>
+            </ul>
+              <div class="muted" style="font-size:12px; margin-top:6px;">
+                <strong>Primary repository accessions cited (25):</strong>
+                <span class="mono">A0AAV1H1H8, ENSACCT00020013061, ENSDART00000187194, ENSG00000289007, ENSOART00020074562, ENSOTST00005173344, ENSXETT00000098201, CAK7313715.1, EAW98694.1, ERP006908, ERP111066, ERP130047…</span>
+              </div>
+          </td>
+          <td>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed #e5e7eb;">
+                <strong>LINC03112</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">uncharacterized_gap</span><br>
+                  UniProt: <a class="pill-link" href="https://www.uniprot.org/uniprotkb/A0AAV1H1H8" target="_blank" rel="noopener">A0AAV1H1H8</a>
+                  (TrEMBL Unreviewed,
+                  Score: 1/5)
+                    <a class="pill-link" href="https://alphafold.ebi.ac.uk/entry/A0AAV1H1H8" target="_blank" rel="noopener">AlphaFoldDB</a>
+<br>
+                  <span class="muted">Uncharacterized protein</span><br>
+                  NCBI Gene: <a class="pill-link" href="https://www.ncbi.nlm.nih.gov/gene/101928092" target="_blank" rel="noopener">LINC03112 (ID: 101928092)</a>
+ · Chr X, Y<br>
+                <span class="muted" style="font-size:12.5px;">Official database entry exists but lacks settled functional annotation (or is annotated as non-coding/uncharacterized), supporting genuine novelty.</span>
+              </div>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed #e5e7eb;">
+                <strong>DHRSX</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">well_characterized</span><br>
+                  UniProt: <a class="pill-link" href="https://www.uniprot.org/uniprotkb/Q8N5I4" target="_blank" rel="noopener">Q8N5I4</a>
+                  (Swiss-Prot Reviewed,
+                  Score: 5/5)
+                    <a class="pill-link" href="https://alphafold.ebi.ac.uk/entry/Q8N5I4" target="_blank" rel="noopener">AlphaFoldDB</a>
+<br>
+                  <span class="muted">Polyprenol dehydrogenase</span><br>
+                  NCBI Gene: <a class="pill-link" href="https://www.ncbi.nlm.nih.gov/gene/207063" target="_blank" rel="noopener">DHRSX (ID: 207063)</a>
+ · Chr X, Y<br>
+                <span class="muted" style="font-size:12.5px;">Well-annotated Swiss-Prot / NCBI Gene entry; conjecture proposes a non-canonical or secondary mechanism beyond standard annotation.</span>
+              </div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Human Clinical Relevance (ClinVar)</strong></td>
+          <td>
+              Human biology / translational relevance scope enabled.
+          </td>
+          <td>
+              <strong>Gene:</strong> LINC03112 ·
+              Total ClinVar submissions: <strong>113</strong>
+              (Pathogenic: <strong>106</strong>,
+              Likely Pathogenic: <strong>5</strong>,
+              VUS: 10)<br>
+                <a class="pill-link" href="https://www.ncbi.nlm.nih.gov/clinvar/?term=LINC03112%5Bgene%5D" target="_blank" rel="noopener">ClinVar Records &#8599;</a>
+              <div class="muted" style="margin-top:4px; font-size:12.5px;">ClinVar lists 106 pathogenic and 5 likely pathogenic variants for LINC03112, confirming established human clinical relevance.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Computational Evidence &amp; Limitations Noted by Anthropic</strong></td>
+          <td>
+            <strong>Bioinformatic evidence:</strong>
+            <ul>
+                <li>The 42-codon ORF of human LINC03112 specifies the same peptide as its counterparts in zebrafish and a frog. In a vertebrate alignment, most nonprimate species with an intact ORF also encoded exactly this peptide (595 of 706 counted; Fig. 1a). By contrast, the DNA has diverged: the human ORF and one of two zebrafish copies have 29 codon differences, all synonymous. In a reanalyzed primate alignment [4], nucleotide differences in monkeys fell almos</li>
+                <li>Splice-junction reads showed that the human LINC03112 exon containing the 42-codon ORF is expressed mostly in brain and retina. In the GTEx tissue atlas, these reads were most abundant per sample in hypothalamus and cortex, and in other studies their frequency in retina roughly matched or exceeded that in cortex. The whole ORF was present in spliced RNA from H9 stem-cell-derived neurons (7 of 8 assembled sequencing runs) and probably also in a co</li>
+                <li>Ribosome footprints were counted by reading frame to test whether the 42-codon ORF of LINC03112 and its counterparts are translated. In a reanalysis of ribosome profiling data from rat neurons [6], 87% of 217 footprints on the ORF were in frame, close to the 82% on known genes (Figs. 1c, 2a). However, 193 of the 217 lay on codons 27–41, including 86 at one position in codon 35; without that position, 79% were in frame (Fig. 2a). Codons 7–19 could</li>
+                <li>A scan of the predicted LINC03112 peptide found a single uncharged, hydrophobic stretch, and only 17 of 1,000 shuffled sequences had a comparable one. This stretch is expected to form a helix (residues 11–33) that could either span a membrane or act as a signal peptide for secretion. However, the cores of signal peptides are 7–15 residues long and diverge quickly, whereas this helix is 23 residues long and has diverged little. Indeed, residues 19</li>
+            </ul>
+          </td>
+          <td>
+            <strong>Limitations disclosed by Anthropic:</strong>
+            <ul>
+                <li>Conservation need not imply a stable peptide, because the nascent chain could instead regulate DHRSX translation. Several tests in mammals, including one of human variants, did not establish the expected constraint on the peptide.</li>
+                <li>A purely regulatory role is not excluded, because junction reads would miss unspliced transcripts that run into DHRSX. One human dataset did contain a splice junction linking a site near the exon to DHRSX.</li>
+                <li>Footprints alone cannot demonstrate function, because noncoding RNAs are pervasively translated [8]. A macaque test rejected the 42-codon ORF’s reading frame (7 of 32 footprints in frame), and primate data lacked the expected start-codon peak.</li>
+                <li>A hydrophobic stretch alone does not establish a membrane location, because ribosome-stalling or cleaved peptides could also have one. Some mice apparently lack the gene yet are viable, with no detected effect of its loss.</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Score Breakdown & Audit Checklist -->
+  <section class="card">
+    <h2>2. Evidence &amp; Traceability Score Breakdown</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Weighted Scoring Dimensions</h3>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Citation Traceability &amp; Integrity</strong>
+              <span>
+                  <strong>100.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +25.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 100.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">15/15 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 0.98).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Database Grounding &amp; Novelty Gap</strong>
+              <span>
+                  <strong>95.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +23.8)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 95.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Primary target exists in UniProtKB/NCBI Gene with uncharacterized or non-coding annotation — high novelty gap confirmed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Literature Novelty (Prior Art &amp; Refutation)</strong>
+              <span>
+                  <strong>92.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +23.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 92.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Scanned 0 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Human Clinical Relevance (ClinVar)</strong>
+              <span>
+                  <strong>90.0</strong>/100
+                  <span class="muted">(w=15% &rarr; +13.5)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 90.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">High translational relevance: 106 pathogenic and 5 likely pathogenic ClinVar variants linked to LINC03112.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Experimental Maturity (In Silico vs. Wet-Lab)</strong>
+              <span>
+                  <strong>45.0</strong>/100
+                  <span class="muted">(w=10% &rarr; +4.5)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-yellow"
+                     style="width: 45.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+          </div>
+      </div>
+
+      <div>
+        <h3>Regulatory Audit Checklist</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Status</th>
+              <th>Verification Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td class="mono"><strong>CIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Declared PMIDs/DOIs/PMCIDs resolve in official registries without retractions</div>
+                  <div class="muted" style="font-size:12px;">15/15 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 0.98).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>DB-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Target gene/protein verified in UniProtKB / NCBI Gene with documented annotation status</div>
+                  <div class="muted" style="font-size:12px;">Primary target exists in UniProtKB/NCBI Gene with uncharacterized or non-coding annotation — high novelty gap confirmed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>LIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Independent PubMed &amp; Europe PMC/bioRxiv scan shows no refutation or duplicate prior discovery</div>
+                  <div class="muted" style="font-size:12px;">Scanned 0 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>CLIN-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Human gene checked against ClinVar for pathogenic variants and disease associations</div>
+                  <div class="muted" style="font-size:12px;">High translational relevance: 106 pathogenic and 5 likely pathogenic ClinVar variants linked to LINC03112.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>EXP-01</strong></td>
+                <td><span class="badge badge-WARN">WARN</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Distinguishes purely computational predictions from preliminary wet-lab supported claims</div>
+                  <div class="muted" style="font-size:12px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Citation Verification -->
+  <section class="card">
+    <h2>3. Declared Citation Traceability Audit (15 References)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:13%;">Status</th>
+          <th style="width:32%;">Cited Reference &amp; Claimed Finding</th>
+          <th style="width:35%;">Resolved Official Metadata</th>
+          <th style="width:20%;">Direct Audit Links</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Varabyou et al. 2023, Genome Biology. “CHESS 3: an improved, comprehensive catalog of human genes and transcripts based on large-scale expression data, phylogenetic analysis, and protein structure.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Built a human gene catalog from GTEx RNA-seq containing 158,377 transcripts, including 34,708 lncRNA transcripts, requiring valid open reading frames for protein-coding transcripts</div>
+            </td>
+            <td>
+                <div><strong>CHESS 3: an improved, comprehensive catalog of human genes and transcripts based on large-scale expression data, phylogenetic analysis, and protein structure</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Genome biology
+ (2023)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/37904256/" target="_blank" rel="noopener">PMID: 37904256</a>
+                <a class="pill-link" href="https://doi.org/10.1186/s13059-023-03088-4" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Takahashi et al. 2020, Scientific Reports. “Exhaustive identification of conserved upstream open reading frames with potential translational regulatory functions from animal genomes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Applying ESUCA to fruit fly, zebrafish, chicken, and human genomes identified 1517 conserved uORFs in 1430 homology groups, with Ka/Ks-based selection and taxonomic-range assignment</div>
+            </td>
+            <td>
+                <div><strong>Exhaustive identification of conserved upstream open reading frames with potential translational regulatory functions from animal genomes</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Scientific reports
+ (2020)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/33004976/" target="_blank" rel="noopener">PMID: 33004976</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41598-020-73307-6" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Mackowiak et al. 2015, Genome Biology. “Extensive identification and analysis of conserved small ORFs in animals.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Predicted about 2,000 novel conserved sORFs in five animals; of novel human sORFs, 342 were conserved to placental mammals and 39 to the jawed-vertebrate ancestor</div>
+            </td>
+            <td>
+                <div><strong>Extensive identification and analysis of conserved small ORFs in animals</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Genome biology
+ (2015)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/26364619/" target="_blank" rel="noopener">PMID: 26364619</a>
+                <a class="pill-link" href="https://doi.org/10.1186/s13059-015-0742-x" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Kuderna et al. 2023, Nature. “Identification of constrained sequence elements across 239 primate genomes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A whole-genome alignment of 239 primate species was built and merged with Zoonomia mammals into a 441-species alignment for constraint analyses</div>
+            </td>
+            <td>
+                <div><strong>Identification of constrained sequence elements across 239 primate genomes</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature
+ (2024)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/38030727/" target="_blank" rel="noopener">PMID: 38030727</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41586-023-06798-8" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Leung et al. 2021, Cell Reports. “Full-length transcript sequencing of human and mouse cerebral cortex identifies widespread isoform diversity and alternative splicing.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Long-read Iso-Seq of human cortex predicted open reading frames with CPAT, calling transcripts protein-coding at scores ≥0.364, and 91.5% qualified</div>
+            </td>
+            <td>
+                <div><strong>Full-length transcript sequencing of human and mouse cerebral cortex identifies widespread isoform diversity and alternative splicing</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Cell reports
+ (2021)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/34788620/" target="_blank" rel="noopener">PMID: 34788620</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.celrep.2021.110022" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Glock et al. 2021, Proceedings of the National Academy of Sciences. “The translatome of neuronal cell bodies, dendrites, and axons.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Ribosome footprints from cultured rat hippocampal neurons after 0–150 s harringtonine run-off gave elongation rates near 4 codons per second and, with footprints from microdissected neuropil and somata, mapped 766 uORF-containing transcripts</div>
+            </td>
+            <td>
+                <div><strong>The translatome of neuronal cell bodies, dendrites, and axons</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Proceedings of the National Academy of Sciences of the United States of America
+ (2021)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/34670838/" target="_blank" rel="noopener">PMID: 34670838</a>
+                <a class="pill-link" href="https://doi.org/10.1073/pnas.2113929118" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 0.75</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Wang et al. 2020, Nature. “Transcriptome and translatome co-evolution in mammals.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Examined the coevolution of transcriptomes and translatomes across mammals</div>
+            </td>
+            <td>
+                <div><strong>Transcriptome and translatome co-evolution in mammals</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature
+ (2020)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/33177713/" target="_blank" rel="noopener">PMID: 33177713</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41586-020-2899-z" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Ingolia et al. 2014, Cell Reports. “Ribosome Profiling Reveals Pervasive Translation Outside of Annotated Protein-Coding Genes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Ribosome footprints in 5’ UTRs and lncRNAs showed hallmarks of genuine 80S translation, indicating pervasive translation of cytosolic transcripts outside conserved reading frames</div>
+            </td>
+            <td>
+                <div><strong>Ribosome profiling reveals pervasive translation outside of annotated protein-coding genes</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Cell reports
+ (2014)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/25159147/" target="_blank" rel="noopener">PMID: 25159147</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.celrep.2014.07.045" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Biever et al. 2020, Science. “Monosomes actively translate synaptic mRNAs in neuronal processes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Ribosome footprinting of microdissected synaptic neuropil showed many dendritic and axonal transcripts translated mainly by actively elongating monosomes, often encoding abundant synaptic proteins</div>
+            </td>
+            <td>
+                <div><strong>Monosomes actively translate synaptic mRNAs in neuronal processes</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Science (New York, N.Y.)
+ (2020)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/32001627/" target="_blank" rel="noopener">PMID: 32001627</a>
+                <a class="pill-link" href="https://doi.org/10.1126/science.aay4991" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Duffy et al. 2022, Nature Neuroscience. “Developmental dynamics of RNA translation in the human brain.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Most human brain sORFs (about two-thirds) were human-specific by minimal evolutionary age, compared with 12% of annotated protein-coding genes</div>
+            </td>
+            <td>
+                <div><strong>Developmental dynamics of RNA translation in the human brain</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature neuroscience
+ (2022)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/36171426/" target="_blank" rel="noopener">PMID: 36171426</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41593-022-01164-9" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Cao et al. 2024, Molecular &amp; Cellular Proteomics. “A Massive Proteogenomic Screen Identifies Thousands of Novel Peptides From the Human “Dark”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Proteome.” Searching 55,096 human mass spectrometry runs from 923 PRIDE projects against GTEx-predicted proteins identified 170,529 novel peptides, 6048 passing the strictest standard with PepQuery support</div>
+            </td>
+            <td>
+                <div><strong>A Massive Proteogenomic Screen Identifies Thousands of Novel Peptides From the Human &#34;Dark&#34; Proteome</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Molecular &amp; cellular proteomics : MCP
+ (2024)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/38242438/" target="_blank" rel="noopener">PMID: 38242438</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.mcpro.2024.100719" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Nelson et al. 2016, Science. “A peptide encoded by a transcript annotated as long noncoding RNA enhances SERCA activity in muscle.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> DWORF, a 34-amino-acid membrane peptide from a putative noncoding RNA, enhanced SERCA activity by displacing SERCA’s inhibitors, and mouse slow skeletal muscle lacking DWORF cleared calcium more slowly</div>
+            </td>
+            <td>
+                <div><strong>A peptide encoded by a transcript annotated as long noncoding RNA enhances SERCA activity in muscle</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Science (New York, N.Y.)
+ (2016)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/26816378/" target="_blank" rel="noopener">PMID: 26816378</a>
+                <a class="pill-link" href="https://doi.org/10.1126/science.aad4076" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Senís et al. 2021, Frontiers in Cell and Developmental Biology. “TUNAR lncRNA Encodes a Microprotein that Regulates Neural Differentiation and Neurite Formation by Modulating Calcium Dynamics.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The conserved membrane microprotein pTUNAR interacted with SERCA2 and lowered cytoplasmic calcium when overexpressed; mouse embryonic stem cells lacking pTUNAR differentiated more readily toward neural cells</div>
+            </td>
+            <td>
+                <div><strong>TUNAR lncRNA Encodes a Microprotein that Regulates Neural Differentiation and Neurite Formation by Modulating Calcium Dynamics</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Frontiers in cell and developmental biology
+ (2021)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/35036403/" target="_blank" rel="noopener">PMID: 35036403</a>
+                <a class="pill-link" href="https://doi.org/10.3389/fcell.2021.747667" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Hezroni et al. 2017, Genome Biology. “A subset of conserved mammalian long non-coding RNAs are fossils of ancestral protein-coding genes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Some conserved mammalian noncoding RNAs appeared to derive from lost protein-coding genes, and JPX retained a short translated ORF descended from an upstream ORF</div>
+            </td>
+            <td>
+                <div><strong>A subset of conserved mammalian long non-coding RNAs are fossils of ancestral protein-coding genes</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Genome biology
+ (2017)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/28854954/" target="_blank" rel="noopener">PMID: 28854954</a>
+                <a class="pill-link" href="https://doi.org/10.1186/s13059-017-1293-0" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">serrana et al. 2014, Genome Biology and Evolution. “Systematic Variation in the Pattern of Gene Paralog Retention between the Teleost Superorders Ostariophysi and Acanthopterygii.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Teleost fishes underwent a whole-genome duplication and later lost 80–85% of the duplicated genes</div>
+            </td>
+            <td>
+                <div><strong>Systematic variation in the pattern of gene paralog retention between the teleost superorders Ostariophysi and Acanthopterygii</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Genome biology and evolution
+ (2014)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/24732281/" target="_blank" rel="noopener">PMID: 24732281</a>
+                <a class="pill-link" href="https://doi.org/10.1093/gbe/evu074" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Independent Literature / Prior Art Scan -->
+  <section class="card">
+    <h2>4. Independent Literature Scan (PubMed &amp; Europe PMC / Preprints)</h2>
+    <p class="muted" style="margin-top:0;">
+      Independent publications and preprints retrieved excluding papers already cited in the Anthropic conjecture card.
+    </p>
+      <p class="muted">No additional un-cited publications matched the automated mechanism queries — supporting novelty.</p>
+  </section>
+
+  <!-- Section 5: Protein / Gene Detailed Annotations -->
+  <section class="card">
+    <h2>5. Detailed Protein &amp; Gene Database Profiles (UniProtKB &amp; NCBI Gene)</h2>
+      <div style="border:1px solid #e5e7eb; border-radius:6px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">LINC03112</strong>
+            <span class="muted">(Homo sapiens)</span>
+          </div>
+          <div>
+<a class="pill-link" href="https://www.uniprot.org/uniprotkb/A0AAV1H1H8" target="_blank" rel="noopener">UniProt: A0AAV1H1H8</a><a class="pill-link" href="https://alphafold.ebi.ac.uk/entry/A0AAV1H1H8" target="_blank" rel="noopener">AlphaFoldDB</a><a class="pill-link" href="https://www.ncbi.nlm.nih.gov/gene/101928092" target="_blank" rel="noopener">NCBI Gene: 101928092</a>          </div>
+        </div>
+      </div>
+      <div style="border:1px solid #e5e7eb; border-radius:6px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">DHRSX</strong>
+            <span class="muted">(Homo sapiens)</span>
+          </div>
+          <div>
+<a class="pill-link" href="https://www.uniprot.org/uniprotkb/Q8N5I4" target="_blank" rel="noopener">UniProt: Q8N5I4</a><a class="pill-link" href="https://alphafold.ebi.ac.uk/entry/Q8N5I4" target="_blank" rel="noopener">AlphaFoldDB</a><a class="pill-link" href="https://www.ncbi.nlm.nih.gov/gene/207063" target="_blank" rel="noopener">NCBI Gene: 207063</a>          </div>
+        </div>
+          <p style="margin:8px 0 4px;"><strong>UniProt Function:</strong> Oxidoreductase that plays a key role in early steps of protein N-linked glycosylation by mediating two non-consecutive steps in dolichol biosynthesis (PubMed:38821050). Acts both as a NAD(+)-dependent dehydrogenase and as a NADPH-dependent reductase during the conversion of polyprenol into dolichol (PubMed:38821050). First catalyzes the NAD(+)-dependent dehydrogenation of polyprenol into polyprenal; polyprenal is then reduced into dolichal by SRD5A3 (PubMed:38821050). It then catalyzes the NADPH-dependent reduction of dolichal into dolichol (PubMed:38821050). May also acts as a positive regulator of starvation-induced autophagy (PubMed:25076851)</p>
+          <p style="margin:6px 0 4px;"><strong>NCBI Gene Summary:</strong> Enables alcohol dehydrogenase (NADP+) activity; dolichal reductase (NADPH) activity; and polyprenol dehydrogenase (NAD+) activity. Involved in dolichyl monophosphate biosynthetic process and positive regulation of autophagy. Located in extracellular region. Is active in lipid droplet. Implicated in congenital disorder of glycosylation type I. [provided by Alliance of Genome Resources, Oct 2026]</p>
+          <p style="margin:6px 0 4px; font-size:12.5px;"><strong>InterPro Domains:</strong> IPR036291: NAD(P)-bd_dom_sf · IPR020904: Sc_DH/Rdtase_CS · IPR002347: SDR_fam</p>
+          <p style="margin:4px 0 0; font-size:12.5px;" class="muted"><strong>GO Terms:</strong> GO:0005789: C:endoplasmic reticulum membrane · GO:0005576: C:extracellular region · GO:0005811: C:lipid droplet · GO:0004022: F:alcohol dehydrogenase (NAD+) activity · GO:0008106: F:alcohol dehydrogenase (NADP+) activity · GO:0160197: F:dolichal reductase (NADPH) activity · GO:0160196: F:polyprenol dehydrogenase (NAD+) activity · GO:0043048: P:dolichyl monophosphate biosynthetic process · GO:0010508: P:positive regulation of autophagy</p>
+      </div>
+  </section>
+
+  <!-- Section 6: Wet-Lab Validation Roadmap -->
+  <section class="card">
+    <h2>6. Conclusion &amp; Required Wet-Lab Validation Plan</h2>
+    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:10px;">
+      <span class="badge badge-info">Recommended Stage: Initial Functional Wet-Lab Validation</span>
+      <span class="badge badge-NA">Estimated Complexity: High (Human iPSC neurobiology + targeted proteomics, 6–12 months)</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Priority Bench Experiments</h3>
+        <ol style="margin:6px 0 8px 20px; padding:0;">
+            <li style="margin-bottom:6px;">Verify endogenous microprotein translation and stability in human brain / iPSC-derived neurons via CRISPR knock-in epitope tagging (HiBiT/HA/FLAG) and targeted PRM/SRM mass spectrometry using synthetic heavy-isotope peptide standards.</li>
+            <li style="margin-bottom:6px;">Determine subcellular localization (ER/plasma membrane) and membrane topology via immunofluorescence and protease-protection assays to test the predicted single-pass transmembrane helix.</li>
+            <li style="margin-bottom:6px;">Perform CRISPRi / start-codon point mutation (ATG-&gt;ATT, preserving lncRNA sequence) in human iPSC-derived neurons followed by calcium imaging and RNA-seq to separate peptide function from non-coding RNA or cis-DHRSX effects.</li>
+            <li style="margin-bottom:6px;">Identify physical binding partners (e.g., testing candidate ion pumps like SERCA2) via co-immunoprecipitation mass spectrometry (IP-MS) or proximity labeling (TurboID).</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Mandatory Controls</h3>
+        <ul>
+            <li>Start-codon-mutated (frameshift / ATG-null) full-length transcript rescue control to distinguish microprotein function from lncRNA cis/trans effects.</li>
+            <li>Synthetic 42-aa peptide standard for MS retention time and fragment-ion matching.</li>
+            <li>Overlapping upstream ORF start-codon control to rule out translational interference.</li>
+        </ul>
+        <h3>Falsification Criteria (Go / No-Go)</h3>
+        <ul>
+            <li>No endogenous peptide is detectable by knock-in tagging or targeted MS in human cortical/hypothalamic neurons despite robust transcript expression.</li>
+            <li>ATG-null rescue fully phenocopies wild-type transcript, demonstrating function (if any) is RNA-mediated rather than peptide-mediated.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Reproducibility & Audit Trail -->
+  <section class="card">
+    <h2>7. Reproducibility &amp; Query Audit Trail</h2>
+    <div class="mono muted" style="font-size:12px; margin-bottom:8px;">
+      Run ID: #19 ·
+      Audited UTC: 2026-12-18 22:18:08 UTC ·
+      Input SHA-256: 560e5fed13c14bf97f39aaecb8ae91da5ca95e1e6bdde6789e2900577631557c
+    </div>
+    <details>
+      <summary style="cursor:pointer; font-weight:600; color:#1b3159;">
+        Inspect exact API queries executed (8 calls)
+      </summary>
+      <ul class="mono" style="margin-top:8px; font-size:12px; color:#374151;">
+          <li>EuropePMC batch citation lookup: 15 DOIs, 0 PMCIDs, 0 PMIDs</li>
+          <li>PubMed search: (&#34;LINC03112&#34;[Title/Abstract]) AND (&#34;Gene evolution&#34; OR &#34;Gene gain and loss&#34; OR &#34;Microproteins&#34;)</li>
+          <li>EuropePMC search (incl. preprints): (&#34;LINC03112&#34;) AND (&#34;Gene evolution&#34; OR &#34;Gene gain and loss&#34; OR &#34;Microproteins&#34;)</li>
+          <li>UniProtKB accession lookup: A0AAV1H1H8</li>
+          <li>NCBI Gene lookup: symbol=LINC03112 id=None org=Homo sapiens</li>
+          <li>UniProtKB search: gene=DHRSX org=Homo sapiens</li>
+          <li>NCBI Gene lookup: symbol=DHRSX id=None org=Homo sapiens</li>
+          <li>NCBI ClinVar search: LINC03112[gene]</li>
+      </ul>
+    </details>
+  </section>
+  </main>
+
+  <footer>
+    Reproducible scientific audit generated by <strong>Claude Conjectures Auditor v0.1.0</strong>.
+    All external identifiers resolve directly to authoritative public registries (PubMed, Europe PMC, Crossref, UniProtKB, NCBI Gene, ClinVar).
+  </footer>
+</body>
+</html>

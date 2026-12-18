@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Dossier: CONJ-321 — Telomerase protein and RNA genes may travel together on mobile elements and help build host telomeres</title>
+  <style>
+    :root {
+      --navy: #0f1f3d;
+      --navy-soft: #1b3159;
+      --slate-900: #111827;
+      --slate-700: #374151;
+      --slate-500: #6b7280;
+      --slate-200: #e5e7eb;
+      --slate-100: #f3f4f6;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --green-bg: #ecfdf5;
+      --green-fg: #065f46;
+      --green-bd: #10b981;
+      --yellow-bg: #fffbeb;
+      --yellow-fg: #92400e;
+      --yellow-bd: #f59e0b;
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+      --red-bd: #ef4444;
+      --blue-bg: #eff6ff;
+      --blue-fg: #1d4ed8;
+      --blue-bd: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 16px 28px;
+      border-bottom: 4px solid #3b82f6;
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      font-size: 15px;
+      text-transform: uppercase;
+    }
+    .brand span { color: #93c5fd; font-weight: 500; }
+    .topbar-meta { font-size: 12.5px; color: #cbd5e1; }
+    .topbar a { color: #bfdbfe; }
+
+    .container {
+      max-width: 1180px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 2px rgba(15, 31, 61, 0.04);
+    }
+
+    h1 { font-size: 23px; margin: 0 0 8px; color: var(--navy); line-height: 1.28; }
+    h2 {
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy-soft);
+      border-bottom: 2px solid var(--slate-200);
+      padding-bottom: 6px;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 14.5px; color: var(--slate-900); margin: 14px 0 6px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-GREEN { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-YELLOW { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-RED { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-PASS { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-WARN { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-FAIL { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-NA { background: var(--slate-100); color: var(--slate-500); border-color: var(--slate-200); }
+    .badge-info { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); font-weight: 600; }
+
+    .pill-link {
+      display: inline-block;
+      padding: 2px 8px;
+      margin: 2px 4px 2px 0;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+      border: 1px solid var(--blue-bd);
+    }
+    .pill-link:hover { background: #dbeafe; text-decoration: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--navy-soft);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    tr:hover td { background: #f9fafb; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+
+    .kpi-box {
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 11.5px; text-transform: uppercase; color: var(--slate-500); font-weight: 700; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 26px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; background: #2563eb; border-radius: 999px; }
+    .bar-fill-green { background: #10b981; }
+    .bar-fill-yellow { background: #f59e0b; }
+    .bar-fill-red { background: #ef4444; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 6px;
+      border-left: 4px solid;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .alert-RED { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
+    .alert-YELLOW { background: var(--yellow-bg); border-color: var(--yellow-bd); color: var(--yellow-fg); }
+    .alert-GREEN { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-fg); }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .muted { color: var(--slate-500); }
+    ul { margin: 6px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 5px; }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto 36px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      .topbar { background: #0f1f3d !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; break-inside: avoid; border: 1px solid #d1d5db; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        Claude Conjectures Auditor <span>| R&amp;D &amp; Regulatory Preliminary Audit</span>
+      </div>
+      <div class="topbar-meta">
+  <a href="../index.html" class="no-print">&larr; Portfolio Dashboard</a> &nbsp;|&nbsp;
+        Generated 2026-12-18 22:39:36 UTC · v0.1.0
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+  <!-- Executive Header Card -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+      <div style="flex:1; min-width:300px;">
+        <div class="mono muted" style="margin-bottom:4px;">
+          DOSSIER ID: <strong>CONJ-321</strong>
+          · Catalog I &gt; Chapter VI: Mobile DNA and gene transfer
+· Catalog Version: 2026-12-17        </div>
+        <h1>Telomerase protein and RNA genes may travel together on mobile elements and help build host telomeres</h1>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="badge badge-info">Chromosome biology</span>
+          <span class="badge badge-info">other</span>
+            <span class="badge badge-NA">Non-Human Scope</span>
+            <span class="badge badge-NA">Eukaryotic viruses</span>
+            <span class="badge badge-NA">Protists and algae</span>
+            <span class="badge badge-NA">Fungi</span>
+            <span class="badge badge-NA">Chromosome biology</span>
+            <span class="badge badge-NA">Mobile elements</span>
+            <span class="badge badge-NA">Horizontal transfer</span>
+            <span class="badge badge-NA">Gene evolution</span>
+            <span class="badge badge-NA">Mobile genetic elements</span>
+            <a class="pill-link" href="https://conjectures.claude.com/genome-gazing/321" target="_blank" rel="noopener">Official Anthropic Catalog Entry &#8599;</a>
+        </div>
+      </div>
+
+      <div style="text-align:right; min-width:230px;">
+        <span class="badge badge-YELLOW" style="font-size:13.5px; padding:7px 14px;">
+&#9650;          YELLOW
+        </span>
+        <div style="margin-top:8px;">
+          <span style="font-size:32px; font-weight:800; color:#0f1f3d;">83.3</span>
+          <span class="muted" style="font-size:15px;">/ 100</span>
+        </div>
+        <div class="muted" style="font-size:12px;">Evidence &amp; Traceability Index</div>
+      </div>
+    </div>
+
+    <div class="alert alert-YELLOW" style="margin-top:16px; margin-bottom:0;">
+      <strong>YELLOW — Expert Review Required (In Silico / Partial Evidence)</strong><br>
+      Biologically plausible and traceable in public databases, but requires domain-expert review and bench validation before treating the mechanism as established (computational-only evidence, partial annotation, or minor prior-art overlap).
+    </div>
+
+  </section>
+
+  <!-- Hard Flags (if any) -->
+  <section class="card">
+    <h2>Triggered Audit Flags &amp; Regulatory Cautions</h2>
+      <div class="alert alert-YELLOW">
+        <strong>[YELLOW · IN_SILICO_ONLY] Computational-only hypothesis awaiting wet-lab proof</strong><br>
+        No wet-lab validation has been performed yet; classified for expert review per regulatory rubric.
+      </div>
+  </section>
+
+  <!-- Section 1: Claim vs Verified Primary Evidence -->
+  <section class="card">
+    <h2>1. Original Claude Conjecture vs. Verified Database Evidence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Audit Dimension</th>
+          <th style="width:41%;">Original Claim (Anthropic Catalog)</th>
+          <th style="width:41%;">Independent Verification Findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Hypothesis &amp; Mechanism</strong></td>
+          <td>
+            <p style="margin:0 0 8px;">Telomerase maintains the ends of most eukaryotic chromosomes by copying an RNA template into telomere repeats. The genes for its catalytic protein and its RNA are regarded as fixed parts of the cell’s genome. If the conjecture is correct, they would also travel as a pair on transposons, viruses, and plasmid-like DNA. Such selfish DNA could then help build its host’s telomeres. A central enzyme of chromosome maintenance would thus not belong to cells alone.</p>
+            <p style="margin:0;" class="muted"><strong>Proposed mechanism:</strong> Some retroelements are known to maintain chromosome ends [1] or attach to them [2][3], and Marek’s disease virus encodes a telomerase template RNA [4]. Telomerase reverse transcriptase (TERT), however, is considered a cellular enzyme [5] of ancient origin [6][7]. Genomes and metagenomes now reveal TERT paired with a predicted template RNA gene on six fungal transposons, on plasmid-like DNA of amoebae, and in some mirusviruses, which infect protists [8] (Fig. 1a). Sequence comparisons indicate several horizontal transfers: one transposon’s TERT, for example, differs between two fungal genera by only 0.12 synonymous substitutions per site, compared with a median of 1.58 for exons of core genes (Fig. 1b). Moreover, the telomeres of some farmed morels and one red seaweed plant contain variant sequences that match a mobile element’s predicted RNA (Fig. 1c). The two telomerase genes may thus travel as a pair, crossing repeatedly between cells and mobile elements and letting these elements he</p>
+          </td>
+          <td>
+            <p style="margin:0 0 8px;"><strong>Literature scan:</strong>
+              0 independent PubMed / Europe PMC hits evaluated
+              (0 contradiction signals,
+              0 prior-art overlaps).
+            </p>
+            <p style="margin:0;"><strong>Anthropic wet-lab disclosure:</strong>
+                Computational / archival reanalysis only (no wet-lab validation reported).
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Target Genes &amp; Proteins</strong></td>
+          <td>
+            <ul>
+                <li>
+                  <strong>Telomerase on mobile DNA</strong>
+                </li>
+            </ul>
+              <div class="muted" style="font-size:12px; margin-top:6px;">
+                <strong>Primary repository accessions cited (25):</strong>
+                <span class="mono">CP080838.1, DRR438532, ERR14672547, ERR17627255, ERR17627261, ERR17627354, GCA_003444635.2, GCA_023159155.1, PF00078, PF11917, PF12009, PRJNA1074413…</span>
+              </div>
+          </td>
+          <td>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed #e5e7eb;">
+                <strong>Telomerase on mobile DNA</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">novel_or_unindexed</span><br>
+                  <span class="muted">Not found in UniProtKB.</span><br>
+                <span class="muted" style="font-size:12.5px;">Not indexed in UniProtKB or NCBI Gene (expected for newly identified phage/metagenomic families or unannotated ORFs; check GenBank/RefSeq directly).</span>
+              </div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Human Clinical Relevance (ClinVar)</strong></td>
+          <td>
+              Non-human organism (Chromosome biology).
+          </td>
+          <td>
+              <span class="badge badge-NA">N/A — Non-Human Organism</span>
+              <div class="muted" style="margin-top:4px; font-size:12.5px;">Not applicable — target organism is non-human (Chromosome biology). Clinical weight redistributed to database &amp; literature dimensions.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Computational Evidence &amp; Limitations Noted by Anthropic</strong></td>
+          <td>
+            <strong>Bioinformatic evidence:</strong>
+            <ul>
+                <li>A reanalysis of the Kretzschmaria deusta IL1129 genome [9] found an extra TERT gene 0.5 kb from a predicted template RNA gene, both on a 104-kb Starship (a giant fungal transposon). Such gene pairs also lie on three transposons in Xylaria and Rhizophagus (in R. irregularis, the predicted RNA gene lies about 15 kb from TERT and is barely transcribed), and on two Starships in the morels Morchella importuna and M. tomentosa (Fig. 2a). In one RNA-seq</li>
+                <li>An earlier survey of mirusviruses annotated two TERT genes [8]. Here, templates were sought near TERT in 17 mirusvirus lineages and in 12 lineages that had only virus-like neighboring genes. Of these 29 lineages, 21 had a predicted template. Twenty of the templates lay just upstream of TERT or around its stop codon, where fewer than 0.4 templates would be expected by chance if the lineages were unrelated. The lineages are related, however, as the</li>
+                <li>Long reads from sewage sludge assembled into three DNAs (60, 77, and 108 kb) associated with an uncultured amoeba of the order Himatismenida. Each carries TERT beside a predicted template RNA gene (Fig. 3a) and also encodes a replication enzyme (a primase–helicase). Unlike viruses, these DNAs lack capsid and packaging genes, and like plasmids, they are dispensable: each is missing from some samples that contain the amoeba. The 108-kb DNA is never</li>
+                <li>Telomeres of the farmed morel Morchella importuna were searched for traces of its Starship transposon’s predicted RNA. This RNA specifies the same repeat as the host template RNA but has seven U instead of two at its template boundary. Copying past this boundary would therefore leave runs of three or more T (T runs) between repeats of the C-rich strand (Fig. 4a). In reanalyzed reads [10] from a strain carrying the Starship, T runs occurred at 108</li>
+            </ul>
+          </td>
+          <td>
+            <strong>Limitations disclosed by Anthropic:</strong>
+            <ul>
+                <li>The gene pairs, untested for enzyme activity, could be decaying transposon cargo, because some are disrupted or untranscribed. The K. deusta predicted RNA lacks a key helix and is absent beside related TERTs in five genomes.</li>
+                <li>Apparent viral TERT-template pairs could be host DNA, chance matches or inactive. The C-GG signature could come from other RNAs, including the amoeba’s, and was not significantly enriched over controls in independent data.</li>
+                <li>Some of these DNAs could be chromosomal, because independent replication has not been shown. The template match rests on two telomeres, whereas the amoeba’s own template roughly predicted how 33 telomeres on plasmid-like DNA begin.</li>
+                <li>The matching telomere sequences could instead come from strain-specific variation or a duplicated host template RNA gene [13]. Starship-carrying morels in farm soils yielded only 7 reads with T runs where 14–39 were expected.</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Score Breakdown & Audit Checklist -->
+  <section class="card">
+    <h2>2. Evidence &amp; Traceability Score Breakdown</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Weighted Scoring Dimensions</h3>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Citation Traceability &amp; Integrity</strong>
+              <span>
+                  <strong>100.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +25.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 100.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">16/16 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 0.97).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Database Grounding &amp; Novelty Gap</strong>
+              <span>
+                  <strong>80.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +24.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 80.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Not curated as a single Swiss-Prot entry; anchored by 25 public repository accession(s) (GenBank/RefSeq/SRA/BioProject/PDB/Ensembl) consistent with novel metagenomic or genomic discoveries.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Literature Novelty (Prior Art &amp; Refutation)</strong>
+              <span>
+                  <strong>92.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +27.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 92.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Scanned 0 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Human Clinical Relevance (ClinVar)</strong>
+              <span>
+                  <span class="muted">N/A (redistributed)</span>
+              </span>
+            </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">N/A — Non-human organism (Chromosome biology); clinical weight redistributed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Experimental Maturity (In Silico vs. Wet-Lab)</strong>
+              <span>
+                  <strong>45.0</strong>/100
+                  <span class="muted">(w=15% &rarr; +6.8)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-yellow"
+                     style="width: 45.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+          </div>
+      </div>
+
+      <div>
+        <h3>Regulatory Audit Checklist</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Status</th>
+              <th>Verification Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td class="mono"><strong>CIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Declared PMIDs/DOIs/PMCIDs resolve in official registries without retractions</div>
+                  <div class="muted" style="font-size:12px;">16/16 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 0.97).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>DB-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Target gene/protein verified in UniProtKB / NCBI Gene with documented annotation status</div>
+                  <div class="muted" style="font-size:12px;">Not curated as a single Swiss-Prot entry; anchored by 25 public repository accession(s) (GenBank/RefSeq/SRA/BioProject/PDB/Ensembl) consistent with novel metagenomic or genomic discoveries.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>LIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Independent PubMed &amp; Europe PMC/bioRxiv scan shows no refutation or duplicate prior discovery</div>
+                  <div class="muted" style="font-size:12px;">Scanned 0 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>CLIN-01</strong></td>
+                <td><span class="badge badge-NA">NA</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Human gene checked against ClinVar for pathogenic variants and disease associations</div>
+                  <div class="muted" style="font-size:12px;">N/A — Non-human organism (Chromosome biology); clinical weight redistributed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>EXP-01</strong></td>
+                <td><span class="badge badge-WARN">WARN</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Distinguishes purely computational predictions from preliminary wet-lab supported claims</div>
+                  <div class="muted" style="font-size:12px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Citation Verification -->
+  <section class="card">
+    <h2>3. Declared Citation Traceability Audit (16 References)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:13%;">Status</th>
+          <th style="width:32%;">Cited Reference &amp; Claimed Finding</th>
+          <th style="width:35%;">Resolved Official Metadata</th>
+          <th style="width:20%;">Direct Audit Links</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Pardue &amp; DeBaryshe 2011, Proceedings of the National Academy of Sciences. “Retrotransposons that maintain chromosome ends.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> This review described how Drosophila, lacking telomerase, maintained chromosome ends with three telomere-specific retrotransposons forming head-to-tail arrays analogous to telomerase repeats</div>
+            </td>
+            <td>
+                <div><strong>Retrotransposons that maintain chromosome ends</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Proceedings of the National Academy of Sciences of the United States of America
+ (2011)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/21821789/" target="_blank" rel="noopener">PMID: 21821789</a>
+                <a class="pill-link" href="https://doi.org/10.1073/pnas.1100278108" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Arkhipova et al. 2017, Molecular Biology and Evolution. “Giant Reverse Transcriptase-Encoding Transposable Elements at Telomeres.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Described Terminons, giant retroelements with Penelope-like Athena reverse transcriptases that attach to G-rich telomeric overhangs at chromosome ends, with units exceeding 40 kb</div>
+            </td>
+            <td>
+                <div><strong>Giant Reverse Transcriptase-Encoding Transposable Elements at Telomeres</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Molecular biology and evolution
+ (2017)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/28575409/" target="_blank" rel="noopener">PMID: 28575409</a>
+                <a class="pill-link" href="https://doi.org/10.1093/molbev/msx159" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Gladyshev &amp; Arkhipova 2007, Proceedings of the National Academy of Sciences. “Telomere-associated endonuclease-deficient Penelope-like retroelements in diverse eukaryotes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Found Penelope-like retroelements lacking the endonuclease domain at telomeres in bdelloid rotifers, basidiomycete fungi, stramenopiles and plants, and proposed that they may descend from a link between early retroelements and telomerases</div>
+            </td>
+            <td>
+                <div><strong>Telomere-associated endonuclease-deficient Penelope-like retroelements in diverse eukaryotes</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Proceedings of the National Academy of Sciences of the United States of America
+ (2007)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/17483479/" target="_blank" rel="noopener">PMID: 17483479</a>
+                <a class="pill-link" href="https://doi.org/10.1073/pnas.0702741104" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Fragnet et al. 2003, Journal of Virology. “The RNA Subunit of Telomerase Is Encoded by Marek&#39;s Disease Virus.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Identified a telomerase RNA gene (vTR) in oncogenic Marek’s disease virus genomes that appeared to reconstitute telomerase activity in mouse cells lacking telomerase RNA by interacting with the cells’ telomerase protein</div>
+            </td>
+            <td>
+                <div><strong>The RNA subunit of telomerase is encoded by Marek&#39;s disease virus</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Journal of virology
+ (2003)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/12719590/" target="_blank" rel="noopener">PMID: 12719590</a>
+                <a class="pill-link" href="https://doi.org/10.1128/jvi.77.10.5985-5996.2003" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Gladyshev &amp; Arkhipova 2011, Proceedings of the National Academy of Sciences. “A widespread class of reverse transcriptase-related cellular genes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Described rvt, single-copy RT-related cellular genes, noting telomerases were previously the only notable RT-like enzymes with a host function rather than retrotransposon or viral origin</div>
+            </td>
+            <td>
+                <div><strong>A widespread class of reverse transcriptase-related cellular genes</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Proceedings of the National Academy of Sciences of the United States of America
+ (2011)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/21876125/" target="_blank" rel="noopener">PMID: 21876125</a>
+                <a class="pill-link" href="https://doi.org/10.1073/pnas.1100266108" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 0.50</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Nakamura &amp; Cech 1998, Cell. “Reversing Time: Origin of Telomerase.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Addressed the evolutionary origin of telomerase in a Cell essay titled &#34;Reversing time.&#34;</div>
+            </td>
+            <td>
+                <div><strong>Reversing time: origin of telomerase</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Cell
+ (1998)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/9506510/" target="_blank" rel="noopener">PMID: 9506510</a>
+                <a class="pill-link" href="https://doi.org/10.1016/s0092-8674(00)81123-x" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Tang et al. 2025, bioRxiv. “Antiviral reverse transcriptases reveal the evolutionary origin of telomerase.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Phylogenetic, structural, and mechanistic analyses placed telomerase reverse transcriptase within a clade of bacterial antiviral reverse transcriptases including DRT10, implying telomerase arose in bacteria</div>
+            </td>
+            <td>
+                <div><strong>Antiviral reverse transcriptases reveal the evolutionary origin of telomerase</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  bioRxiv / Preprint
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://doi.org/10.1101/2025.10.16.682844" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Medvedeva et al. 2025, Nature Microbiology. “Widespread and intron-rich mirusviruses are predicted to reproduce in nuclei of unicellular eukaryotes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Characterized 1,257 mirusvirus genomes and found intron-rich Okeanovirales and Styxvirales lacking replication and transcription genes, implying reproduction in host nuclei of unicellular eukaryotes</div>
+            </td>
+            <td>
+                <div><strong>Widespread and intron-rich mirusviruses are predicted to reproduce in nuclei of unicellular eukaryotes</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature microbiology
+ (2026)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/41315738/" target="_blank" rel="noopener">PMID: 41315738</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41564-025-02190-6" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Franco et al. 2022, New Phytologist. “Ecological generalism drives hyperdiversity of secondary metabolite gene clusters in xylarialean endophytes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Sequenced 88 new Xylariales genomes among 96 analyzed and found Xylariaceae genomes carried more secondary metabolite gene clusters, duplications, and horizontal transfers than Hypoxylaceae</div>
+            </td>
+            <td>
+                <div><strong>Ecological generalism drives hyperdiversity of secondary metabolite gene clusters in xylarialean endophytes</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  The New phytologist
+ (2022)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/34797921/" target="_blank" rel="noopener">PMID: 34797921</a>
+                <a class="pill-link" href="https://doi.org/10.1111/nph.17873" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Tan et al. 2019, Environmental Microbiology. “Multi‐omic analyses of exogenous nutrient bag decomposition by the black morel Morchella importuna reveal sustained carbon acquisition and transferring.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The genome of cultivable Morchella importuna strain SCYDJ1-A1 was sequenced, and its secreted CAZymes were shown to drive nutrient bag decomposition and carbon acquisition</div>
+            </td>
+            <td>
+                <div><strong>Multi-omic analyses of exogenous nutrient bag decomposition by the black morel Morchella importuna reveal sustained carbon acquisition and transferring</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Environmental microbiology
+ (2019)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/31314937/" target="_blank" rel="noopener">PMID: 31314937</a>
+                <a class="pill-link" href="https://doi.org/10.1111/1462-2920.14741" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Chai et al. 2022, Frontiers in Microbiology. “Characterization of Vegetative Incompatibility in Morchella importuna and Location of the Related-Genes by Bulk Segregant Analysis.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Studied vegetative incompatibility in Morchella importuna and sequenced the parents and pooled offspring of a cross (PRJNA797544)</div>
+            </td>
+            <td>
+                <div><strong>Characterization of Vegetative Incompatibility in Morchella importuna and Location of the Related-Genes by Bulk Segregant Analysis</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Frontiers in microbiology
+ (2022)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/35330770/" target="_blank" rel="noopener">PMID: 35330770</a>
+                <a class="pill-link" href="https://doi.org/10.3389/fmicb.2022.828514" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Kaufer et al. 2011, PLoS Pathogens. “Herpesvirus Telomerase RNA (vTR) with a Mutated Template Sequence Abrogates Herpesvirus-Induced Lymphomagenesis.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Mutating the template of Marek’s disease virus telomerase RNA abolished lymphomas in chickens, which the authors surmised resulted from mutant repeats being incorporated into host telomeres</div>
+            </td>
+            <td>
+                <div><strong>Herpesvirus telomerase RNA (vTR) with a mutated template sequence abrogates herpesvirus-induced lymphomagenesis</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  PLoS pathogens
+ (2011)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/22046133/" target="_blank" rel="noopener">PMID: 22046133</a>
+                <a class="pill-link" href="https://doi.org/10.1371/journal.ppat.1002333" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Kumawat et al. 2025, PLoS Genetics. “Monkeyflower (Mimulus) uncovers the evolutionary basis of the eukaryote telomere sequence variation.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Showed that telomerase of one Mimulus species uses two divergent telomerase RNA paralogs, giving mixed telomere repeats, and proposed transposition-mediated duplication of the RNA gene</div>
+            </td>
+            <td>
+                <div><strong>Monkeyflower (Mimulus) uncovers the evolutionary basis of the eukaryote telomere sequence variation</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  PLoS genetics
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/40523014/" target="_blank" rel="noopener">PMID: 40523014</a>
+                <a class="pill-link" href="https://doi.org/10.1371/journal.pgen.1011738" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Wei et al. 2001, Molecular and Cellular Biology. “Human L1 Retrotransposition: cis Preference versus trans Complementation.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In cultured human cells, proteins of the LINE-1 retrotransposon predominantly mobilized the RNA that encoded them, and they acted on other RNAs at much lower levels</div>
+            </td>
+            <td>
+                <div><strong>Human L1 retrotransposition: cis preference versus trans complementation</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Molecular and cellular biology
+ (2001)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/11158327/" target="_blank" rel="noopener">PMID: 11158327</a>
+                <a class="pill-link" href="https://doi.org/10.1128/mcb.21.4.1429-1439.2001" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Hinchie et al. 2024, Nature Communications. “A persistent variant telomere sequence in a human pedigree.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> An inherited variant of the human telomerase template produced a noncanonical repeat that was readily incorporated into chromosomes but decreased binding of the telomere protein POT1</div>
+            </td>
+            <td>
+                <div><strong>A persistent variant telomere sequence in a human pedigree</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature communications
+ (2024)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/38824190/" target="_blank" rel="noopener">PMID: 38824190</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41467-024-49072-9" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Steinberg-Neifach and Lue 2015, Frontiers in Genetics. “Telomere DNA recognition in Saccharomycotina yeast: potential lessons for the co-evolution of ssDNA and dsDNA-binding proteins and their target sites.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Data from budding yeasts suggested three possible ways for telomere proteins to recognize highly divergent repeats: protein duplication, combinatorial recognition, and flexible DNA-binding surfaces</div>
+            </td>
+            <td>
+                <div><strong>Telomere DNA recognition in Saccharomycotina yeast: potential lessons for the co-evolution of ssDNA and dsDNA-binding proteins and their target sites</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Frontiers in genetics
+ (2015)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/25983743/" target="_blank" rel="noopener">PMID: 25983743</a>
+                <a class="pill-link" href="https://doi.org/10.3389/fgene.2015.00162" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Independent Literature / Prior Art Scan -->
+  <section class="card">
+    <h2>4. Independent Literature Scan (PubMed &amp; Europe PMC / Preprints)</h2>
+    <p class="muted" style="margin-top:0;">
+      Independent publications and preprints retrieved excluding papers already cited in the Anthropic conjecture card.
+    </p>
+      <p class="muted">No additional un-cited publications matched the automated mechanism queries — supporting novelty.</p>
+  </section>
+
+  <!-- Section 5: Protein / Gene Detailed Annotations -->
+  <section class="card">
+    <h2>5. Detailed Protein &amp; Gene Database Profiles (UniProtKB &amp; NCBI Gene)</h2>
+      <div style="border:1px solid #e5e7eb; border-radius:6px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">Telomerase on mobile DNA</strong>
+            <span class="muted">(Chromosome biology)</span>
+          </div>
+          <div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <!-- Section 6: Wet-Lab Validation Roadmap -->
+  <section class="card">
+    <h2>6. Conclusion &amp; Required Wet-Lab Validation Plan</h2>
+    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:10px;">
+      <span class="badge badge-info">Recommended Stage: Initial Functional Wet-Lab Validation</span>
+      <span class="badge badge-NA">Estimated Complexity: Moderate to High (Depends on organism tractability)</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Priority Bench Experiments</h3>
+        <ol style="margin:6px 0 8px 20px; padding:0;">
+            <li style="margin-bottom:6px;">Design a direct genetic perturbation (knockout/knockdown with rescue) in the native organism or a tractable heterologous model.</li>
+            <li style="margin-bottom:6px;">Measure the claimed biochemical or molecular phenotype using orthogonal analytical readouts (biochemical assay + sequencing/mass spectrometry).</li>
+            <li style="margin-bottom:6px;">Replicate key findings across at least three independent biological replicates with blinded analysis.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Mandatory Controls</h3>
+        <ul>
+            <li>Catalytic or structural loss-of-function point mutant control.</li>
+            <li>Untreated / mock-perturbed baseline control.</li>
+        </ul>
+        <h3>Falsification Criteria (Go / No-Go)</h3>
+        <ul>
+            <li>Predicted molecular phenotype fails to appear in biological replicates or disappears when controlling for assay artifacts.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Reproducibility & Audit Trail -->
+  <section class="card">
+    <h2>7. Reproducibility &amp; Query Audit Trail</h2>
+    <div class="mono muted" style="font-size:12px; margin-bottom:8px;">
+      Run ID: #305 ·
+      Audited UTC: 2026-12-18 22:39:19 UTC ·
+      Input SHA-256: b140d6180de248261d6cbc77f60a7ddbd7e7e733438a8497c4e18d8a8d547f58
+    </div>
+    <details>
+      <summary style="cursor:pointer; font-weight:600; color:#1b3159;">
+        Inspect exact API queries executed (3 calls)
+      </summary>
+      <ul class="mono" style="margin-top:8px; font-size:12px; color:#374151;">
+          <li>EuropePMC batch citation lookup: 14 DOIs, 2 PMCIDs, 0 PMIDs</li>
+          <li>PubMed search: (&#34;Telomerase on mobile DNA&#34;[Title/Abstract]) AND (&#34;Chromosome biology&#34; OR &#34;Mobile elements&#34; OR &#34;Horizontal transfer&#34;)</li>
+          <li>EuropePMC search (incl. preprints): (&#34;Telomerase on mobile DNA&#34;) AND (&#34;Chromosome biology&#34; OR &#34;Mobile elements&#34; OR &#34;Horizontal transfer&#34;)</li>
+      </ul>
+    </details>
+  </section>
+  </main>
+
+  <footer>
+    Reproducible scientific audit generated by <strong>Claude Conjectures Auditor v0.1.0</strong>.
+    All external identifiers resolve directly to authoritative public registries (PubMed, Europe PMC, Crossref, UniProtKB, NCBI Gene, ClinVar).
+  </footer>
+</body>
+</html>

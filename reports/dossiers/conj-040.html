@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Dossier: CONJ-040 — RNA editing of a green-algal endosymbiont’s mRNA may turn many stop-codon-rich transcripts into protein-coding mRNAs within marine plankton</title>
+  <style>
+    :root {
+      --navy: #0f1f3d;
+      --navy-soft: #1b3159;
+      --slate-900: #111827;
+      --slate-700: #374151;
+      --slate-500: #6b7280;
+      --slate-200: #e5e7eb;
+      --slate-100: #f3f4f6;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --green-bg: #ecfdf5;
+      --green-fg: #065f46;
+      --green-bd: #10b981;
+      --yellow-bg: #fffbeb;
+      --yellow-fg: #92400e;
+      --yellow-bd: #f59e0b;
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+      --red-bd: #ef4444;
+      --blue-bg: #eff6ff;
+      --blue-fg: #1d4ed8;
+      --blue-bd: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 16px 28px;
+      border-bottom: 4px solid #3b82f6;
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      font-size: 15px;
+      text-transform: uppercase;
+    }
+    .brand span { color: #93c5fd; font-weight: 500; }
+    .topbar-meta { font-size: 12.5px; color: #cbd5e1; }
+    .topbar a { color: #bfdbfe; }
+
+    .container {
+      max-width: 1180px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 2px rgba(15, 31, 61, 0.04);
+    }
+
+    h1 { font-size: 23px; margin: 0 0 8px; color: var(--navy); line-height: 1.28; }
+    h2 {
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy-soft);
+      border-bottom: 2px solid var(--slate-200);
+      padding-bottom: 6px;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 14.5px; color: var(--slate-900); margin: 14px 0 6px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-GREEN { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-YELLOW { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-RED { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-PASS { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-WARN { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-FAIL { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-NA { background: var(--slate-100); color: var(--slate-500); border-color: var(--slate-200); }
+    .badge-info { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); font-weight: 600; }
+
+    .pill-link {
+      display: inline-block;
+      padding: 2px 8px;
+      margin: 2px 4px 2px 0;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+      border: 1px solid var(--blue-bd);
+    }
+    .pill-link:hover { background: #dbeafe; text-decoration: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--navy-soft);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    tr:hover td { background: #f9fafb; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+
+    .kpi-box {
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 11.5px; text-transform: uppercase; color: var(--slate-500); font-weight: 700; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 26px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; background: #2563eb; border-radius: 999px; }
+    .bar-fill-green { background: #10b981; }
+    .bar-fill-yellow { background: #f59e0b; }
+    .bar-fill-red { background: #ef4444; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 6px;
+      border-left: 4px solid;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .alert-RED { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
+    .alert-YELLOW { background: var(--yellow-bg); border-color: var(--yellow-bd); color: var(--yellow-fg); }
+    .alert-GREEN { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-fg); }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .muted { color: var(--slate-500); }
+    ul { margin: 6px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 5px; }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto 36px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      .topbar { background: #0f1f3d !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; break-inside: avoid; border: 1px solid #d1d5db; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        Claude Conjectures Auditor <span>| R&amp;D &amp; Regulatory Preliminary Audit</span>
+      </div>
+      <div class="topbar-meta">
+  <a href="../index.html" class="no-print">&larr; Portfolio Dashboard</a> &nbsp;|&nbsp;
+        Generated 2026-12-18 22:39:35 UTC · v0.1.0
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+  <!-- Executive Header Card -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+      <div style="flex:1; min-width:300px;">
+        <div class="mono muted" style="margin-bottom:4px;">
+          DOSSIER ID: <strong>CONJ-040</strong>
+          · Catalog I &gt; Chapter IV: Extensions of the central dogma
+· Catalog Version: 2026-12-17        </div>
+        <h1>RNA editing of a green-algal endosymbiont’s mRNA may turn many stop-codon-rich transcripts into protein-coding mRNAs within marine plankton</h1>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="badge badge-info">Organelles and symbiosis</span>
+          <span class="badge badge-info">other</span>
+            <span class="badge badge-NA">Non-Human Scope</span>
+            <span class="badge badge-NA">Protists and algae</span>
+            <span class="badge badge-NA">RNA editing</span>
+            <span class="badge badge-NA">Organelles and symbiosis</span>
+            <span class="badge badge-NA">Marine</span>
+            <span class="badge badge-NA">RNA editing and modification</span>
+            <span class="badge badge-NA">Symbiosis</span>
+            <span class="badge badge-NA">Algae</span>
+            <span class="badge badge-NA">Marine microbiology</span>
+            <a class="pill-link" href="https://conjectures.claude.com/genome-gazing/40" target="_blank" rel="noopener">Official Anthropic Catalog Entry &#8599;</a>
+        </div>
+      </div>
+
+      <div style="text-align:right; min-width:230px;">
+        <span class="badge badge-YELLOW" style="font-size:13.5px; padding:7px 14px;">
+&#9650;          YELLOW
+        </span>
+        <div style="margin-top:8px;">
+          <span style="font-size:32px; font-weight:800; color:#0f1f3d;">83.3</span>
+          <span class="muted" style="font-size:15px;">/ 100</span>
+        </div>
+        <div class="muted" style="font-size:12px;">Evidence &amp; Traceability Index</div>
+      </div>
+    </div>
+
+    <div class="alert alert-YELLOW" style="margin-top:16px; margin-bottom:0;">
+      <strong>YELLOW — Expert Review Required (In Silico / Partial Evidence)</strong><br>
+      Biologically plausible and traceable in public databases, but requires domain-expert review and bench validation before treating the mechanism as established (computational-only evidence, partial annotation, or minor prior-art overlap).
+    </div>
+
+  </section>
+
+  <!-- Hard Flags (if any) -->
+  <section class="card">
+    <h2>Triggered Audit Flags &amp; Regulatory Cautions</h2>
+      <div class="alert alert-YELLOW">
+        <strong>[YELLOW · IN_SILICO_ONLY] Computational-only hypothesis awaiting wet-lab proof</strong><br>
+        No wet-lab validation has been performed yet; classified for expert review per regulatory rubric.
+      </div>
+  </section>
+
+  <!-- Section 1: Claim vs Verified Primary Evidence -->
+  <section class="card">
+    <h2>1. Original Claude Conjecture vs. Verified Database Evidence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Audit Dimension</th>
+          <th style="width:41%;">Original Claim (Anthropic Catalog)</th>
+          <th style="width:41%;">Independent Verification Findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Hypothesis &amp; Mechanism</strong></td>
+          <td>
+            <p style="margin:0 0 8px;">The sequence of a protein can normally be read from its nuclear gene, because RNA editing changes few if any bases. If the conjecture is correct, the relic nucleus of a green-algal endosymbiont in some marine plankton would use extensive editing to turn transcripts full of stop codons into protein-coding mRNAs. The genes themselves would specify little of these mRNAs beyond the order of purines and pyrimidines. Much of the information for a protein could thus lie outside its gene.</p>
+            <p style="margin:0;" class="muted"><strong>Proposed mechanism:</strong> RNA editing can remove premature stop codons [1] and change almost a quarter of the bases in a plastid mRNA [2]. Far sparser editing has been reported in nuclear transcripts of the dinoflagellate Symbiodinium [3] and in the plastids [4] and relic nuclei (nucleomorphs) [5] of green algae living inside certain dinoflagellates [6]. Even in squid nerve tissue, where editing recodes most proteins, the extreme case (α-spectrin) has 247 of its 2,412 amino acids recoded [7]. However, a new search of seawater metatranscriptomes found pairs of transcripts, apparently from algae resembling those green-algal endosymbionts, that largely share their pattern of purines and pyrimidines yet differ at nearly half of aligned positions (Fig. 1a). One transcript is a protein-coding mRNA, whereas its partner is rich in stop codons. For the best-supported pairings, seawater DNA carries the stop-rich sequence far more often than the mRNA sequence (15,916 versus 181 read pairs). Moreover, some RNA molecules sw</p>
+          </td>
+          <td>
+            <p style="margin:0 0 8px;"><strong>Literature scan:</strong>
+              0 independent PubMed / Europe PMC hits evaluated
+              (0 contradiction signals,
+              0 prior-art overlaps).
+            </p>
+            <p style="margin:0;"><strong>Anthropic wet-lab disclosure:</strong>
+                Computational / archival reanalysis only (no wet-lab validation reported).
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Target Genes &amp; Proteins</strong></td>
+          <td>
+            <ul>
+                <li>
+                  <strong>Proposed RNA editing in relic nuclei</strong>
+                </li>
+            </ul>
+              <div class="muted" style="font-size:12px; margin-top:6px;">
+                <strong>Primary repository accessions cited (25):</strong>
+                <span class="mono">DRR190721, DRR351252, ERR11641946, ERR11733623, ERR11733634, ERR11733636, ERR11733641, ERR12071039, ERR12071040, ERR12071049, ERR1711937, ERR1711985…</span>
+              </div>
+          </td>
+          <td>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed #e5e7eb;">
+                <strong>Proposed RNA editing in relic nuclei</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">novel_or_unindexed</span><br>
+                  <span class="muted">Not found in UniProtKB.</span><br>
+                <span class="muted" style="font-size:12.5px;">Not indexed in UniProtKB or NCBI Gene (expected for newly identified phage/metagenomic families or unannotated ORFs; check GenBank/RefSeq directly).</span>
+              </div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Human Clinical Relevance (ClinVar)</strong></td>
+          <td>
+              Non-human organism (Organelles and symbiosis).
+          </td>
+          <td>
+              <span class="badge badge-NA">N/A — Non-Human Organism</span>
+              <div class="muted" style="margin-top:4px; font-size:12.5px;">Not applicable — target organism is non-human (Organelles and symbiosis). Clinical weight redistributed to database &amp; literature dimensions.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Computational Evidence &amp; Limitations Noted by Anthropic</strong></td>
+          <td>
+            <strong>Bioinformatic evidence:</strong>
+            <ul>
+                <li>Metatranscriptome contigs were compared by their pattern of purines and pyrimidines, which would survive even heavy editing by transitions (A↔G and C↔U). This search paired 30 abundant mRNAs with transcripts that had the same pattern, apart from some purine-to-C changes. One such change, A-to-C editing, has been reported in minicircle transcripts of the dinoflagellate Ceratium horridum [8]. In the 29 pairings with a recognizable reading frame, th</li>
+                <li>To determine which sequence the genes carry, 32 seawater DNA runs were searched for both forms of the 2,869 best-supported pairings. The stop-rich sequences accounted for 15,916 read pairs, whereas the mRNA sequences accounted for only 181 (Figs. 1b, 3a). Because the stop-rich sequences appear to come from algal lineages living inside dinoflagellates, a second test asked whether the host genome could carry even one intact copy of each gene. Such </li>
+                <li>To distinguish editing from the separate transcription of an intact gene and its hypermutated pseudogene, raw reads were searched for partly edited molecules. In three RNA runs from lineages with purine-to-C changes, 262 molecules matched the mRNA in their 5′ part and the stop-rich transcript in their 3′ part, whereas only 4 showed the reverse orientation (Fig. 4a). In DNA from the same samples, none of 202 stop-rich molecules had an mRNA-like 5′</li>
+                <li>Because the cells that make the mRNAs have not been examined, their taxonomic affinity was inferred by comparing proteins predicted from the mRNAs with 978 eukaryote proteomes. Of 15 such proteins, ten had their closest matches in MGD and TGD, two cultured dinoflagellates that each host a green alga with a relic nucleus, or nucleomorph [6] (Fig. 5a). Across 261 RNA runs from small size fractions (155 libraries, among 581 runs of 343 libraries pro</li>
+            </ul>
+          </td>
+          <td>
+            <strong>Limitations disclosed by Anthropic:</strong>
+            <ul>
+                <li>The paired transcripts could arise without editing, from an undetected intact gene and its hypermutated pseudogene. More than 15 predictions failed, including that purine/pyrimidine differences between related stop-rich transcripts would consistently reappear in their mRNAs.</li>
+                <li>Intact genes are not excluded, because the search could miss rare copies or short exons. Seawater DNA yielded more mRNA-like than stop-rich read pairs (31,905 versus 21,744) when all pairings, including weaker ones, were counted.</li>
+                <li>The apparent intermediates could be chimeras, because library preparation can fuse transcripts. The bias toward mRNA-like 5′ parts recurred in four runs but was weaker than expected in several others and absent from an independent count.</li>
+                <li>Sequences from mixed samples could belong to another compartment or organism rather than a nucleomorph. The 12 proteins maintaining or expressing nuclear genomes, although closer to green algae than to dinoflagellates, matched another group best in 9 of 15 cases.</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Score Breakdown & Audit Checklist -->
+  <section class="card">
+    <h2>2. Evidence &amp; Traceability Score Breakdown</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Weighted Scoring Dimensions</h3>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Citation Traceability &amp; Integrity</strong>
+              <span>
+                  <strong>100.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +25.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 100.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">14/14 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 1.00).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Database Grounding &amp; Novelty Gap</strong>
+              <span>
+                  <strong>80.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +24.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 80.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Not curated as a single Swiss-Prot entry; anchored by 25 public repository accession(s) (GenBank/RefSeq/SRA/BioProject/PDB/Ensembl) consistent with novel metagenomic or genomic discoveries.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Literature Novelty (Prior Art &amp; Refutation)</strong>
+              <span>
+                  <strong>92.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +27.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 92.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Scanned 0 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Human Clinical Relevance (ClinVar)</strong>
+              <span>
+                  <span class="muted">N/A (redistributed)</span>
+              </span>
+            </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">N/A — Non-human organism (Organelles and symbiosis); clinical weight redistributed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Experimental Maturity (In Silico vs. Wet-Lab)</strong>
+              <span>
+                  <strong>45.0</strong>/100
+                  <span class="muted">(w=15% &rarr; +6.8)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-yellow"
+                     style="width: 45.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+          </div>
+      </div>
+
+      <div>
+        <h3>Regulatory Audit Checklist</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Status</th>
+              <th>Verification Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td class="mono"><strong>CIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Declared PMIDs/DOIs/PMCIDs resolve in official registries without retractions</div>
+                  <div class="muted" style="font-size:12px;">14/14 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 1.00).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>DB-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Target gene/protein verified in UniProtKB / NCBI Gene with documented annotation status</div>
+                  <div class="muted" style="font-size:12px;">Not curated as a single Swiss-Prot entry; anchored by 25 public repository accession(s) (GenBank/RefSeq/SRA/BioProject/PDB/Ensembl) consistent with novel metagenomic or genomic discoveries.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>LIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Independent PubMed &amp; Europe PMC/bioRxiv scan shows no refutation or duplicate prior discovery</div>
+                  <div class="muted" style="font-size:12px;">Scanned 0 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>CLIN-01</strong></td>
+                <td><span class="badge badge-NA">NA</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Human gene checked against ClinVar for pathogenic variants and disease associations</div>
+                  <div class="muted" style="font-size:12px;">N/A — Non-human organism (Organelles and symbiosis); clinical weight redistributed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>EXP-01</strong></td>
+                <td><span class="badge badge-WARN">WARN</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Distinguishes purely computational predictions from preliminary wet-lab supported claims</div>
+                  <div class="muted" style="font-size:12px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Citation Verification -->
+  <section class="card">
+    <h2>3. Declared Citation Traceability Audit (15 References)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:13%;">Status</th>
+          <th style="width:32%;">Cited Reference &amp; Claimed Finding</th>
+          <th style="width:35%;">Resolved Official Metadata</th>
+          <th style="width:20%;">Direct Audit Links</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Liu et al. 2016, Genome Research. “Genome-wide A-to-I RNA editing in fungi independent of ADAR enzymes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In Fusarium graminearum perithecia, A-to-I editing converted in-frame UAG stops to UGG in PUK1 and 69 pseudogene-like genes, editing being essential for PUK1 function</div>
+            </td>
+            <td>
+                <div><strong>Genome-wide A-to-I RNA editing in fungi independent of ADAR enzymes</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Genome research
+ (2016)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/26934920/" target="_blank" rel="noopener">PMID: 26934920</a>
+                <a class="pill-link" href="https://doi.org/10.1101/gr.199877.115" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Richardson et al. 2014, Molecular Biology and Evolution. “Genome-Wide Transcript Profiling Reveals the Coevolution of Plastid Gene Sequences and Transcript Processing Pathways in the Fucoxanthin Dinoflagellate Karlodinium veneficum.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Editing affected about 4.3% of Karlodinium veneficum plastid transcript sites, reaching 24% in petG, whereas editing was not found in Lepidodinium chlorophorum plastid transcripts (later found at 0.3% of coding sites [4])</div>
+            </td>
+            <td>
+                <div><strong>Genome-wide transcript profiling reveals the coevolution of plastid gene sequences and transcript processing pathways in the fucoxanthin dinoflagellate Karlodinium veneficum</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Molecular biology and evolution
+ (2014)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/24925926/" target="_blank" rel="noopener">PMID: 24925926</a>
+                <a class="pill-link" href="https://doi.org/10.1093/molbev/msu189" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Liew et al. 2017, PLoS Genetics. “Condition-specific RNA editing in the coral symbiont Symbiodinium microadriaticum.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In Symbiodinium microadriaticum, 3,304 nuclear edited sites were found, 2,547 of them in 1.6% of genes, with 979 edits in 15 genes and about one edit per 1,000 bases</div>
+            </td>
+            <td>
+                <div><strong>Condition-specific RNA editing in the coral symbiont Symbiodinium microadriaticum</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  PLoS genetics
+ (2017)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/28245292/" target="_blank" rel="noopener">PMID: 28245292</a>
+                <a class="pill-link" href="https://doi.org/10.1371/journal.pgen.1006619" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Matsuo et al. 2022, Frontiers in Plant Science. “Comparative Plastid Genomics of Green-Colored Dinoflagellates Unveils Parallel Genome Compaction and RNA Editing.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Plastid transcripts of three green dinoflagellates underwent multi-type base conversion editing at about 0.03–0.3% of coding sites, with A-to-G and U-to-C predominating in two strains and A-to-G alone (15 of 18 sites) in strain MGD</div>
+            </td>
+            <td>
+                <div><strong>Comparative Plastid Genomics of Green-Colored Dinoflagellates Unveils Parallel Genome Compaction and RNA Editing</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Frontiers in plant science
+ (2022)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/35898209/" target="_blank" rel="noopener">PMID: 35898209</a>
+                <a class="pill-link" href="https://doi.org/10.3389/fpls.2022.918543" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-NA">EXTERNAL</span>
+            </td>
+            <td>
+              <div style="font-weight:600;">Fujishiro 2024, Tsukuba Journal of Biology (in Japanese). “光合成関連遺伝子から探る緑色渦鞭毛藻 TGD株の共生藻痕跡核ゲノムの特徴.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> All but one examined TGD nucleomorph gene showed RNA editing, mostly U-to-C and A-to-G, at an estimated one site per 100–1,000 coding bases</div>
+            </td>
+            <td>
+              <div class="muted" style="font-size:12px; margin-top:3px;">No PMID/DOI/PMCID provided (e.g., thesis or technical report); manual verification required.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://www.biol.tsukuba.ac.jp/tjb/Vol23No1/tjb202401/202010160.pdf" target="_blank" rel="noopener">Source &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Nakayama et al. 2020, Communicative &amp; Integrative Biology. “Putative genome features of relic green alga-derived nuclei in dinoflagellates and future perspectives as model organisms.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Nucleomorphs of two green dinoflagellates showed convergent genome trends with cryptophytes and chlorarachniophytes but retained more non-housekeeping genes, indicating less advanced reduction</div>
+            </td>
+            <td>
+                <div><strong>Putative genome features of relic green alga-derived nuclei in dinoflagellates and future perspectives as model organisms</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Communicative &amp; integrative biology
+ (2020)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/33014260/" target="_blank" rel="noopener">PMID: 33014260</a>
+                <a class="pill-link" href="https://doi.org/10.1080/19420889.2020.1776568" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Alon et al. 2015, eLife. “The majority of transcripts in the squid nervous system are extensively recoded by A-to-I RNA editing.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A-to-I editing in the nervous system of the squid Doryteuthis pealeii created 57,108 recoding sites in most proteins studied, up to 247 of the 2,412 amino acids of α-spectrin</div>
+            </td>
+            <td>
+                <div><strong>The majority of transcripts in the squid nervous system are extensively recoded by A-to-I RNA editing</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  eLife
+ (2015)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/25569156/" target="_blank" rel="noopener">PMID: 25569156</a>
+                <a class="pill-link" href="https://doi.org/10.7554/elife.05198" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Zauner et al. 2004, FEBS Letters. “Substitutional editing of transcripts from genes of cyanobacterial origin in the dinoflagellate Ceratium horridum.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Minicircle transcripts of the dinoflagellate Ceratium horridum were extensively edited, mostly A to G but also by a previously unreported A-to-C transversion, which in one case removed a stop codon</div>
+            </td>
+            <td>
+                <div><strong>Substitutional editing of transcripts from genes of cyanobacterial origin in the dinoflagellate Ceratium horridum</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  FEBS letters
+ (2004)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/15556642/" target="_blank" rel="noopener">PMID: 15556642</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.febslet.2004.10.060" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Kaur et al. 2020, Nucleic Acids Research. “Gene fragmentation and RNA editing without borders: eccentric mitochondrial genomes of diplonemids.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Across six diplonemids, genes were fragmented into modules, and Namystynia showed over 1,000 substitution sites and 12% editing density in coding regions</div>
+            </td>
+            <td>
+                <div><strong>Gene fragmentation and RNA editing without borders: eccentric mitochondrial genomes of diplonemids</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nucleic acids research
+ (2020)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/31919519/" target="_blank" rel="noopener">PMID: 31919519</a>
+                <a class="pill-link" href="https://doi.org/10.1093/nar/gkz1215" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Valach et al. 2017, Scientific Reports. “Keeping it complicated: Mitochondrial genome plasticity across diplonemids.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Across four Diplonema/Rhynchopus species, 78–114 A-to-I and C-to-U editing sites lay in compact clusters whose positions were mostly conserved (five of seven in D. papillatum) though individual sites varied</div>
+            </td>
+            <td>
+                <div><strong>Keeping it complicated: Mitochondrial genome plasticity across diplonemids</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Scientific reports
+ (2017)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/29074957/" target="_blank" rel="noopener">PMID: 29074957</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41598-017-14286-z" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Moreira et al. 2016, Nucleic Acids Research. “Novel modes of RNA editing in mitochondria.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In Diplonema papillatum mitochondria, about 220 uridine insertions and 114 C-to-U and A-to-I substitutions occurred, the substitutions amassed into unusually compact clusters</div>
+            </td>
+            <td>
+                <div><strong>Novel modes of RNA editing in mitochondria</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nucleic acids research
+ (2016)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/27001515/" target="_blank" rel="noopener">PMID: 27001515</a>
+                <a class="pill-link" href="https://doi.org/10.1093/nar/gkw188" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Sarai et al. 2020, Proceedings of the National Academy of Sciences. “Dinoflagellates with relic endosymbiont nuclei as models for elucidating organellogenesis.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Green dinoflagellate MGD apparently carried at least two copies each of psbO and rbcS: high-GC nucleus-encoded copies with spliced-leader transcripts and low-GC nucleomorph-encoded copies without them</div>
+            </td>
+            <td>
+                <div><strong>Dinoflagellates with relic endosymbiont nuclei as models for elucidating organellogenesis</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Proceedings of the National Academy of Sciences of the United States of America
+ (2020)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/32094181/" target="_blank" rel="noopener">PMID: 32094181</a>
+                <a class="pill-link" href="https://doi.org/10.1073/pnas.1911884117" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Cooper et al. 2019, Nucleic Acids Research. “Assembly and annotation of the mitochondrial minicircle genome of a differentiation-competent strain of Trypanosoma brucei.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Mitochondrial DNA minicircles of Trypanosoma brucei carried about 930 predicted canonical guide RNA genes, which covered nearly all known editing events</div>
+            </td>
+            <td>
+                <div><strong>Assembly and annotation of the mitochondrial minicircle genome of a differentiation-competent strain of Trypanosoma brucei</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nucleic acids research
+ (2019)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/31665448/" target="_blank" rel="noopener">PMID: 31665448</a>
+                <a class="pill-link" href="https://doi.org/10.1093/nar/gkz928" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Ouyang et al. 2022, Nature Cell Biology. “The conserved helicase ZNFX-1 memorializes silenced RNAs in perinuclear condensates.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In the Caenorhabditis elegans germline, transcripts targeted by small RNAs served as templates for more small RNAs, propagating silencing into the next generation</div>
+            </td>
+            <td>
+                <div><strong>The conserved helicase ZNFX-1 memorializes silenced RNAs in perinuclear condensates</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature cell biology
+ (2022)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/35739318/" target="_blank" rel="noopener">PMID: 35739318</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41556-022-00940-w" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Song et al. 2017, Genome Biology and Evolution. “Comparative Genomics Reveals Two Major Bouts of Gene Retroposition Coinciding with Crucial Periods of Symbiodinium Evolution.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Retrogenes, copied from the cells’ own nuclear mRNAs, made up about 23% of all genes in the dinoflagellates Symbiodinium kawagutii and S. minutum</div>
+            </td>
+            <td>
+                <div><strong>Comparative Genomics Reveals Two Major Bouts of Gene Retroposition Coinciding with Crucial Periods of Symbiodinium Evolution</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Genome biology and evolution
+ (2017)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/28903461/" target="_blank" rel="noopener">PMID: 28903461</a>
+                <a class="pill-link" href="https://doi.org/10.1093/gbe/evx144" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Independent Literature / Prior Art Scan -->
+  <section class="card">
+    <h2>4. Independent Literature Scan (PubMed &amp; Europe PMC / Preprints)</h2>
+    <p class="muted" style="margin-top:0;">
+      Independent publications and preprints retrieved excluding papers already cited in the Anthropic conjecture card.
+    </p>
+      <p class="muted">No additional un-cited publications matched the automated mechanism queries — supporting novelty.</p>
+  </section>
+
+  <!-- Section 5: Protein / Gene Detailed Annotations -->
+  <section class="card">
+    <h2>5. Detailed Protein &amp; Gene Database Profiles (UniProtKB &amp; NCBI Gene)</h2>
+      <div style="border:1px solid #e5e7eb; border-radius:6px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">Proposed RNA editing in relic nuclei</strong>
+            <span class="muted">(Organelles and symbiosis)</span>
+          </div>
+          <div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <!-- Section 6: Wet-Lab Validation Roadmap -->
+  <section class="card">
+    <h2>6. Conclusion &amp; Required Wet-Lab Validation Plan</h2>
+    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:10px;">
+      <span class="badge badge-info">Recommended Stage: Initial Functional Wet-Lab Validation</span>
+      <span class="badge badge-NA">Estimated Complexity: Moderate to High (Depends on organism tractability)</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Priority Bench Experiments</h3>
+        <ol style="margin:6px 0 8px 20px; padding:0;">
+            <li style="margin-bottom:6px;">Design a direct genetic perturbation (knockout/knockdown with rescue) in the native organism or a tractable heterologous model.</li>
+            <li style="margin-bottom:6px;">Measure the claimed biochemical or molecular phenotype using orthogonal analytical readouts (biochemical assay + sequencing/mass spectrometry).</li>
+            <li style="margin-bottom:6px;">Replicate key findings across at least three independent biological replicates with blinded analysis.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Mandatory Controls</h3>
+        <ul>
+            <li>Catalytic or structural loss-of-function point mutant control.</li>
+            <li>Untreated / mock-perturbed baseline control.</li>
+        </ul>
+        <h3>Falsification Criteria (Go / No-Go)</h3>
+        <ul>
+            <li>Predicted molecular phenotype fails to appear in biological replicates or disappears when controlling for assay artifacts.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Reproducibility & Audit Trail -->
+  <section class="card">
+    <h2>7. Reproducibility &amp; Query Audit Trail</h2>
+    <div class="mono muted" style="font-size:12px; margin-bottom:8px;">
+      Run ID: #37 ·
+      Audited UTC: 2026-12-18 22:18:26 UTC ·
+      Input SHA-256: 906e371d7acddfa822ee6a072d36f18887173ffbed3acecaded917e0011866ce
+    </div>
+    <details>
+      <summary style="cursor:pointer; font-weight:600; color:#1b3159;">
+        Inspect exact API queries executed (3 calls)
+      </summary>
+      <ul class="mono" style="margin-top:8px; font-size:12px; color:#374151;">
+          <li>EuropePMC batch citation lookup: 14 DOIs, 0 PMCIDs, 0 PMIDs</li>
+          <li>PubMed search: (&#34;Proposed RNA editing in relic nuclei&#34;[Title/Abstract]) AND (&#34;RNA editing&#34; OR &#34;Organelles and symbiosis&#34; OR &#34;Marine&#34;)</li>
+          <li>EuropePMC search (incl. preprints): (&#34;Proposed RNA editing in relic nuclei&#34;) AND (&#34;RNA editing&#34; OR &#34;Organelles and symbiosis&#34; OR &#34;Marine&#34;)</li>
+      </ul>
+    </details>
+  </section>
+  </main>
+
+  <footer>
+    Reproducible scientific audit generated by <strong>Claude Conjectures Auditor v0.1.0</strong>.
+    All external identifiers resolve directly to authoritative public registries (PubMed, Europe PMC, Crossref, UniProtKB, NCBI Gene, ClinVar).
+  </footer>
+</body>
+</html>

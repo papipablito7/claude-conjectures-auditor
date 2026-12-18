@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Dossier: CONJ-008 — Lamprey antibody-producing cells may routinely lose heterozygosity from the antibody gene VLRB to the telomere</title>
+  <style>
+    :root {
+      --navy: #0f1f3d;
+      --navy-soft: #1b3159;
+      --slate-900: #111827;
+      --slate-700: #374151;
+      --slate-500: #6b7280;
+      --slate-200: #e5e7eb;
+      --slate-100: #f3f4f6;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --green-bg: #ecfdf5;
+      --green-fg: #065f46;
+      --green-bd: #10b981;
+      --yellow-bg: #fffbeb;
+      --yellow-fg: #92400e;
+      --yellow-bd: #f59e0b;
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+      --red-bd: #ef4444;
+      --blue-bg: #eff6ff;
+      --blue-fg: #1d4ed8;
+      --blue-bd: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 16px 28px;
+      border-bottom: 4px solid #3b82f6;
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      font-size: 15px;
+      text-transform: uppercase;
+    }
+    .brand span { color: #93c5fd; font-weight: 500; }
+    .topbar-meta { font-size: 12.5px; color: #cbd5e1; }
+    .topbar a { color: #bfdbfe; }
+
+    .container {
+      max-width: 1180px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 2px rgba(15, 31, 61, 0.04);
+    }
+
+    h1 { font-size: 23px; margin: 0 0 8px; color: var(--navy); line-height: 1.28; }
+    h2 {
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy-soft);
+      border-bottom: 2px solid var(--slate-200);
+      padding-bottom: 6px;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 14.5px; color: var(--slate-900); margin: 14px 0 6px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-GREEN { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-YELLOW { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-RED { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-PASS { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-WARN { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-FAIL { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-NA { background: var(--slate-100); color: var(--slate-500); border-color: var(--slate-200); }
+    .badge-info { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); font-weight: 600; }
+
+    .pill-link {
+      display: inline-block;
+      padding: 2px 8px;
+      margin: 2px 4px 2px 0;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+      border: 1px solid var(--blue-bd);
+    }
+    .pill-link:hover { background: #dbeafe; text-decoration: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--navy-soft);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    tr:hover td { background: #f9fafb; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+
+    .kpi-box {
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 11.5px; text-transform: uppercase; color: var(--slate-500); font-weight: 700; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 26px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; background: #2563eb; border-radius: 999px; }
+    .bar-fill-green { background: #10b981; }
+    .bar-fill-yellow { background: #f59e0b; }
+    .bar-fill-red { background: #ef4444; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 6px;
+      border-left: 4px solid;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .alert-RED { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
+    .alert-YELLOW { background: var(--yellow-bg); border-color: var(--yellow-bd); color: var(--yellow-fg); }
+    .alert-GREEN { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-fg); }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .muted { color: var(--slate-500); }
+    ul { margin: 6px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 5px; }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto 36px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      .topbar { background: #0f1f3d !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; break-inside: avoid; border: 1px solid #d1d5db; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        Claude Conjectures Auditor <span>| R&amp;D &amp; Regulatory Preliminary Audit</span>
+      </div>
+      <div class="topbar-meta">
+  <a href="../index.html" class="no-print">&larr; Portfolio Dashboard</a> &nbsp;|&nbsp;
+        Generated 2026-12-18 22:39:35 UTC · v0.1.0
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+  <!-- Executive Header Card -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+      <div style="flex:1; min-width:300px;">
+        <div class="mono muted" style="margin-bottom:4px;">
+          DOSSIER ID: <strong>CONJ-008</strong>
+          · Catalog I &gt; Chapter V: Genome rearrangement and chromosome biology
+· Catalog Version: 2026-12-17        </div>
+        <h1>Lamprey antibody-producing cells may routinely lose heterozygosity from the antibody gene VLRB to the telomere</h1>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="badge badge-info">Genome rearrangement</span>
+          <span class="badge badge-info">other</span>
+            <span class="badge badge-NA">Non-Human Scope</span>
+            <span class="badge badge-NA">Vertebrates</span>
+            <span class="badge badge-NA">Genome rearrangement</span>
+            <span class="badge badge-NA">Chromosome biology</span>
+            <span class="badge badge-NA">Immunity and defense</span>
+            <span class="badge badge-NA">Recombination</span>
+            <span class="badge badge-NA">Immunity</span>
+            <span class="badge badge-NA">Chromosomes</span>
+            <span class="badge badge-NA">Fishes</span>
+            <a class="pill-link" href="https://conjectures.claude.com/genome-gazing/8" target="_blank" rel="noopener">Official Anthropic Catalog Entry &#8599;</a>
+        </div>
+      </div>
+
+      <div style="text-align:right; min-width:230px;">
+        <span class="badge badge-YELLOW" style="font-size:13.5px; padding:7px 14px;">
+&#9650;          YELLOW
+        </span>
+        <div style="margin-top:8px;">
+          <span style="font-size:32px; font-weight:800; color:#0f1f3d;">83.3</span>
+          <span class="muted" style="font-size:15px;">/ 100</span>
+        </div>
+        <div class="muted" style="font-size:12px;">Evidence &amp; Traceability Index</div>
+      </div>
+    </div>
+
+    <div class="alert alert-YELLOW" style="margin-top:16px; margin-bottom:0;">
+      <strong>YELLOW — Expert Review Required (In Silico / Partial Evidence)</strong><br>
+      Biologically plausible and traceable in public databases, but requires domain-expert review and bench validation before treating the mechanism as established (computational-only evidence, partial annotation, or minor prior-art overlap).
+    </div>
+
+  </section>
+
+  <!-- Hard Flags (if any) -->
+  <section class="card">
+    <h2>Triggered Audit Flags &amp; Regulatory Cautions</h2>
+      <div class="alert alert-YELLOW">
+        <strong>[YELLOW · IN_SILICO_ONLY] Computational-only hypothesis awaiting wet-lab proof</strong><br>
+        No wet-lab validation has been performed yet; classified for expert review per regulatory rubric.
+      </div>
+  </section>
+
+  <!-- Section 1: Claim vs Verified Primary Evidence -->
+  <section class="card">
+    <h2>1. Original Claude Conjecture vs. Verified Database Evidence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Audit Dimension</th>
+          <th style="width:41%;">Original Claim (Anthropic Catalog)</th>
+          <th style="width:41%;">Independent Verification Findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Hypothesis &amp; Mechanism</strong></td>
+          <td>
+            <p style="margin:0 0 8px;">Somatic cells normally keep both parents’ copies of each chromosome. Although recombination can replace the end of one copy with that of the other, in animals this loss of heterozygosity is known mostly from rare cell clones. If the conjecture is correct, many healthy antibody-producing cells in lampreys would undergo such a replacement, beginning at the antibody gene itself. Losing one parent’s alleles of nearly two hundred genes would thus be routine in a vertebrate immune system.</p>
+            <p style="margin:0;" class="muted"><strong>Proposed mechanism:</strong> Homologous chromosomes can recombine in somatic cells [1], including at mammalian antibody genes [2][3][4]. The lamprey antibody gene, VLRB, is assembled anew in each antibody-producing (VLRB) cell [5][6] and lies roughly 10 Mb from the tip of chromosome 21. Single-cell RNA-seq of three sea lampreys now shows that about 40–60% of VLRB cells express only one parent’s copy of the chromosome end beyond this gene, compared with about 1–3% of other cells. Yet the region’s RNA output is not reduced, as if the expressed copy were present twice. Full-length single-cell RNA-seq of another lamprey, Eudontomyzon morii, connects this monoallelic expression to the assembled VLRB gene, whose transcripts often start with one parent’s sequence and switch to the other’s. Cells with this switch usually express only the second parent’s chromosome end. Many lamprey VLRB cells may therefore replace one parent’s chromosome end with the other’s, becoming homozygous from VLRB onward (Fig. 1a).</p>
+          </td>
+          <td>
+            <p style="margin:0 0 8px;"><strong>Literature scan:</strong>
+              5 independent PubMed / Europe PMC hits evaluated
+              (0 contradiction signals,
+              0 prior-art overlaps).
+            </p>
+            <p style="margin:0;"><strong>Anthropic wet-lab disclosure:</strong>
+                Computational / archival reanalysis only (no wet-lab validation reported).
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Target Genes &amp; Proteins</strong></td>
+          <td>
+            <ul>
+                <li>
+                  <strong>VLRB</strong>
+ (Monoallelic chromosome end in lampreys) · GenBank/RefSeq: <span class="mono">GCF_015708825</span>                </li>
+            </ul>
+              <div class="muted" style="font-size:12px; margin-top:6px;">
+                <strong>Primary repository accessions cited (25):</strong>
+                <span class="mono">ERR12303935, ERR13757949, ERR13757950, ERR13757951, ERR13757952, ERR13757953, GCA_056783725.1, GCF_015708825, GCF_015708825.1, GCF_048934315.1, NC_133687.1, PRJNA1194219…</span>
+              </div>
+          </td>
+          <td>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed #e5e7eb;">
+                <strong>VLRB</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">novel_or_unindexed</span><br>
+                  <span class="muted">Not found in UniProtKB.</span><br>
+                <span class="muted" style="font-size:12.5px;">Not indexed in UniProtKB or NCBI Gene (expected for newly identified phage/metagenomic families or unannotated ORFs; check GenBank/RefSeq directly).</span>
+              </div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Human Clinical Relevance (ClinVar)</strong></td>
+          <td>
+              Non-human organism (Genome rearrangement).
+          </td>
+          <td>
+              <span class="badge badge-NA">N/A — Non-Human Organism</span>
+              <div class="muted" style="margin-top:4px; font-size:12.5px;">Not applicable — target organism is non-human (Genome rearrangement). Clinical weight redistributed to database &amp; literature dimensions.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Computational Evidence &amp; Limitations Noted by Anthropic</strong></td>
+          <td>
+            <strong>Bioinformatic evidence:</strong>
+            <ul>
+                <li>In blood from three sea lampreys, heterozygous markers showed that an estimated 48–63% of VLRB cells expressed only one copy of this region, the roughly 10 Mb beyond VLRB (Figs. 1b, 2). Such monoallelic expression was rare both in other cells (about 1–3%) and on 27 control chromosomes (at most 8% of VLRB cells in one animal). A count under the rule used for chromosome 21 gave at most 8% on 39 chromosomes in this animal and on 9 and 13 chromosomes</li>
+                <li>In 546 of 1,403 VLRB cells from six heterozygous animals, transcripts of the assembled VLRB gene began with one parent’s exon 1 and ended with the other’s 3′ sequence. This switch is unlikely to reflect chimeras from library preparation, because a cell’s transcripts usually had the same combination of parental sequences, and controls for chimeras between animals gave false switches in only 5 of 2,201 cells. The data also argue against trans-splic</li>
+                <li>The switch seen in lampreys was also sought in hagfishes, which are the only other living jawless vertebrates and likewise assemble VLRB [9]. In one Atlantic hagfish (Myxine glutinosa), 240 of 957 mRNA sequences of the assembled gene had a 5′ leader from one parent and a 3′ end from the other (Fig. 4). This switch was similarly frequent in every organ sampled (22–28% of sequences) and ran about equally often in both directions. If it were caused </li>
+            </ul>
+          </td>
+          <td>
+            <strong>Limitations disclosed by Anthropic:</strong>
+            <ul>
+                <li>RNA alone does not establish replacement, because one copy could be silenced or deleted while the other compensates. T-like cells did not show the similar monoallelic region expected beside their receptor gene VLRA.</li>
+                <li>The switch could reflect local gene conversion without chromosome-end replacement, because VLRB assembly copies donor sequences [6]. Copying to the chromosome end should make nearly all cells with the switch monoallelic beyond VLRB, but 25 of 143 were biallelic.</li>
+                <li>A switch within VLRB does not show that hagfishes replace a chromosome end. The switch was expected to be rare in unassembled VLRB mRNA but appeared in 5 of 38 sequences, possibly reflecting overrepresented library chimeras.</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Score Breakdown & Audit Checklist -->
+  <section class="card">
+    <h2>2. Evidence &amp; Traceability Score Breakdown</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Weighted Scoring Dimensions</h3>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Citation Traceability &amp; Integrity</strong>
+              <span>
+                  <strong>100.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +25.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 100.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">13/13 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 1.00).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Database Grounding &amp; Novelty Gap</strong>
+              <span>
+                  <strong>80.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +24.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 80.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Not curated as a single Swiss-Prot entry; anchored by 25 public repository accession(s) (GenBank/RefSeq/SRA/BioProject/PDB/Ensembl) consistent with novel metagenomic or genomic discoveries.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Literature Novelty (Prior Art &amp; Refutation)</strong>
+              <span>
+                  <strong>92.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +27.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 92.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Scanned 5 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Human Clinical Relevance (ClinVar)</strong>
+              <span>
+                  <span class="muted">N/A (redistributed)</span>
+              </span>
+            </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">N/A — Non-human organism (Genome rearrangement); clinical weight redistributed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Experimental Maturity (In Silico vs. Wet-Lab)</strong>
+              <span>
+                  <strong>45.0</strong>/100
+                  <span class="muted">(w=15% &rarr; +6.8)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-yellow"
+                     style="width: 45.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+          </div>
+      </div>
+
+      <div>
+        <h3>Regulatory Audit Checklist</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Status</th>
+              <th>Verification Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td class="mono"><strong>CIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Declared PMIDs/DOIs/PMCIDs resolve in official registries without retractions</div>
+                  <div class="muted" style="font-size:12px;">13/13 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 1.00).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>DB-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Target gene/protein verified in UniProtKB / NCBI Gene with documented annotation status</div>
+                  <div class="muted" style="font-size:12px;">Not curated as a single Swiss-Prot entry; anchored by 25 public repository accession(s) (GenBank/RefSeq/SRA/BioProject/PDB/Ensembl) consistent with novel metagenomic or genomic discoveries.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>LIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Independent PubMed &amp; Europe PMC/bioRxiv scan shows no refutation or duplicate prior discovery</div>
+                  <div class="muted" style="font-size:12px;">Scanned 5 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>CLIN-01</strong></td>
+                <td><span class="badge badge-NA">NA</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Human gene checked against ClinVar for pathogenic variants and disease associations</div>
+                  <div class="muted" style="font-size:12px;">N/A — Non-human organism (Genome rearrangement); clinical weight redistributed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>EXP-01</strong></td>
+                <td><span class="badge badge-WARN">WARN</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Distinguishes purely computational predictions from preliminary wet-lab supported claims</div>
+                  <div class="muted" style="font-size:12px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Citation Verification -->
+  <section class="card">
+    <h2>3. Declared Citation Traceability Audit (13 References)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:13%;">Status</th>
+          <th style="width:32%;">Cited Reference &amp; Claimed Finding</th>
+          <th style="width:35%;">Resolved Official Metadata</th>
+          <th style="width:20%;">Direct Audit Links</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Al Zouabi et al. 2022, bioRxiv. “Molecular Underpinnings and Environmental Drivers of Spontaneous Loss of Heterozygosity in Drosophila Intestinal Stem Cells.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Whole-genome sequencing of spontaneous LOH events in Drosophila intestinal stem cells showed they arose primarily via mitotic recombination, likely double Holliday junction crossovers</div>
+            </td>
+            <td>
+                <div><strong>Molecular Underpinnings and Environmental Drivers of Spontaneous Loss of Heterozygosity in  Drosophila  Intestinal Stem Cells</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  bioRxiv / Preprint
+ (2022)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://doi.org/10.1101/2022.07.21.500951" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Kingzette et al. 1998, Proceedings of the National Academy of Sciences. “Trans-chromosomal recombination within the Ig heavy chain switch region in B lymphocytes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Rabbit IgA hybridomas showed VH and Calpha from different IgH alleles joined within the Smu/Salpha switch region, indicating trans-chromosomal recombination at up to 7%</div>
+            </td>
+            <td>
+                <div><strong>Trans-chromosomal recombination within the Ig heavy chain switch region in B lymphocytes</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Proceedings of the National Academy of Sciences of the United States of America
+ (1998)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/9751752/" target="_blank" rel="noopener">PMID: 9751752</a>
+                <a class="pill-link" href="https://doi.org/10.1073/pnas.95.20.11840" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Reynaud et al. 2005, The Journal of Immunology. “Interallelic Class Switch Recombination Contributes Significantly to Class Switching in Mouse B Cells.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Using mice where only interallelic recombination could restore an excluded allele, trans-association of VH and CH genes accounted for up to 7% of IgA and 13% of IgG3 switches</div>
+            </td>
+            <td>
+                <div><strong>Interallelic class switch recombination contributes significantly to class switching in mouse B cells</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Journal of immunology (Baltimore, Md. : 1950)
+ (2005)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/15879114/" target="_blank" rel="noopener">PMID: 15879114</a>
+                <a class="pill-link" href="https://doi.org/10.4049/jimmunol.174.10.6176" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Le Noir et al. 2017, Oncotarget. “The IgH locus 3′ cis-regulatory super-enhancer co-opts AID for allelic transvection.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In mouse B cells, the IgH 3′RR super-enhancer drove interallelic pairing and recruited AID in trans, rescuing CSR and SHM on 3′RR-deleted alleles, a precursor of frequent trans-CSR</div>
+            </td>
+            <td>
+                <div><strong>The IgH locus 3&#39; cis-regulatory super-enhancer co-opts AID for allelic transvection</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Oncotarget
+ (2017)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/28088785/" target="_blank" rel="noopener">PMID: 28088785</a>
+                <a class="pill-link" href="https://doi.org/10.18632/oncotarget.14585" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">McCurley et al. 2012, Current Genomics. “Immune Related Genes Underpin the Evolution of Adaptive Immunity in Jawless Vertebrates.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> This review of jawless-vertebrate immune genes reported that both VLR alleles are transcribed but only one assembles productively, with no cells showing two productive alleles</div>
+            </td>
+            <td>
+                <div><strong>Immune related genes underpin the evolution of adaptive immunity in jawless vertebrates</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Current genomics
+ (2012)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/23024600/" target="_blank" rel="noopener">PMID: 23024600</a>
+                <a class="pill-link" href="https://doi.org/10.2174/138920212799860670" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Nagawa et al. 2007, Nature Immunology. “Antigen-receptor genes of the agnathan lamprey are assembled by a process involving copy choice.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Examined VLR gene assembly in the lamprey Lethenteron japonicum, finding that short homologies primed copy-choice copying of donor LRR sequences into the recipient gene, yielding hybrid LRRs</div>
+            </td>
+            <td>
+                <div><strong>Antigen-receptor genes of the agnathan lamprey are assembled by a process involving copy choice</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature immunology
+ (2007)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/17187071/" target="_blank" rel="noopener">PMID: 17187071</a>
+                <a class="pill-link" href="https://doi.org/10.1038/ni1419" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Laurie et al. 2012, Nature Genetics. “Detectable clonal mosaicism from birth to old age and its relationship to cancer.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Across over 50,000 subjects, large clonal blood anomalies including uniparental disomy were rare (&lt;0.5% before 50, 2–3% in elderly) and conferred about tenfold higher hematological cancer risk</div>
+            </td>
+            <td>
+                <div><strong>Detectable clonal mosaicism from birth to old age and its relationship to cancer</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature genetics
+ (2012)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/22561516/" target="_blank" rel="noopener">PMID: 22561516</a>
+                <a class="pill-link" href="https://doi.org/10.1038/ng.2271" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Boutin et al. 2021, Nature Communications. “CRISPR-Cas9 globin editing can induce megabase-scale copy-neutral losses of heterozygosity in hematopoietic cells.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In human cord-blood hematopoietic stem/progenitor cells, dual-guide Cas9 globin editing produced megabase LOH in 7/648 clones (1.1%), copy-neutral from cut-site to telomere in the two mapped</div>
+            </td>
+            <td>
+                <div><strong>CRISPR-Cas9 globin editing can induce megabase-scale copy-neutral losses of heterozygosity in hematopoietic cells</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature communications
+ (2021)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/34389729/" target="_blank" rel="noopener">PMID: 34389729</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41467-021-25190-6" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Kishishita et al. 2010, EMBO Reports. “Regulation of antigen‐receptor gene assembly in hagfish.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Single-cell PCR in the hagfish Eptatretus burgeri found mostly one assembled and one germline VLR allele per cell, with both alleles assembled in about 7% of VLRA and 4% of VLRB cells</div>
+            </td>
+            <td>
+                <div><strong>Regulation of antigen-receptor gene assembly in hagfish</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  EMBO reports
+ (2010)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/20075989/" target="_blank" rel="noopener">PMID: 20075989</a>
+                <a class="pill-link" href="https://doi.org/10.1038/embor.2009.274" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Smith et al. 2007, Nature. “Template switching during break-induced replication.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Break-induced replication could proceed through several rounds of strand invasion, DNA synthesis and dissociation, and reinvasion within dispersed repeats could rearrange chromosomes</div>
+            </td>
+            <td>
+                <div><strong>Template switching during break-induced replication</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature
+ (2007)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/17410126/" target="_blank" rel="noopener">PMID: 17410126</a>
+                <a class="pill-link" href="https://doi.org/10.1038/nature05723" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Saini et al. 2013, Nature. “Migrating bubble during break-induced replication drives conservative DNA synthesis.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In budding yeast, break-induced replication, which can copy hundreds of kilobases to the telomere, proceeded by a mutation-prone, bubble-like fork that depended on the helicase Pif1</div>
+            </td>
+            <td>
+                <div><strong>Migrating bubble during break-induced replication drives conservative DNA synthesis</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature
+ (2013)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/24025772/" target="_blank" rel="noopener">PMID: 24025772</a>
+                <a class="pill-link" href="https://doi.org/10.1038/nature12584" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Loh et al. 2020, Nature. “Monogenic and polygenic inheritance become instruments for clonal selection.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In expanded human blood clones, copy-neutral loss of heterozygosity tended to replace chromosome segments with homologous segments carrying alleles that promote blood cell expansion</div>
+            </td>
+            <td>
+                <div><strong>Monogenic and polygenic inheritance become instruments for clonal selection</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature
+ (2020)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/32581363/" target="_blank" rel="noopener">PMID: 32581363</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41586-020-2430-6" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Buenaventura et al. 2024, Nature Genetics. “Competition shapes the landscape of X-chromosome-linked genetic diversity.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In mice mosaic through X inactivation, clones expressing a Stag2 variant contributed normally to most tissues but failed to form lymphocytes, an absence that required competition from wild-type clones</div>
+            </td>
+            <td>
+                <div><strong>Competition shapes the landscape of X-chromosome-linked genetic diversity</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature genetics
+ (2024)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/39060501/" target="_blank" rel="noopener">PMID: 39060501</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41588-024-01840-5" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Independent Literature / Prior Art Scan -->
+  <section class="card">
+    <h2>4. Independent Literature Scan (PubMed &amp; Europe PMC / Preprints)</h2>
+    <p class="muted" style="margin-top:0;">
+      Independent publications and preprints retrieved excluding papers already cited in the Anthropic conjecture card.
+    </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:16%;">Signal</th>
+            <th style="width:46%;">Publication / Preprint</th>
+            <th style="width:20%;">Audit Rationale</th>
+            <th style="width:18%;">Links</th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr>
+              <td>
+                  <span class="badge badge-PASS">CONTEXT</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 24 cites                </div>
+              </td>
+              <td>
+                <strong>Expansions, diversification, and interindividual copy number variations of AID/APOBEC family cytidine deaminase genes in lampreys</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Holland SJ, Berghuis LM, King JJ, Iyer LM, Sikora K, Fifield H, Peter S, Quinlan EM, Sugahara F, Shingate P, Trancoso I, Iwanami N, Temereva E, Strohmeier C, Kuratani S, Venkatesh B, Evanno G, Aravind L, Schorpp M, Larijani M, Boehm T. · Proceedings of the National Academy of Sciences of the United States of America
+ (2018)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Discusses &#39;VLRB&#39; in context of &#39;recombination&#39; without matching full proposed mechanism.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/29555777/" target="_blank" rel="noopener">PMID: 29555777</a>
+                  <a class="pill-link" href="https://doi.org/10.1073/pnas.1720871115" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 0 cites                </div>
+              </td>
+              <td>
+                <strong>Multiple evolutionary routes to immune diversification across animals</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Taguchi M, de La Forest Divonne S, Morimoto R. · International immunology
+ (2026)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/41982100/" target="_blank" rel="noopener">PMID: 41982100</a>
+                  <a class="pill-link" href="https://doi.org/10.1093/intimm/dxag018" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 19 cites                </div>
+              </td>
+              <td>
+                <strong>Phylogeny, Structure, Functions, and Role of AIRE in the Formation of T-Cell Subsets</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Shevyrev D, Tereshchenko V, Kozlov V, Sennikov S. · Cells
+ (2022)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/35053310/" target="_blank" rel="noopener">PMID: 35053310</a>
+                  <a class="pill-link" href="https://doi.org/10.3390/cells11020194" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 25 cites                </div>
+              </td>
+              <td>
+                <strong>Lampreys as Diverse Model Organisms in the Genomics Era</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  McCauley DW, Docker MF, Whyard S, Li W. · Bioscience
+ (2015)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/26951616/" target="_blank" rel="noopener">PMID: 26951616</a>
+                  <a class="pill-link" href="https://doi.org/10.1093/biosci/biv139" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 16 cites                </div>
+              </td>
+              <td>
+                <strong>Genome biology of the cyclostomes and insights into the evolutionary biology of vertebrate genomes</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Smith JJ, Saha NR, Amemiya CT. · Integrative and comparative biology
+ (2010)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/21558194/" target="_blank" rel="noopener">PMID: 21558194</a>
+                  <a class="pill-link" href="https://doi.org/10.1093/icb/icq023" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+        </tbody>
+      </table>
+  </section>
+
+  <!-- Section 5: Protein / Gene Detailed Annotations -->
+  <section class="card">
+    <h2>5. Detailed Protein &amp; Gene Database Profiles (UniProtKB &amp; NCBI Gene)</h2>
+      <div style="border:1px solid #e5e7eb; border-radius:6px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">VLRB</strong>
+            <span class="muted">(Genome rearrangement)</span>
+          </div>
+          <div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <!-- Section 6: Wet-Lab Validation Roadmap -->
+  <section class="card">
+    <h2>6. Conclusion &amp; Required Wet-Lab Validation Plan</h2>
+    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:10px;">
+      <span class="badge badge-info">Recommended Stage: Initial Functional Wet-Lab Validation</span>
+      <span class="badge badge-NA">Estimated Complexity: Moderate to High (Depends on organism tractability)</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Priority Bench Experiments</h3>
+        <ol style="margin:6px 0 8px 20px; padding:0;">
+            <li style="margin-bottom:6px;">Design a direct genetic perturbation (knockout/knockdown with rescue) in the native organism or a tractable heterologous model.</li>
+            <li style="margin-bottom:6px;">Measure the claimed biochemical or molecular phenotype using orthogonal analytical readouts (biochemical assay + sequencing/mass spectrometry).</li>
+            <li style="margin-bottom:6px;">Replicate key findings across at least three independent biological replicates with blinded analysis.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Mandatory Controls</h3>
+        <ul>
+            <li>Catalytic or structural loss-of-function point mutant control.</li>
+            <li>Untreated / mock-perturbed baseline control.</li>
+        </ul>
+        <h3>Falsification Criteria (Go / No-Go)</h3>
+        <ul>
+            <li>Predicted molecular phenotype fails to appear in biological replicates or disappears when controlling for assay artifacts.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Reproducibility & Audit Trail -->
+  <section class="card">
+    <h2>7. Reproducibility &amp; Query Audit Trail</h2>
+    <div class="mono muted" style="font-size:12px; margin-bottom:8px;">
+      Run ID: #8 ·
+      Audited UTC: 2026-12-18 22:17:33 UTC ·
+      Input SHA-256: 954542983cb7d65128d0789bb46676fd943a2b0337f5d16a5c982c69abaf3a68
+    </div>
+    <details>
+      <summary style="cursor:pointer; font-weight:600; color:#1b3159;">
+        Inspect exact API queries executed (5 calls)
+      </summary>
+      <ul class="mono" style="margin-top:8px; font-size:12px; color:#374151;">
+          <li>EuropePMC batch citation lookup: 12 DOIs, 1 PMCIDs, 0 PMIDs</li>
+          <li>PubMed search: (&#34;VLRB&#34;[Title/Abstract]) AND (&#34;Genome rearrangement&#34; OR &#34;Chromosome biology&#34; OR &#34;Immunity and defense&#34;)</li>
+          <li>EuropePMC search (incl. preprints): (&#34;VLRB&#34;) AND (&#34;Genome rearrangement&#34; OR &#34;Chromosome biology&#34; OR &#34;Immunity and defense&#34;)</li>
+          <li>UniProtKB search: gene=VLRB org=Genome rearrangement</li>
+          <li>NCBI Gene lookup: symbol=VLRB id=None org=Genome rearrangement</li>
+      </ul>
+    </details>
+  </section>
+  </main>
+
+  <footer>
+    Reproducible scientific audit generated by <strong>Claude Conjectures Auditor v0.1.0</strong>.
+    All external identifiers resolve directly to authoritative public registries (PubMed, Europe PMC, Crossref, UniProtKB, NCBI Gene, ClinVar).
+  </footer>
+</body>
+</html>

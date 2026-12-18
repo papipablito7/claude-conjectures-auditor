@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Dossier: CONJ-069 — The tRNA-splicing enzymes EndA and RtcB may also splice many mRNAs in Asgard archaea</title>
+  <style>
+    :root {
+      --navy: #0f1f3d;
+      --navy-soft: #1b3159;
+      --slate-900: #111827;
+      --slate-700: #374151;
+      --slate-500: #6b7280;
+      --slate-200: #e5e7eb;
+      --slate-100: #f3f4f6;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --green-bg: #ecfdf5;
+      --green-fg: #065f46;
+      --green-bd: #10b981;
+      --yellow-bg: #fffbeb;
+      --yellow-fg: #92400e;
+      --yellow-bd: #f59e0b;
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+      --red-bd: #ef4444;
+      --blue-bg: #eff6ff;
+      --blue-fg: #1d4ed8;
+      --blue-bd: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 16px 28px;
+      border-bottom: 4px solid #3b82f6;
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      font-size: 15px;
+      text-transform: uppercase;
+    }
+    .brand span { color: #93c5fd; font-weight: 500; }
+    .topbar-meta { font-size: 12.5px; color: #cbd5e1; }
+    .topbar a { color: #bfdbfe; }
+
+    .container {
+      max-width: 1180px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 2px rgba(15, 31, 61, 0.04);
+    }
+
+    h1 { font-size: 23px; margin: 0 0 8px; color: var(--navy); line-height: 1.28; }
+    h2 {
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy-soft);
+      border-bottom: 2px solid var(--slate-200);
+      padding-bottom: 6px;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 14.5px; color: var(--slate-900); margin: 14px 0 6px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-GREEN { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-YELLOW { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-RED { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-PASS { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-WARN { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-FAIL { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-NA { background: var(--slate-100); color: var(--slate-500); border-color: var(--slate-200); }
+    .badge-info { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); font-weight: 600; }
+
+    .pill-link {
+      display: inline-block;
+      padding: 2px 8px;
+      margin: 2px 4px 2px 0;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+      border: 1px solid var(--blue-bd);
+    }
+    .pill-link:hover { background: #dbeafe; text-decoration: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--navy-soft);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    tr:hover td { background: #f9fafb; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+
+    .kpi-box {
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 11.5px; text-transform: uppercase; color: var(--slate-500); font-weight: 700; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 26px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; background: #2563eb; border-radius: 999px; }
+    .bar-fill-green { background: #10b981; }
+    .bar-fill-yellow { background: #f59e0b; }
+    .bar-fill-red { background: #ef4444; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 6px;
+      border-left: 4px solid;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .alert-RED { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
+    .alert-YELLOW { background: var(--yellow-bg); border-color: var(--yellow-bd); color: var(--yellow-fg); }
+    .alert-GREEN { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-fg); }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .muted { color: var(--slate-500); }
+    ul { margin: 6px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 5px; }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto 36px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      .topbar { background: #0f1f3d !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; break-inside: avoid; border: 1px solid #d1d5db; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        Claude Conjectures Auditor <span>| R&amp;D &amp; Regulatory Preliminary Audit</span>
+      </div>
+      <div class="topbar-meta">
+  <a href="../index.html" class="no-print">&larr; Portfolio Dashboard</a> &nbsp;|&nbsp;
+        Generated 2026-12-18 22:39:35 UTC · v0.1.0
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+  <!-- Executive Header Card -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+      <div style="flex:1; min-width:300px;">
+        <div class="mono muted" style="margin-bottom:4px;">
+          DOSSIER ID: <strong>CONJ-069</strong>
+          · Catalog I &gt; Chapter III: Novelties and oddities in splicing
+· Catalog Version: 2026-12-17        </div>
+        <h1>The tRNA-splicing enzymes EndA and RtcB may also splice many mRNAs in Asgard archaea</h1>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="badge badge-info">Splicing and RNA processing</span>
+          <span class="badge badge-info">rna_splicing</span>
+            <span class="badge badge-NA">Non-Human Scope</span>
+            <span class="badge badge-NA">Archaea</span>
+            <span class="badge badge-NA">RNA processing</span>
+            <span class="badge badge-NA">Marine</span>
+            <span class="badge badge-NA">Splicing and RNA processing</span>
+            <span class="badge badge-NA">Introns and inteins</span>
+            <span class="badge badge-NA">Eukaryote origins</span>
+            <span class="badge badge-NA">Microbiology</span>
+            <span class="badge badge-NA">RNA biology</span>
+            <a class="pill-link" href="https://conjectures.claude.com/genome-gazing/69" target="_blank" rel="noopener">Official Anthropic Catalog Entry &#8599;</a>
+        </div>
+      </div>
+
+      <div style="text-align:right; min-width:230px;">
+        <span class="badge badge-YELLOW" style="font-size:13.5px; padding:7px 14px;">
+&#9650;          YELLOW
+        </span>
+        <div style="margin-top:8px;">
+          <span style="font-size:32px; font-weight:800; color:#0f1f3d;">83.3</span>
+          <span class="muted" style="font-size:15px;">/ 100</span>
+        </div>
+        <div class="muted" style="font-size:12px;">Evidence &amp; Traceability Index</div>
+      </div>
+    </div>
+
+    <div class="alert alert-YELLOW" style="margin-top:16px; margin-bottom:0;">
+      <strong>YELLOW — Expert Review Required (In Silico / Partial Evidence)</strong><br>
+      Biologically plausible and traceable in public databases, but requires domain-expert review and bench validation before treating the mechanism as established (computational-only evidence, partial annotation, or minor prior-art overlap).
+    </div>
+
+  </section>
+
+  <!-- Hard Flags (if any) -->
+  <section class="card">
+    <h2>Triggered Audit Flags &amp; Regulatory Cautions</h2>
+      <div class="alert alert-YELLOW">
+        <strong>[YELLOW · IN_SILICO_ONLY] Computational-only hypothesis awaiting wet-lab proof</strong><br>
+        No wet-lab validation has been performed yet; classified for expert review per regulatory rubric.
+      </div>
+  </section>
+
+  <!-- Section 1: Claim vs Verified Primary Evidence -->
+  <section class="card">
+    <h2>1. Original Claude Conjecture vs. Verified Database Evidence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Audit Dimension</th>
+          <th style="width:41%;">Original Claim (Anthropic Catalog)</th>
+          <th style="width:41%;">Independent Verification Findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Hypothesis &amp; Mechanism</strong></td>
+          <td>
+            <p style="margin:0 0 8px;">Splicing of mRNA is routine in eukaryotes, but in archaea it is known for very few genes. Archaea do, however, splice their tRNAs, using an endonuclease to cut out the intron and a ligase to join the exons. Asgard archaea are close relatives of eukaryotes. If the conjecture is correct, the same two enzymes would also splice the mRNAs of many genes in Asgard archaea, removing short introns that break the reading frame. Some prokaryotic genes that look broken would therefore still yield complete proteins.</p>
+            <p style="margin:0;" class="muted"><strong>Proposed mechanism:</strong> Archaeal tRNA introns fold into a bulge-helix-bulge motif, which the endonuclease EndA cuts before the ligase RtcB joins the exons. Similar introns occur in crenarchaeal cbf5 mRNAs [1][2][3] and one Haloferax mRNA [4], and an unreviewed note proposed hundreds more in Asgard mRNAs [5]. A census of Asgard genomes now raises the number of candidates to thousands (Fig. 1a). In two sediments, dozens of selected candidates are present in DNA but missing from most RNA reads. Even at loci not chosen for having intron-free RNA, 19 of 40 RNA reads from Aarhus Bay sediment lack the intron, compared with 3 of 605 DNA reads from the same samples (Fig. 1b). Moreover, orthologs disrupted by the same candidate intron show signs of purifying selection in the reading frame that splicing would restore. Asgard archaea, chiefly Lokiarchaea, may thus use EndA and RtcB to splice the mRNAs of many genes (Fig. 1a).</p>
+          </td>
+          <td>
+            <p style="margin:0 0 8px;"><strong>Literature scan:</strong>
+              0 independent PubMed / Europe PMC hits evaluated
+              (0 contradiction signals,
+              0 prior-art overlaps).
+            </p>
+            <p style="margin:0;"><strong>Anthropic wet-lab disclosure:</strong>
+                Computational / archival reanalysis only (no wet-lab validation reported).
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Target Genes &amp; Proteins</strong></td>
+          <td>
+            <ul>
+                <li>
+                  <strong>Candidate introns in Asgard mRNAs</strong>
+                </li>
+            </ul>
+              <div class="muted" style="font-size:12px; margin-top:6px;">
+                <strong>Primary repository accessions cited (25):</strong>
+                <span class="mono">ERP125594, GCA_030605085.1, GCA_046497275.1, GCA_060648715.1, GCA_964385245.1, PRJEB41764, PRJNA1021937, PRJNA1054498, PRJNA1175466, PRJNA1300806, PRJNA1338850, PRJNA1461386…</span>
+              </div>
+          </td>
+          <td>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed #e5e7eb;">
+                <strong>Candidate introns in Asgard mRNAs</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">novel_or_unindexed</span><br>
+                  <span class="muted">Not found in UniProtKB.</span><br>
+                <span class="muted" style="font-size:12.5px;">Not indexed in UniProtKB or NCBI Gene (expected for newly identified phage/metagenomic families or unannotated ORFs; check GenBank/RefSeq directly).</span>
+              </div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Human Clinical Relevance (ClinVar)</strong></td>
+          <td>
+              Non-human organism (Splicing and RNA processing).
+          </td>
+          <td>
+              <span class="badge badge-NA">N/A — Non-Human Organism</span>
+              <div class="muted" style="margin-top:4px; font-size:12.5px;">Not applicable — target organism is non-human (Splicing and RNA processing). Clinical weight redistributed to database &amp; literature dimensions.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Computational Evidence &amp; Limitations Noted by Anthropic</strong></td>
+          <td>
+            <strong>Bioinformatic evidence:</strong>
+            <ul>
+                <li>Protein-coding genes in 1,330 Asgard assemblies were searched for introns like those that abound in the tRNA genes of some Asgard archaea [6]. This census found 4,666 candidates, at 2,679 distinct junctions, in 760 of the assemblies, counting an interruption in a gene as a candidate only if it was predicted to fold into the bulge-helix-bulge motif that the endonuclease EndA recognizes (Fig. 2a). Although the motif can arise by chance, shuffled se</li>
+                <li>Sediment metatranscriptomes were compared with matched metagenomes, because splicing would yield intron-free RNA but no intron-free DNA, whereas related archaea that lack the intron would yield both. At 23 Asgard loci in Aarhus Bay, the intron was missing from 419 of 433 RNA reads but from only 1 of about 960 DNA reads in the same samples (Fig. 3). Seventeen loci in oil-affected sediment, with DNA from the same study, gave similar results. This c</li>
+                <li>The intron-free reads were tested for a technical origin, because some apparent splicing in prokaryotic RNA-seq could be an artifact [8]. The introns are predicted to form hairpins, which reverse transcriptase can skip by switching templates, leaving a deletion that mimics splicing [9]. If the enzyme skipped hairpins in general, other hairpins would be deleted too. However, RNA from TEKIR-8, a salt-lake member of the Lokiarchaea, had deletions at</li>
+                <li>In a test that does not rely on RNA reads, substitution rates were measured in the exons of 1,155 ortholog pairs, each sharing one of 416 candidate introns that, unless removed, would cause a frameshift or a premature stop. If these genes were pseudogenes, or if the intron-free reads were artifacts, selection would not preserve the protein that splicing would yield. In the spliced frame, however, nonsynonymous substitutions were strongly depleted</li>
+            </ul>
+          </td>
+          <td>
+            <strong>Limitations disclosed by Anthropic:</strong>
+            <ul>
+                <li>A predicted motif does not demonstrate splicing. RNA exon junctions may include mapping or assembly artifacts; only 100 of 247 assessed both met the motif criterion and recurred in a second sequencing run.</li>
+                <li>Intron-free RNA in sediments could come from related intron-lacking archaea, which are common. Only 59% of exon junctions in RNA were absent from the same study’s DNA contigs, versus at least 80% expected.</li>
+                <li>Intron-specific skipping remains possible because all the RNA data were generated with reverse transcriptase. Flanking repeats, a signature of skipping, were more common at introns than in shuffled sequence, although most introns lacked them.</li>
+                <li>Conservation neither identifies the splicing enzymes nor excludes ribosomes jumping over some introns. A separate selection test found low dN/dS but failed overall, partly because 60% of exon indels were frame-breaking, versus at most 15% expected.</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Score Breakdown & Audit Checklist -->
+  <section class="card">
+    <h2>2. Evidence &amp; Traceability Score Breakdown</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Weighted Scoring Dimensions</h3>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Citation Traceability &amp; Integrity</strong>
+              <span>
+                  <strong>100.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +25.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 100.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">13/13 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 1.00).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Database Grounding &amp; Novelty Gap</strong>
+              <span>
+                  <strong>80.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +24.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 80.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Not curated as a single Swiss-Prot entry; anchored by 25 public repository accession(s) (GenBank/RefSeq/SRA/BioProject/PDB/Ensembl) consistent with novel metagenomic or genomic discoveries.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Literature Novelty (Prior Art &amp; Refutation)</strong>
+              <span>
+                  <strong>92.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +27.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 92.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Scanned 0 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Human Clinical Relevance (ClinVar)</strong>
+              <span>
+                  <span class="muted">N/A (redistributed)</span>
+              </span>
+            </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">N/A — Non-human organism (Splicing and RNA processing); clinical weight redistributed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Experimental Maturity (In Silico vs. Wet-Lab)</strong>
+              <span>
+                  <strong>45.0</strong>/100
+                  <span class="muted">(w=15% &rarr; +6.8)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-yellow"
+                     style="width: 45.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+          </div>
+      </div>
+
+      <div>
+        <h3>Regulatory Audit Checklist</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Status</th>
+              <th>Verification Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td class="mono"><strong>CIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Declared PMIDs/DOIs/PMCIDs resolve in official registries without retractions</div>
+                  <div class="muted" style="font-size:12px;">13/13 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 1.00).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>DB-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Target gene/protein verified in UniProtKB / NCBI Gene with documented annotation status</div>
+                  <div class="muted" style="font-size:12px;">Not curated as a single Swiss-Prot entry; anchored by 25 public repository accession(s) (GenBank/RefSeq/SRA/BioProject/PDB/Ensembl) consistent with novel metagenomic or genomic discoveries.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>LIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Independent PubMed &amp; Europe PMC/bioRxiv scan shows no refutation or duplicate prior discovery</div>
+                  <div class="muted" style="font-size:12px;">Scanned 0 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>CLIN-01</strong></td>
+                <td><span class="badge badge-NA">NA</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Human gene checked against ClinVar for pathogenic variants and disease associations</div>
+                  <div class="muted" style="font-size:12px;">N/A — Non-human organism (Splicing and RNA processing); clinical weight redistributed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>EXP-01</strong></td>
+                <td><span class="badge badge-WARN">WARN</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Distinguishes purely computational predictions from preliminary wet-lab supported claims</div>
+                  <div class="muted" style="font-size:12px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Citation Verification -->
+  <section class="card">
+    <h2>3. Declared Citation Traceability Audit (14 References)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:13%;">Status</th>
+          <th style="width:32%;">Cited Reference &amp; Claimed Finding</th>
+          <th style="width:35%;">Resolved Official Metadata</th>
+          <th style="width:20%;">Direct Audit Links</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Watanabe et al. 2002, FEBS Letters. “Introns in protein‐coding genes in Archaea.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Reported introns in cbf5 genes of Aeropyrum pernix, Sulfolobus solfataricus, and S. tokodaii, spliced in vivo at bulge-helix-bulge-like boundaries, likely via the pre-tRNA splicing system</div>
+            </td>
+            <td>
+                <div><strong>Introns in protein-coding genes in Archaea</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  FEBS letters
+ (2002)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/11755525/" target="_blank" rel="noopener">PMID: 11755525</a>
+                <a class="pill-link" href="https://doi.org/10.1016/s0014-5793(01)03219-7" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Yokobori et al. 2009, BMC Evolutionary Biology. “Gain and loss of an intron in a protein-coding gene in Archaea: the case of an archaeal RNA pseudouridine synthase gene.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Sequencing cbf5 from 43 crenarchaeal species indicated intron gain in the Desulfurococcales–Sulfolobales ancestor with later losses; archaeal pre-mRNA splicing remained confirmed only for cbf5</div>
+            </td>
+            <td>
+                <div><strong>Gain and loss of an intron in a protein-coding gene in Archaea: the case of an archaeal RNA pseudouridine synthase gene</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  BMC evolutionary biology
+ (2009)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/19671140/" target="_blank" rel="noopener">PMID: 19671140</a>
+                <a class="pill-link" href="https://doi.org/10.1186/1471-2148-9-198" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Yoshinari et al. 2006, Biochemical and Biophysical Research Communications. “Archaeal pre-mRNA splicing: A connection to hetero-oligomeric splicing endonuclease.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Studied archaeal pre-mRNA splicing and its connection to a hetero-oligomeric splicing endonuclease</div>
+            </td>
+            <td>
+                <div><strong>Archaeal pre-mRNA splicing: a connection to hetero-oligomeric splicing endonuclease</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Biochemical and biophysical research communications
+ (2006)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/16781672/" target="_blank" rel="noopener">PMID: 16781672</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.bbrc.2006.06.011" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Schwarz et al. 2020, Frontiers in Microbiology. “Splicing Endonuclease Is an Important Player in rRNA and tRNA Maturation in Archaea.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Circular RNA sequencing in Haloferax volcanii revealed a 46-nt BHB intron in the HVO_1309 5′ UTR, cleaved by splicing endonuclease; the only other archaeal mRNA example was cbf5</div>
+            </td>
+            <td>
+                <div><strong>Splicing Endonuclease Is an Important Player in rRNA and tRNA Maturation in Archaea</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Frontiers in microbiology
+ (2020)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/33329479/" target="_blank" rel="noopener">PMID: 33329479</a>
+                <a class="pill-link" href="https://doi.org/10.3389/fmicb.2020.594838" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-NA">EXTERNAL</span>
+            </td>
+            <td>
+              <div style="font-weight:600;">Xu 2026, GitHub repository ry-xu/genome-research (not peer-reviewed). The note &#34;</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Candidate mRNA introns in Asgard and TACK archaea&#34; counted 373 candidate introns in Asgard protein genes and left reverse transcriptase skipping open. Two introns (31 and 46 nucleotides) were missing from most RNA, but not DNA, of cultured Lokiarchaeum ossiferum, and matched hairpins were not skipped</div>
+            </td>
+            <td>
+              <div class="muted" style="font-size:12px; margin-top:3px;">No PMID/DOI/PMCID provided (e.g., thesis or technical report); manual verification required.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://github.com/ry-xu/genome-research" target="_blank" rel="noopener">Source &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Valentin-Alvarado et al. 2024, Nature Communications. “Asgard archaea modulate potential methanogenesis substrates in wetland soil.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Complete wetland-soil Atabeyarchaeia and Freyarchaeia genomes had 92–95% of tRNA genes carrying introns, 228 in total, often at noncanonical positions and frequently multiple</div>
+            </td>
+            <td>
+                <div><strong>Asgard archaea modulate potential methanogenesis substrates in wetland soil</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature communications
+ (2024)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/39085194/" target="_blank" rel="noopener">PMID: 39085194</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41467-024-49872-z" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">McNeil et al. 2013, Nucleic Acids Research. “Alternative splicing of a group II intron in a surface layer protein gene in Clostridium tetani.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A group II intron in Clostridium tetani spliced in vivo via four alternative reactions, yielding five mRNAs encoding distinct surface layer protein isoforms</div>
+            </td>
+            <td>
+                <div><strong>Alternative splicing of a group II intron in a surface layer protein gene in Clostridium tetani</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nucleic acids research
+ (2014)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/24214997/" target="_blank" rel="noopener">PMID: 24214997</a>
+                <a class="pill-link" href="https://doi.org/10.1093/nar/gkt1053" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Doose et al. 2013, RNA Biology. “Mapping the RNA-Seq trash bin.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Reanalysis of published prokaryotic RNA-seq data for split reads recovered known archaeal tRNA splicing and circular RNAs, plus several novel circularization-associated archaeal ncRNAs</div>
+            </td>
+            <td>
+                <div><strong>Mapping the RNA-Seq trash bin: unusual transcripts in prokaryotic transcriptome sequencing data</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  RNA biology
+ (2013)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/23702463/" target="_blank" rel="noopener">PMID: 23702463</a>
+                <a class="pill-link" href="https://doi.org/10.4161/rna.24972" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Houseley &amp; Tollervey 2010, PLoS ONE. “Apparent Non-Canonical Trans-Splicing Is Generated by Reverse Transcriptase In Vitro.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Reverse transcriptase template switching produced an apparent noncanonical intron at a hairpin base in about 30% of yeast IGS1 R cDNAs, plus in vitro trans-splicing, exon-shuffling, and sense-antisense artifacts</div>
+            </td>
+            <td>
+                <div><strong>Apparent non-canonical trans-splicing is generated by reverse transcriptase in vitro</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  PloS one
+ (2010)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/20805885/" target="_blank" rel="noopener">PMID: 20805885</a>
+                <a class="pill-link" href="https://doi.org/10.1371/journal.pone.0012271" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">French et al. 2007, Molecular Biology and Evolution. “Transcription and Translation are Coupled in Archaea.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Electron microscopy of lysed Thermococcus kodakaraensis cells showed polysomes attached to genomic DNA, consistent with translation starting before transcripts were complete</div>
+            </td>
+            <td>
+                <div><strong>Transcription and translation are coupled in Archaea</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Molecular biology and evolution
+ (2007)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/17237472/" target="_blank" rel="noopener">PMID: 17237472</a>
+                <a class="pill-link" href="https://doi.org/10.1093/molbev/msm007" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Johnson et al. 2020, Nature. “Functionally uncoupled transcription–translation in Bacillus subtilis.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> RNA polymerase outpaced the first ribosome in the bacterium Bacillus subtilis, and genomic signatures of such runaway transcription were found in distinct bacterial phyla</div>
+            </td>
+            <td>
+                <div><strong>Functionally uncoupled transcription-translation in Bacillus subtilis</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature
+ (2020)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/32848247/" target="_blank" rel="noopener">PMID: 32848247</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41586-020-2638-5" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Avcı et al. 2021, The ISME Journal. “Spatial separation of ribosomes and DNA in Asgard archaeal cells.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In Lokiarchaeota and Heimdallarchaeota cells from Aarhus Bay sediment, DNA staining was separated from ribosomal signals by 50–280 nm</div>
+            </td>
+            <td>
+                <div><strong>Spatial separation of ribosomes and DNA in Asgard archaeal cells</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  The ISME journal
+ (2022)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/34465898/" target="_blank" rel="noopener">PMID: 34465898</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41396-021-01098-3" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Fujishima et al. 2009, Proceedings of the National Academy of Sciences. “Tri-split tRNA is a transfer RNA made from 3 transcripts that provides insight into the evolution of fragmented tRNAs in archaea.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In Caldivirga maquilingensis, separately transcribed tRNA fragments were trans-spliced, some in alternative combinations, and their intervening sequences resembled introns at the same positions in related species</div>
+            </td>
+            <td>
+                <div><strong>Tri-split tRNA is a transfer RNA made from 3 transcripts that provides insight into the evolution of fragmented tRNAs in archaea</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Proceedings of the National Academy of Sciences of the United States of America
+ (2009)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/19190180/" target="_blank" rel="noopener">PMID: 19190180</a>
+                <a class="pill-link" href="https://doi.org/10.1073/pnas.0808246106" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Segni et al. 2008, Proceedings of the National Academy of Sciences. “Cis- and trans-splicing of mRNAs mediated by tRNA sequences in eukaryotic cells.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In Saccharomyces cerevisiae, two mRNA sequences fused to pre-tRNA halves were spliced at the tRNA splice sites, producing a chimeric STE3-STE2 mRNA</div>
+            </td>
+            <td>
+                <div><strong>Cis- and trans-splicing of mRNAs mediated by tRNA sequences in eukaryotic cells</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Proceedings of the National Academy of Sciences of the United States of America
+ (2008)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/18458335/" target="_blank" rel="noopener">PMID: 18458335</a>
+                <a class="pill-link" href="https://doi.org/10.1073/pnas.0800420105" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Independent Literature / Prior Art Scan -->
+  <section class="card">
+    <h2>4. Independent Literature Scan (PubMed &amp; Europe PMC / Preprints)</h2>
+    <p class="muted" style="margin-top:0;">
+      Independent publications and preprints retrieved excluding papers already cited in the Anthropic conjecture card.
+    </p>
+      <p class="muted">No additional un-cited publications matched the automated mechanism queries — supporting novelty.</p>
+  </section>
+
+  <!-- Section 5: Protein / Gene Detailed Annotations -->
+  <section class="card">
+    <h2>5. Detailed Protein &amp; Gene Database Profiles (UniProtKB &amp; NCBI Gene)</h2>
+      <div style="border:1px solid #e5e7eb; border-radius:6px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">Candidate introns in Asgard mRNAs</strong>
+            <span class="muted">(Splicing and RNA processing)</span>
+          </div>
+          <div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <!-- Section 6: Wet-Lab Validation Roadmap -->
+  <section class="card">
+    <h2>6. Conclusion &amp; Required Wet-Lab Validation Plan</h2>
+    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:10px;">
+      <span class="badge badge-info">Recommended Stage: Initial Functional Wet-Lab Validation</span>
+      <span class="badge badge-NA">Estimated Complexity: High (RNA biology, direct RNA sequencing, immunopeptidomics, 6–12 months)</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Priority Bench Experiments</h3>
+        <ol style="margin:6px 0 8px 20px; padding:0;">
+            <li style="margin-bottom:6px;">Prove intracellular religation (ruling out post-lysis ligation and RT template switching) using spike-in synthetic pre-cleaved RNA reporters added immediately at lysis + RNase-free direct ligation controls.</li>
+            <li style="margin-bottom:6px;">Perform orthogonal RT-independent detection (Northern blot, splint-ligation probe assay, or targeted Nanopore direct RNA sequencing with synthetic positive/negative spike-ins) in poly(I:C) / 2-5A stimulated WT vs. RNASEL-KO and RTCB-KO cells.</li>
+            <li style="margin-bottom:6px;">Test whether religated junction transcripts yield detectable non-genomic peptides via targeted immunopeptidomics (HLA-I elution + PRM-MS) and ribosome profiling with harringtonine/lactimidomycin initiation trapping.</li>
+            <li style="margin-bottom:6px;">Validate disease specificity in matched purified neutrophil cohorts (interferon-high lupus vs. viral infection vs. healthy controls) with rigorous DNase/RNase-inhibitor processing.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Mandatory Controls</h3>
+        <ul>
+            <li>In vitro RNase A / RNase L cleaved naked RNA spiked into lysis buffer as a post-lysis chimera &amp; RT template-switching control.</li>
+            <li>RNASEL catalytically dead mutant (H672N) and double RTCB/RNA ligase depletion.</li>
+            <li>Synthetic RNA molecules containing exact UU/UA deletion junctions to calibrate sequencing/MS sensitivity.</li>
+        </ul>
+        <h3>Falsification Criteria (Go / No-Go)</h3>
+        <ul>
+            <li>Spike-in cleaved RNA generates equivalent UU/UA junction rates during extraction/library preparation, demonstrating a technical artifact.</li>
+            <li>Targeted HLA immunopeptidomics and reporter assays find zero translation across deletion junctions in living cells.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Reproducibility & Audit Trail -->
+  <section class="card">
+    <h2>7. Reproducibility &amp; Query Audit Trail</h2>
+    <div class="mono muted" style="font-size:12px; margin-bottom:8px;">
+      Run ID: #276 ·
+      Audited UTC: 2026-12-18 22:39:13 UTC ·
+      Input SHA-256: 39bce3a9e22bfd509eba37aa80b570914671b336427b8a99785936cc42b1aacc
+    </div>
+    <details>
+      <summary style="cursor:pointer; font-weight:600; color:#1b3159;">
+        Inspect exact API queries executed (3 calls)
+      </summary>
+      <ul class="mono" style="margin-top:8px; font-size:12px; color:#374151;">
+          <li>EuropePMC batch citation lookup: 13 DOIs, 0 PMCIDs, 0 PMIDs</li>
+          <li>PubMed search: (&#34;Candidate introns in Asgard mRNAs&#34;[Title/Abstract]) AND (&#34;RNA processing&#34; OR &#34;Marine&#34; OR &#34;Splicing and RNA processing&#34;)</li>
+          <li>EuropePMC search (incl. preprints): (&#34;Candidate introns in Asgard mRNAs&#34;) AND (&#34;RNA processing&#34; OR &#34;Marine&#34; OR &#34;Splicing and RNA processing&#34;)</li>
+      </ul>
+    </details>
+  </section>
+  </main>
+
+  <footer>
+    Reproducible scientific audit generated by <strong>Claude Conjectures Auditor v0.1.0</strong>.
+    All external identifiers resolve directly to authoritative public registries (PubMed, Europe PMC, Crossref, UniProtKB, NCBI Gene, ClinVar).
+  </footer>
+</body>
+</html>

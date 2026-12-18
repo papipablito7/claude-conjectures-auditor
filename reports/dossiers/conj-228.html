@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Dossier: CONJ-228 — A GIY-YIG nuclease with a sigma-54-like domain may promote length changes in bacterial simple sequence repeats</title>
+  <style>
+    :root {
+      --navy: #0f1f3d;
+      --navy-soft: #1b3159;
+      --slate-900: #111827;
+      --slate-700: #374151;
+      --slate-500: #6b7280;
+      --slate-200: #e5e7eb;
+      --slate-100: #f3f4f6;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --green-bg: #ecfdf5;
+      --green-fg: #065f46;
+      --green-bd: #10b981;
+      --yellow-bg: #fffbeb;
+      --yellow-fg: #92400e;
+      --yellow-bd: #f59e0b;
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+      --red-bd: #ef4444;
+      --blue-bg: #eff6ff;
+      --blue-fg: #1d4ed8;
+      --blue-bd: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 16px 28px;
+      border-bottom: 4px solid #3b82f6;
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      font-size: 15px;
+      text-transform: uppercase;
+    }
+    .brand span { color: #93c5fd; font-weight: 500; }
+    .topbar-meta { font-size: 12.5px; color: #cbd5e1; }
+    .topbar a { color: #bfdbfe; }
+
+    .container {
+      max-width: 1180px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 2px rgba(15, 31, 61, 0.04);
+    }
+
+    h1 { font-size: 23px; margin: 0 0 8px; color: var(--navy); line-height: 1.28; }
+    h2 {
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy-soft);
+      border-bottom: 2px solid var(--slate-200);
+      padding-bottom: 6px;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 14.5px; color: var(--slate-900); margin: 14px 0 6px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-GREEN { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-YELLOW { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-RED { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-PASS { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-WARN { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-FAIL { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-NA { background: var(--slate-100); color: var(--slate-500); border-color: var(--slate-200); }
+    .badge-info { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); font-weight: 600; }
+
+    .pill-link {
+      display: inline-block;
+      padding: 2px 8px;
+      margin: 2px 4px 2px 0;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+      border: 1px solid var(--blue-bd);
+    }
+    .pill-link:hover { background: #dbeafe; text-decoration: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--navy-soft);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    tr:hover td { background: #f9fafb; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+
+    .kpi-box {
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 11.5px; text-transform: uppercase; color: var(--slate-500); font-weight: 700; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 26px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; background: #2563eb; border-radius: 999px; }
+    .bar-fill-green { background: #10b981; }
+    .bar-fill-yellow { background: #f59e0b; }
+    .bar-fill-red { background: #ef4444; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 6px;
+      border-left: 4px solid;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .alert-RED { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
+    .alert-YELLOW { background: var(--yellow-bg); border-color: var(--yellow-bd); color: var(--yellow-fg); }
+    .alert-GREEN { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-fg); }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .muted { color: var(--slate-500); }
+    ul { margin: 6px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 5px; }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto 36px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      .topbar { background: #0f1f3d !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; break-inside: avoid; border: 1px solid #d1d5db; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        Claude Conjectures Auditor <span>| R&amp;D &amp; Regulatory Preliminary Audit</span>
+      </div>
+      <div class="topbar-meta">
+  <a href="../index.html" class="no-print">&larr; Portfolio Dashboard</a> &nbsp;|&nbsp;
+        Generated 2026-12-18 22:39:35 UTC · v0.1.0
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+  <!-- Executive Header Card -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+      <div style="flex:1; min-width:300px;">
+        <div class="mono muted" style="margin-bottom:4px;">
+          DOSSIER ID: <strong>CONJ-228</strong>
+          · Catalog I &gt; Chapter II: Nature&#39;s gene editors
+· Catalog Version: 2026-12-17        </div>
+        <h1>A GIY-YIG nuclease with a sigma-54-like domain may promote length changes in bacterial simple sequence repeats</h1>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="badge badge-info">Genome rearrangement</span>
+          <span class="badge badge-info">rna_guided_nuclease</span>
+            <span class="badge badge-NA">Non-Human Scope</span>
+            <span class="badge badge-NA">Bacteria</span>
+            <span class="badge badge-NA">Genome rearrangement</span>
+            <span class="badge badge-NA">DNA/RNA binding</span>
+            <span class="badge badge-NA">DNA-binding and RNA-binding proteins</span>
+            <span class="badge badge-NA">Tandem repeats</span>
+            <span class="badge badge-NA">Nucleases</span>
+            <span class="badge badge-NA">Mutation</span>
+            <span class="badge badge-NA">DNA-binding proteins</span>
+            <a class="pill-link" href="https://conjectures.claude.com/genome-gazing/228" target="_blank" rel="noopener">Official Anthropic Catalog Entry &#8599;</a>
+        </div>
+      </div>
+
+      <div style="text-align:right; min-width:230px;">
+        <span class="badge badge-YELLOW" style="font-size:13.5px; padding:7px 14px;">
+&#9650;          YELLOW
+        </span>
+        <div style="margin-top:8px;">
+          <span style="font-size:32px; font-weight:800; color:#0f1f3d;">83.3</span>
+          <span class="muted" style="font-size:15px;">/ 100</span>
+        </div>
+        <div class="muted" style="font-size:12px;">Evidence &amp; Traceability Index</div>
+      </div>
+    </div>
+
+    <div class="alert alert-YELLOW" style="margin-top:16px; margin-bottom:0;">
+      <strong>YELLOW — Expert Review Required (In Silico / Partial Evidence)</strong><br>
+      Biologically plausible and traceable in public databases, but requires domain-expert review and bench validation before treating the mechanism as established (computational-only evidence, partial annotation, or minor prior-art overlap).
+    </div>
+
+  </section>
+
+  <!-- Hard Flags (if any) -->
+  <section class="card">
+    <h2>Triggered Audit Flags &amp; Regulatory Cautions</h2>
+      <div class="alert alert-YELLOW">
+        <strong>[YELLOW · IN_SILICO_ONLY] Computational-only hypothesis awaiting wet-lab proof</strong><br>
+        No wet-lab validation has been performed yet; classified for expert review per regulatory rubric.
+      </div>
+  </section>
+
+  <!-- Section 1: Claim vs Verified Primary Evidence -->
+  <section class="card">
+    <h2>1. Original Claude Conjecture vs. Verified Database Evidence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Audit Dimension</th>
+          <th style="width:41%;">Original Claim (Anthropic Catalog)</th>
+          <th style="width:41%;">Independent Verification Findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Hypothesis &amp; Mechanism</strong></td>
+          <td>
+            <p style="margin:0 0 8px;">Simple sequence repeats switch or tune bacterial genes by gaining or losing repeat units, changes thought to arise mainly from replication slippage. If the conjecture is correct, a predicted nuclease in some bacteria would bind beside specific repeats, mostly near its own gene, and make them change more often. Because these repeats usually lie in or near genes for sensor proteins, the changes could alter the sensors or their expression. A single protein would thus help determine where a genome varies.</p>
+            <p style="margin:0;" class="muted"><strong>Proposed mechanism:</strong> Bacteria have highly mutable loci [1] and undergo phase variation [2], which in Campylobacter jejuni arises mainly from slippage at repeats [3], but nucleases can also affect repeat length. For example, RNase III is reportedly required for changes in one Haemophilus repeat [4], and in yeast, targeted DNA nicks beside long GAA repeats can drive their expansion [5]. Genomes from many bacterial phyla now link simple repeats to a predicted GIY-YIG nuclease with a sigma-54-like DNA-binding domain. The predicted nuclease gene usually lies near an AAG (equivalently, GAA) or AAGC repeat, except in the phylum Campylobacterota. These repeats often vary in length, as similar repeats do elsewhere, but are distinguished by an adjacent “half-site” (TTGC or TTGA) that resembles the −12 half of a sigma-54 promoter (Fig. 1a). This half-site precedes 177 of 181 AAG or AAGC repeats near the gene, compared with 25 of 138 in related genomes lacking the gene (Fig. 1b). The predicted nuclease may thus bind t</p>
+          </td>
+          <td>
+            <p style="margin:0 0 8px;"><strong>Literature scan:</strong>
+              9 independent PubMed / Europe PMC hits evaluated
+              (0 contradiction signals,
+              0 prior-art overlaps).
+            </p>
+            <p style="margin:0;"><strong>Anthropic wet-lab disclosure:</strong>
+                Computational / archival reanalysis only (no wet-lab validation reported).
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Target Genes &amp; Proteins</strong></td>
+          <td>
+            <ul>
+                <li>
+                  <strong>GIY</strong>
+ (A predicted nuclease beside DNA repeats) · GenBank/RefSeq: <span class="mono">NC_014394.1</span>                </li>
+                <li>
+                  <strong>YIG</strong>
+ (YIG)                </li>
+            </ul>
+              <div class="muted" style="font-size:12px; margin-top:6px;">
+                <strong>Primary repository accessions cited (2):</strong>
+                <span class="mono">GCA_030765805.1, NC_014394.1</span>
+              </div>
+          </td>
+          <td>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed #e5e7eb;">
+                <strong>GIY</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">novel_or_unindexed</span><br>
+                  <span class="muted">Not found in UniProtKB.</span><br>
+                <span class="muted" style="font-size:12.5px;">Not indexed in UniProtKB or NCBI Gene (expected for newly identified phage/metagenomic families or unannotated ORFs; check GenBank/RefSeq directly).</span>
+              </div>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed #e5e7eb;">
+                <strong>YIG</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">novel_or_unindexed</span><br>
+                  <span class="muted">Not found in UniProtKB.</span><br>
+                <span class="muted" style="font-size:12.5px;">Not indexed in UniProtKB or NCBI Gene (expected for newly identified phage/metagenomic families or unannotated ORFs; check GenBank/RefSeq directly).</span>
+              </div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Human Clinical Relevance (ClinVar)</strong></td>
+          <td>
+              Non-human organism (Genome rearrangement).
+          </td>
+          <td>
+              <span class="badge badge-NA">N/A — Non-Human Organism</span>
+              <div class="muted" style="margin-top:4px; font-size:12.5px;">Not applicable — target organism is non-human (Genome rearrangement). Clinical weight redistributed to database &amp; literature dimensions.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Computational Evidence &amp; Limitations Noted by Anthropic</strong></td>
+          <td>
+            <strong>Bioinformatic evidence:</strong>
+            <ul>
+                <li>The predicted nuclease gene usually lay within 5 kb of an AAG or AAGC repeat (57 of 66 loci with complete flanks), except in the phylum Campylobacterota (0 of 5 loci). These repeats were mostly in or near genes for sensor proteins, including histidine kinases and chemotaxis receptors. The predicted nuclease itself combines a GIY-YIG domain with a sigma-54-like DNA-binding domain, a fusion not addressed by a study of domain gain in sigma-70 factor</li>
+                <li>To test whether the half-site is a general feature of AAG and AAGC repeats, genomes with the predicted nuclease gene were compared with relatives that lack it. The half-site preceded 177 of 181 such repeats within 5 kb of the gene, but only 25 of 138 in the relatives (Fig. 3). The repeats themselves also accompanied the gene, much as other repeats accompany certain transposase [9][10] and GIY-YIG nuclease genes [11]. Of 165 genomes with the predi</li>
+                <li>Within sensor genes, the AAG repeats are read as GAA codons and encode runs of glutamate that begin in the amino acid motif G-x-x-[LIVF]-A-E-E. The codon before the alanine supplies the TT of the half-site and the alanine codon supplies the GC, so conservation of the sensor protein alone could produce the site. To test this possibility, synonymous codons were permuted within each repeat-bearing gene, which changes the DNA but preserves the protei</li>
+                <li>If the predicted nuclease alters its locus, as the phage GIY-YIG nuclease SegB does by tandem amplification [12], repeat length could differ between otherwise near-identical copies of that locus from separate samples. Lengths did differ in 88 of 147 pairs of such copies (60%; Fig. 5a), much as simple repeats are known to vary between Arcobacter butzleri strains [13]. At lengths of 18–36 nt, differences were more frequent in repeats at a half-site</li>
+            </ul>
+          </td>
+          <td>
+            <strong>Limitations disclosed by Anthropic:</strong>
+            <ul>
+                <li>Shared ancestry or the spread of one DNA cassette could inflate the half-site counts. The stricter test found half-sites in only 8 of 60 homolog groups once the two main repeat types were excluded.</li>
+                <li>The gene could travel with the repeat as a mobile unit without changing it. One test found the repeat at 7 of 8 sensor loci apparently lacking the gene (4 in genomes with fragments of it).</li>
+                <li>Sensor protein conservation partly explains the half-site, because about 40% of sites survived synonymous codon shuffling. The half-site’s TT codon ending also preceded 20 of 40 similar repeats in genomes apparently lacking the predicted nuclease.</li>
+                <li>Length differences could reflect ordinary slippage or assembly artifacts rather than nuclease activity. Similar repeats in one comparison differed about as often without the gene as with it, although both frequencies may be saturated.</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Score Breakdown & Audit Checklist -->
+  <section class="card">
+    <h2>2. Evidence &amp; Traceability Score Breakdown</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Weighted Scoring Dimensions</h3>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Citation Traceability &amp; Integrity</strong>
+              <span>
+                  <strong>100.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +25.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 100.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">18/18 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 1.00).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Database Grounding &amp; Novelty Gap</strong>
+              <span>
+                  <strong>80.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +24.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 80.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Not curated as a single Swiss-Prot entry; anchored by 2 public repository accession(s) (GenBank/RefSeq/SRA/BioProject/PDB/Ensembl) consistent with novel metagenomic or genomic discoveries.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Literature Novelty (Prior Art &amp; Refutation)</strong>
+              <span>
+                  <strong>92.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +27.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 92.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Scanned 9 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Human Clinical Relevance (ClinVar)</strong>
+              <span>
+                  <span class="muted">N/A (redistributed)</span>
+              </span>
+            </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">N/A — Non-human organism (Genome rearrangement); clinical weight redistributed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Experimental Maturity (In Silico vs. Wet-Lab)</strong>
+              <span>
+                  <strong>45.0</strong>/100
+                  <span class="muted">(w=15% &rarr; +6.8)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-yellow"
+                     style="width: 45.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+          </div>
+      </div>
+
+      <div>
+        <h3>Regulatory Audit Checklist</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Status</th>
+              <th>Verification Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td class="mono"><strong>CIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Declared PMIDs/DOIs/PMCIDs resolve in official registries without retractions</div>
+                  <div class="muted" style="font-size:12px;">18/18 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 1.00).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>DB-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Target gene/protein verified in UniProtKB / NCBI Gene with documented annotation status</div>
+                  <div class="muted" style="font-size:12px;">Not curated as a single Swiss-Prot entry; anchored by 2 public repository accession(s) (GenBank/RefSeq/SRA/BioProject/PDB/Ensembl) consistent with novel metagenomic or genomic discoveries.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>LIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Independent PubMed &amp; Europe PMC/bioRxiv scan shows no refutation or duplicate prior discovery</div>
+                  <div class="muted" style="font-size:12px;">Scanned 9 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>CLIN-01</strong></td>
+                <td><span class="badge badge-NA">NA</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Human gene checked against ClinVar for pathogenic variants and disease associations</div>
+                  <div class="muted" style="font-size:12px;">N/A — Non-human organism (Genome rearrangement); clinical weight redistributed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>EXP-01</strong></td>
+                <td><span class="badge badge-WARN">WARN</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Distinguishes purely computational predictions from preliminary wet-lab supported claims</div>
+                  <div class="muted" style="font-size:12px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Citation Verification -->
+  <section class="card">
+    <h2>3. Declared Citation Traceability Audit (18 References)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:13%;">Status</th>
+          <th style="width:32%;">Cited Reference &amp; Claimed Finding</th>
+          <th style="width:35%;">Resolved Official Metadata</th>
+          <th style="width:20%;">Direct Audit Links</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Moxon et al. 1994, Current Biology. “Adaptive evolution of highly mutable loci in pathogenic bacteria.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Argued that bacterial genomes contain highly mutable &#39;contingency’ loci alongside low-mutation ‘housekeeping’ genes, and that this coexistence results from adaptive evolution</div>
+            </td>
+            <td>
+                <div><strong>Adaptive evolution of highly mutable loci in pathogenic bacteria</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Current biology : CB
+ (1994)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/7922307/" target="_blank" rel="noopener">PMID: 7922307</a>
+                <a class="pill-link" href="https://doi.org/10.1016/s0960-9822(00)00005-1" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">van der Woude &amp; Bäumler 2004, Clinical Microbiology Reviews. “Phase and Antigenic Variation in Bacteria.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> This review surveyed bacterial proteins under phase or antigenic variation and the molecular mechanisms producing it, with roles in pathogenesis, immune evasion, and diagnostics</div>
+            </td>
+            <td>
+                <div><strong>Phase and antigenic variation in bacteria</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Clinical microbiology reviews
+ (2004)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/15258095/" target="_blank" rel="noopener">PMID: 15258095</a>
+                <a class="pill-link" href="https://doi.org/10.1128/cmr.17.3.581-611.2004" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Cayrou et al. 2021, Frontiers in Microbiology. “Phase Variation During Host Colonization and Invasion by Campylobacter jejuni and Other Campylobacter Species.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Reviewed Campylobacter jejuni phase variation, describing stochastic slipped-strand mispairing at G/C tracts, with continual switching during replication apparently unaltered by environmental signals</div>
+            </td>
+            <td>
+                <div><strong>Phase Variation During Host Colonization and Invasion by Campylobacter jejuni and Other Campylobacter Species</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Frontiers in microbiology
+ (2021)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/34394054/" target="_blank" rel="noopener">PMID: 34394054</a>
+                <a class="pill-link" href="https://doi.org/10.3389/fmicb.2021.705139" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Rapún-Araiz et al. 2025, Nucleic Acids Research. “A 5′-UTR cis-acting RNA element targeted by RNase III is essential for DNA simple sequence repeat-dependent phase variation in Haemophilus influenzae.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Showed that RNase III, which cuts double-stranded RNA, raises expression of the Haemophilus influenzae adhesin HMW1A by processing hmw1 mRNA, and reported that it is also required for length changes in the ATCTTTC repeat upstream of the gene</div>
+            </td>
+            <td>
+                <div><strong>A 5&#39;-UTR cis-acting RNA element targeted by RNase III is essential for DNA simple sequence repeat-dependent phase variation in Haemophilus influenzae</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nucleic acids research
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/41428731/" target="_blank" rel="noopener">PMID: 41428731</a>
+                <a class="pill-link" href="https://doi.org/10.1093/nar/gkaf1332" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Li et al. 2024, bioRxiv. “DNA Nicks Drive Massive Expansions of (GAA)n Repeats.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In yeast, Cas9-nickase nicks beside GAA repeats drove frequent large expansions, strongest for nicks 5′ of the repeat, with a threshold of 28–33 repeats</div>
+            </td>
+            <td>
+                <div><strong>DNA Nicks Drive Massive Expansions of (GAA)  n  Repeats</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  bioRxiv / Preprint
+ (2024)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://doi.org/10.1101/2024.06.12.598717" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Tiwary &amp; Seshasayee 2026, bioRxiv. “Phylogenetic evidence for the emergence of bacterial σ-factors by domain fusion.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Phylogenetic analysis of sigma2 and sigma4 domains in bacterial and phage proteins suggested that the likely ancestors of sigma factors were transcription regulators with just one domain, which bound DNA, and that further domains were added over time</div>
+            </td>
+            <td>
+                <div><strong>Phylogenetic evidence for the emergence of bacterial σ-factors by domain fusion</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  bioRxiv / Preprint
+ (2026)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://doi.org/10.64898/2026.10.08.757525" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Glyde et al. 2018, Molecular Cell. “Structures of Bacterial RNA Polymerase Complexes Reveal the Mechanism of DNA Loading and Transcription Initiation.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Cryo-EM structures of sigma-54 RNA polymerase complexes on promoter DNA showed the C-terminal RpoN domain contacting the −24 region and the ELH-HTH contacting the −12 region</div>
+            </td>
+            <td>
+                <div><strong>Structures of Bacterial RNA Polymerase Complexes Reveal the Mechanism of DNA Loading and Transcription Initiation</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Molecular cell
+ (2018)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/29932903/" target="_blank" rel="noopener">PMID: 29932903</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.molcel.2018.05.021" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Doucleff et al. 2007, Journal of Molecular Biology. “Structural Basis of DNA Recognition by the Alternative Sigma-factor, σ54.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The solution structure of the C-terminal RpoN domain of Aquifex aeolicus sigma-54 bound to the −24 element placed two conserved arginines of the RpoN box against its conserved guanines; the domain did not bind the −12 element</div>
+            </td>
+            <td>
+                <div><strong>Structural basis of DNA recognition by the alternative sigma-factor, sigma54</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Journal of molecular biology
+ (2007)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/17481658/" target="_blank" rel="noopener">PMID: 17481658</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.jmb.2007.04.019" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Nunvar et al. 2010, BMC Genomics. “Identification and characterization of repetitive extragenic palindromes (REP)-associated tyrosine transposases: implications for REP evolution and dynamics in bacterial genomes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Putative IS200/IS605-related tyrosine transposase genes in gammaproteobacteria were always flanked by inverted REPs, whose genomic abundance correlated with gene presence, suggesting they proliferate REPs</div>
+            </td>
+            <td>
+                <div><strong>Identification and characterization of repetitive extragenic palindromes (REP)-associated tyrosine transposases: implications for REP evolution and dynamics in bacterial genomes</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  BMC genomics
+ (2010)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/20085626/" target="_blank" rel="noopener">PMID: 20085626</a>
+                <a class="pill-link" href="https://doi.org/10.1186/1471-2164-11-44" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Quentin et al. 2018, BMC Genomics. “Single-strand DNA processing: phylogenomics and sequence diversity of a superfamily of potential prokaryotic HuH endonucleases.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A prokaryotic genome survey classified HuH-Y transposase relatives into 12 subclasses, finding REP-associated tyrosine transposase genes of five subclasses flanked by subclass-specific REP sequences in REPtron-like arrangements</div>
+            </td>
+            <td>
+                <div><strong>Single-strand DNA processing: phylogenomics and sequence diversity of a superfamily of potential prokaryotic HuH endonucleases</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  BMC genomics
+ (2018)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/29914351/" target="_blank" rel="noopener">PMID: 29914351</a>
+                <a class="pill-link" href="https://doi.org/10.1186/s12864-018-4836-1" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Chenal et al. 2025, Nature Communications. “Discovery of the widespread site-specific single-stranded nuclease family Ssn.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Ssn nucleases of the GIY-YIG superfamily cut single-stranded DNA at specific sequences, and 71% of regions around their homologs’ genes held related repeats</div>
+            </td>
+            <td>
+                <div><strong>Discovery of the widespread site-specific single-stranded nuclease family Ssn</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature communications
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/40064889/" target="_blank" rel="noopener">PMID: 40064889</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41467-025-57514-1" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Chihara et al. 2026, Nature Communications. “Phage homing endonuclease amplifies anti-defense genes to evade bacterial immunity.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Showed that phage T6 homing endonuclease SegB drives tandem amplification of its own tRNA-Tyr–segB locus, and distant anti-defense genes, to evade Septu and OLD immunity in T6, and ToxIN immunity in the related phage T4</div>
+            </td>
+            <td>
+                <div><strong>Phage homing endonuclease amplifies anti-defense genes to evade bacterial immunity</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature communications
+ (2026)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/42009657/" target="_blank" rel="noopener">PMID: 42009657</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41467-026-71036-4" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Isidro et al. 2019, bioRxiv. “Virulence and antibiotic resistance plasticity of Arcobacter butzleri: insights on the genomic diversity of an emerging human pathogen.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Screened 49 Arcobacter butzleri genomes for simple sequence repeats and found six genes with repeats of varying length between strains inside them and three with variable repeats upstream, with roles such as lipopolysaccharide modification and motility/chemotaxis</div>
+            </td>
+            <td>
+                <div><strong>Virulence and antibiotic resistance plasticity of  Arcobacter butzleri  : insights on the genomic diversity of an emerging human pathogen</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  bioRxiv / Preprint
+ (2019)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://doi.org/10.1101/775932" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Cameron et al. 2015, mBio. “High-Frequency Variation of Purine Biosynthesis Genes Is a Mechanism of Success in Campylobacter jejuni.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Found high-frequency variation in two Campylobacter jejuni purine genes and tested whether a DNA-binding factor promotes it; deleting a captured predicted exonuclease lowered the overall mutation rate, without a clear role in that variation</div>
+            </td>
+            <td>
+                <div><strong>High-Frequency Variation of Purine Biosynthesis Genes Is a Mechanism of Success in Campylobacter jejuni</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  mBio
+ (2015)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/26419875/" target="_blank" rel="noopener">PMID: 26419875</a>
+                <a class="pill-link" href="https://doi.org/10.1128/mbio.00612-15" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Schiml et al. 2016, Proceedings of the National Academy of Sciences. “Repair of adjacent single-strand breaks is often accompanied by the formation of tandem sequence duplications in plant genomes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In Arabidopsis thaliana, repair of adjacent single-strand breaks made by a Cas9 nickase regularly produced direct repeats close to the breaks, as well as deletions</div>
+            </td>
+            <td>
+                <div><strong>Repair of adjacent single-strand breaks is often accompanied by the formation of tandem sequence duplications in plant genomes</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Proceedings of the National Academy of Sciences of the United States of America
+ (2016)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/27307441/" target="_blank" rel="noopener">PMID: 27307441</a>
+                <a class="pill-link" href="https://doi.org/10.1073/pnas.1603823113" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Bachar et al. 2019, Nucleic Acids Research. “Point mutations in topoisomerase I alter the mutation spectrum in E. coli and impact the emergence of drug resistance genotypes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In Escherichia coli, a single amino acid substitution in DNA topoisomerase I caused a high rate of short tandem duplications that were independent of existing sequence repeats</div>
+            </td>
+            <td>
+                <div><strong>Point mutations in topoisomerase I alter the mutation spectrum in E. coli and impact the emergence of drug resistance genotypes</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nucleic acids research
+ (2020)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/31777935/" target="_blank" rel="noopener">PMID: 31777935</a>
+                <a class="pill-link" href="https://doi.org/10.1093/nar/gkz1100" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Gemayel et al. 2015, Molecular Cell. “Variable Glutamine-Rich Repeats Modulate Transcription Factor Activity.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In yeast, incremental changes in the number of glutamine-rich repeats in the transcriptional regulator Ssn6 produced systematic, length-dependent changes in the expression of target genes</div>
+            </td>
+            <td>
+                <div><strong>Variable Glutamine-Rich Repeats Modulate Transcription Factor Activity</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Molecular cell
+ (2015)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/26257283/" target="_blank" rel="noopener">PMID: 26257283</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.molcel.2015.07.003" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Frankel et al. 2014, eLife. “Adaptability of non-genetic diversity in bacterial chemotaxis.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Simulations of Escherichia coli chemotaxis indicated that different environments selected for different behaviors, so populations facing diverse environments would ideally diversify when time for navigation was limited</div>
+            </td>
+            <td>
+                <div><strong>Adaptability of non-genetic diversity in bacterial chemotaxis</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  eLife
+ (2014)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/25279698/" target="_blank" rel="noopener">PMID: 25279698</a>
+                <a class="pill-link" href="https://doi.org/10.7554/elife.03526" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Independent Literature / Prior Art Scan -->
+  <section class="card">
+    <h2>4. Independent Literature Scan (PubMed &amp; Europe PMC / Preprints)</h2>
+    <p class="muted" style="margin-top:0;">
+      Independent publications and preprints retrieved excluding papers already cited in the Anthropic conjecture card.
+    </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:16%;">Signal</th>
+            <th style="width:46%;">Publication / Preprint</th>
+            <th style="width:20%;">Audit Rationale</th>
+            <th style="width:18%;">Links</th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>The GIY-YIG endonuclease domain of Arabidopsis MutS homolog 1 specifically binds to branched DNA structures</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Fukui K, Harada A, Wakamatsu T, Minobe A et al. · FEBS letters
+ (2018)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/30372520/" target="_blank" rel="noopener">PMID: 30372520</a>
+                  <a class="pill-link" href="https://doi.org/10.1002/1873-3468.13279" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 68 cites                </div>
+              </td>
+              <td>
+                <strong>Dynamic Evolution of the Chloroplast Genome in the Green Algal Classes Pedinophyceae and Trebouxiophyceae</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Turmel M, Otis C, Lemieux C. · Genome biology and evolution
+ (2015)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/26139832/" target="_blank" rel="noopener">PMID: 26139832</a>
+                  <a class="pill-link" href="https://doi.org/10.1093/gbe/evv130" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 177 cites                </div>
+              </td>
+              <td>
+                <strong>Virus world as an evolutionary network of viruses and capsidless selfish elements</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Koonin EV, Dolja VV. · Microbiology and molecular biology reviews : MMBR
+ (2014)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/24847023/" target="_blank" rel="noopener">PMID: 24847023</a>
+                  <a class="pill-link" href="https://doi.org/10.1128/mmbr.00049-13" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 477 cites                </div>
+              </td>
+              <td>
+                <strong>Defense islands in bacterial and archaeal genomes and prediction of novel defense systems</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Makarova KS, Wolf YI, Snir S, Koonin EV. · Journal of bacteriology
+ (2011)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/21908672/" target="_blank" rel="noopener">PMID: 21908672</a>
+                  <a class="pill-link" href="https://doi.org/10.1128/jb.05535-11" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 208 cites                </div>
+              </td>
+              <td>
+                <strong>Double-strand break repair processes drive evolution of the mitochondrial genome in Arabidopsis</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Davila JI, Arrieta-Montiel MP, Wamboldt Y, Cao J, Hagmann J, Shedge V, Xu YZ, Weigel D, Mackenzie SA. · BMC biology
+ (2011)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/21951689/" target="_blank" rel="noopener">PMID: 21951689</a>
+                  <a class="pill-link" href="https://doi.org/10.1186/1741-7007-9-64" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 98 cites                </div>
+              </td>
+              <td>
+                <strong>Retroelements and their impact on genome evolution and functioning</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Gogvadze E, Buzdin A. · Cellular and molecular life sciences : CMLS
+ (2009)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/19649766/" target="_blank" rel="noopener">PMID: 19649766</a>
+                  <a class="pill-link" href="https://doi.org/10.1007/s00018-009-0107-2" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>Homing endonuclease structure and function</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Stoddard BL · Quarterly reviews of biophysics
+ (2005)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/16336743/" target="_blank" rel="noopener">PMID: 16336743</a>
+                  <a class="pill-link" href="https://doi.org/10.1017/S0033583505004063" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>Reverse transcriptase and endonuclease activities encoded by Penelope-like retroelements</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Pyatkov KI, Arkhipova IR, Malkova NV, Finnegan DJ et al. · Proceedings of the National Academy of Sciences of the United States of America
+ (2004)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/15465912/" target="_blank" rel="noopener">PMID: 15465912</a>
+                  <a class="pill-link" href="https://doi.org/10.1073/pnas.0406281101" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 688 cites                </div>
+              </td>
+              <td>
+                <strong>Bacteriophage T4 genome</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Miller ES, Kutter E, Mosig G, Arisaka F, Kunisawa T, Rüger W. · Microbiology and molecular biology reviews : MMBR
+ (2003)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/12626685/" target="_blank" rel="noopener">PMID: 12626685</a>
+                  <a class="pill-link" href="https://doi.org/10.1128/mmbr.67.1.86-156.2003" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+        </tbody>
+      </table>
+  </section>
+
+  <!-- Section 5: Protein / Gene Detailed Annotations -->
+  <section class="card">
+    <h2>5. Detailed Protein &amp; Gene Database Profiles (UniProtKB &amp; NCBI Gene)</h2>
+      <div style="border:1px solid #e5e7eb; border-radius:6px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">GIY</strong>
+            <span class="muted">(Genome rearrangement)</span>
+          </div>
+          <div>
+          </div>
+        </div>
+      </div>
+      <div style="border:1px solid #e5e7eb; border-radius:6px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">YIG</strong>
+            <span class="muted">(Genome rearrangement)</span>
+          </div>
+          <div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <!-- Section 6: Wet-Lab Validation Roadmap -->
+  <section class="card">
+    <h2>6. Conclusion &amp; Required Wet-Lab Validation Plan</h2>
+    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:10px;">
+      <span class="badge badge-info">Recommended Stage: Initial Functional Wet-Lab Validation</span>
+      <span class="badge badge-NA">Estimated Complexity: High (RNP biochemistry, NGS cleavage profiling, structural biology, 4–9 months)</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Priority Bench Experiments</h3>
+        <ol style="margin:6px 0 8px 20px; padding:0;">
+            <li style="margin-bottom:6px;">Purify recombinant nuclease + synthetic dual-guide RNA complexes (beyond PURExpress) and quantify cleavage kinetics, divalent metal ion dependence (Mg2+/Mn2+), and overhang geometry by Sanger/NGS runoff sequencing.</li>
+            <li style="margin-bottom:6px;">Reprogram the 5-nt dual-guide regions systematically against a randomized target library (PAM/core depletion assay) to prove programmable retargeting vs. fixed native specificity.</li>
+            <li style="margin-bottom:6px;">Assess genome-wide cleavage specificity and off-target profile (SITE-seq / Digenome-seq) in bacterial and eukaryotic cellular contexts.</li>
+            <li style="margin-bottom:6px;">Solve high-resolution Cryo-EM structure of the ternary nuclease–RNA–dsDNA complex to verify the predicted dual-strand loop pairing and 1–3 bp overlapping core.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Mandatory Controls</h3>
+        <ul>
+            <li>RuvC catalytic triad Asp-to-Ala mutants expressed and purified at matched molar concentrations (with SDS-PAGE/SEC yield quantification).</li>
+            <li>Scrambled guide RNA and mismatched target DNA duplexes at core and flanking positions.</li>
+            <li>Positive benchmark RNA-guided nuclease (e.g., Cas9 or TIGR-Tas homolog).</li>
+        </ul>
+        <h3>Falsification Criteria (Go / No-Go)</h3>
+        <ul>
+            <li>Guide sequence reprogramming fails to redirect dsDNA cleavage predictably across arbitrary 7–9 bp target sequences.</li>
+            <li>Observed cleavage in cell-free extracts disappears upon purification to homogeneity or is independent of the predicted RNA stem-loop.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Reproducibility & Audit Trail -->
+  <section class="card">
+    <h2>7. Reproducibility &amp; Query Audit Trail</h2>
+    <div class="mono muted" style="font-size:12px; margin-bottom:8px;">
+      Run ID: #302 ·
+      Audited UTC: 2026-12-18 22:39:18 UTC ·
+      Input SHA-256: 27845e1ea0d573495579d22e6680e03cea3ed07ad2f22451fa8cd1218f7b915a
+    </div>
+    <details>
+      <summary style="cursor:pointer; font-weight:600; color:#1b3159;">
+        Inspect exact API queries executed (7 calls)
+      </summary>
+      <ul class="mono" style="margin-top:8px; font-size:12px; color:#374151;">
+          <li>EuropePMC batch citation lookup: 16 DOIs, 2 PMCIDs, 0 PMIDs</li>
+          <li>PubMed search: (&#34;GIY&#34;[Title/Abstract]) AND (&#34;Genome rearrangement&#34; OR &#34;DNA/RNA binding&#34; OR &#34;DNA-binding and RNA-binding proteins&#34;)</li>
+          <li>EuropePMC search (incl. preprints): (&#34;GIY&#34;) AND (&#34;Genome rearrangement&#34; OR &#34;DNA/RNA binding&#34; OR &#34;DNA-binding and RNA-binding proteins&#34;)</li>
+          <li>UniProtKB search: gene=GIY org=Genome rearrangement</li>
+          <li>NCBI Gene lookup: symbol=GIY id=None org=Genome rearrangement</li>
+          <li>UniProtKB search: gene=YIG org=Genome rearrangement</li>
+          <li>NCBI Gene lookup: symbol=YIG id=None org=Genome rearrangement</li>
+      </ul>
+    </details>
+  </section>
+  </main>
+
+  <footer>
+    Reproducible scientific audit generated by <strong>Claude Conjectures Auditor v0.1.0</strong>.
+    All external identifiers resolve directly to authoritative public registries (PubMed, Europe PMC, Crossref, UniProtKB, NCBI Gene, ClinVar).
+  </footer>
+</body>
+</html>

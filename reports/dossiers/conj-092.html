@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Dossier: CONJ-092 — Tandem arrays of one-codon exons may encode a variable segment in fungal proteins with the HET cell-death domain</title>
+  <style>
+    :root {
+      --navy: #0f1f3d;
+      --navy-soft: #1b3159;
+      --slate-900: #111827;
+      --slate-700: #374151;
+      --slate-500: #6b7280;
+      --slate-200: #e5e7eb;
+      --slate-100: #f3f4f6;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --green-bg: #ecfdf5;
+      --green-fg: #065f46;
+      --green-bd: #10b981;
+      --yellow-bg: #fffbeb;
+      --yellow-fg: #92400e;
+      --yellow-bd: #f59e0b;
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+      --red-bd: #ef4444;
+      --blue-bg: #eff6ff;
+      --blue-fg: #1d4ed8;
+      --blue-bd: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 16px 28px;
+      border-bottom: 4px solid #3b82f6;
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      font-size: 15px;
+      text-transform: uppercase;
+    }
+    .brand span { color: #93c5fd; font-weight: 500; }
+    .topbar-meta { font-size: 12.5px; color: #cbd5e1; }
+    .topbar a { color: #bfdbfe; }
+
+    .container {
+      max-width: 1180px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 2px rgba(15, 31, 61, 0.04);
+    }
+
+    h1 { font-size: 23px; margin: 0 0 8px; color: var(--navy); line-height: 1.28; }
+    h2 {
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy-soft);
+      border-bottom: 2px solid var(--slate-200);
+      padding-bottom: 6px;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 14.5px; color: var(--slate-900); margin: 14px 0 6px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-GREEN { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-YELLOW { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-RED { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-PASS { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-WARN { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-FAIL { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-NA { background: var(--slate-100); color: var(--slate-500); border-color: var(--slate-200); }
+    .badge-info { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); font-weight: 600; }
+
+    .pill-link {
+      display: inline-block;
+      padding: 2px 8px;
+      margin: 2px 4px 2px 0;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+      border: 1px solid var(--blue-bd);
+    }
+    .pill-link:hover { background: #dbeafe; text-decoration: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--navy-soft);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    tr:hover td { background: #f9fafb; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+
+    .kpi-box {
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 11.5px; text-transform: uppercase; color: var(--slate-500); font-weight: 700; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 26px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; background: #2563eb; border-radius: 999px; }
+    .bar-fill-green { background: #10b981; }
+    .bar-fill-yellow { background: #f59e0b; }
+    .bar-fill-red { background: #ef4444; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 6px;
+      border-left: 4px solid;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .alert-RED { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
+    .alert-YELLOW { background: var(--yellow-bg); border-color: var(--yellow-bd); color: var(--yellow-fg); }
+    .alert-GREEN { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-fg); }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .muted { color: var(--slate-500); }
+    ul { margin: 6px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 5px; }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto 36px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      .topbar { background: #0f1f3d !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; break-inside: avoid; border: 1px solid #d1d5db; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        Claude Conjectures Auditor <span>| R&amp;D &amp; Regulatory Preliminary Audit</span>
+      </div>
+      <div class="topbar-meta">
+  <a href="../index.html" class="no-print">&larr; Portfolio Dashboard</a> &nbsp;|&nbsp;
+        Generated 2026-12-18 22:39:35 UTC · v0.1.0
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+  <!-- Executive Header Card -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+      <div style="flex:1; min-width:300px;">
+        <div class="mono muted" style="margin-bottom:4px;">
+          DOSSIER ID: <strong>CONJ-092</strong>
+          · Catalog I &gt; Chapter III: Novelties and oddities in splicing
+· Catalog Version: 2026-12-17        </div>
+        <h1>Tandem arrays of one-codon exons may encode a variable segment in fungal proteins with the HET cell-death domain</h1>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="badge badge-info">Genome rearrangement</span>
+          <span class="badge badge-info">rna_splicing</span>
+            <span class="badge badge-NA">Non-Human Scope</span>
+            <span class="badge badge-NA">Fungi</span>
+            <span class="badge badge-NA">RNA processing</span>
+            <span class="badge badge-NA">Genome rearrangement</span>
+            <span class="badge badge-NA">Immunity and defense</span>
+            <span class="badge badge-NA">Splicing and RNA processing</span>
+            <span class="badge badge-NA">Introns and inteins</span>
+            <span class="badge badge-NA">Immunity</span>
+            <span class="badge badge-NA">Tandem repeats</span>
+            <a class="pill-link" href="https://conjectures.claude.com/genome-gazing/92" target="_blank" rel="noopener">Official Anthropic Catalog Entry &#8599;</a>
+        </div>
+      </div>
+
+      <div style="text-align:right; min-width:230px;">
+        <span class="badge badge-YELLOW" style="font-size:13.5px; padding:7px 14px;">
+&#9650;          YELLOW
+        </span>
+        <div style="margin-top:8px;">
+          <span style="font-size:32px; font-weight:800; color:#0f1f3d;">83.3</span>
+          <span class="muted" style="font-size:15px;">/ 100</span>
+        </div>
+        <div class="muted" style="font-size:12px;">Evidence &amp; Traceability Index</div>
+      </div>
+    </div>
+
+    <div class="alert alert-YELLOW" style="margin-top:16px; margin-bottom:0;">
+      <strong>YELLOW — Expert Review Required (In Silico / Partial Evidence)</strong><br>
+      Biologically plausible and traceable in public databases, but requires domain-expert review and bench validation before treating the mechanism as established (computational-only evidence, partial annotation, or minor prior-art overlap).
+    </div>
+
+  </section>
+
+  <!-- Hard Flags (if any) -->
+  <section class="card">
+    <h2>Triggered Audit Flags &amp; Regulatory Cautions</h2>
+      <div class="alert alert-YELLOW">
+        <strong>[YELLOW · IN_SILICO_ONLY] Computational-only hypothesis awaiting wet-lab proof</strong><br>
+        No wet-lab validation has been performed yet; classified for expert review per regulatory rubric.
+      </div>
+  </section>
+
+  <!-- Section 1: Claim vs Verified Primary Evidence -->
+  <section class="card">
+    <h2>1. Original Claude Conjecture vs. Verified Database Evidence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Audit Dimension</th>
+          <th style="width:41%;">Original Claim (Anthropic Catalog)</th>
+          <th style="width:41%;">Independent Verification Findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Hypothesis &amp; Mechanism</strong></td>
+          <td>
+            <p style="margin:0 0 8px;">When incompatible fungal strains fuse, some proteins with a heterokaryon incompatibility (HET) domain kill the fused cells. Several HET genes diversify by reshuffling long protein-coding repeats. If the conjecture is correct, certain others would instead vary on a finer scale, through arrays in which each repeat combines an intron with an exon just one codon long. Gaining or losing one such repeat would add or remove a single amino acid. Repeats that are almost entirely noncoding could thus generate protein diversity.</p>
+            <p style="margin:0;" class="muted"><strong>Proposed mechanism:</strong> Genes with the HET cell-death domain [1] are common in filamentous ascomycetes [2], and in Podospora some diversify by reshuffling WD40 repeats [3][4]. A truffle gene family without HET diversifies instead by alternative splicing of one-codon exons [5][6][7], a strategy considered lineage-specific [8]. However, in dozens of fungal genera, genome scans now predict tandem arrays of one-codon exons within 4 kb upstream of HET. In ascomycetes outside the truffle class Pezizomycetes, HET follows 40% of arrays in one scan but only 0.8% of random genomic windows (Fig. 1a, b). In the same group, HET follows 17–39% of arrays in three other scans and 2–53% in three more (lowest when arrays with few different exons were included). Public RNA-seq data show that arrays are spliced in 26 to 36 genera, and some transcripts continue into HET in frame. Genome comparisons further reveal that exon number can differ between strains and that nearly all ascomycete HET genes with arrays belong to one subfami</p>
+          </td>
+          <td>
+            <p style="margin:0 0 8px;"><strong>Literature scan:</strong>
+              7 independent PubMed / Europe PMC hits evaluated
+              (0 contradiction signals,
+              0 prior-art overlaps).
+            </p>
+            <p style="margin:0;"><strong>Anthropic wet-lab disclosure:</strong>
+                Computational / archival reanalysis only (no wet-lab validation reported).
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Target Genes &amp; Proteins</strong></td>
+          <td>
+            <ul>
+                <li>
+                  <strong>HET</strong>
+ (One-codon exons in fungal HET genes)                </li>
+            </ul>
+              <div class="muted" style="font-size:12px; margin-top:6px;">
+                <strong>Primary repository accessions cited (25):</strong>
+                <span class="mono">DRP021424, GCA_014751505.1, GCA_045837815.1, GCA_045837925.1, GCA_045837975.1, GCA_045838035.1, GCA_045838055.1, GCA_045838095.1, GCA_055944325.1, GCA_055944345.1, PF06985, PRJNA1017399…</span>
+              </div>
+          </td>
+          <td>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed #e5e7eb;">
+                <strong>HET</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">novel_or_unindexed</span><br>
+                  <span class="muted">Not found in UniProtKB.</span><br>
+                <span class="muted" style="font-size:12.5px;">Not indexed in UniProtKB or NCBI Gene (expected for newly identified phage/metagenomic families or unannotated ORFs; check GenBank/RefSeq directly).</span>
+              </div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Human Clinical Relevance (ClinVar)</strong></td>
+          <td>
+              Non-human organism (Genome rearrangement).
+          </td>
+          <td>
+              <span class="badge badge-NA">N/A — Non-Human Organism</span>
+              <div class="muted" style="margin-top:4px; font-size:12.5px;">Not applicable — target organism is non-human (Genome rearrangement). Clinical weight redistributed to database &amp; literature dimensions.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Computational Evidence &amp; Limitations Noted by Anthropic</strong></td>
+          <td>
+            <strong>Bioinformatic evidence:</strong>
+            <ul>
+                <li>Genomes from roughly 1,400 fungal genera were scanned for tandem arrays of one-codon exons. Depending on the scan, such arrays lay upstream of HET in 45 to about 105 genera. To test whether this association exceeds chance, an independent strict scan collected arrays without selecting for HET. Of these arrays, 3.0% had HET within 4 kb downstream, compared with 0.27% of random genomic windows (Fig. 2a). This enrichment was concentrated in ascomycet</li>
+                <li>To distinguish true exons from repeats that only resemble them, RNA-seq runs from any organism were searched for array exons joined end to end. Joined exons were found for 123 arrays, compared with 4 in a control with shuffled exon order (Figs. 1c, 3a). The spliced arrays, 48 of them from the nonascomycete Serendipita, represented 36 genera. When only runs from the array’s own genus were counted, about 26 of these genera remained (Fig. 3a). As ex</li>
+                <li>Public ribosome profiling data cover two fungal genes in which a short array lies between a kinase domain and HET. In both genes, individual footprints crossed at least two splice junctions of the array (Fig. 4a), as expected if ribosomes read the joined exons. The Fusarium graminearum array had 32 distinct footprints of this kind and was covered as densely as the flanking coding sequence. The Neurospora crassa array, in which four of six exons a</li>
+                <li>Arrays were compared between strains whose long-read assemblies were identical for 2.1 kb downstream of the array. Despite this identity, the arrays differed in most strain pairs of Diplodia (15 of 18), Sclerotinia (51 of 70), and Bipolaris (9 of 15). Raw DNA reads also revealed differences of whole codons among clonal isolates. In one clone of Macrophomina phaseolina (107 isolates), the array changed four times, always in frame and with a net lo</li>
+            </ul>
+          </td>
+          <td>
+            <strong>Limitations disclosed by Anthropic:</strong>
+            <ul>
+                <li>Some arrays could lie near HET without belonging to the same gene. Array and HET reading frames matched in 73 of 112 genera, below the predicted 100 or more, although 38 genera were untested.</li>
+                <li>Splicing was often incomplete: a median of only 10% of short reads per gene were fully spliced in frame (Fig. 3c). Whether arrays are translated as part of HET proteins is a separate question that spliced RNA alone does not answer.</li>
+                <li>Footprints on short arrays do not establish in-frame translation, especially of long, variable arrays. An inconclusive N. crassa test found only one footprint positioned to decode a one-codon exon, versus about 18 expected from flanking sequence.</li>
+                <li>Array variation more likely reflects ordinary repeat instability than a dedicated diversification mechanism. Such a mechanism should make arrays change faster than other repeats, but the Macrophomina array changed about as often as an intron-free ankyrin repeat in the same clone. This single comparison does not rule out a dedicated mechanism.</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Score Breakdown & Audit Checklist -->
+  <section class="card">
+    <h2>2. Evidence &amp; Traceability Score Breakdown</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Weighted Scoring Dimensions</h3>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Citation Traceability &amp; Integrity</strong>
+              <span>
+                  <strong>100.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +25.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 100.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">9/9 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 1.00).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Database Grounding &amp; Novelty Gap</strong>
+              <span>
+                  <strong>80.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +24.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 80.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Not curated as a single Swiss-Prot entry; anchored by 25 public repository accession(s) (GenBank/RefSeq/SRA/BioProject/PDB/Ensembl) consistent with novel metagenomic or genomic discoveries.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Literature Novelty (Prior Art &amp; Refutation)</strong>
+              <span>
+                  <strong>92.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +27.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 92.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Scanned 7 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Human Clinical Relevance (ClinVar)</strong>
+              <span>
+                  <span class="muted">N/A (redistributed)</span>
+              </span>
+            </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">N/A — Non-human organism (Genome rearrangement); clinical weight redistributed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Experimental Maturity (In Silico vs. Wet-Lab)</strong>
+              <span>
+                  <strong>45.0</strong>/100
+                  <span class="muted">(w=15% &rarr; +6.8)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-yellow"
+                     style="width: 45.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+          </div>
+      </div>
+
+      <div>
+        <h3>Regulatory Audit Checklist</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Status</th>
+              <th>Verification Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td class="mono"><strong>CIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Declared PMIDs/DOIs/PMCIDs resolve in official registries without retractions</div>
+                  <div class="muted" style="font-size:12px;">9/9 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 1.00).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>DB-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Target gene/protein verified in UniProtKB / NCBI Gene with documented annotation status</div>
+                  <div class="muted" style="font-size:12px;">Not curated as a single Swiss-Prot entry; anchored by 25 public repository accession(s) (GenBank/RefSeq/SRA/BioProject/PDB/Ensembl) consistent with novel metagenomic or genomic discoveries.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>LIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Independent PubMed &amp; Europe PMC/bioRxiv scan shows no refutation or duplicate prior discovery</div>
+                  <div class="muted" style="font-size:12px;">Scanned 7 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>CLIN-01</strong></td>
+                <td><span class="badge badge-NA">NA</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Human gene checked against ClinVar for pathogenic variants and disease associations</div>
+                  <div class="muted" style="font-size:12px;">N/A — Non-human organism (Genome rearrangement); clinical weight redistributed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>EXP-01</strong></td>
+                <td><span class="badge badge-WARN">WARN</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Distinguishes purely computational predictions from preliminary wet-lab supported claims</div>
+                  <div class="muted" style="font-size:12px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Citation Verification -->
+  <section class="card">
+    <h2>3. Declared Citation Traceability Audit (9 References)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:13%;">Status</th>
+          <th style="width:32%;">Cited Reference &amp; Claimed Finding</th>
+          <th style="width:35%;">Resolved Official Metadata</th>
+          <th style="width:20%;">Direct Audit Links</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Clavé et al. 2024, PLoS Genetics. “het-B allorecognition in Podospora anserina is determined by pseudo-allelic interaction of genes encoding a HET and lectin fold domain protein and a PII-like protein.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The P. anserina HET-domain allorecognition gene Bh had a single exon, and the mechanism by which HET domains induce cell death remained unknown</div>
+            </td>
+            <td>
+                <div><strong>het-B allorecognition in Podospora anserina is determined by pseudo-allelic interaction of genes encoding a HET and lectin fold domain protein and a PII-like protein</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  PLoS genetics
+ (2024)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/38346076/" target="_blank" rel="noopener">PMID: 38346076</a>
+                <a class="pill-link" href="https://doi.org/10.1371/journal.pgen.1011114" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Fedorova et al. 2005, BMC Genomics. “Comparative analysis of programmed cell death pathways in filamentous fungi.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> HMM domain searches found the HET domain apparently restricted to filamentous ascomycetes, with 7–38 copies in Aspergillus genomes and none detected in yeasts or basidiomycetes</div>
+            </td>
+            <td>
+                <div><strong>Comparative analysis of programmed cell death pathways in filamentous fungi</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  BMC genomics
+ (2005)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/16336669/" target="_blank" rel="noopener">PMID: 16336669</a>
+                <a class="pill-link" href="https://doi.org/10.1186/1471-2164-6-177" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Chevanne et al. 2010, BMC Evolutionary Biology. “WD-repeat instability and diversification of the Podospora anserina hnwd non-self recognition gene family.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Spontaneous het-R and het-E mutants showed in-frame intragenic WD40 repeat deletions, duplications, and reshuffling, generating novel repeat units and recognition-surface residue combinations</div>
+            </td>
+            <td>
+                <div><strong>WD-repeat instability and diversification of the Podospora anserina hnwd non-self recognition gene family</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  BMC evolutionary biology
+ (2010)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/20459612/" target="_blank" rel="noopener">PMID: 20459612</a>
+                <a class="pill-link" href="https://doi.org/10.1186/1471-2148-10-134" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Paoletti et al. 2007, PLoS ONE. “Genesis of a Fungal Non-Self Recognition Repertoire.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In Podospora anserina, WD-40 repeats of the het-d/het-e gene family evolved in concert, exchanging repeats between loci, with diversifying selection at four interaction-surface residues generating new specificities</div>
+            </td>
+            <td>
+                <div><strong>Genesis of a fungal non-self recognition repertoire</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  PloS one
+ (2007)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/17356694/" target="_blank" rel="noopener">PMID: 17356694</a>
+                <a class="pill-link" href="https://doi.org/10.1371/journal.pone.0000283" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Iotti et al. 2012, Fungal Biology. “Self/nonself recognition in Tuber melanosporum is not mediated by a heterokaryon incompatibility system.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Self/nonself recognition in the black truffle Tuber melanosporum was reported not to be mediated by a heterokaryon incompatibility system, and its NACHT genes with microexons lacked a HET domain</div>
+            </td>
+            <td>
+                <div><strong>Self/nonself recognition in Tuber melanosporum is not mediated by a heterokaryon incompatibility system</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Fungal biology
+ (2012)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/22289772/" target="_blank" rel="noopener">PMID: 22289772</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.funbio.2011.11.009" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Dyrka et al. 2014, Genome Biology and Evolution. “Diversity and Variability of NOD-Like Receptors in Fungi.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Surveying 5,616 NLR candidates across 198 fungal genomes, it cited the Tuber melanosporum nank NACHT-ANK family as diversifying through alternative splicing of codon-sized microexons</div>
+            </td>
+            <td>
+                <div><strong>Diversity and variability of NOD-like receptors in fungi</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Genome biology and evolution
+ (2014)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/25398782/" target="_blank" rel="noopener">PMID: 25398782</a>
+                <a class="pill-link" href="https://doi.org/10.1093/gbe/evu251" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Wojciechowski et al. 2022, PLoS Computational Biology. “Exploring a diverse world of effector domains and amyloid signaling motifs in fungal NLR proteins.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> PUP and HET domains were completely absent from basidiomycete NLRs despite occurring in non-NLR proteins; Tuber NACHT-ANK NLR mini-exons were noted from earlier work</div>
+            </td>
+            <td>
+                <div><strong>Exploring a diverse world of effector domains and amyloid signaling motifs in fungal NLR proteins</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  PLoS computational biology
+ (2022)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/36542665/" target="_blank" rel="noopener">PMID: 36542665</a>
+                <a class="pill-link" href="https://doi.org/10.1371/journal.pcbi.1010787" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Ament-Velásquez &amp; Saupe 2026, Genome Biology and Evolution. “NOD-Like Receptor Genes Undergo Diversity-Enhancing Evolution in a Fungal Species Complex.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Contrasted high internal conservation, a possibly universal NLR diversification route, with lineage-specific strategies such as alternative splicing of codon-sized mini exons in ANK-repeat NLRs of Tuber melanosporum</div>
+            </td>
+            <td>
+                <div><strong>NOD-Like Receptor Genes Undergo Diversity-Enhancing Evolution in a Fungal Species Complex</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Genome biology and evolution
+ (2026)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/42489250/" target="_blank" rel="noopener">PMID: 42489250</a>
+                <a class="pill-link" href="https://doi.org/10.1093/gbe/evag185" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Saupe 2000, Microbiology and Molecular Biology Reviews. “Molecular Genetics of Heterokaryon Incompatibility in Filamentous Ascomycetes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A review of incompatibility genes in Neurospora crassa and Podospora anserina reported that alleles generally diverged extensively, but that single amino acid differences could trigger incompatibility</div>
+            </td>
+            <td>
+                <div><strong>Molecular genetics of heterokaryon incompatibility in filamentous ascomycetes</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Microbiology and molecular biology reviews : MMBR
+ (2000)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/10974123/" target="_blank" rel="noopener">PMID: 10974123</a>
+                <a class="pill-link" href="https://doi.org/10.1128/mmbr.64.3.489-502.2000" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Independent Literature / Prior Art Scan -->
+  <section class="card">
+    <h2>4. Independent Literature Scan (PubMed &amp; Europe PMC / Preprints)</h2>
+    <p class="muted" style="margin-top:0;">
+      Independent publications and preprints retrieved excluding papers already cited in the Anthropic conjecture card.
+    </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:16%;">Signal</th>
+            <th style="width:46%;">Publication / Preprint</th>
+            <th style="width:20%;">Audit Rationale</th>
+            <th style="width:18%;">Links</th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 735 cites                </div>
+              </td>
+              <td>
+                <strong>miR-146a is a significant brake on autoimmunity, myeloproliferation, and cancer in mice</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Boldin MP, Taganov KD, Rao DS, Yang L, Zhao JL, Kalwani M, Garcia-Flores Y, Luong M, Devrekanli A, Xu J, Sun G, Tay J, Linsley PS, Baltimore D. · The Journal of experimental medicine
+ (2011)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/21555486/" target="_blank" rel="noopener">PMID: 21555486</a>
+                  <a class="pill-link" href="https://doi.org/10.1084/jem.20101823" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>piRNAs mediate posttranscriptional retroelement silencing and localization to pi-bodies in the Drosophila germline</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Lim AK, Tao L, Kai T · The Journal of cell biology
+ (2009)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/19651888/" target="_blank" rel="noopener">PMID: 19651888</a>
+                  <a class="pill-link" href="https://doi.org/10.1083/jcb.200904063" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 1191 cites                </div>
+              </td>
+              <td>
+                <strong>The roles of TLRs, RLRs and NLRs in pathogen recognition</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Kawai T, Akira S. · International immunology
+ (2009)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/19246554/" target="_blank" rel="noopener">PMID: 19246554</a>
+                  <a class="pill-link" href="https://doi.org/10.1093/intimm/dxp017" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 1046 cites                </div>
+              </td>
+              <td>
+                <strong>Comparison of initiation of protein synthesis in procaryotes, eucaryotes, and organelles</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Kozak M. · Microbiological reviews
+ (1983)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/6343825/" target="_blank" rel="noopener">PMID: 6343825</a>
+                  <a class="pill-link" href="https://doi.org/10.1128/mr.47.1.1-45.1983" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 933 cites                </div>
+              </td>
+              <td>
+                <strong>Linkage map of Escherichia coli K-12, edition 7</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Bachmann BJ. · Microbiological reviews
+ (1983)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/6348505/" target="_blank" rel="noopener">PMID: 6348505</a>
+                  <a class="pill-link" href="https://doi.org/10.1128/mr.47.2.180-230.1983" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 731 cites                </div>
+              </td>
+              <td>
+                <strong>Linkage map of Escherichia coli K-12, edition 6</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Bachmann BJ, Low KB. · Microbiological reviews
+ (1980)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/6997720/" target="_blank" rel="noopener">PMID: 6997720</a>
+                  <a class="pill-link" href="https://doi.org/10.1128/mr.44.1.1-56.1980" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 806 cites                </div>
+              </td>
+              <td>
+                <strong>Antibodies to small nuclear RNAs complexed with proteins are produced by patients with systemic lupus erythematosus</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Lerner MR, Steitz JA. · Proceedings of the National Academy of Sciences of the United States of America
+ (1979)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/316537/" target="_blank" rel="noopener">PMID: 316537</a>
+                  <a class="pill-link" href="https://doi.org/10.1073/pnas.76.11.5495" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+        </tbody>
+      </table>
+  </section>
+
+  <!-- Section 5: Protein / Gene Detailed Annotations -->
+  <section class="card">
+    <h2>5. Detailed Protein &amp; Gene Database Profiles (UniProtKB &amp; NCBI Gene)</h2>
+      <div style="border:1px solid #e5e7eb; border-radius:6px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">HET</strong>
+            <span class="muted">(Genome rearrangement)</span>
+          </div>
+          <div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <!-- Section 6: Wet-Lab Validation Roadmap -->
+  <section class="card">
+    <h2>6. Conclusion &amp; Required Wet-Lab Validation Plan</h2>
+    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:10px;">
+      <span class="badge badge-info">Recommended Stage: Initial Functional Wet-Lab Validation</span>
+      <span class="badge badge-NA">Estimated Complexity: High (RNA biology, direct RNA sequencing, immunopeptidomics, 6–12 months)</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Priority Bench Experiments</h3>
+        <ol style="margin:6px 0 8px 20px; padding:0;">
+            <li style="margin-bottom:6px;">Prove intracellular religation (ruling out post-lysis ligation and RT template switching) using spike-in synthetic pre-cleaved RNA reporters added immediately at lysis + RNase-free direct ligation controls.</li>
+            <li style="margin-bottom:6px;">Perform orthogonal RT-independent detection (Northern blot, splint-ligation probe assay, or targeted Nanopore direct RNA sequencing with synthetic positive/negative spike-ins) in poly(I:C) / 2-5A stimulated WT vs. RNASEL-KO and RTCB-KO cells.</li>
+            <li style="margin-bottom:6px;">Test whether religated junction transcripts yield detectable non-genomic peptides via targeted immunopeptidomics (HLA-I elution + PRM-MS) and ribosome profiling with harringtonine/lactimidomycin initiation trapping.</li>
+            <li style="margin-bottom:6px;">Validate disease specificity in matched purified neutrophil cohorts (interferon-high lupus vs. viral infection vs. healthy controls) with rigorous DNase/RNase-inhibitor processing.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Mandatory Controls</h3>
+        <ul>
+            <li>In vitro RNase A / RNase L cleaved naked RNA spiked into lysis buffer as a post-lysis chimera &amp; RT template-switching control.</li>
+            <li>RNASEL catalytically dead mutant (H672N) and double RTCB/RNA ligase depletion.</li>
+            <li>Synthetic RNA molecules containing exact UU/UA deletion junctions to calibrate sequencing/MS sensitivity.</li>
+        </ul>
+        <h3>Falsification Criteria (Go / No-Go)</h3>
+        <ul>
+            <li>Spike-in cleaved RNA generates equivalent UU/UA junction rates during extraction/library preparation, demonstrating a technical artifact.</li>
+            <li>Targeted HLA immunopeptidomics and reporter assays find zero translation across deletion junctions in living cells.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Reproducibility & Audit Trail -->
+  <section class="card">
+    <h2>7. Reproducibility &amp; Query Audit Trail</h2>
+    <div class="mono muted" style="font-size:12px; margin-bottom:8px;">
+      Run ID: #83 ·
+      Audited UTC: 2026-12-18 22:18:57 UTC ·
+      Input SHA-256: 3470a24bf130546bd5e86523c80e998aa5c71ee9f1b0d028e4829b376a36d489
+    </div>
+    <details>
+      <summary style="cursor:pointer; font-weight:600; color:#1b3159;">
+        Inspect exact API queries executed (5 calls)
+      </summary>
+      <ul class="mono" style="margin-top:8px; font-size:12px; color:#374151;">
+          <li>EuropePMC batch citation lookup: 8 DOIs, 1 PMCIDs, 0 PMIDs</li>
+          <li>PubMed search: (&#34;HET&#34;[Title/Abstract]) AND (&#34;RNA processing&#34; OR &#34;Genome rearrangement&#34; OR &#34;Immunity and defense&#34;)</li>
+          <li>EuropePMC search (incl. preprints): (&#34;HET&#34;) AND (&#34;RNA processing&#34; OR &#34;Genome rearrangement&#34; OR &#34;Immunity and defense&#34;)</li>
+          <li>UniProtKB search: gene=HET org=Genome rearrangement</li>
+          <li>NCBI Gene lookup: symbol=HET id=None org=Genome rearrangement</li>
+      </ul>
+    </details>
+  </section>
+  </main>
+
+  <footer>
+    Reproducible scientific audit generated by <strong>Claude Conjectures Auditor v0.1.0</strong>.
+    All external identifiers resolve directly to authoritative public registries (PubMed, Europe PMC, Crossref, UniProtKB, NCBI Gene, ClinVar).
+  </footer>
+</body>
+</html>

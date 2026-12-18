@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Dossier: CONJ-223 — A deaminase of oomycetes and diatoms may contain a relative of the prokaryotic CRISPR sensor CARF</title>
+  <style>
+    :root {
+      --navy: #0f1f3d;
+      --navy-soft: #1b3159;
+      --slate-900: #111827;
+      --slate-700: #374151;
+      --slate-500: #6b7280;
+      --slate-200: #e5e7eb;
+      --slate-100: #f3f4f6;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --green-bg: #ecfdf5;
+      --green-fg: #065f46;
+      --green-bd: #10b981;
+      --yellow-bg: #fffbeb;
+      --yellow-fg: #92400e;
+      --yellow-bd: #f59e0b;
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+      --red-bd: #ef4444;
+      --blue-bg: #eff6ff;
+      --blue-fg: #1d4ed8;
+      --blue-bd: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 16px 28px;
+      border-bottom: 4px solid #3b82f6;
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      font-size: 15px;
+      text-transform: uppercase;
+    }
+    .brand span { color: #93c5fd; font-weight: 500; }
+    .topbar-meta { font-size: 12.5px; color: #cbd5e1; }
+    .topbar a { color: #bfdbfe; }
+
+    .container {
+      max-width: 1180px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 2px rgba(15, 31, 61, 0.04);
+    }
+
+    h1 { font-size: 23px; margin: 0 0 8px; color: var(--navy); line-height: 1.28; }
+    h2 {
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy-soft);
+      border-bottom: 2px solid var(--slate-200);
+      padding-bottom: 6px;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 14.5px; color: var(--slate-900); margin: 14px 0 6px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-GREEN { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-YELLOW { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-RED { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-PASS { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-WARN { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-FAIL { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-NA { background: var(--slate-100); color: var(--slate-500); border-color: var(--slate-200); }
+    .badge-info { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); font-weight: 600; }
+
+    .pill-link {
+      display: inline-block;
+      padding: 2px 8px;
+      margin: 2px 4px 2px 0;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+      border: 1px solid var(--blue-bd);
+    }
+    .pill-link:hover { background: #dbeafe; text-decoration: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--navy-soft);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    tr:hover td { background: #f9fafb; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+
+    .kpi-box {
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 11.5px; text-transform: uppercase; color: var(--slate-500); font-weight: 700; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 26px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; background: #2563eb; border-radius: 999px; }
+    .bar-fill-green { background: #10b981; }
+    .bar-fill-yellow { background: #f59e0b; }
+    .bar-fill-red { background: #ef4444; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 6px;
+      border-left: 4px solid;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .alert-RED { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
+    .alert-YELLOW { background: var(--yellow-bg); border-color: var(--yellow-bd); color: var(--yellow-fg); }
+    .alert-GREEN { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-fg); }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .muted { color: var(--slate-500); }
+    ul { margin: 6px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 5px; }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto 36px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      .topbar { background: #0f1f3d !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; break-inside: avoid; border: 1px solid #d1d5db; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        Claude Conjectures Auditor <span>| R&amp;D &amp; Regulatory Preliminary Audit</span>
+      </div>
+      <div class="topbar-meta">
+  <a href="../index.html" class="no-print">&larr; Portfolio Dashboard</a> &nbsp;|&nbsp;
+        Generated 2026-12-18 22:39:35 UTC · v0.1.0
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+  <!-- Executive Header Card -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+      <div style="flex:1; min-width:300px;">
+        <div class="mono muted" style="margin-bottom:4px;">
+          DOSSIER ID: <strong>CONJ-223</strong>
+          · Catalog I &gt; Chapter VII: Origins of cellular complexity
+· Catalog Version: 2026-12-17        </div>
+        <h1>A deaminase of oomycetes and diatoms may contain a relative of the prokaryotic CRISPR sensor CARF</h1>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="badge badge-info">Gene evolution</span>
+          <span class="badge badge-info">rna_guided_nuclease</span>
+            <span class="badge badge-NA">Non-Human Scope</span>
+            <span class="badge badge-NA">Protists and algae</span>
+            <span class="badge badge-NA">RNA-guided systems</span>
+            <span class="badge badge-NA">Gene evolution</span>
+            <span class="badge badge-NA">Protein structure</span>
+            <span class="badge badge-NA">Immunity and defense</span>
+            <span class="badge badge-NA">CRISPR</span>
+            <span class="badge badge-NA">Gene gain and loss</span>
+            <span class="badge badge-NA">Protein folds</span>
+            <a class="pill-link" href="https://conjectures.claude.com/genome-gazing/223" target="_blank" rel="noopener">Official Anthropic Catalog Entry &#8599;</a>
+        </div>
+      </div>
+
+      <div style="text-align:right; min-width:230px;">
+        <span class="badge badge-YELLOW" style="font-size:13.5px; padding:7px 14px;">
+&#9650;          YELLOW
+        </span>
+        <div style="margin-top:8px;">
+          <span style="font-size:32px; font-weight:800; color:#0f1f3d;">87.8</span>
+          <span class="muted" style="font-size:15px;">/ 100</span>
+        </div>
+        <div class="muted" style="font-size:12px;">Evidence &amp; Traceability Index</div>
+      </div>
+    </div>
+
+    <div class="alert alert-YELLOW" style="margin-top:16px; margin-bottom:0;">
+      <strong>YELLOW — Expert Review Required (In Silico / Partial Evidence)</strong><br>
+      Biologically plausible and traceable in public databases, but requires domain-expert review and bench validation before treating the mechanism as established (computational-only evidence, partial annotation, or minor prior-art overlap).
+    </div>
+
+  </section>
+
+  <!-- Hard Flags (if any) -->
+  <section class="card">
+    <h2>Triggered Audit Flags &amp; Regulatory Cautions</h2>
+      <div class="alert alert-YELLOW">
+        <strong>[YELLOW · IN_SILICO_ONLY] Computational-only hypothesis awaiting wet-lab proof</strong><br>
+        No wet-lab validation has been performed yet; classified for expert review per regulatory rubric.
+      </div>
+  </section>
+
+  <!-- Section 1: Claim vs Verified Primary Evidence -->
+  <section class="card">
+    <h2>1. Original Claude Conjecture vs. Verified Database Evidence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Audit Dimension</th>
+          <th style="width:41%;">Original Claim (Anthropic Catalog)</th>
+          <th style="width:41%;">Independent Verification Findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Hypothesis &amp; Mechanism</strong></td>
+          <td>
+            <p style="margin:0 0 8px;">When a type III CRISPR system detects a phage, it makes a nucleotide signal that activates enzymes by binding a sensor domain, often CARF. This domain is regarded as specific to bacteria and archaea. If the conjecture is correct, a candidate CARF fused to a deaminase would extend this range to oomycetes, diatoms, and some other eukaryotes. As in prokaryotes, the domain could bind a nucleotide and regulate its partner enzyme. A component of CRISPR immunity would persist even in organisms without CRISPR.</p>
+            <p style="margin:0;" class="muted"><strong>Proposed mechanism:</strong> Several protein domains have passed from prokaryotic immune systems into eukaryotes [1][2], but the CRISPR-associated Rossmann fold (CARF) is not thought to be among them. Extensive searches of eukaryotic sequences did not detect it [3], and later work yielded only isolated candidates [4][5]. Predicted structures now point to a further candidate, the N-terminal domain of a known family of cytidine-type deaminases [6] (Fig. 1a). This candidate was described in 2011 as an uncharacterized Rossmann-fold domain in the family’s chlorophyte and stramenopile members [7]. All 45 AlphaFold models of this domain best matched a solved CARF structure, whereas none of 47 controls with similar folds did (Fig. 1b). Pooled sequences of the domain supported this resemblance indirectly, by matching one CARF-like family. Unlike the previous candidates, the domain is not an isolated case but occurs in most of the oomycete and diatom genome assemblies examined. Although neither group has detectable native C</p>
+          </td>
+          <td>
+            <p style="margin:0 0 8px;"><strong>Literature scan:</strong>
+              11 independent PubMed / Europe PMC hits evaluated
+              (0 contradiction signals,
+              0 prior-art overlaps).
+            </p>
+            <p style="margin:0;"><strong>Anthropic wet-lab disclosure:</strong>
+                Computational / archival reanalysis only (no wet-lab validation reported).
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Target Genes &amp; Proteins</strong></td>
+          <td>
+            <ul>
+                <li>
+                  <strong>CARF</strong>
+ (A possible CARF relative in eukaryotes) · UniProt: <span class="mono">A0A2R5GYM4</span> · GenBank/RefSeq: <span class="mono">NC_013050.1</span>                </li>
+            </ul>
+              <div class="muted" style="font-size:12px; margin-top:6px;">
+                <strong>Primary repository accessions cited (23):</strong>
+                <span class="mono">A0A2R5GYM4, A0A3R6WR11, A0A7S2ES86, A0A7S2PTG1, B7GB54, C1EFE8, C1N795, D0N437, F0WBH1, W7U454, 5L95, 6O6V…</span>
+              </div>
+          </td>
+          <td>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed #e5e7eb;">
+                <strong>CARF</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">uncharacterized_gap</span><br>
+                  UniProt: <a class="pill-link" href="https://www.uniprot.org/uniprotkb/A0A2R5GYM4" target="_blank" rel="noopener">A0A2R5GYM4</a>
+                  (TrEMBL Unreviewed,
+                  Score: 1/5)
+                    <a class="pill-link" href="https://alphafold.ebi.ac.uk/entry/A0A2R5GYM4" target="_blank" rel="noopener">AlphaFoldDB</a>
+<br>
+                  <span class="muted">Cytidine deaminase</span><br>
+                <span class="muted" style="font-size:12.5px;">Official database entry exists but lacks settled functional annotation (or is annotated as non-coding/uncharacterized), supporting genuine novelty.</span>
+              </div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Human Clinical Relevance (ClinVar)</strong></td>
+          <td>
+              Non-human organism (Gene evolution).
+          </td>
+          <td>
+              <span class="badge badge-NA">N/A — Non-Human Organism</span>
+              <div class="muted" style="margin-top:4px; font-size:12.5px;">Not applicable — target organism is non-human (Gene evolution). Clinical weight redistributed to database &amp; literature dimensions.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Computational Evidence &amp; Limitations Noted by Anthropic</strong></td>
+          <td>
+            <strong>Bioinformatic evidence:</strong>
+            <ul>
+                <li>When 45 models of the domain were compared with solved structures using the search program Foldseek, the best match for every model was a CARF (Fig. 2a, b). Such matches might merely reflect the Rossmann-like core that CARF shares with many other proteins, but a CARF was not the best match for any of 47 controls from other Rossmann-like families. This contrast recurred in a separate set, in which 20 of 24 models but none of 25 controls best match</li>
+                <li>Because similar folds can arise independently, sequences of the N-terminal domain were also compared with known protein families, and these comparisons revealed two indirect links to CARF. The first runs through the CARF-like family DUF20172, which is not labeled as CARF in Pfam but forms part of the CRISPR RNase Csm6 and strongly matches six known CARF families. A profile built from a deep alignment of DUF20172 was the best match for a pool of 2</li>
+                <li>Genome searches found a gene encoding both the N-terminal domain and the deaminase in at least six eukaryotic lineages, but mostly in stramenopiles. Within this lineage, the gene was present in 188 of 191 oomycete assemblies and 76 of 85 diatom assemblies (Fig. 4a). By contrast, CRISPR-associated (Cas) genes appeared in only 5 of the 320 assemblies searched for them, and all five were rich in bacterial contigs that could have supplied these genes</li>
+                <li>Of 12 proteins examined from the deaminase family, 10 retained the zinc-binding and proton-shuttle residues of the active site, and the other two were fragments (Fig. 5a). The N-terminal domain would therefore have an apparently intact enzyme to regulate. A role for this enzyme in pyrimidine metabolism is suggested by a related Trypanosoma brucei protein, which lowers dCTP and raises dTTP when overexpressed [9]. If the fused deaminase had taken o</li>
+            </ul>
+          </td>
+          <td>
+            <strong>Limitations disclosed by Anthropic:</strong>
+            <ul>
+                <li>The predicted resemblance to CARF could reflect convergence rather than descent. A wider search also ranked CARF first for about a quarter of the non-CARF models that most resembled the domain or known CARFs.</li>
+                <li>Convergence remains possible, because the eukaryotic sequences did not directly match any known CARF family. Oomycete sequences favored proteins with a different fold, the 2H phosphoesterases, over the CARF-like family DUF20172.</li>
+                <li>Some gene copies could be contaminants, because two of three tests could miss bacterial DNA. Whether these apparently CRISPR-lacking organisms make an immune signal for the domain to sense is unknown; searches for signal synthases conflicted.</li>
+                <li>The fused deaminase need not act in pyrimidine metabolism, because its natural substrate is unknown. Searches of proteomes and genomes left open whether it replaces a different standard enzyme, classical cytidine deaminase.</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Score Breakdown & Audit Checklist -->
+  <section class="card">
+    <h2>2. Evidence &amp; Traceability Score Breakdown</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Weighted Scoring Dimensions</h3>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Citation Traceability &amp; Integrity</strong>
+              <span>
+                  <strong>100.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +25.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 100.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">14/14 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 1.00).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Database Grounding &amp; Novelty Gap</strong>
+              <span>
+                  <strong>95.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +28.5)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 95.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Primary target exists in UniProtKB/NCBI Gene with uncharacterized or non-coding annotation — high novelty gap confirmed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Literature Novelty (Prior Art &amp; Refutation)</strong>
+              <span>
+                  <strong>92.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +27.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 92.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Scanned 11 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Human Clinical Relevance (ClinVar)</strong>
+              <span>
+                  <span class="muted">N/A (redistributed)</span>
+              </span>
+            </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">N/A — Non-human organism (Gene evolution); clinical weight redistributed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Experimental Maturity (In Silico vs. Wet-Lab)</strong>
+              <span>
+                  <strong>45.0</strong>/100
+                  <span class="muted">(w=15% &rarr; +6.8)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-yellow"
+                     style="width: 45.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+          </div>
+      </div>
+
+      <div>
+        <h3>Regulatory Audit Checklist</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Status</th>
+              <th>Verification Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td class="mono"><strong>CIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Declared PMIDs/DOIs/PMCIDs resolve in official registries without retractions</div>
+                  <div class="muted" style="font-size:12px;">14/14 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 1.00).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>DB-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Target gene/protein verified in UniProtKB / NCBI Gene with documented annotation status</div>
+                  <div class="muted" style="font-size:12px;">Primary target exists in UniProtKB/NCBI Gene with uncharacterized or non-coding annotation — high novelty gap confirmed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>LIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Independent PubMed &amp; Europe PMC/bioRxiv scan shows no refutation or duplicate prior discovery</div>
+                  <div class="muted" style="font-size:12px;">Scanned 11 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>CLIN-01</strong></td>
+                <td><span class="badge badge-NA">NA</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Human gene checked against ClinVar for pathogenic variants and disease associations</div>
+                  <div class="muted" style="font-size:12px;">N/A — Non-human organism (Gene evolution); clinical weight redistributed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>EXP-01</strong></td>
+                <td><span class="badge badge-WARN">WARN</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Distinguishes purely computational predictions from preliminary wet-lab supported claims</div>
+                  <div class="muted" style="font-size:12px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Citation Verification -->
+  <section class="card">
+    <h2>3. Declared Citation Traceability Audit (14 References)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:13%;">Status</th>
+          <th style="width:32%;">Cited Reference &amp; Claimed Finding</th>
+          <th style="width:35%;">Resolved Official Metadata</th>
+          <th style="width:20%;">Direct Audit Links</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Burroughs &amp; Aravind 2020, Journal of Bacteriology. “Identification of Uncharacterized Components of Prokaryotic Immune Systems and Their Diverse Eukaryotic Reformulations.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Identified uncharacterized prokaryotic immune mechanisms using nucleotide and NAD+-derived signals, and traced animal immunity components to prokaryotic progenitors</div>
+            </td>
+            <td>
+                <div><strong>Identification of Uncharacterized Components of Prokaryotic Immune Systems and Their Diverse Eukaryotic Reformulations</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Journal of bacteriology
+ (2020)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/32868406/" target="_blank" rel="noopener">PMID: 32868406</a>
+                <a class="pill-link" href="https://doi.org/10.1128/jb.00365-20" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Aravind et al. 2024, Annual Review of Genetics. “The Prokaryotic Roots of Eukaryotic Immune Systems.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Reviewed how prokaryotic immune domains, including second-messenger, NAD+-degrading, STAND and GTPase NTPase, and cell-death domains, were laterally transferred into eukaryotic innate immunity</div>
+            </td>
+            <td>
+                <div><strong>The Prokaryotic Roots of Eukaryotic Immune Systems</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Annual review of genetics
+ (2024)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/39265037/" target="_blank" rel="noopener">PMID: 39265037</a>
+                <a class="pill-link" href="https://doi.org/10.1146/annurev-genet-111523-102448" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Makarova et al. 2014, Frontiers in Genetics. “CARF and WYL domains: ligand-binding regulators of prokaryotic defense systems.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Defined the CARF domain as a CRISPR-associated Rossmann-fold ligand-binding domain in prokaryotes and detected no CARF or WYL domains in eukaryotes despite extensive searches</div>
+            </td>
+            <td>
+                <div><strong>CARF and WYL domains: ligand-binding regulators of prokaryotic defense systems</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Frontiers in genetics
+ (2014)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/24817877/" target="_blank" rel="noopener">PMID: 24817877</a>
+                <a class="pill-link" href="https://doi.org/10.3389/fgene.2014.00102" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Clouthier et al. 2025, Viruses. “Genomic and Epidemiological Investigations Reveal Chromosomal Integration of the Acipenserid Herpesvirus 3 Genome in Lake Sturgeon Acipenser fulvescens.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In Acipenser fulvescens genomic contigs flanking integrated AciHV-3, an IS630-Tc1-Mariner transposon encoded a transposase carrying a Csa3-type CARF domain</div>
+            </td>
+            <td>
+                <div><strong>Genomic and Epidemiological Investigations Reveal Chromosomal Integration of the Acipenserid Herpesvirus 3 Genome in Lake Sturgeon &amp;lt;i&amp;gt;Acipenser fulvescens&amp;lt;/i&amp;gt;</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Viruses
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/40284977/" target="_blank" rel="noopener">PMID: 40284977</a>
+                <a class="pill-link" href="https://doi.org/10.3390/v17040534" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Vaysset et al. 2026, bioRxiv. “Homology to bacterial immunity enables systematic discovery of eukaryotic immune genes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Scored protein domain families for association with bacterial immunity and counted their eukaryotic hits (Table S1)</div>
+            </td>
+            <td>
+                <div><strong>Homology to bacterial immunity enables systematic discovery of eukaryotic immune genes</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  bioRxiv / Preprint
+ (2026)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://doi.org/10.64898/2026.12.01.770533" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Huang et al. 2023, Cell. “Discovery of deaminase functions by structure-based protein clustering.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Structure-based clustering of AlphaFold2-predicted deaminases revealed a DddA-like clade in which most members were not double-stranded DNA cytidine deaminases</div>
+            </td>
+            <td>
+                <div><strong>Discovery of deaminase functions by structure-based protein clustering</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Cell
+ (2023)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/37379837/" target="_blank" rel="noopener">PMID: 37379837</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.cell.2023.05.041" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Iyer et al. 2011, Nucleic Acids Research. “Evolution of the deaminase fold and multiple origins of eukaryotic editing and mutagenic nucleic acid deaminases from bacterial toxin systems.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Classified the deaminase-like fold, identified many new nucleic acid deaminase clades mostly acting as bacterial toxin domains, and traced eukaryotic editing and mutagenic deaminases to them</div>
+            </td>
+            <td>
+                <div><strong>Evolution of the deaminase fold and multiple origins of eukaryotic editing and mutagenic nucleic acid deaminases from bacterial toxin systems</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nucleic acids research
+ (2011)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/21890906/" target="_blank" rel="noopener">PMID: 21890906</a>
+                <a class="pill-link" href="https://doi.org/10.1093/nar/gkr691" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Makarova et al. 2020, Nucleic Acids Research. “Evolutionary and functional classification of the CARF domain superfamily, key sensors in prokaryotic antivirus defense.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A census of bacterial and archaeal CARF and SAVED domains defined 10 major CARF families, most built into type III CRISPR-Cas signaling, with sensor-only and ring-nuclease variants</div>
+            </td>
+            <td>
+                <div><strong>Evolutionary and functional classification of the CARF domain superfamily, key sensors in prokaryotic antivirus defense</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nucleic acids research
+ (2020)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/32735657/" target="_blank" rel="noopener">PMID: 32735657</a>
+                <a class="pill-link" href="https://doi.org/10.1093/nar/gkaa635" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Moro-Bulnes et al. 2025, Scientific Reports. “A cytidine deaminase-like protein modulates pyrimidine nucleotide homeostasis in Trypanosoma brucei.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Altering levels of T. brucei CDA-like, a protein with conserved deaminase and CCCH zinc-finger motifs, perturbed pyrimidine rNTP/dNTP pools, and overexpression caused DNA damage</div>
+            </td>
+            <td>
+                <div><strong>A cytidine deaminase-like protein modulates pyrimidine nucleotide homeostasis in Trypanosoma brucei</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Scientific reports
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/40346127/" target="_blank" rel="noopener">PMID: 40346127</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41598-025-00942-2" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Hughes et al. 2020, Cell Reports. “An RNA Repair Operon Regulated by Damaged tRNAs.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In Salmonella, tRNA fragments activated an RNA repair operon, and the divergent CARF of its regulator RtcR bound 5′ fragments ending in cyclic phosphate</div>
+            </td>
+            <td>
+                <div><strong>An RNA Repair Operon Regulated by Damaged tRNAs</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Cell reports
+ (2020)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/33357439/" target="_blank" rel="noopener">PMID: 33357439</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.celrep.2020.108527" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Åsman et al. 2014, BMC Microbiology. “Fragmentation of tRNA in Phytophthora infestans asexual life cycle stages and during host plant infection.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Phytophthora infestans contained abundant tRNA halves, and some tRNA fragments reached higher levels during infection of potato</div>
+            </td>
+            <td>
+                <div><strong>Fragmentation of tRNA in Phytophthora infestans asexual life cycle stages and during host plant infection</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  BMC microbiology
+ (2014)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/25492044/" target="_blank" rel="noopener">PMID: 25492044</a>
+                <a class="pill-link" href="https://doi.org/10.1186/s12866-014-0308-1" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Tal et al. 2022, Nature Microbiology. “Bacteria deplete deoxynucleotides to defend against bacteriophage infection.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Defensive bacterial deaminases converted dCTP into deoxyuracil nucleotides in response to phage infection, apparently starving the phage of a DNA building block</div>
+            </td>
+            <td>
+                <div><strong>Bacteria deplete deoxynucleotides to defend against bacteriophage infection</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature microbiology
+ (2022)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/35817891/" target="_blank" rel="noopener">PMID: 35817891</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41564-022-01158-0" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Slyvka et al. 2025, Proceedings of the National Academy of Sciences. “Activity and structure of human (d)CTP deaminase CDADC1.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Human CDADC1 deaminated both dCTP and CTP in vitro, with a roughly twofold preference for dCTP</div>
+            </td>
+            <td>
+                <div><strong>Activity and structure of human (d)CTP deaminase CDADC1</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Proceedings of the National Academy of Sciences of the United States of America
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/40324085/" target="_blank" rel="noopener">PMID: 40324085</a>
+                <a class="pill-link" href="https://doi.org/10.1073/pnas.2424245122" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Hongo and Tomaru 2025, Virus Research. “Transcriptomic insights into host transcriptional manipulation by ssDNA and ssRNA viruses in the marine planktonic diatom Chaetoceros tenuissimus.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The diatom Chaetoceros tenuissimus showed virus-specific transcriptional responses after inoculation with either a single-stranded DNA virus or a single-stranded RNA virus, both capable of killing it in vitro</div>
+            </td>
+            <td>
+                <div><strong>Transcriptomic insights into host transcriptional manipulation by ssDNA and ssRNA viruses in the marine planktonic diatom Chaetoceros tenuissimus</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Virus research
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/40675495/" target="_blank" rel="noopener">PMID: 40675495</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.virusres.2025.199605" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Independent Literature / Prior Art Scan -->
+  <section class="card">
+    <h2>4. Independent Literature Scan (PubMed &amp; Europe PMC / Preprints)</h2>
+    <p class="muted" style="margin-top:0;">
+      Independent publications and preprints retrieved excluding papers already cited in the Anthropic conjecture card.
+    </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:16%;">Signal</th>
+            <th style="width:46%;">Publication / Preprint</th>
+            <th style="width:20%;">Audit Rationale</th>
+            <th style="width:18%;">Links</th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>Molecular basis of cyclic tetra-oligoadenylate processing by small standalone CRISPR-Cas ring nucleases</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Molina R, Garcia-Martin R, López-Méndez B, Jensen ALG et al. · Nucleic acids research
+ (2022)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/36271789/" target="_blank" rel="noopener">PMID: 36271789</a>
+                  <a class="pill-link" href="https://doi.org/10.1093/nar/gkac923" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>Structural basis of cyclic oligoadenylate degradation by ancillary Type III CRISPR-Cas ring nucleases</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Molina R, Jensen ALG, Marchena-Hurtado J, López-Méndez B et al. · Nucleic acids research
+ (2021)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/34850143/" target="_blank" rel="noopener">PMID: 34850143</a>
+                  <a class="pill-link" href="https://doi.org/10.1093/nar/gkab1130" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 200 cites                </div>
+              </td>
+              <td>
+                <strong>An anti-CRISPR viral ring nuclease subverts type III CRISPR immunity</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Athukoralage JS, McMahon SA, Zhang C, Grüschow S, Graham S, Krupovic M, Whitaker RJ, Gloster TM, White MF. · Nature
+ (2020)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/31942067/" target="_blank" rel="noopener">PMID: 31942067</a>
+                  <a class="pill-link" href="https://doi.org/10.1038/s41586-019-1909-5" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>Allosteric regulation of Csx1, a type IIIB-associated CARF domain ribonuclease by RNAs carrying a tetraadenylate tail</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Han W, Pan S, López-Méndez B, Montoya G et al. · Nucleic acids research
+ (2017)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/28977519/" target="_blank" rel="noopener">PMID: 28977519</a>
+                  <a class="pill-link" href="https://doi.org/10.1093/nar/gkx726" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>The CRISPR-associated Csx1 protein of Pyrococcus furiosus is an adenosine-specific endoribonuclease</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Sheppard NF, Glover CV, Terns RM, Terns MP · RNA (New York, N.Y.)
+ (2016)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/26647461/" target="_blank" rel="noopener">PMID: 26647461</a>
+                  <a class="pill-link" href="https://doi.org/10.1261/rna.039842.113" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 288 cites                </div>
+              </td>
+              <td>
+                <strong>Annotation and Classification of CRISPR-Cas Systems</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Makarova KS, Koonin EV. · Methods in molecular biology (Clifton, N.J.)
+ (2015)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/25981466/" target="_blank" rel="noopener">PMID: 25981466</a>
+                  <a class="pill-link" href="https://doi.org/10.1007/978-1-4939-2687-9_4" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 251 cites                </div>
+              </td>
+              <td>
+                <strong>Comparative genomic analyses reveal a vast, novel network of nucleotide-centric systems in biological conflicts, immunity and signaling</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Burroughs AM, Zhang D, Schäffer DE, Iyer LM, Aravind L. · Nucleic acids research
+ (2015)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/26590262/" target="_blank" rel="noopener">PMID: 26590262</a>
+                  <a class="pill-link" href="https://doi.org/10.1093/nar/gkv1267" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>PAXT-1 promotes XRN2 activity by stabilizing it through a conserved domain</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Miki TS, Richter H, Rüegger S, Großhans H · Molecular cell
+ (2014)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/24462208/" target="_blank" rel="noopener">PMID: 24462208</a>
+                  <a class="pill-link" href="https://doi.org/10.1016/j.molcel.2014.01.001" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 256 cites                </div>
+              </td>
+              <td>
+                <strong>RNA targeting by the type III-A CRISPR-Cas Csm complex of Thermus thermophilus</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Staals RH, Zhu Y, Taylor DW, Kornfeld JE, Sharma K, Barendregt A, Koehorst JJ, Vlot M, Neupane N, Varossieau K, Sakamoto K, Suzuki T, Dohmae N, Yokoyama S, Schaap PJ, Urlaub H, Heck AJ, Nogales E, Doudna JA, Shinkai A, van der Oost J. · Molecular cell
+ (2014)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/25457165/" target="_blank" rel="noopener">PMID: 25457165</a>
+                  <a class="pill-link" href="https://doi.org/10.1016/j.molcel.2014.10.005" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 248 cites                </div>
+              </td>
+              <td>
+                <strong>Comprehensive analysis of the HEPN superfamily: identification of novel roles in intra-genomic conflicts, defense, pathogenesis and RNA processing</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Anantharaman V, Makarova KS, Burroughs AM, Koonin EV, Aravind L. · Biology direct
+ (2013)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/23768067/" target="_blank" rel="noopener">PMID: 23768067</a>
+                  <a class="pill-link" href="https://doi.org/10.1186/1745-6150-8-15" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 1003 cites                </div>
+              </td>
+              <td>
+                <strong>Brain-derived neurotrophic factor</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Binder DK, Scharfman HE. · Growth factors (Chur, Switzerland)
+ (2004)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/15518235/" target="_blank" rel="noopener">PMID: 15518235</a>
+                  <a class="pill-link" href="https://doi.org/10.1080/08977190410001723308" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+        </tbody>
+      </table>
+  </section>
+
+  <!-- Section 5: Protein / Gene Detailed Annotations -->
+  <section class="card">
+    <h2>5. Detailed Protein &amp; Gene Database Profiles (UniProtKB &amp; NCBI Gene)</h2>
+      <div style="border:1px solid #e5e7eb; border-radius:6px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">CARF</strong>
+            <span class="muted">(Gene evolution)</span>
+          </div>
+          <div>
+<a class="pill-link" href="https://www.uniprot.org/uniprotkb/A0A2R5GYM4" target="_blank" rel="noopener">UniProt: A0A2R5GYM4</a><a class="pill-link" href="https://alphafold.ebi.ac.uk/entry/A0A2R5GYM4" target="_blank" rel="noopener">AlphaFoldDB</a>          </div>
+        </div>
+          <p style="margin:6px 0 4px; font-size:12.5px;"><strong>InterPro Domains:</strong> IPR032723: Deaminase_LmjF365940</p>
+      </div>
+  </section>
+
+  <!-- Section 6: Wet-Lab Validation Roadmap -->
+  <section class="card">
+    <h2>6. Conclusion &amp; Required Wet-Lab Validation Plan</h2>
+    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:10px;">
+      <span class="badge badge-info">Recommended Stage: Initial Functional Wet-Lab Validation</span>
+      <span class="badge badge-NA">Estimated Complexity: High (RNP biochemistry, NGS cleavage profiling, structural biology, 4–9 months)</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Priority Bench Experiments</h3>
+        <ol style="margin:6px 0 8px 20px; padding:0;">
+            <li style="margin-bottom:6px;">Purify recombinant nuclease + synthetic dual-guide RNA complexes (beyond PURExpress) and quantify cleavage kinetics, divalent metal ion dependence (Mg2+/Mn2+), and overhang geometry by Sanger/NGS runoff sequencing.</li>
+            <li style="margin-bottom:6px;">Reprogram the 5-nt dual-guide regions systematically against a randomized target library (PAM/core depletion assay) to prove programmable retargeting vs. fixed native specificity.</li>
+            <li style="margin-bottom:6px;">Assess genome-wide cleavage specificity and off-target profile (SITE-seq / Digenome-seq) in bacterial and eukaryotic cellular contexts.</li>
+            <li style="margin-bottom:6px;">Solve high-resolution Cryo-EM structure of the ternary nuclease–RNA–dsDNA complex to verify the predicted dual-strand loop pairing and 1–3 bp overlapping core.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Mandatory Controls</h3>
+        <ul>
+            <li>RuvC catalytic triad Asp-to-Ala mutants expressed and purified at matched molar concentrations (with SDS-PAGE/SEC yield quantification).</li>
+            <li>Scrambled guide RNA and mismatched target DNA duplexes at core and flanking positions.</li>
+            <li>Positive benchmark RNA-guided nuclease (e.g., Cas9 or TIGR-Tas homolog).</li>
+        </ul>
+        <h3>Falsification Criteria (Go / No-Go)</h3>
+        <ul>
+            <li>Guide sequence reprogramming fails to redirect dsDNA cleavage predictably across arbitrary 7–9 bp target sequences.</li>
+            <li>Observed cleavage in cell-free extracts disappears upon purification to homogeneity or is independent of the predicted RNA stem-loop.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Reproducibility & Audit Trail -->
+  <section class="card">
+    <h2>7. Reproducibility &amp; Query Audit Trail</h2>
+    <div class="mono muted" style="font-size:12px; margin-bottom:8px;">
+      Run ID: #182 ·
+      Audited UTC: 2026-12-18 22:20:10 UTC ·
+      Input SHA-256: ac670c9593ab5eb541bc869526b3f424779f3d53ea158387c6c774e3cf719c54
+    </div>
+    <details>
+      <summary style="cursor:pointer; font-weight:600; color:#1b3159;">
+        Inspect exact API queries executed (5 calls)
+      </summary>
+      <ul class="mono" style="margin-top:8px; font-size:12px; color:#374151;">
+          <li>EuropePMC batch citation lookup: 13 DOIs, 1 PMCIDs, 0 PMIDs</li>
+          <li>PubMed search: (&#34;CARF&#34;[Title/Abstract]) AND (&#34;RNA-guided systems&#34; OR &#34;Gene evolution&#34; OR &#34;Protein structure&#34;)</li>
+          <li>EuropePMC search (incl. preprints): (&#34;CARF&#34;) AND (&#34;RNA-guided systems&#34; OR &#34;Gene evolution&#34; OR &#34;Protein structure&#34;)</li>
+          <li>UniProtKB accession lookup: A0A2R5GYM4</li>
+          <li>NCBI Gene lookup: symbol=CARF id=None org=Gene evolution</li>
+      </ul>
+    </details>
+  </section>
+  </main>
+
+  <footer>
+    Reproducible scientific audit generated by <strong>Claude Conjectures Auditor v0.1.0</strong>.
+    All external identifiers resolve directly to authoritative public registries (PubMed, Europe PMC, Crossref, UniProtKB, NCBI Gene, ClinVar).
+  </footer>
+</body>
+</html>

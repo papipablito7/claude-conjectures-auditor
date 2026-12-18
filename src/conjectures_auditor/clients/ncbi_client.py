@@ -283,11 +283,15 @@ class NcbiEntrezClient:
                 docs = (clin_summary.get("DocumentSummarySet") or {}).get("DocumentSummary") or []
                 seen: set[str] = set()
                 for doc in docs:
-                    for trait in doc.get("trait_set") or []:
+                    trait_sets = list(doc.get("trait_set") or [])
+                    germ = doc.get("germline_classification") or {}
+                    if isinstance(germ, dict):
+                        trait_sets.extend(germ.get("trait_set") or [])
+                    for trait in trait_sets:
                         name = str(trait.get("trait_name") or "").strip()
                         if (
                             name
-                            and name.lower() not in {"not provided", "not specified"}
+                            and name.lower() not in {"not provided", "not specified", "see cases"}
                             and name not in seen
                         ):
                             seen.add(name)

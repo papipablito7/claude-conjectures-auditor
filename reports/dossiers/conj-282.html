@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Dossier: CONJ-282 — Cas12f-like phage proteins with a degenerate RuvC may cut DNA with a fused GIY-YIG domain</title>
+  <style>
+    :root {
+      --navy: #0f1f3d;
+      --navy-soft: #1b3159;
+      --slate-900: #111827;
+      --slate-700: #374151;
+      --slate-500: #6b7280;
+      --slate-200: #e5e7eb;
+      --slate-100: #f3f4f6;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --green-bg: #ecfdf5;
+      --green-fg: #065f46;
+      --green-bd: #10b981;
+      --yellow-bg: #fffbeb;
+      --yellow-fg: #92400e;
+      --yellow-bd: #f59e0b;
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+      --red-bd: #ef4444;
+      --blue-bg: #eff6ff;
+      --blue-fg: #1d4ed8;
+      --blue-bd: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 16px 28px;
+      border-bottom: 4px solid #3b82f6;
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      font-size: 15px;
+      text-transform: uppercase;
+    }
+    .brand span { color: #93c5fd; font-weight: 500; }
+    .topbar-meta { font-size: 12.5px; color: #cbd5e1; }
+    .topbar a { color: #bfdbfe; }
+
+    .container {
+      max-width: 1180px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 2px rgba(15, 31, 61, 0.04);
+    }
+
+    h1 { font-size: 23px; margin: 0 0 8px; color: var(--navy); line-height: 1.28; }
+    h2 {
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy-soft);
+      border-bottom: 2px solid var(--slate-200);
+      padding-bottom: 6px;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 14.5px; color: var(--slate-900); margin: 14px 0 6px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-GREEN { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-YELLOW { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-RED { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-PASS { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-WARN { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-FAIL { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-NA { background: var(--slate-100); color: var(--slate-500); border-color: var(--slate-200); }
+    .badge-info { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); font-weight: 600; }
+
+    .pill-link {
+      display: inline-block;
+      padding: 2px 8px;
+      margin: 2px 4px 2px 0;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+      border: 1px solid var(--blue-bd);
+    }
+    .pill-link:hover { background: #dbeafe; text-decoration: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--navy-soft);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    tr:hover td { background: #f9fafb; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+
+    .kpi-box {
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 11.5px; text-transform: uppercase; color: var(--slate-500); font-weight: 700; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 26px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; background: #2563eb; border-radius: 999px; }
+    .bar-fill-green { background: #10b981; }
+    .bar-fill-yellow { background: #f59e0b; }
+    .bar-fill-red { background: #ef4444; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 6px;
+      border-left: 4px solid;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .alert-RED { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
+    .alert-YELLOW { background: var(--yellow-bg); border-color: var(--yellow-bd); color: var(--yellow-fg); }
+    .alert-GREEN { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-fg); }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .muted { color: var(--slate-500); }
+    ul { margin: 6px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 5px; }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto 36px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      .topbar { background: #0f1f3d !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; break-inside: avoid; border: 1px solid #d1d5db; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        Claude Conjectures Auditor <span>| R&amp;D &amp; Regulatory Preliminary Audit</span>
+      </div>
+      <div class="topbar-meta">
+  <a href="../index.html" class="no-print">&larr; Portfolio Dashboard</a> &nbsp;|&nbsp;
+        Generated 2026-12-18 22:39:35 UTC · v0.1.0
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+  <!-- Executive Header Card -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+      <div style="flex:1; min-width:300px;">
+        <div class="mono muted" style="margin-bottom:4px;">
+          DOSSIER ID: <strong>CONJ-282</strong>
+          · Catalog I &gt; Chapter II: Nature&#39;s gene editors
+· Catalog Version: 2026-12-17        </div>
+        <h1>Cas12f-like phage proteins with a degenerate RuvC may cut DNA with a fused GIY-YIG domain</h1>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="badge badge-info">Protein structure</span>
+          <span class="badge badge-info">rna_guided_nuclease</span>
+            <span class="badge badge-NA">Non-Human Scope</span>
+            <span class="badge badge-NA">Phages</span>
+            <span class="badge badge-NA">RNA-guided systems</span>
+            <span class="badge badge-NA">Protein structure</span>
+            <span class="badge badge-NA">CRISPR</span>
+            <span class="badge badge-NA">Phages and archaeal viruses</span>
+            <span class="badge badge-NA">TnpB and Fanzor</span>
+            <span class="badge badge-NA">Nucleases</span>
+            <span class="badge badge-NA">Guide RNAs</span>
+            <a class="pill-link" href="https://conjectures.claude.com/genome-gazing/282" target="_blank" rel="noopener">Official Anthropic Catalog Entry &#8599;</a>
+        </div>
+      </div>
+
+      <div style="text-align:right; min-width:230px;">
+        <span class="badge badge-YELLOW" style="font-size:13.5px; padding:7px 14px;">
+&#9650;          YELLOW
+        </span>
+        <div style="margin-top:8px;">
+          <span style="font-size:32px; font-weight:800; color:#0f1f3d;">87.8</span>
+          <span class="muted" style="font-size:15px;">/ 100</span>
+        </div>
+        <div class="muted" style="font-size:12px;">Evidence &amp; Traceability Index</div>
+      </div>
+    </div>
+
+    <div class="alert alert-YELLOW" style="margin-top:16px; margin-bottom:0;">
+      <strong>YELLOW — Expert Review Required (In Silico / Partial Evidence)</strong><br>
+      Biologically plausible and traceable in public databases, but requires domain-expert review and bench validation before treating the mechanism as established (computational-only evidence, partial annotation, or minor prior-art overlap).
+    </div>
+
+  </section>
+
+  <!-- Hard Flags (if any) -->
+  <section class="card">
+    <h2>Triggered Audit Flags &amp; Regulatory Cautions</h2>
+      <div class="alert alert-YELLOW">
+        <strong>[YELLOW · IN_SILICO_ONLY] Computational-only hypothesis awaiting wet-lab proof</strong><br>
+        No wet-lab validation has been performed yet; classified for expert review per regulatory rubric.
+      </div>
+  </section>
+
+  <!-- Section 1: Claim vs Verified Primary Evidence -->
+  <section class="card">
+    <h2>1. Original Claude Conjecture vs. Verified Database Evidence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Audit Dimension</th>
+          <th style="width:41%;">Original Claim (Anthropic Catalog)</th>
+          <th style="width:41%;">Independent Verification Findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Hypothesis &amp; Mechanism</strong></td>
+          <td>
+            <p style="margin:0 0 8px;">CRISPR–Cas12 proteins find DNA targets with a guide RNA and cut them with a RuvC nuclease domain. In many lineages, RuvC has degenerated, leaving a protein that binds DNA without cutting it. However, some Cas12f-like phage proteins with a degenerate RuvC carry a fused GIY-YIG nuclease domain. If the conjecture is correct, this domain would instead cut their targets. These proteins would be the first natural CRISPR effectors known to use this type of nuclease. A protein could thus regain a lost activity by fusing with an unrelated enzyme.</p>
+            <p style="margin:0;" class="muted"><strong>Proposed mechanism:</strong> CRISPR effectors can acquire new nuclease domains: several have gained an HNH domain during evolution [1], and Cas9 has been fused to a GIY-YIG domain in the laboratory [2][3]. Sequences from phages and integrated mobile elements now reveal natural fusions of a GIY-YIG domain to a Cas12f-like core (Fig. 1a). In protein alignments, the first catalytic aspartate of RuvC is present in 22 of 25 active Cas12f1 proteins but missing from all 33 full-length fusions (Fig. 1b). By contrast, all 33 retain six residues of the GIY-YIG active-site motif, even though this domain as a whole has diverged widely. The fusion loci also have features of an RNA-guided system: most encode a predicted scaffold (the folded part of a guide RNA; Fig. 1c), and some carry CRISPR arrays with spacers that match candidate targets. These phage proteins may therefore use a guide RNA to find DNA but cut it with GIY-YIG instead of RuvC (Fig. 1a).</p>
+          </td>
+          <td>
+            <p style="margin:0 0 8px;"><strong>Literature scan:</strong>
+              10 independent PubMed / Europe PMC hits evaluated
+              (0 contradiction signals,
+              0 prior-art overlaps).
+            </p>
+            <p style="margin:0;"><strong>Anthropic wet-lab disclosure:</strong>
+                Computational / archival reanalysis only (no wet-lab validation reported).
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Target Genes &amp; Proteins</strong></td>
+          <td>
+            <ul>
+                <li>
+                  <strong>Cas12f</strong>
+ (A candidate RNA-guided GIY-YIG nuclease) · UniProt: <span class="mono">A0A6N7XIU3</span>                </li>
+                <li>
+                  <strong>GIY</strong>
+ (GIY)                </li>
+            </ul>
+              <div class="muted" style="font-size:12px; margin-top:6px;">
+                <strong>Primary repository accessions cited (6):</strong>
+                <span class="mono">A0A6N7XIU3, 1LN0, 8J12, PF01541, PF07282, PF10544</span>
+              </div>
+          </td>
+          <td>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed #e5e7eb;">
+                <strong>Cas12f</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">uncharacterized_gap</span><br>
+                  UniProt: <a class="pill-link" href="https://www.uniprot.org/uniprotkb/A0A6N7XIU3" target="_blank" rel="noopener">A0A6N7XIU3</a>
+                  (TrEMBL Unreviewed,
+                  Score: 1/5)
+                    <a class="pill-link" href="https://alphafold.ebi.ac.uk/entry/A0A6N7XIU3" target="_blank" rel="noopener">AlphaFoldDB</a>
+<br>
+                  <span class="muted">GIY-YIG nuclease family protein</span><br>
+                <span class="muted" style="font-size:12.5px;">Official database entry exists but lacks settled functional annotation (or is annotated as non-coding/uncharacterized), supporting genuine novelty.</span>
+              </div>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed #e5e7eb;">
+                <strong>GIY</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">novel_or_unindexed</span><br>
+                  <span class="muted">Not found in UniProtKB.</span><br>
+                <span class="muted" style="font-size:12.5px;">Not indexed in UniProtKB or NCBI Gene (expected for newly identified phage/metagenomic families or unannotated ORFs; check GenBank/RefSeq directly).</span>
+              </div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Human Clinical Relevance (ClinVar)</strong></td>
+          <td>
+              Non-human organism (Protein structure).
+          </td>
+          <td>
+              <span class="badge badge-NA">N/A — Non-Human Organism</span>
+              <div class="muted" style="margin-top:4px; font-size:12.5px;">Not applicable — target organism is non-human (Protein structure). Clinical weight redistributed to database &amp; literature dimensions.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Computational Evidence &amp; Limitations Noted by Anthropic</strong></td>
+          <td>
+            <strong>Bioinformatic evidence:</strong>
+            <ul>
+                <li>In profile alignments, the core of a representative fusion matched Cas12f1 (HHsearch probability 99.8%), which needs a zinc finger and three acidic RuvC residues to cut DNA. The first of these residues, the RuvC-I aspartate, was present in 22 of 25 active Cas12f1 proteins but missing from all 33 fusions, which also lacked the zinc finger and the RuvC-III catalytic motif (Fig. 2b). In some inactive relatives of Cas12f1, an HTH-like domain is predi</li>
+                <li>Guide RNAs were sought by searching the region around each gene’s stop codon with a covariance (sequence and structure) model of a candidate scaffold joined to a CRISPR repeat. The model matched most loci of the fusions (55 of 68) and of their unfused relatives (372 of 558), but none of 969 other Cas12f and Cas12m-like loci. In the predicted RNA, the scaffold pairs with both ends of the repeat to form two pseudoknots (Fig. 3), one of which direct</li>
+                <li>Of the 11 fusion loci with 4 kb of sequence on both sides, several carried genes typical of mobile elements: four had an integrase or recombinase gene, and two had phage genes, such as capsid and portal genes (Fig. 4a). These 11 loci did not contain any other cas gene. However, a CRISPR array of 4–15 repeats followed the fusion gene at 9 of the 22 nonredundant loci with enough downstream sequence (Fig. 4b). Where the fusion gene was intact, the a</li>
+                <li>If the arrays supply guides, their spacers should match other DNA, and the matched sites should share a short flanking sequence, the protospacer-adjacent motif (PAM). These predictions were tested in a main search and a second, partial search of viral and metagenomic assemblies, with reversed spacers as controls. In total, 14 of 201 spacers from fusion arrays matched DNA outside their source contig, whereas the reversed spacers had no matches (Fi</li>
+            </ul>
+          </td>
+          <td>
+            <strong>Limitations disclosed by Anthropic:</strong>
+            <ul>
+                <li>Conserved active-site residues alone do not show that the fused domain cuts DNA. Six indirect tests did not find the genomic traces expected from cutting, and cleavage itself has not been measured.</li>
+                <li>A scaffold shared with unfused relatives does not show that a guide directs the GIY-YIG domain. A separate analysis only partly confirmed the predicted RNA structure, finding covariation in one of three alignments.</li>
+                <li>Nearby arrays do not show that guides direct GIY-YIG itself, because relatives lacking this domain also have arrays. Arrays were expected throughout the fusion family but were not found at all in 6 of 41 loci.</li>
+                <li>TTN could reflect the host’s spacer acquisition preference without being the fusions’ PAM. Fusion spacers matched less often than unfused relatives’ spacers (equally often in a larger search), so the matches do not show a role for GIY-YIG.</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Score Breakdown & Audit Checklist -->
+  <section class="card">
+    <h2>2. Evidence &amp; Traceability Score Breakdown</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Weighted Scoring Dimensions</h3>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Citation Traceability &amp; Integrity</strong>
+              <span>
+                  <strong>100.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +25.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 100.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">11/11 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 1.00).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Database Grounding &amp; Novelty Gap</strong>
+              <span>
+                  <strong>95.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +28.5)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 95.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Primary target exists in UniProtKB/NCBI Gene with uncharacterized or non-coding annotation — high novelty gap confirmed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Literature Novelty (Prior Art &amp; Refutation)</strong>
+              <span>
+                  <strong>92.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +27.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 92.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Scanned 10 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Human Clinical Relevance (ClinVar)</strong>
+              <span>
+                  <span class="muted">N/A (redistributed)</span>
+              </span>
+            </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">N/A — Non-human organism (Protein structure); clinical weight redistributed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Experimental Maturity (In Silico vs. Wet-Lab)</strong>
+              <span>
+                  <strong>45.0</strong>/100
+                  <span class="muted">(w=15% &rarr; +6.8)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-yellow"
+                     style="width: 45.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+          </div>
+      </div>
+
+      <div>
+        <h3>Regulatory Audit Checklist</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Status</th>
+              <th>Verification Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td class="mono"><strong>CIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Declared PMIDs/DOIs/PMCIDs resolve in official registries without retractions</div>
+                  <div class="muted" style="font-size:12px;">11/11 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 1.00).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>DB-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Target gene/protein verified in UniProtKB / NCBI Gene with documented annotation status</div>
+                  <div class="muted" style="font-size:12px;">Primary target exists in UniProtKB/NCBI Gene with uncharacterized or non-coding annotation — high novelty gap confirmed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>LIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Independent PubMed &amp; Europe PMC/bioRxiv scan shows no refutation or duplicate prior discovery</div>
+                  <div class="muted" style="font-size:12px;">Scanned 10 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>CLIN-01</strong></td>
+                <td><span class="badge badge-NA">NA</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Human gene checked against ClinVar for pathogenic variants and disease associations</div>
+                  <div class="muted" style="font-size:12px;">N/A — Non-human organism (Protein structure); clinical weight redistributed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>EXP-01</strong></td>
+                <td><span class="badge badge-WARN">WARN</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Distinguishes purely computational predictions from preliminary wet-lab supported claims</div>
+                  <div class="muted" style="font-size:12px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Citation Verification -->
+  <section class="card">
+    <h2>3. Declared Citation Traceability Audit (11 References)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:13%;">Status</th>
+          <th style="width:32%;">Cited Reference &amp; Claimed Finding</th>
+          <th style="width:35%;">Resolved Official Metadata</th>
+          <th style="width:20%;">Direct Audit Links</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Altae-Tran et al. 2023, Science. “Uncovering the functional diversity of rare CRISPR-Cas systems with deep terascale clustering.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Terascale clustering uncovered independent HNH nuclease insertions into DinG, Cas8, and Cas5 of class 1 systems, and a Cas12m possibly paired with a Cas3 helicase-nuclease for interference</div>
+            </td>
+            <td>
+                <div><strong>Uncovering the functional diversity of rare CRISPR-Cas systems with deep terascale clustering</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Science (New York, N.Y.)
+ (2023)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/37995242/" target="_blank" rel="noopener">PMID: 37995242</a>
+                <a class="pill-link" href="https://doi.org/10.1126/science.adi1910" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Wolfs et al. 2016, Proceedings of the National Academy of Sciences. “Biasing genome-editing events toward precise length deletions with an RNA-guided TevCas9 dual nuclease.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Fused the I-TevI nuclease domain to Cas9, creating a dual-active-site RNA-guided nuclease that produced 33–36-bp deletions at up to 40% in HEK293 cells</div>
+            </td>
+            <td>
+                <div><strong>Biasing genome-editing events toward precise length deletions with an RNA-guided TevCas9 dual nuclease</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Proceedings of the National Academy of Sciences of the United States of America
+ (2016)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/27956611/" target="_blank" rel="noopener">PMID: 27956611</a>
+                <a class="pill-link" href="https://doi.org/10.1073/pnas.1616343114" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Guha and Edgell 2017, International Journal of Molecular Sciences. “Applications of Alternative Nucleases in the Age of CRISPR/Cas9.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Reviewed genome-editing nuclease domains, describing monomeric reagents that fused nuclease and linker domains of GIY-YIG endonuclease I-TevI to zinc fingers, TALEs, meganucleases, and Cas9</div>
+            </td>
+            <td>
+                <div><strong>Applications of Alternative Nucleases in the Age of CRISPR/Cas9</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  International journal of molecular sciences
+ (2017)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/29186020/" target="_blank" rel="noopener">PMID: 29186020</a>
+                <a class="pill-link" href="https://doi.org/10.3390/ijms18122565" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Altae-Tran et al. 2023, Proceedings of the National Academy of Sciences. “Diversity, evolution, and classification of the RNA-guided nucleases TnpB and Cas12.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A genome-wide census and phylogeny of TnpB found rearranged catalytic sites, about 50 independent origins of type V effectors, and many exapted variants with apparently inactivated nuclease sites</div>
+            </td>
+            <td>
+                <div><strong>Diversity, evolution, and classification of the RNA-guided nucleases TnpB and Cas12</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Proceedings of the National Academy of Sciences of the United States of America
+ (2023)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/37983496/" target="_blank" rel="noopener">PMID: 37983496</a>
+                <a class="pill-link" href="https://doi.org/10.1073/pnas.2308224120" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Ibryashkina et al. 2007, BMC Structural Biology. “Type II restriction endonuclease R.Eco29kI is a member of the GIY-YIG nuclease superfamily.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Modeled R.Eco29kI on I-TevI, citing I-TevI R27 and E75 as critical for catalysis; mutating homologous R104 and E142 reduced cleavage to about 2% and zero, respectively</div>
+            </td>
+            <td>
+                <div><strong>Type II restriction endonuclease R.Eco29kI is a member of the GIY-YIG nuclease superfamily</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  BMC structural biology
+ (2007)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/17626614/" target="_blank" rel="noopener">PMID: 17626614</a>
+                <a class="pill-link" href="https://doi.org/10.1186/1472-6807-7-48" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Nakagawa et al. 2023, Nature. “Cryo-EM structure of the transposon-associated TnpB enzyme.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Cryo-EM of Deinococcus radiodurans TnpB revealed an ωRNA pseudoknot, and structural comparison showed that Cas12 guide RNAs commonly had pseudoknots preceding the guide sequence</div>
+            </td>
+            <td>
+                <div><strong>Cryo-EM structure of the transposon-associated TnpB enzyme</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature
+ (2023)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/37020030/" target="_blank" rel="noopener">PMID: 37020030</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41586-023-05933-9" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Omura et al. 2023, Nature Structural &amp; Molecular Biology. “Mechanistic and evolutionary insights into a type V-M CRISPR–Cas effector enzyme.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Cryo-EM structures showed the cleavage-deficient type V-M Cas12m2 binds target DNA tightly via a non-canonical HDD RuvC site and arginine-rich pocket, silencing transcription without cutting</div>
+            </td>
+            <td>
+                <div><strong>Mechanistic and evolutionary insights into a type V-M CRISPR-Cas effector enzyme</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature structural &amp; molecular biology
+ (2023)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/37460897/" target="_blank" rel="noopener">PMID: 37460897</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41594-023-01042-3" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Xiao et al. 2021, Nucleic Acids Research. “Structural basis for substrate recognition and cleavage by the dimerization-dependent CRISPR–Cas12f nuclease.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Structures of Cas12f showed that its activation required conformational changes induced by guide–target pairing, including the opening of a lid motif in the RuvC domain</div>
+            </td>
+            <td>
+                <div><strong>Structural basis for substrate recognition and cleavage by the dimerization-dependent CRISPR-Cas12f nuclease</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nucleic acids research
+ (2021)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/33764415/" target="_blank" rel="noopener">PMID: 33764415</a>
+                <a class="pill-link" href="https://doi.org/10.1093/nar/gkab179" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Song et al. 2023, Nature Communications. “Catalytically inactive long prokaryotic Argonaute systems employ distinct effectors to confer immunity via abortive infection.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A system combining a catalytically inactive prokaryotic Argonaute with a nuclease was activated by RNA-guided recognition of target DNA and then degraded other DNA in vitro</div>
+            </td>
+            <td>
+                <div><strong>Catalytically inactive long prokaryotic Argonaute systems employ distinct effectors to confer immunity via abortive infection</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature communications
+ (2023)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/37914725/" target="_blank" rel="noopener">PMID: 37914725</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41467-023-42793-3" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Kleinstiver et al. 2012, Proceedings of the National Academy of Sciences. “Monomeric site-specific nucleases for genome editing.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Fusions of the I-TevI GIY-YIG domain to zinc fingers discriminated against DNA lacking a preferred CNNNG cleavage sequence, in vitro and in bacteria and yeast</div>
+            </td>
+            <td>
+                <div><strong>Monomeric site-specific nucleases for genome editing</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Proceedings of the National Academy of Sciences of the United States of America
+ (2012)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/22566637/" target="_blank" rel="noopener">PMID: 22566637</a>
+                <a class="pill-link" href="https://doi.org/10.1073/pnas.1117984109" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Huang et al. 2022, Molecular Cell. “A naturally DNase-free CRISPR-Cas12c enzyme silences gene expression.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A Cas12c protein bound DNA without cutting it, repressed transcription, and could defend bacteria against a lytic phage when it targeted an essential phage gene</div>
+            </td>
+            <td>
+                <div><strong>A naturally DNase-free CRISPR-Cas12c enzyme silences gene expression</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Molecular cell
+ (2022)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/35659325/" target="_blank" rel="noopener">PMID: 35659325</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.molcel.2022.04.020" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Independent Literature / Prior Art Scan -->
+  <section class="card">
+    <h2>4. Independent Literature Scan (PubMed &amp; Europe PMC / Preprints)</h2>
+    <p class="muted" style="margin-top:0;">
+      Independent publications and preprints retrieved excluding papers already cited in the Anthropic conjecture card.
+    </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:16%;">Signal</th>
+            <th style="width:46%;">Publication / Preprint</th>
+            <th style="width:20%;">Audit Rationale</th>
+            <th style="width:18%;">Links</th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr>
+              <td>
+                  <span class="badge badge-PASS">CONTEXT</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>Exapted CRISPR-Cas12f homologues drive RNA-guided transcription</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Hoffmann FT, Wiegand T, Palmieri AI, Glass-Klaiber J et al. · Nature
+ (2026)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Discusses &#39;Cas12f&#39; in context of &#39;crispr&#39; without matching full proposed mechanism.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/41781627/" target="_blank" rel="noopener">PMID: 41781627</a>
+                  <a class="pill-link" href="https://doi.org/10.1038/s41586-026-10166-7" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-PASS">CONTEXT</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>Exapted CRISPR-Cas12f homologs drive RNA-guided transcription</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Hoffmann FT, Wiegand T, Palmieri AI, Glass-Klaiber J et al. · bioRxiv : the preprint server for biology
+ (2025)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Discusses &#39;Cas12f&#39; in context of &#39;crispr&#39; without matching full proposed mechanism.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/40661409/" target="_blank" rel="noopener">PMID: 40661409</a>
+                  <a class="pill-link" href="https://doi.org/10.1101/2025.06.10.658865" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-PASS">CONTEXT</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>Engineered miniature CRISPR-Cas system for mammalian genome regulation and editing</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Xu X, Chemparathy A, Zeng L, Kempton HR et al. · Molecular cell
+ (2021)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Discusses &#39;Cas12f&#39; in context of &#39;crispr&#39; without matching full proposed mechanism.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/34480847/" target="_blank" rel="noopener">PMID: 34480847</a>
+                  <a class="pill-link" href="https://doi.org/10.1016/j.molcel.2021.08.008" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-PASS">CONTEXT</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>Programmed genome editing by a miniature CRISPR-Cas12f nuclease</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Wu Z, Zhang Y, Yu H, Pan D et al. · Nature chemical biology
+ (2021)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Discusses &#39;Cas12f&#39; in context of &#39;crispr&#39; without matching full proposed mechanism.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/34475565/" target="_blank" rel="noopener">PMID: 34475565</a>
+                  <a class="pill-link" href="https://doi.org/10.1038/s41589-021-00868-6" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-PASS">CONTEXT</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 274 cites                </div>
+              </td>
+              <td>
+                <strong>PAM recognition by miniature CRISPR-Cas12f nucleases triggers programmable double-stranded DNA target cleavage</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Karvelis T, Bigelyte G, Young JK, Hou Z, Zedaveinyte R, Budre K, Paulraj S, Djukanovic V, Gasior S, Silanskas A, Venclovas Č, Siksnys V. · Nucleic acids research
+ (2020)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Discusses &#39;Cas12f&#39; in context of &#39;crispr&#39; without matching full proposed mechanism.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/32246713/" target="_blank" rel="noopener">PMID: 32246713</a>
+                  <a class="pill-link" href="https://doi.org/10.1093/nar/gkaa208" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 821 cites                </div>
+              </td>
+              <td>
+                <strong>Exploring treatment options in cancer: Tumor treatment strategies</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Liu B, Zhou H, Tan L, Siu KTH, Guan XY. · Signal transduction and targeted therapy
+ (2024)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/39013849/" target="_blank" rel="noopener">PMID: 39013849</a>
+                  <a class="pill-link" href="https://doi.org/10.1038/s41392-024-01856-7" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>An AsCas12f-based compact genome-editing tool derived by deep mutational scanning and structural analysis</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Hino T, Omura SN, Nakagawa R, Togashi T et al. · Cell
+ (2023)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/37776859/" target="_blank" rel="noopener">PMID: 37776859</a>
+                  <a class="pill-link" href="https://doi.org/10.1016/j.cell.2023.08.031" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 338 cites                </div>
+              </td>
+              <td>
+                <strong>Transposon-associated TnpB is a programmable RNA-guided DNA endonuclease</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Karvelis T, Druteika G, Bigelyte G, Budre K, Zedaveinyte R, Silanskas A, Kazlauskas D, Venclovas Č, Siksnys V. · Nature
+ (2021)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/34619744/" target="_blank" rel="noopener">PMID: 34619744</a>
+                  <a class="pill-link" href="https://doi.org/10.1038/s41586-021-04058-1" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 245 cites                </div>
+              </td>
+              <td>
+                <strong>CRISPR technologies and the search for the PAM-free nuclease</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Collias D, Beisel CL. · Nature communications
+ (2021)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/33483498/" target="_blank" rel="noopener">PMID: 33483498</a>
+                  <a class="pill-link" href="https://doi.org/10.1038/s41467-020-20633-y" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 1972 cites                </div>
+              </td>
+              <td>
+                <strong>Evolutionary classification of CRISPR-Cas systems: a burst of class 2 and derived variants</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Makarova KS, Wolf YI, Iranzo J, Shmakov SA, Alkhnbashi OS, Brouns SJJ, Charpentier E, Cheng D, Haft DH, Horvath P, Moineau S, Mojica FJM, Scott D, Shah SA, Siksnys V, Terns MP, Venclovas Č, White MF, Yakunin AF, Yan W, Zhang F, Garrett RA, Backofen R, van der Oost J, Barrangou R, Koonin EV. · Nature reviews. Microbiology
+ (2020)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/31857715/" target="_blank" rel="noopener">PMID: 31857715</a>
+                  <a class="pill-link" href="https://doi.org/10.1038/s41579-019-0299-x" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+        </tbody>
+      </table>
+  </section>
+
+  <!-- Section 5: Protein / Gene Detailed Annotations -->
+  <section class="card">
+    <h2>5. Detailed Protein &amp; Gene Database Profiles (UniProtKB &amp; NCBI Gene)</h2>
+      <div style="border:1px solid #e5e7eb; border-radius:6px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">Cas12f</strong>
+            <span class="muted">(Protein structure)</span>
+          </div>
+          <div>
+<a class="pill-link" href="https://www.uniprot.org/uniprotkb/A0A6N7XIU3" target="_blank" rel="noopener">UniProt: A0A6N7XIU3</a><a class="pill-link" href="https://alphafold.ebi.ac.uk/entry/A0A6N7XIU3" target="_blank" rel="noopener">AlphaFoldDB</a>          </div>
+        </div>
+          <p style="margin:6px 0 4px; font-size:12.5px;"><strong>InterPro Domains:</strong> IPR018306: Phage_T5_Orf172_DNA-bd</p>
+      </div>
+      <div style="border:1px solid #e5e7eb; border-radius:6px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">GIY</strong>
+            <span class="muted">(Protein structure)</span>
+          </div>
+          <div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <!-- Section 6: Wet-Lab Validation Roadmap -->
+  <section class="card">
+    <h2>6. Conclusion &amp; Required Wet-Lab Validation Plan</h2>
+    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:10px;">
+      <span class="badge badge-info">Recommended Stage: Initial Functional Wet-Lab Validation</span>
+      <span class="badge badge-NA">Estimated Complexity: High (RNP biochemistry, NGS cleavage profiling, structural biology, 4–9 months)</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Priority Bench Experiments</h3>
+        <ol style="margin:6px 0 8px 20px; padding:0;">
+            <li style="margin-bottom:6px;">Purify recombinant nuclease + synthetic dual-guide RNA complexes (beyond PURExpress) and quantify cleavage kinetics, divalent metal ion dependence (Mg2+/Mn2+), and overhang geometry by Sanger/NGS runoff sequencing.</li>
+            <li style="margin-bottom:6px;">Reprogram the 5-nt dual-guide regions systematically against a randomized target library (PAM/core depletion assay) to prove programmable retargeting vs. fixed native specificity.</li>
+            <li style="margin-bottom:6px;">Assess genome-wide cleavage specificity and off-target profile (SITE-seq / Digenome-seq) in bacterial and eukaryotic cellular contexts.</li>
+            <li style="margin-bottom:6px;">Solve high-resolution Cryo-EM structure of the ternary nuclease–RNA–dsDNA complex to verify the predicted dual-strand loop pairing and 1–3 bp overlapping core.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Mandatory Controls</h3>
+        <ul>
+            <li>RuvC catalytic triad Asp-to-Ala mutants expressed and purified at matched molar concentrations (with SDS-PAGE/SEC yield quantification).</li>
+            <li>Scrambled guide RNA and mismatched target DNA duplexes at core and flanking positions.</li>
+            <li>Positive benchmark RNA-guided nuclease (e.g., Cas9 or TIGR-Tas homolog).</li>
+        </ul>
+        <h3>Falsification Criteria (Go / No-Go)</h3>
+        <ul>
+            <li>Guide sequence reprogramming fails to redirect dsDNA cleavage predictably across arbitrary 7–9 bp target sequences.</li>
+            <li>Observed cleavage in cell-free extracts disappears upon purification to homogeneity or is independent of the predicted RNA stem-loop.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Reproducibility & Audit Trail -->
+  <section class="card">
+    <h2>7. Reproducibility &amp; Query Audit Trail</h2>
+    <div class="mono muted" style="font-size:12px; margin-bottom:8px;">
+      Run ID: #230 ·
+      Audited UTC: 2026-12-18 22:20:44 UTC ·
+      Input SHA-256: 5e636bf44f93098b6dc029b5376855241c54d159c70cccea96e5cae0f0cd2e98
+    </div>
+    <details>
+      <summary style="cursor:pointer; font-weight:600; color:#1b3159;">
+        Inspect exact API queries executed (7 calls)
+      </summary>
+      <ul class="mono" style="margin-top:8px; font-size:12px; color:#374151;">
+          <li>EuropePMC batch citation lookup: 11 DOIs, 0 PMCIDs, 0 PMIDs</li>
+          <li>PubMed search: (&#34;Cas12f&#34;[Title/Abstract]) AND (&#34;RNA-guided systems&#34; OR &#34;Protein structure&#34; OR &#34;CRISPR&#34;)</li>
+          <li>EuropePMC search (incl. preprints): (&#34;Cas12f&#34;) AND (&#34;RNA-guided systems&#34; OR &#34;Protein structure&#34; OR &#34;CRISPR&#34;)</li>
+          <li>UniProtKB accession lookup: A0A6N7XIU3</li>
+          <li>NCBI Gene lookup: symbol=Cas12f id=None org=Protein structure</li>
+          <li>UniProtKB search: gene=GIY org=Protein structure</li>
+          <li>NCBI Gene lookup: symbol=GIY id=None org=Protein structure</li>
+      </ul>
+    </details>
+  </section>
+  </main>
+
+  <footer>
+    Reproducible scientific audit generated by <strong>Claude Conjectures Auditor v0.1.0</strong>.
+    All external identifiers resolve directly to authoritative public registries (PubMed, Europe PMC, Crossref, UniProtKB, NCBI Gene, ClinVar).
+  </footer>
+</body>
+</html>

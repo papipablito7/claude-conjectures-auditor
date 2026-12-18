@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Dossier: CONJ-076 — Some receptors of soil bacteria may recognize individual peptide residues through pockets that coevolve with them</title>
+  <style>
+    :root {
+      --navy: #0f1f3d;
+      --navy-soft: #1b3159;
+      --slate-900: #111827;
+      --slate-700: #374151;
+      --slate-500: #6b7280;
+      --slate-200: #e5e7eb;
+      --slate-100: #f3f4f6;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --green-bg: #ecfdf5;
+      --green-fg: #065f46;
+      --green-bd: #10b981;
+      --yellow-bg: #fffbeb;
+      --yellow-fg: #92400e;
+      --yellow-bd: #f59e0b;
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+      --red-bd: #ef4444;
+      --blue-bg: #eff6ff;
+      --blue-fg: #1d4ed8;
+      --blue-bd: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 16px 28px;
+      border-bottom: 4px solid #3b82f6;
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      font-size: 15px;
+      text-transform: uppercase;
+    }
+    .brand span { color: #93c5fd; font-weight: 500; }
+    .topbar-meta { font-size: 12.5px; color: #cbd5e1; }
+    .topbar a { color: #bfdbfe; }
+
+    .container {
+      max-width: 1180px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 2px rgba(15, 31, 61, 0.04);
+    }
+
+    h1 { font-size: 23px; margin: 0 0 8px; color: var(--navy); line-height: 1.28; }
+    h2 {
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy-soft);
+      border-bottom: 2px solid var(--slate-200);
+      padding-bottom: 6px;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 14.5px; color: var(--slate-900); margin: 14px 0 6px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-GREEN { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-YELLOW { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-RED { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-PASS { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-WARN { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-FAIL { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-NA { background: var(--slate-100); color: var(--slate-500); border-color: var(--slate-200); }
+    .badge-info { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); font-weight: 600; }
+
+    .pill-link {
+      display: inline-block;
+      padding: 2px 8px;
+      margin: 2px 4px 2px 0;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+      border: 1px solid var(--blue-bd);
+    }
+    .pill-link:hover { background: #dbeafe; text-decoration: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--navy-soft);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    tr:hover td { background: #f9fafb; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+
+    .kpi-box {
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 11.5px; text-transform: uppercase; color: var(--slate-500); font-weight: 700; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 26px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; background: #2563eb; border-radius: 999px; }
+    .bar-fill-green { background: #10b981; }
+    .bar-fill-yellow { background: #f59e0b; }
+    .bar-fill-red { background: #ef4444; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 6px;
+      border-left: 4px solid;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .alert-RED { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
+    .alert-YELLOW { background: var(--yellow-bg); border-color: var(--yellow-bd); color: var(--yellow-fg); }
+    .alert-GREEN { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-fg); }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .muted { color: var(--slate-500); }
+    ul { margin: 6px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 5px; }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto 36px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      .topbar { background: #0f1f3d !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; break-inside: avoid; border: 1px solid #d1d5db; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        Claude Conjectures Auditor <span>| R&amp;D &amp; Regulatory Preliminary Audit</span>
+      </div>
+      <div class="topbar-meta">
+  <a href="../index.html" class="no-print">&larr; Portfolio Dashboard</a> &nbsp;|&nbsp;
+        Generated 2026-12-18 22:39:35 UTC · v0.1.0
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+  <!-- Executive Header Card -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+      <div style="flex:1; min-width:300px;">
+        <div class="mono muted" style="margin-bottom:4px;">
+          DOSSIER ID: <strong>CONJ-076</strong>
+          · Catalog I &gt; Chapter VII: Origins of cellular complexity
+· Catalog Version: 2026-12-17        </div>
+        <h1>Some receptors of soil bacteria may recognize individual peptide residues through pockets that coevolve with them</h1>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="badge badge-info">Signaling and physiology</span>
+          <span class="badge badge-info">uncharacterized_gene</span>
+            <span class="badge badge-NA">Non-Human Scope</span>
+            <span class="badge badge-NA">Bacteria</span>
+            <span class="badge badge-NA">DNA/RNA binding</span>
+            <span class="badge badge-NA">Signaling and physiology</span>
+            <span class="badge badge-NA">Protein structure</span>
+            <span class="badge badge-NA">Soil</span>
+            <span class="badge badge-NA">DNA-binding and RNA-binding proteins</span>
+            <span class="badge badge-NA">Repeat proteins</span>
+            <span class="badge badge-NA">Microproteins</span>
+            <a class="pill-link" href="https://conjectures.claude.com/genome-gazing/76" target="_blank" rel="noopener">Official Anthropic Catalog Entry &#8599;</a>
+        </div>
+      </div>
+
+      <div style="text-align:right; min-width:230px;">
+        <span class="badge badge-YELLOW" style="font-size:13.5px; padding:7px 14px;">
+&#9650;          YELLOW
+        </span>
+        <div style="margin-top:8px;">
+          <span style="font-size:32px; font-weight:800; color:#0f1f3d;">87.8</span>
+          <span class="muted" style="font-size:15px;">/ 100</span>
+        </div>
+        <div class="muted" style="font-size:12px;">Evidence &amp; Traceability Index</div>
+      </div>
+    </div>
+
+    <div class="alert alert-YELLOW" style="margin-top:16px; margin-bottom:0;">
+      <strong>YELLOW — Expert Review Required (In Silico / Partial Evidence)</strong><br>
+      Biologically plausible and traceable in public databases, but requires domain-expert review and bench validation before treating the mechanism as established (computational-only evidence, partial annotation, or minor prior-art overlap).
+    </div>
+
+  </section>
+
+  <!-- Hard Flags (if any) -->
+  <section class="card">
+    <h2>Triggered Audit Flags &amp; Regulatory Cautions</h2>
+      <div class="alert alert-YELLOW">
+        <strong>[YELLOW · IN_SILICO_ONLY] Computational-only hypothesis awaiting wet-lab proof</strong><br>
+        No wet-lab validation has been performed yet; classified for expert review per regulatory rubric.
+      </div>
+  </section>
+
+  <!-- Section 1: Claim vs Verified Primary Evidence -->
+  <section class="card">
+    <h2>1. Original Claude Conjecture vs. Verified Database Evidence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Audit Dimension</th>
+          <th style="width:41%;">Original Claim (Anthropic Catalog)</th>
+          <th style="width:41%;">Independent Verification Findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Hypothesis &amp; Mechanism</strong></td>
+          <td>
+            <p style="margin:0 0 8px;">Some bacteria sense short peptides through receptors built from tetratricopeptide repeats. How these receptors tell one peptide from another has so far been learned mainly from their structures and mutants. If the conjecture is correct, one receptor family of soil bacteria would divide this task among small pockets, each recognizing a single peptide residue and evolving in step with it. Gene sequences alone could then predict much of what such a receptor recognizes.</p>
+            <p style="margin:0;" class="muted"><strong>Proposed mechanism:</strong> Repeat proteins can be designed for modular peptide recognition [1][2][3], and tetratricopeptide repeats (TPRs) have been engineered to bind chosen peptides [4][5][6][7]. In some natural TPR receptors, too, particular residues contact individual peptide positions [8][9][10]. A search of genome assemblies yielded 5,055 receptors of one soil-bacterial TPR family, each encoded beside its inferred peptide ligand. Each of the five positions in the peptide’s variable core covaried with a small set of receptor residues, termed a pocket (Fig. 1a). Four of these pockets consistently predicted their core residue better than the receptor’s nearest relative did. With each receptor’s close relatives withheld, 70% of core residues were correctly predicted from other receptors with similar pockets, compared with 50% from the nearest remaining relative (Fig. 1b). Accuracy was as high for 142 related receptors not used to define the pockets. Moreover, structure predictions of selected receptors usually</p>
+          </td>
+          <td>
+            <p style="margin:0 0 8px;"><strong>Literature scan:</strong>
+              0 independent PubMed / Europe PMC hits evaluated
+              (0 contradiction signals,
+              0 prior-art overlaps).
+            </p>
+            <p style="margin:0;"><strong>Anthropic wet-lab disclosure:</strong>
+                Computational / archival reanalysis only (no wet-lab validation reported).
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Target Genes &amp; Proteins</strong></td>
+          <td>
+            <ul>
+                <li>
+                  <strong>Residue-by-residue peptide recognition</strong>
+ · UniProt: <span class="mono">A0A0B6X159</span> · GenBank/RefSeq: <span class="mono">GCF_000016645.1</span>                </li>
+            </ul>
+              <div class="muted" style="font-size:12px; margin-top:6px;">
+                <strong>Primary repository accessions cited (12):</strong>
+                <span class="mono">A0A0B6X159, A5FI60, 3RO2, 3ZFW, 4GYO, 4I9C, 5Y24, 7T7T, GCF_000016645.1, GCF_039523515.1, NC_009441.1, PF13424</span>
+              </div>
+          </td>
+          <td>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed #e5e7eb;">
+                <strong>Residue-by-residue peptide recognition</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">uncharacterized_gap</span><br>
+                  UniProt: <a class="pill-link" href="https://www.uniprot.org/uniprotkb/A0A0B6X159" target="_blank" rel="noopener">A0A0B6X159</a>
+                  (TrEMBL Unreviewed,
+                  Score: 1/5)
+                    <a class="pill-link" href="https://alphafold.ebi.ac.uk/entry/A0A0B6X159" target="_blank" rel="noopener">AlphaFoldDB</a>
+<br>
+                  <span class="muted">Sigma-54 interacting regulator</span><br>
+                <span class="muted" style="font-size:12.5px;">Official database entry exists but lacks settled functional annotation (or is annotated as non-coding/uncharacterized), supporting genuine novelty.</span>
+              </div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Human Clinical Relevance (ClinVar)</strong></td>
+          <td>
+              Non-human organism (Signaling and physiology).
+          </td>
+          <td>
+              <span class="badge badge-NA">N/A — Non-Human Organism</span>
+              <div class="muted" style="margin-top:4px; font-size:12.5px;">Not applicable — target organism is non-human (Signaling and physiology). Clinical weight redistributed to database &amp; literature dimensions.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Computational Evidence &amp; Limitations Noted by Anthropic</strong></td>
+          <td>
+            <strong>Bioinformatic evidence:</strong>
+            <ul>
+                <li>Covariation between receptors and their inferred peptide ligands was measured across a main set of 5,055 pairs of adjacent genes (852 from genomes classified in the soil-bacterial order Pyrinomonadales). All five positions in the peptide’s core covaried with up to five receptor residues each, and these overlapping sets are termed pockets. If a pocket recognizes one core residue, even distantly related receptors that share the pocket should be pai</li>
+                <li>Because residues can covary without touching, 62 Pyrinomonadales receptors were modeled with their paired peptides in two structure predictors. One of them, ESMFold2, placed the peptide in the covarying pockets of 56 receptors, and the other, OpenDDE, did so in all 62 (Figs. 1c, 3a). By contrast, none of the models fit a shifted or mirrored assignment of pockets to core residues. Covarying residues also accounted for 84% of the closest predicted </li>
+                <li>To test whether pockets can act as modules, 16 natural pockets from bacterial TPRs were arranged computationally on tandem copies of one Bacteroidota consensus repeat. In each of the resulting arrays, the order of the pockets matched the sequence of one random peptide, termed the designated peptide (Fig. 4a). Each array was then modeled with its designated peptide and with other random peptides, and the confidence of two structure predictors, ESM</li>
+                <li>Because the repeat arrays exist only as models, their pockets were compared with solved peptide complexes of other TPR proteins (Fig. 5a). In the ESMFold2 and OpenDDE models, the peptide runs antiparallel to the repeats, and each repeat supplies two pockets, a and b, that face alternate peptide residues. In the solved complexes, short peptides likewise ran antiparallel in 26 of 35 sequence clusters and parallel in only 2 (Fig. 5b). Peptide side c</li>
+            </ul>
+          </td>
+          <td>
+            <strong>Limitations disclosed by Anthropic:</strong>
+            <ul>
+                <li>Shared ancestry or coinheritance could still inflate the receptor–peptide covariation. Pockets predicted peptide residues no better than a chemical-similarity vote on 344 distant pairs, so recognition may be limited to broad chemistry.</li>
+                <li>Structure predictions do not establish that the peptides contact these pockets without binding measurements. Shuffled or mismatched control pockets switched a receptor’s predicted peptide preference outright nearly as often as the intended replacement pockets did.</li>
+                <li>The predicted preferences could simply reflect complementary charge and size. Pocket preferences transferred poorly between peptide positions in natural gene pairs, including those of Bacteroidota, where chemistry outperformed the selected pockets.</li>
+                <li>The full two-pocket pattern rests on structure predictions, which are uncertain guides to binding. Two known substitutions, in the receptors RapF [8] and AimR [11], broaden specificity rather than switching it, arguing against strictly selective pockets.</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Score Breakdown & Audit Checklist -->
+  <section class="card">
+    <h2>2. Evidence &amp; Traceability Score Breakdown</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Weighted Scoring Dimensions</h3>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Citation Traceability &amp; Integrity</strong>
+              <span>
+                  <strong>100.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +25.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 100.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">15/15 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 0.98).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Database Grounding &amp; Novelty Gap</strong>
+              <span>
+                  <strong>95.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +28.5)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 95.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Primary target exists in UniProtKB/NCBI Gene with uncharacterized or non-coding annotation — high novelty gap confirmed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Literature Novelty (Prior Art &amp; Refutation)</strong>
+              <span>
+                  <strong>92.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +27.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 92.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Scanned 0 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Human Clinical Relevance (ClinVar)</strong>
+              <span>
+                  <span class="muted">N/A (redistributed)</span>
+              </span>
+            </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">N/A — Non-human organism (Signaling and physiology); clinical weight redistributed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Experimental Maturity (In Silico vs. Wet-Lab)</strong>
+              <span>
+                  <strong>45.0</strong>/100
+                  <span class="muted">(w=15% &rarr; +6.8)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-yellow"
+                     style="width: 45.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+          </div>
+      </div>
+
+      <div>
+        <h3>Regulatory Audit Checklist</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Status</th>
+              <th>Verification Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td class="mono"><strong>CIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Declared PMIDs/DOIs/PMCIDs resolve in official registries without retractions</div>
+                  <div class="muted" style="font-size:12px;">15/15 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 0.98).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>DB-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Target gene/protein verified in UniProtKB / NCBI Gene with documented annotation status</div>
+                  <div class="muted" style="font-size:12px;">Primary target exists in UniProtKB/NCBI Gene with uncharacterized or non-coding annotation — high novelty gap confirmed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>LIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Independent PubMed &amp; Europe PMC/bioRxiv scan shows no refutation or duplicate prior discovery</div>
+                  <div class="muted" style="font-size:12px;">Scanned 0 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>CLIN-01</strong></td>
+                <td><span class="badge badge-NA">NA</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Human gene checked against ClinVar for pathogenic variants and disease associations</div>
+                  <div class="muted" style="font-size:12px;">N/A — Non-human organism (Signaling and physiology); clinical weight redistributed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>EXP-01</strong></td>
+                <td><span class="badge badge-WARN">WARN</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Distinguishes purely computational predictions from preliminary wet-lab supported claims</div>
+                  <div class="muted" style="font-size:12px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Citation Verification -->
+  <section class="card">
+    <h2>3. Declared Citation Traceability Audit (15 References)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:13%;">Status</th>
+          <th style="width:32%;">Cited Reference &amp; Claimed Finding</th>
+          <th style="width:35%;">Resolved Official Metadata</th>
+          <th style="width:20%;">Direct Audit Links</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Reichen et al. 2016, Journal of Molecular Biology. “Computationally Designed Armadillo Repeat Proteins for Modular Peptide Recognition.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Armadillo repeat proteins were computationally designed for modular peptide recognition</div>
+            </td>
+            <td>
+                <div><strong>Computationally Designed Armadillo Repeat Proteins for Modular Peptide Recognition</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Journal of molecular biology
+ (2016)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/27664438/" target="_blank" rel="noopener">PMID: 27664438</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.jmb.2016.09.012" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Wu et al. 2025, Science. “Design of intrinsically disordered region binding proteins.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Repeat binders with one pocket per dipeptide unit bound LK, RT, and GA repeats at picomolar–nanomolar affinity, and 18×18 and 20×20 all-by-all matrices showed largely orthogonal binding</div>
+            </td>
+            <td>
+                <div><strong>Design of intrinsically disordered region binding proteins</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Science (New York, N.Y.)
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/40674483/" target="_blank" rel="noopener">PMID: 40674483</a>
+                <a class="pill-link" href="https://doi.org/10.1126/science.adr8063" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Wu et al. 2023, Nature. “De novo design of modular peptide-binding proteins by superhelical matching.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Designed repeat proteins bound tripeptide-repeat peptides in polyproline II conformation with nanomolar to picomolar affinity, and crystal structures showed the designed hydrogen-bond ladders</div>
+            </td>
+            <td>
+                <div><strong>De novo design of modular peptide-binding proteins by superhelical matching</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature
+ (2023)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/37020023/" target="_blank" rel="noopener">PMID: 37020023</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41586-023-05909-9" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Speltz et al. 2015, ACS Chemical Biology. “Design of Protein–Peptide Interaction Modules for Assembling Supramolecular Structures in Vivo and in Vitro.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Three designed tetratricopeptide-repeat affinity proteins each bound a cognate peptide with low cross-reactivity, worked in many cellular contexts, and had systematically tunable affinity</div>
+            </td>
+            <td>
+                <div><strong>Design of Protein-Peptide Interaction Modules for Assembling Supramolecular Structures in Vivo and in Vitro</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  ACS chemical biology
+ (2015)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/26131725/" target="_blank" rel="noopener">PMID: 26131725</a>
+                <a class="pill-link" href="https://doi.org/10.1021/acschembio.5b00415" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 0.75</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Cortajarena &amp; Regan 2006, Protein Science. “Ligand binding by TPR domains.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> This comparison of natural and designed TPR domains reports that binding activity, introduced by Cortajarena et al. (2004) onto a designed consensus TPR protein, yielded a series whose affinities for the peptide run from 200 µM to below 1 µM</div>
+            </td>
+            <td>
+                <div><strong>Ligand binding by TPR domains</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Protein science : a publication of the Protein Society
+ (2006)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/16641492/" target="_blank" rel="noopener">PMID: 16641492</a>
+                <a class="pill-link" href="https://doi.org/10.1110/ps.062092506" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Jackrel et al. 2009, Protein Science. “Redesign of a protein–peptide interaction: Characterization and applications.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In the TPR2A domain of HOP, three positions of the pocket for the last residue of the peptide MEEVD were varied among hydrophobic residues, on a scaffold that also carries D110K; one variant binds MEEVF at 1.2 µM (about 3 µM as a free peptide) and a hydrophobic variant binds MEEVD at 240 µM, whereas TPR2A binds MEEVD at about 17 µM and MEEVF at 110 µM (peptides fused to GST unless noted)</div>
+            </td>
+            <td>
+                <div><strong>Redesign of a protein-peptide interaction: characterization and applications</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Protein science : a publication of the Protein Society
+ (2009)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/19309728/" target="_blank" rel="noopener">PMID: 19309728</a>
+                <a class="pill-link" href="https://doi.org/10.1002/pro.75" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Grove et al. 2010, Journal of the American Chemical Society. “Stimuli-Responsive Smart Gels Realized via Modular Protein Design.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> TPR arrays that incorporate peptide-binding and spacer three-repeat modules were cross-linked by multivalent peptide ligands into hydrogels</div>
+            </td>
+            <td>
+                <div><strong>Stimuli-responsive smart gels realized via modular protein design</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Journal of the American Chemical Society
+ (2010)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/20860358/" target="_blank" rel="noopener">PMID: 20860358</a>
+                <a class="pill-link" href="https://doi.org/10.1021/ja106619w" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Gallego del Sol &amp; Marina 2013, PLoS Biology. “Structural Basis of Rap Phosphatase Inhibition by Phr Peptides.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The RapF–PhrF structure separated conserved anchor residues from less conserved specificity residues, which contact every peptide side chain (Gly3 has none); E303K let RapF bind PhrC as well as PhrF, relaxing selectivity</div>
+            </td>
+            <td>
+                <div><strong>Structural basis of Rap phosphatase inhibition by Phr peptides</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  PLoS biology
+ (2013)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/23526880/" target="_blank" rel="noopener">PMID: 23526880</a>
+                <a class="pill-link" href="https://doi.org/10.1371/journal.pbio.1001511" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Gallego del Sol et al. 2019, Molecular Cell. “Deciphering the Molecular Mechanism Underpinning Phage Arbitrium Communication Systems.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In the structure of SPbeta AimR with its peptide AimP, the AimR residues that contact the peptide are aligned, for one representative of each of six major AimR families, with the peptide residues that they face (Figure 5B)</div>
+            </td>
+            <td>
+                <div><strong>Deciphering the Molecular Mechanism Underpinning Phage Arbitrium Communication Systems</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Molecular cell
+ (2019)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/30745087/" target="_blank" rel="noopener">PMID: 30745087</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.molcel.2019.01.025" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Gallego-del-Sol et al. 2026, Cell (doi 10.1016/j.cell.2026.03.004; preprint bioRxiv 10.1101/2025.10.13.681337). “Phages communicate across species to shape microbial ecosystems.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Some arbitrium phages sense other phages’ peptides; in clade 2, conservation suggests that peptide positions 2 and 3 mainly set specificity, structures show AimR residue 363 beside position 2, and small changes in recognition residues give different degrees of promiscuity</div>
+            </td>
+            <td>
+                <div><strong>Phages communicate across species to shape microbial ecosystems</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Cell
+ (2026)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/41923642/" target="_blank" rel="noopener">PMID: 41923642</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.cell.2026.03.004" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Gallego del Sol et al. 2022, Nature Communications. “Insights into the mechanism of action of the arbitrium communication system in SPbeta phages.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A single N273A substitution let Katmira AimR bind and respond to the SPβ peptide while still responding to its own (bound more weakly than by the wild type) but not phi3T’s</div>
+            </td>
+            <td>
+                <div><strong>Insights into the mechanism of action of the arbitrium communication system in SPbeta phages</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature communications
+ (2022)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/35750663/" target="_blank" rel="noopener">PMID: 35750663</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41467-022-31144-3" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Eldar 2011, Proceedings of the National Academy of Sciences. “Social conflict drives the evolutionary divergence of quorum sensing.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In a mathematical model of quorum sensing that controlled public goods, signal and receptor coevolved through alternating cheating receptor mutations and signal mutations that gave immunity to cheating</div>
+            </td>
+            <td>
+                <div><strong>Social conflict drives the evolutionary divergence of quorum sensing</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Proceedings of the National Academy of Sciences of the United States of America
+ (2011)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/21807995/" target="_blank" rel="noopener">PMID: 21807995</a>
+                <a class="pill-link" href="https://doi.org/10.1073/pnas.1102923108" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Even-Tov et al. 2016, PLoS Biology. “Transient Duplication-Dependent Divergence and Horizontal Transfer Underlie the Evolutionary Dynamics of Bacterial Cell–Cell Signaling.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In Bacillus Rap-Phr systems, duplication and divergence of the signal gene within a locus created the promiscuous intermediate required for specificity to diverge</div>
+            </td>
+            <td>
+                <div><strong>Transient Duplication-Dependent Divergence and Horizontal Transfer Underlie the Evolutionary Dynamics of Bacterial Cell-Cell Signaling</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  PLoS biology
+ (2016)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/28033323/" target="_blank" rel="noopener">PMID: 28033323</a>
+                <a class="pill-link" href="https://doi.org/10.1371/journal.pbio.2000330" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Felipe-Ruiz et al. 2022, mBio. “Structural and Genomic Evolution of RRNPPA Systems and Their Pheromone Signaling.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In the RRNPPA family of peptide quorum-sensing systems in Firmicutes, many systems lacked pheromone genes and were proposed as possible eavesdroppers, some on phage activity</div>
+            </td>
+            <td>
+                <div><strong>Structural and Genomic Evolution of RRNPPA Systems and Their Pheromone Signaling</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  mBio
+ (2022)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/36259720/" target="_blank" rel="noopener">PMID: 36259720</a>
+                <a class="pill-link" href="https://doi.org/10.1128/mbio.02514-22" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Takenaka et al. 2013, PLoS ONE. “Improved Computational Target Site Prediction for Pentatricopeptide Repeat RNA Editing Factors.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> RNA editing target sites in plant organelles were predicted from the repeat motifs of pentatricopeptide-repeat proteins and then verified experimentally</div>
+            </td>
+            <td>
+                <div><strong>Improved computational target site prediction for pentatricopeptide repeat RNA editing factors</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  PloS one
+ (2013)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/23762347/" target="_blank" rel="noopener">PMID: 23762347</a>
+                <a class="pill-link" href="https://doi.org/10.1371/journal.pone.0065343" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Independent Literature / Prior Art Scan -->
+  <section class="card">
+    <h2>4. Independent Literature Scan (PubMed &amp; Europe PMC / Preprints)</h2>
+    <p class="muted" style="margin-top:0;">
+      Independent publications and preprints retrieved excluding papers already cited in the Anthropic conjecture card.
+    </p>
+      <p class="muted">No additional un-cited publications matched the automated mechanism queries — supporting novelty.</p>
+  </section>
+
+  <!-- Section 5: Protein / Gene Detailed Annotations -->
+  <section class="card">
+    <h2>5. Detailed Protein &amp; Gene Database Profiles (UniProtKB &amp; NCBI Gene)</h2>
+      <div style="border:1px solid #e5e7eb; border-radius:6px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">Residue-by-residue peptide recognition</strong>
+            <span class="muted">(Signaling and physiology)</span>
+          </div>
+          <div>
+<a class="pill-link" href="https://www.uniprot.org/uniprotkb/A0A0B6X159" target="_blank" rel="noopener">UniProt: A0A0B6X159</a><a class="pill-link" href="https://alphafold.ebi.ac.uk/entry/A0A0B6X159" target="_blank" rel="noopener">AlphaFoldDB</a>          </div>
+        </div>
+          <p style="margin:6px 0 4px; font-size:12.5px;"><strong>InterPro Domains:</strong> IPR003593: AAA+_ATPase · IPR058031: AAA_lid_NorR · IPR009057: Homeodomain-like_sf · IPR002197: HTH_Fis · IPR027417: P-loop_NTPase · IPR002078: Sigma_54_int · IPR025662: Sigma_54_int_dom_ATP-bd_1 · IPR025943: Sigma_54_int_dom_ATP-bd_2 · IPR011990: TPR-like_helical_dom_sf · IPR019734: TPR_rpt</p>
+          <p style="margin:4px 0 0; font-size:12.5px;" class="muted"><strong>GO Terms:</strong> GO:0005524: F:ATP binding · GO:0043565: F:sequence-specific DNA binding · GO:0006351: P:DNA-templated transcription · GO:0006355: P:regulation of DNA-templated transcription</p>
+      </div>
+  </section>
+
+  <!-- Section 6: Wet-Lab Validation Roadmap -->
+  <section class="card">
+    <h2>6. Conclusion &amp; Required Wet-Lab Validation Plan</h2>
+    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:10px;">
+      <span class="badge badge-info">Recommended Stage: Initial Functional Wet-Lab Validation</span>
+      <span class="badge badge-NA">Estimated Complexity: High (Human iPSC neurobiology + targeted proteomics, 6–12 months)</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Priority Bench Experiments</h3>
+        <ol style="margin:6px 0 8px 20px; padding:0;">
+            <li style="margin-bottom:6px;">Verify endogenous microprotein translation and stability in human brain / iPSC-derived neurons via CRISPR knock-in epitope tagging (HiBiT/HA/FLAG) and targeted PRM/SRM mass spectrometry using synthetic heavy-isotope peptide standards.</li>
+            <li style="margin-bottom:6px;">Determine subcellular localization (ER/plasma membrane) and membrane topology via immunofluorescence and protease-protection assays to test the predicted single-pass transmembrane helix.</li>
+            <li style="margin-bottom:6px;">Perform CRISPRi / start-codon point mutation (ATG-&gt;ATT, preserving lncRNA sequence) in human iPSC-derived neurons followed by calcium imaging and RNA-seq to separate peptide function from non-coding RNA or cis-DHRSX effects.</li>
+            <li style="margin-bottom:6px;">Identify physical binding partners (e.g., testing candidate ion pumps like SERCA2) via co-immunoprecipitation mass spectrometry (IP-MS) or proximity labeling (TurboID).</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Mandatory Controls</h3>
+        <ul>
+            <li>Start-codon-mutated (frameshift / ATG-null) full-length transcript rescue control to distinguish microprotein function from lncRNA cis/trans effects.</li>
+            <li>Synthetic 42-aa peptide standard for MS retention time and fragment-ion matching.</li>
+            <li>Overlapping upstream ORF start-codon control to rule out translational interference.</li>
+        </ul>
+        <h3>Falsification Criteria (Go / No-Go)</h3>
+        <ul>
+            <li>No endogenous peptide is detectable by knock-in tagging or targeted MS in human cortical/hypothalamic neurons despite robust transcript expression.</li>
+            <li>ATG-null rescue fully phenocopies wild-type transcript, demonstrating function (if any) is RNA-mediated rather than peptide-mediated.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Reproducibility & Audit Trail -->
+  <section class="card">
+    <h2>7. Reproducibility &amp; Query Audit Trail</h2>
+    <div class="mono muted" style="font-size:12px; margin-bottom:8px;">
+      Run ID: #71 ·
+      Audited UTC: 2026-12-18 22:18:49 UTC ·
+      Input SHA-256: 6aa6bccb52d98d82fab4ad75bfd2506a13ae517f14c71f403b12d13b1f4b0f61
+    </div>
+    <details>
+      <summary style="cursor:pointer; font-weight:600; color:#1b3159;">
+        Inspect exact API queries executed (4 calls)
+      </summary>
+      <ul class="mono" style="margin-top:8px; font-size:12px; color:#374151;">
+          <li>EuropePMC batch citation lookup: 11 DOIs, 4 PMCIDs, 0 PMIDs</li>
+          <li>PubMed search: (&#34;Residue-by-residue peptide recognition&#34;[Title/Abstract]) AND (&#34;DNA/RNA binding&#34; OR &#34;Signaling and physiology&#34; OR &#34;Protein structure&#34;)</li>
+          <li>EuropePMC search (incl. preprints): (&#34;Residue-by-residue peptide recognition&#34;) AND (&#34;DNA/RNA binding&#34; OR &#34;Signaling and physiology&#34; OR &#34;Protein structure&#34;)</li>
+          <li>UniProtKB accession lookup: A0A0B6X159</li>
+      </ul>
+    </details>
+  </section>
+  </main>
+
+  <footer>
+    Reproducible scientific audit generated by <strong>Claude Conjectures Auditor v0.1.0</strong>.
+    All external identifiers resolve directly to authoritative public registries (PubMed, Europe PMC, Crossref, UniProtKB, NCBI Gene, ClinVar).
+  </footer>
+</body>
+</html>

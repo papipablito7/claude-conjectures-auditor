@@ -60,6 +60,16 @@ class ReportGenerator:
             "green": sum(1 for d in dossiers if d.score.traffic_light == TrafficLight.GREEN),
             "yellow": sum(1 for d in dossiers if d.score.traffic_light == TrafficLight.YELLOW),
             "red": sum(1 for d in dossiers if d.score.traffic_light == TrafficLight.RED),
+            "wetlab": sum(
+                1
+                for d in dossiers
+                if d.conjecture.anthropic_validation_status.value == "preliminary_wetlab_by_anthropic"
+            ),
+            "being_tested": sum(
+                1
+                for d in dossiers
+                if d.conjecture.anthropic_validation_status.value == "being_tested"
+            ),
             "avg_score": round(
                 sum(d.score.total_score for d in dossiers) / len(dossiers), 1
             )
@@ -67,6 +77,13 @@ class ReportGenerator:
             else 0.0,
         }
         organism_groups = sorted({d.conjecture.organism_group for d in dossiers})
+        chapters = sorted({d.conjecture.catalog_chapter for d in dossiers})
+
+        # Clean stale dossier HTML files from previous runs (e.g., MVP filenames)
+        current_names = {f"{d.conjecture.conjecture_id.lower()}.html" for d in dossiers}
+        for existing in dossiers_dir.glob("*.html"):
+            if existing.name not in current_names:
+                existing.unlink()
 
         index_path = output_dir / "index.html"
         index_tpl = self.env.get_template("index.html")
@@ -74,6 +91,7 @@ class ReportGenerator:
             entries=dossier_entries,
             counts=counts,
             organism_groups=organism_groups,
+            chapters=chapters,
             generated_at_utc=datetime.now(UTC).strftime("%Y-%m-%d %H:%M:%S UTC"),
             tool_version=__version__,
         )

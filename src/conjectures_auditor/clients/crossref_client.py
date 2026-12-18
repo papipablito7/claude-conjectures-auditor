@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from typing import Any
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 
 import httpx
 
@@ -35,7 +35,7 @@ class CrossrefClient:
 
     @staticmethod
     def normalize_doi(doi: str) -> str:
-        cleaned = doi.strip()
+        cleaned = unquote(doi.strip())
         for prefix in ("https://doi.org/", "http://doi.org/", "doi:", "DOI:"):
             if cleaned.startswith(prefix):
                 cleaned = cleaned[len(prefix) :]

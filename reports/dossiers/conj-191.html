@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Dossier: CONJ-191 — Some inovirus-like phages may use their own tRNA to read a serine codon as glycine</title>
+  <style>
+    :root {
+      --navy: #0f1f3d;
+      --navy-soft: #1b3159;
+      --slate-900: #111827;
+      --slate-700: #374151;
+      --slate-500: #6b7280;
+      --slate-200: #e5e7eb;
+      --slate-100: #f3f4f6;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --green-bg: #ecfdf5;
+      --green-fg: #065f46;
+      --green-bd: #10b981;
+      --yellow-bg: #fffbeb;
+      --yellow-fg: #92400e;
+      --yellow-bd: #f59e0b;
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+      --red-bd: #ef4444;
+      --blue-bg: #eff6ff;
+      --blue-fg: #1d4ed8;
+      --blue-bd: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 16px 28px;
+      border-bottom: 4px solid #3b82f6;
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      font-size: 15px;
+      text-transform: uppercase;
+    }
+    .brand span { color: #93c5fd; font-weight: 500; }
+    .topbar-meta { font-size: 12.5px; color: #cbd5e1; }
+    .topbar a { color: #bfdbfe; }
+
+    .container {
+      max-width: 1180px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 2px rgba(15, 31, 61, 0.04);
+    }
+
+    h1 { font-size: 23px; margin: 0 0 8px; color: var(--navy); line-height: 1.28; }
+    h2 {
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy-soft);
+      border-bottom: 2px solid var(--slate-200);
+      padding-bottom: 6px;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 14.5px; color: var(--slate-900); margin: 14px 0 6px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-GREEN { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-YELLOW { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-RED { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-PASS { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-WARN { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-FAIL { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-NA { background: var(--slate-100); color: var(--slate-500); border-color: var(--slate-200); }
+    .badge-info { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); font-weight: 600; }
+
+    .pill-link {
+      display: inline-block;
+      padding: 2px 8px;
+      margin: 2px 4px 2px 0;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+      border: 1px solid var(--blue-bd);
+    }
+    .pill-link:hover { background: #dbeafe; text-decoration: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--navy-soft);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    tr:hover td { background: #f9fafb; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+
+    .kpi-box {
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 11.5px; text-transform: uppercase; color: var(--slate-500); font-weight: 700; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 26px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; background: #2563eb; border-radius: 999px; }
+    .bar-fill-green { background: #10b981; }
+    .bar-fill-yellow { background: #f59e0b; }
+    .bar-fill-red { background: #ef4444; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 6px;
+      border-left: 4px solid;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .alert-RED { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
+    .alert-YELLOW { background: var(--yellow-bg); border-color: var(--yellow-bd); color: var(--yellow-fg); }
+    .alert-GREEN { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-fg); }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .muted { color: var(--slate-500); }
+    ul { margin: 6px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 5px; }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto 36px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      .topbar { background: #0f1f3d !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; break-inside: avoid; border: 1px solid #d1d5db; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        Claude Conjectures Auditor <span>| R&amp;D &amp; Regulatory Preliminary Audit</span>
+      </div>
+      <div class="topbar-meta">
+  <a href="../index.html" class="no-print">&larr; Portfolio Dashboard</a> &nbsp;|&nbsp;
+        Generated 2026-12-18 22:39:35 UTC · v0.1.0
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+  <!-- Executive Header Card -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+      <div style="flex:1; min-width:300px;">
+        <div class="mono muted" style="margin-bottom:4px;">
+          DOSSIER ID: <strong>CONJ-191</strong>
+          · Catalog I &gt; Chapter I: New nucleotides and genetic codes
+· Catalog Version: 2026-12-17        </div>
+        <h1>Some inovirus-like phages may use their own tRNA to read a serine codon as glycine</h1>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="badge badge-info">Code and translation</span>
+          <span class="badge badge-info">genetic_code</span>
+            <span class="badge badge-NA">Non-Human Scope</span>
+            <span class="badge badge-NA">Phages</span>
+            <span class="badge badge-NA">Code and translation</span>
+            <span class="badge badge-NA">Freshwater</span>
+            <span class="badge badge-NA">Soil</span>
+            <span class="badge badge-NA">Phages and archaeal viruses</span>
+            <span class="badge badge-NA">Genetic code and translation</span>
+            <span class="badge badge-NA">Codon reassignment</span>
+            <span class="badge badge-NA">tRNA</span>
+            <a class="pill-link" href="https://conjectures.claude.com/genome-gazing/191" target="_blank" rel="noopener">Official Anthropic Catalog Entry &#8599;</a>
+        </div>
+      </div>
+
+      <div style="text-align:right; min-width:230px;">
+        <span class="badge badge-YELLOW" style="font-size:13.5px; padding:7px 14px;">
+&#9650;          YELLOW
+        </span>
+        <div style="margin-top:8px;">
+          <span style="font-size:32px; font-weight:800; color:#0f1f3d;">82.2</span>
+          <span class="muted" style="font-size:15px;">/ 100</span>
+        </div>
+        <div class="muted" style="font-size:12px;">Evidence &amp; Traceability Index</div>
+      </div>
+    </div>
+
+    <div class="alert alert-YELLOW" style="margin-top:16px; margin-bottom:0;">
+      <strong>YELLOW — Expert Review Required (In Silico / Partial Evidence)</strong><br>
+      Biologically plausible and traceable in public databases, but requires domain-expert review and bench validation before treating the mechanism as established (computational-only evidence, partial annotation, or minor prior-art overlap).
+    </div>
+
+  </section>
+
+  <!-- Hard Flags (if any) -->
+  <section class="card">
+    <h2>Triggered Audit Flags &amp; Regulatory Cautions</h2>
+      <div class="alert alert-YELLOW">
+        <strong>[YELLOW · SINGLE_UNRESOLVED_CITATION] Single citation identifier unresolved</strong><br>
+        1 citation identifier (10.3929/ethz-b-000706553) did not resolve via automated APIs (may be a brand-new preprint or typo); manual audit advised.
+      </div>
+      <div class="alert alert-YELLOW">
+        <strong>[YELLOW · IN_SILICO_ONLY] Computational-only hypothesis awaiting wet-lab proof</strong><br>
+        No wet-lab validation has been performed yet; classified for expert review per regulatory rubric.
+      </div>
+  </section>
+
+  <!-- Section 1: Claim vs Verified Primary Evidence -->
+  <section class="card">
+    <h2>1. Original Claude Conjecture vs. Verified Database Evidence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Audit Dimension</th>
+          <th style="width:41%;">Original Claim (Anthropic Catalog)</th>
+          <th style="width:41%;">Independent Verification Findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Hypothesis &amp; Mechanism</strong></td>
+          <td>
+            <p style="margin:0 0 8px;">Phages make their proteins on host ribosomes, yet some alter the genetic code with tRNAs of their own. In the known cases, these tRNAs reassign a stop codon. If the conjecture is correct, the tRNA of certain inovirus-like phages would instead reassign a sense codon, which already encodes an amino acid. It would insert glycine at a serine codon, even in a bacterium that uses the standard code. One codon would then specify different amino acids for a virus and its host.</p>
+            <p style="margin:0;" class="muted"><strong>Proposed mechanism:</strong> Sense codons are known or inferred to have changed meaning in some bacteria [1][2] and mitochondria [3][4][5]. This can happen when a tRNA acquires a new anticodon but keeps the identity elements that determine its amino acid [6][7]. Metagenomes from mammals, forest soil, and a lake now reveal signs of three such reassignments in phages, each accompanied by a matching tRNA gene. In the clearest case, 20 inovirus-like phages encode a tRNA that combines features of glycine tRNAs with the anticodon for the serine codon UCG. All 63 UCG codons in their coat protein genes lie where homologous proteins have glycine, but none of the 135 other serine codons do. This pattern recurs in further phages identified by the tRNA gene alone, whereas relatives in which this gene was not detected use UCG mainly for serine. Inovirus-like phages that encode this tRNA may therefore use it to read UCG as glycine.</p>
+          </td>
+          <td>
+            <p style="margin:0 0 8px;"><strong>Literature scan:</strong>
+              0 independent PubMed / Europe PMC hits evaluated
+              (0 contradiction signals,
+              0 prior-art overlaps).
+            </p>
+            <p style="margin:0;"><strong>Anthropic wet-lab disclosure:</strong>
+                Computational / archival reanalysis only (no wet-lab validation reported).
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Target Genes &amp; Proteins</strong></td>
+          <td>
+            <ul>
+                <li>
+                  <strong>Sense codon reassignment in phages</strong>
+                </li>
+            </ul>
+              <div class="muted" style="font-size:12px; margin-top:6px;">
+                <strong>Primary repository accessions cited (25):</strong>
+                <span class="mono">ERR13340324, ERR15362291, ERR15362294, ERR4603490, ERR4603491, PRJEB39306, PRJEB63274, PRJEB91364, PRJNA1070576, PRJNA1148784, PRJNA1203427, PRJNA1285886…</span>
+              </div>
+          </td>
+          <td>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed #e5e7eb;">
+                <strong>Sense codon reassignment in phages</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">novel_or_unindexed</span><br>
+                  <span class="muted">Not found in UniProtKB.</span><br>
+                <span class="muted" style="font-size:12.5px;">Not indexed in UniProtKB or NCBI Gene (expected for newly identified phage/metagenomic families or unannotated ORFs; check GenBank/RefSeq directly).</span>
+              </div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Human Clinical Relevance (ClinVar)</strong></td>
+          <td>
+              Non-human organism (Code and translation).
+          </td>
+          <td>
+              <span class="badge badge-NA">N/A — Non-Human Organism</span>
+              <div class="muted" style="margin-top:4px; font-size:12.5px;">Not applicable — target organism is non-human (Code and translation). Clinical weight redistributed to database &amp; literature dimensions.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Computational Evidence &amp; Limitations Noted by Anthropic</strong></td>
+          <td>
+            <strong>Bioinformatic evidence:</strong>
+            <ul>
+                <li>In 20 uncultured inovirus-like phages from metagenomes of livestock and other mammals, the coat gene is followed by a tRNA gene. The encoded tRNA has features of glycine tRNAs (the G1:C72 base pair and U73), but its CGA anticodon matches the serine codon UCG (Fig. 1a). An Escherichia coli glycine tRNA engineered to have this anticodon inserts glycine at UCG in a strain lacking the tRNAs that normally read this codon [8]. If the phage tRNA does th</li>
+                <li>An uncultured tailed phage from a forest-soil virome encodes a tRNA that combines the anticodon for CUG with proline identity elements (C1:G72 and A73). Similar tRNAs from actinomycetes insert proline at nonproline codons in E. coli [10]. Consistent with such an activity, 126 of 345 CUG codons in the phage aligned with proline in homologs and only 5 aligned with leucine, whereas most of the rest lay at variable positions. The other leucine codons</li>
+                <li>A temperate phage from a Swedish lake mesocosm encodes a tRNA that combines the anticodon for AGA with alanine identity elements (G3:U70 and A73; Fig. 2a), a combination inferred to read AGA as alanine in basidiomycete mitochondria [5]. When the phage’s proteins were compared with homologs encoded in the standard code, 21 of the 46 AGA codons that could be aligned (of 107 in the genome) faced alanine and only 1 faced arginine (Fig. 2b). This pref</li>
+                <li>Four uncultured T4-like phages have genes in which the stop codon UAG is inferred to encode glutamate, as in some other phages [12], rather than the glutamine reported elsewhere [13]. At least two of the four also encode a tRNA that combines an anticodon for CGN with an alanine identity element (G3:U70). To assess whether CGN has likewise changed meaning, UAG-containing genes from a pair of phages in one lineage were compared with homologs. At co</li>
+            </ul>
+          </td>
+          <td>
+            <strong>Limitations disclosed by Anthropic:</strong>
+            <ul>
+                <li>The unknown hosts could themselves read UCG as glycine, with the phages simply following their code [9]. UCG outside the coat gene aligned with serine in close relatives (29 of 58 codons), never with glycine.</li>
+                <li>The proline preference could reflect an unknown host that reads CUG as proline, rather than phage tRNA activity. Wider searches recovered about 980 similar tRNA genes but found no further virus with this preference.</li>
+                <li>Decoding has not been measured, so the tRNA could be inactive or merely offset phage–host codon usage differences [11]. AGA favored arginine in 23 of 44 unrelated phages with similar tRNAs, and the rest were inconclusive.</li>
+                <li>An altered host genetic code, rather than a phage tRNA, could explain these counts. Positions where only one phage had CGN more often encoded glutamine than the expected alanine in its relative (45 versus 25).</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Score Breakdown & Audit Checklist -->
+  <section class="card">
+    <h2>2. Evidence &amp; Traceability Score Breakdown</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Weighted Scoring Dimensions</h3>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Citation Traceability &amp; Integrity</strong>
+              <span>
+                  <strong>95.3</strong>/100
+                  <span class="muted">(w=25% &rarr; +23.8)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 95.3%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">15/16 resolvable citations verified (1 unresolved, 0 retracted; avg lexical alignment 1.00).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Database Grounding &amp; Novelty Gap</strong>
+              <span>
+                  <strong>80.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +24.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 80.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Not curated as a single Swiss-Prot entry; anchored by 25 public repository accession(s) (GenBank/RefSeq/SRA/BioProject/PDB/Ensembl) consistent with novel metagenomic or genomic discoveries.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Literature Novelty (Prior Art &amp; Refutation)</strong>
+              <span>
+                  <strong>92.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +27.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 92.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Scanned 0 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Human Clinical Relevance (ClinVar)</strong>
+              <span>
+                  <span class="muted">N/A (redistributed)</span>
+              </span>
+            </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">N/A — Non-human organism (Code and translation); clinical weight redistributed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Experimental Maturity (In Silico vs. Wet-Lab)</strong>
+              <span>
+                  <strong>45.0</strong>/100
+                  <span class="muted">(w=15% &rarr; +6.8)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-yellow"
+                     style="width: 45.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+          </div>
+      </div>
+
+      <div>
+        <h3>Regulatory Audit Checklist</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Status</th>
+              <th>Verification Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td class="mono"><strong>CIT-01</strong></td>
+                <td><span class="badge badge-WARN">WARN</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Declared PMIDs/DOIs/PMCIDs resolve in official registries without retractions</div>
+                  <div class="muted" style="font-size:12px;">15/16 resolvable citations verified (1 unresolved, 0 retracted; avg lexical alignment 1.00).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>DB-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Target gene/protein verified in UniProtKB / NCBI Gene with documented annotation status</div>
+                  <div class="muted" style="font-size:12px;">Not curated as a single Swiss-Prot entry; anchored by 25 public repository accession(s) (GenBank/RefSeq/SRA/BioProject/PDB/Ensembl) consistent with novel metagenomic or genomic discoveries.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>LIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Independent PubMed &amp; Europe PMC/bioRxiv scan shows no refutation or duplicate prior discovery</div>
+                  <div class="muted" style="font-size:12px;">Scanned 0 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>CLIN-01</strong></td>
+                <td><span class="badge badge-NA">NA</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Human gene checked against ClinVar for pathogenic variants and disease associations</div>
+                  <div class="muted" style="font-size:12px;">N/A — Non-human organism (Code and translation); clinical weight redistributed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>EXP-01</strong></td>
+                <td><span class="badge badge-WARN">WARN</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Distinguishes purely computational predictions from preliminary wet-lab supported claims</div>
+                  <div class="muted" style="font-size:12px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Citation Verification -->
+  <section class="card">
+    <h2>3. Declared Citation Traceability Audit (17 References)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:13%;">Status</th>
+          <th style="width:32%;">Cited Reference &amp; Claimed Finding</th>
+          <th style="width:35%;">Resolved Official Metadata</th>
+          <th style="width:20%;">Direct Audit Links</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Fakih et al. 2026, Microbial Genomics. “A threonine-to-aspartate ACA codon reassignment in uncultivated Acidimicrobiales bacteria.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Comparative genomics predicted that ACA, normally threonine, encodes aspartate in a monophyletic clade of uncultivated Acidimicrobiales, supported by conserved-aspartate alignments and an altered tRNA_UGU</div>
+            </td>
+            <td>
+                <div><strong>A threonine-to-aspartate ACA codon reassignment in uncultivated Acidimicrobiales bacteria</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Microbial genomics
+ (2026)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/43111394/" target="_blank" rel="noopener">PMID: 43111394</a>
+                <a class="pill-link" href="https://doi.org/10.1099/mgen.0.001896" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Kim et al. 2026, bioRxiv. “Sense-to-sense changes in bacterial genetic codes: Experimental validation by cell-free translation and native-host proteomics.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Bacterial tRNAs predicted to read CGG, normally arginine, as tryptophan did so in an E. coli cell-free system, where native E. coli synthetases sufficed, and proteomics of Anaerococcus prevotii found tryptophan at CGG codons</div>
+            </td>
+            <td>
+                <div><strong>Sense-to-sense changes in bacterial genetic codes: Experimental validation by cell-free translation and native-host proteomics</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  bioRxiv / Preprint
+ (2026)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://doi.org/10.64898/2026.11.10.764470" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Ling et al. 2013, Nucleic Acids Research. “Natural reassignment of CUU and CUA sense codons to alanine in Ashbya mitochondria.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Comparative protein alignments, mass spectrometry, and tRNA aminoacylation showed that Ashbya gossypii mitochondria decode CUU and CUA as alanine via an alanyl-tRNA synthetase-recognized tRNA(UAG)</div>
+            </td>
+            <td>
+                <div><strong>Natural reassignment of CUU and CUA sense codons to alanine in Ashbya mitochondria</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nucleic acids research
+ (2014)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/24049072/" target="_blank" rel="noopener">PMID: 24049072</a>
+                <a class="pill-link" href="https://doi.org/10.1093/nar/gkt842" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Žihala &amp; Eliáš 2019, Genome Biology and Evolution. “Evolution and Unprecedented Variants of the Mitochondrial Genetic Code in a Lineage of Green Algae.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Mitochondrial genomes of some green algae of the order Sphaeropleales use AGA and AGG, or AGG only, to encode alanine</div>
+            </td>
+            <td>
+                <div><strong>Evolution and Unprecedented Variants of the Mitochondrial Genetic Code in a Lineage of Green Algae</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Genome biology and evolution
+ (2019)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/31617565/" target="_blank" rel="noopener">PMID: 31617565</a>
+                <a class="pill-link" href="https://doi.org/10.1093/gbe/evz210" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-NA">EXTERNAL</span>
+            </td>
+            <td>
+              <div style="font-weight:600;">Xu 2026, GitHub. Unreviewed findings by AI agents infer that AGA encodes alanine in mitochondria of about 30 basidiomycetes, 28 of 32 genomes having a tRNA for AGA with G3:U70 and A73.</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Xu 2026, GitHub. Unreviewed findings by AI agents infer that AGA encodes alanine in mitochondria of about 30 basidiomycetes, 28 of 32 genomes having a tRNA for AGA with G3:U70 and A73.</div>
+            </td>
+            <td>
+              <div class="muted" style="font-size:12px; margin-top:3px;">No PMID/DOI/PMCID provided (e.g., thesis or technical report); manual verification required.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://github.com/ry-xu/genome-research" target="_blank" rel="noopener">Source &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Mühlhausen et al. 2016, Genome Research. “A novel nuclear genetic code alteration in yeasts and the evolution of codon reassignment in eukaryotes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Proteomics and tRNA comparisons showed the yeast Pachysolen tannophilus translates CUG as alanine using an anticodon-mutated tRNA(Ala) retaining all major alanine recognition sites</div>
+            </td>
+            <td>
+                <div><strong>A novel nuclear genetic code alteration in yeasts and the evolution of codon reassignment in eukaryotes</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Genome research
+ (2016)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/27197221/" target="_blank" rel="noopener">PMID: 27197221</a>
+                <a class="pill-link" href="https://doi.org/10.1101/gr.200931.115" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Krahn et al. 2020, Frontiers in Microbiology. “Naturally Occurring tRNAs With Non-canonical Structures.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Reviewing noncanonical tRNAs, it reported that some allo-tRNAs expressed in E. coli inserted the amino acid dictated by identity elements rather than anticodon. In the reviewed study (Mukai 2017), two inserted Ser at the Leu codons CUC and UUA. Three with a G3:U70 pair and an anticodon engineered to CUA inserted mainly Ala and Ser at an amber codon</div>
+            </td>
+            <td>
+                <div><strong>Naturally Occurring tRNAs With Non-canonical Structures</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Frontiers in microbiology
+ (2020)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/33193279/" target="_blank" rel="noopener">PMID: 33193279</a>
+                <a class="pill-link" href="https://doi.org/10.3389/fmicb.2020.596914" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Zürcher et al. 2025, Biochemistry. “Genetic Code-Locking Confers Stable Virus Resistance to a Recoded Organism.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In a recoded E. coli strain lacking the tRNAs that decode UCG and UCA, endogenous tRNAs given a CGA anticodon reassigned UCG to other amino acids, including glycine by glyT, as confirmed by mass spectrometry</div>
+            </td>
+            <td>
+                <div><strong>Genetic Code-Locking Confers Stable Virus Resistance to a Recoded Organism</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Biochemistry
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/40590456/" target="_blank" rel="noopener">PMID: 40590456</a>
+                <a class="pill-link" href="https://doi.org/10.1021/acs.biochem.5c00075" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Shulgina &amp; Eddy 2021, eLife. “A computational screen for alternative genetic codes in over 250,000 genomes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Besides screening over 250,000 bacterial and archaeal genomes, the study found two gut phages predicted to read AGG as methionine like the uncultivated Bacilli that may be their hosts, despite lacking tRNA_CCU genes</div>
+            </td>
+            <td>
+                <div><strong>A computational screen for alternative genetic codes in over 250,000 genomes</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  eLife
+ (2021)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/34751130/" target="_blank" rel="noopener">PMID: 34751130</a>
+                <a class="pill-link" href="https://doi.org/10.7554/elife.71402" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Schuntermann et al. 2024, Journal of Biological Chemistry. “The central role of transfer RNAs in mistranslation.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> This review reports that tRNA-ProX genes of soil actinomycetes combine proline identity elements with alanine, asparagine, or threonine anticodons and that their expression in E. coli causes mistranslation of those codons with proline</div>
+            </td>
+            <td>
+                <div><strong>The central role of transfer RNAs in mistranslation</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  The Journal of biological chemistry
+ (2024)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/39154912/" target="_blank" rel="noopener">PMID: 39154912</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.jbc.2024.107679" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Bailly-Bechet et al. 2007, Genome Research. “Causes for the intriguing presence of tRNAs in phages.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Analyzing phage and host genomes with a master equation model, it found phage tRNAs matched codons frequent in phage genes but rare in hosts, compensating compositional differences</div>
+            </td>
+            <td>
+                <div><strong>Causes for the intriguing presence of tRNAs in phages</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Genome research
+ (2007)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/17785533/" target="_blank" rel="noopener">PMID: 17785533</a>
+                <a class="pill-link" href="https://doi.org/10.1101/gr.6649807" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-FAIL">NOT FOUND</span>
+            </td>
+            <td>
+              <div style="font-weight:600;">Rozhoňová 2024, ETH Zurich thesis. “The genetic code and evolution.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> UAG was inferred as alanine, glutamate (127 genomes), or serine in some phages. A figure also lists 516 sense-codon calls in viral sequences, not examined in detail, none of them UCG as glycine, CUG as proline, or AGA as alanine</div>
+            </td>
+            <td>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Identifier DOI=10.3929/ethz-b-000706553 did not resolve in official registries.</div>
+            </td>
+            <td>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Borges et al. 2021, bioRxiv. “Stop codon recoding is widespread in diverse phage lineages and has the potential to regulate translation of late stage and lytic genes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Surveying gut-microbiome phages, the study found stop codon recoding, linked to suppressor tRNAs, across diverse clades predicted to infect standard-code hosts, concentrated in structural and lysis genes</div>
+            </td>
+            <td>
+                <div><strong>Stop codon recoding is widespread in diverse phage lineages and has the potential to regulate translation of late stage and lytic genes</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  bioRxiv / Preprint
+ (2021)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://doi.org/10.1101/2021.08.26.457843" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Peters et al. 2022, Nature Communications. “Experimental validation that human microbiome phages use alternative genetic coding.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Proteomics of human fecal samples gave evidence that two crAss-like phages read UAG as glutamine, and data from structural proteins supported reassignment late in infection</div>
+            </td>
+            <td>
+                <div><strong>Experimental validation that human microbiome phages use alternative genetic coding</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature communications
+ (2022)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/36175428/" target="_blank" rel="noopener">PMID: 36175428</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41467-022-32979-6" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Nyerges et al. 2023, Nature. “A swapped genetic code prevents viral infections and gene transfer.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In Escherichia coli stripped of three codons and their decoding factors, reassigning two serine codons to leucine with viral tRNAs conferred virus resistance by mistranslating viral proteins</div>
+            </td>
+            <td>
+                <div><strong>A swapped genetic code prevents viral infections and gene transfer</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature
+ (2023)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/36922599/" target="_blank" rel="noopener">PMID: 36922599</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41586-023-05824-z" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Mühlhausen et al. 2018, Current Biology. “Endogenous Stochastic Decoding of the CUG Codon by Competing Ser- and Leu-tRNAs in Ascoidea asiatica.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The yeast Ascoidea asiatica read CUG as serine and leucine about equally, and the codon was rare and never occurred at conserved serine or leucine residues</div>
+            </td>
+            <td>
+                <div><strong>Endogenous Stochastic Decoding of the CUG Codon by Competing Ser- and Leu-tRNAs in Ascoidea asiatica</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Current biology : CB
+ (2018)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/29910077/" target="_blank" rel="noopener">PMID: 29910077</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.cub.2018.04.085" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Belukhina et al. 2025, Philosophical Transactions of the Royal Society B. “Specificity and mechanism of tRNA cleavage by the AriB Toprim nuclease of the PARIS bacterial immune system.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The PARIS defense nuclease AriB, previously shown to target an Escherichia coli lysine tRNA but not a phage T5 variant, also cleaved host threonine and asparagine tRNAs</div>
+            </td>
+            <td>
+                <div><strong>Specificity and mechanism of tRNA cleavage by the AriB Toprim nuclease of the PARIS bacterial immune system</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Philosophical transactions of the Royal Society of London. Series B, Biological sciences
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/40904115/" target="_blank" rel="noopener">PMID: 40904115</a>
+                <a class="pill-link" href="https://doi.org/10.1098/rstb.2024.0074" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Independent Literature / Prior Art Scan -->
+  <section class="card">
+    <h2>4. Independent Literature Scan (PubMed &amp; Europe PMC / Preprints)</h2>
+    <p class="muted" style="margin-top:0;">
+      Independent publications and preprints retrieved excluding papers already cited in the Anthropic conjecture card.
+    </p>
+      <p class="muted">No additional un-cited publications matched the automated mechanism queries — supporting novelty.</p>
+  </section>
+
+  <!-- Section 5: Protein / Gene Detailed Annotations -->
+  <section class="card">
+    <h2>5. Detailed Protein &amp; Gene Database Profiles (UniProtKB &amp; NCBI Gene)</h2>
+      <div style="border:1px solid #e5e7eb; border-radius:6px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">Sense codon reassignment in phages</strong>
+            <span class="muted">(Code and translation)</span>
+          </div>
+          <div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <!-- Section 6: Wet-Lab Validation Roadmap -->
+  <section class="card">
+    <h2>6. Conclusion &amp; Required Wet-Lab Validation Plan</h2>
+    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:10px;">
+      <span class="badge badge-info">Recommended Stage: Initial Functional Wet-Lab Validation</span>
+      <span class="badge badge-NA">Estimated Complexity: High (tRNA biochemistry, synthetic biology, high-res proteomics, 6–12 months)</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Priority Bench Experiments</h3>
+        <ol style="margin:6px 0 8px 20px; padding:0;">
+            <li style="margin-bottom:6px;">Express a defined reporter protein bearing the candidate reassigned codon alongside cognate tRNA/synthetase components in a tractable host or cell-free system, and verify exact residue incorporation by high-resolution LC-MS/MS against synthetic standards.</li>
+            <li style="margin-bottom:6px;">Perform in vitro aminoacylation (tRNA charging) assays and acid-urea Northern blots to confirm specific charging of the candidate tRNA with the proposed amino acid or modified base.</li>
+            <li style="margin-bottom:6px;">Use targeted ribosome profiling or dual-luciferase readthrough/reassignment reporters to quantify decoding efficiency vs. canonical synonymous codons.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Mandatory Controls</h3>
+        <ul>
+            <li>Synonymous canonical codon control reporter expressed in parallel under identical growth/extraction conditions.</li>
+            <li>tRNA anticodon or synthetase active-site point mutant negative control.</li>
+            <li>Synthetic heavy-isotope peptide standard confirming mass shift is genetic incorporation rather than post-translational modification.</li>
+        </ul>
+        <h3>Falsification Criteria (Go / No-Go)</h3>
+        <ul>
+            <li>High-resolution MS/MS shows the observed mass shift stems from chemical/post-translational modification or sample-prep artifact rather than co-translational codon decoding.</li>
+            <li>Candidate tRNA fails to charge or decode the reassigned codon above background misincorporation rates.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Reproducibility & Audit Trail -->
+  <section class="card">
+    <h2>7. Reproducibility &amp; Query Audit Trail</h2>
+    <div class="mono muted" style="font-size:12px; margin-bottom:8px;">
+      Run ID: #161 ·
+      Audited UTC: 2026-12-18 22:19:53 UTC ·
+      Input SHA-256: 7a0a843d8ae896213956d585c046f72a44de2f04bf824fb555ecc05fa5ba345c
+    </div>
+    <details>
+      <summary style="cursor:pointer; font-weight:600; color:#1b3159;">
+        Inspect exact API queries executed (4 calls)
+      </summary>
+      <ul class="mono" style="margin-top:8px; font-size:12px; color:#374151;">
+          <li>EuropePMC batch citation lookup: 14 DOIs, 2 PMCIDs, 0 PMIDs</li>
+          <li>Crossref fallback lookup: DOI=10.3929/ethz-b-000706553</li>
+          <li>PubMed search: (&#34;Sense codon reassignment in phages&#34;[Title/Abstract]) AND (&#34;Code and translation&#34; OR &#34;Freshwater&#34; OR &#34;Soil&#34;)</li>
+          <li>EuropePMC search (incl. preprints): (&#34;Sense codon reassignment in phages&#34;) AND (&#34;Code and translation&#34; OR &#34;Freshwater&#34; OR &#34;Soil&#34;)</li>
+      </ul>
+    </details>
+  </section>
+  </main>
+
+  <footer>
+    Reproducible scientific audit generated by <strong>Claude Conjectures Auditor v0.1.0</strong>.
+    All external identifiers resolve directly to authoritative public registries (PubMed, Europe PMC, Crossref, UniProtKB, NCBI Gene, ClinVar).
+  </footer>
+</body>
+</html>

@@ -119,9 +119,10 @@ class AuditRepository:
         self._init_schema()
 
     def _connect(self) -> sqlite3.Connection:
-        conn = sqlite3.connect(self.db_path)
+        conn = sqlite3.connect(self.db_path, timeout=30.0)
         conn.row_factory = sqlite3.Row
         conn.execute("PRAGMA foreign_keys = ON;")
+        conn.execute("PRAGMA journal_mode = WAL;")
         return conn
 
     def _init_schema(self) -> None:
@@ -345,6 +346,23 @@ class AuditRepository:
                 return None
 
             return self._hydrate_dossier(conn, run_row)
+
+    def get_audited_sha256_map(self) -> dict[str, str]:
+        """Return {conjecture_id: conjecture_sha256} for the latest COMPLETED run of each conjecture."""
+        with self._connect() as conn:
+            rows = conn.execute(
+                """
+                SELECT ar.conjecture_id, ar.conjecture_sha256
+                FROM audit_runs ar
+                INNER JOIN (
+                    SELECT conjecture_id, MAX(run_id) AS max_run_id
+                    FROM audit_runs
+                    WHERE status = 'COMPLETED'
+                    GROUP BY conjecture_id
+                ) latest ON ar.run_id = latest.max_run_id
+                """
+            ).fetchall()
+        return {str(r["conjecture_id"]): str(r["conjecture_sha256"]) for r in rows}
 
     def list_latest_dossiers(self) -> list[AuditDossier]:
         """Return the latest AuditDossier for every audited conjecture."""

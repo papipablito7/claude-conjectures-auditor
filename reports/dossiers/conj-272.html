@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Dossier: CONJ-272 — Some array-less mycobacterial CRISPR systems may encode a guide RNA that targets their own plasmids</title>
+  <style>
+    :root {
+      --navy: #0f1f3d;
+      --navy-soft: #1b3159;
+      --slate-900: #111827;
+      --slate-700: #374151;
+      --slate-500: #6b7280;
+      --slate-200: #e5e7eb;
+      --slate-100: #f3f4f6;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --green-bg: #ecfdf5;
+      --green-fg: #065f46;
+      --green-bd: #10b981;
+      --yellow-bg: #fffbeb;
+      --yellow-fg: #92400e;
+      --yellow-bd: #f59e0b;
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+      --red-bd: #ef4444;
+      --blue-bg: #eff6ff;
+      --blue-fg: #1d4ed8;
+      --blue-bd: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 16px 28px;
+      border-bottom: 4px solid #3b82f6;
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      font-size: 15px;
+      text-transform: uppercase;
+    }
+    .brand span { color: #93c5fd; font-weight: 500; }
+    .topbar-meta { font-size: 12.5px; color: #cbd5e1; }
+    .topbar a { color: #bfdbfe; }
+
+    .container {
+      max-width: 1180px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 2px rgba(15, 31, 61, 0.04);
+    }
+
+    h1 { font-size: 23px; margin: 0 0 8px; color: var(--navy); line-height: 1.28; }
+    h2 {
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy-soft);
+      border-bottom: 2px solid var(--slate-200);
+      padding-bottom: 6px;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 14.5px; color: var(--slate-900); margin: 14px 0 6px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-GREEN { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-YELLOW { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-RED { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-PASS { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-WARN { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-FAIL { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-NA { background: var(--slate-100); color: var(--slate-500); border-color: var(--slate-200); }
+    .badge-info { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); font-weight: 600; }
+
+    .pill-link {
+      display: inline-block;
+      padding: 2px 8px;
+      margin: 2px 4px 2px 0;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+      border: 1px solid var(--blue-bd);
+    }
+    .pill-link:hover { background: #dbeafe; text-decoration: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--navy-soft);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    tr:hover td { background: #f9fafb; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+
+    .kpi-box {
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 11.5px; text-transform: uppercase; color: var(--slate-500); font-weight: 700; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 26px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; background: #2563eb; border-radius: 999px; }
+    .bar-fill-green { background: #10b981; }
+    .bar-fill-yellow { background: #f59e0b; }
+    .bar-fill-red { background: #ef4444; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 6px;
+      border-left: 4px solid;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .alert-RED { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
+    .alert-YELLOW { background: var(--yellow-bg); border-color: var(--yellow-bd); color: var(--yellow-fg); }
+    .alert-GREEN { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-fg); }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .muted { color: var(--slate-500); }
+    ul { margin: 6px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 5px; }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto 36px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      .topbar { background: #0f1f3d !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; break-inside: avoid; border: 1px solid #d1d5db; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        Claude Conjectures Auditor <span>| R&amp;D &amp; Regulatory Preliminary Audit</span>
+      </div>
+      <div class="topbar-meta">
+  <a href="../index.html" class="no-print">&larr; Portfolio Dashboard</a> &nbsp;|&nbsp;
+        Generated 2026-12-18 22:39:35 UTC · v0.1.0
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+  <!-- Executive Header Card -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+      <div style="flex:1; min-width:300px;">
+        <div class="mono muted" style="margin-bottom:4px;">
+          DOSSIER ID: <strong>CONJ-272</strong>
+          · Catalog I &gt; Chapter II: Nature&#39;s gene editors
+· Catalog Version: 2026-12-17        </div>
+        <h1>Some array-less mycobacterial CRISPR systems may encode a guide RNA that targets their own plasmids</h1>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="badge badge-info">Gene regulation</span>
+          <span class="badge badge-info">rna_guided_nuclease</span>
+            <span class="badge badge-NA">Non-Human Scope</span>
+            <span class="badge badge-NA">Bacteria</span>
+            <span class="badge badge-NA">RNA-guided systems</span>
+            <span class="badge badge-NA">Gene regulation</span>
+            <span class="badge badge-NA">CRISPR</span>
+            <span class="badge badge-NA">Noncoding RNA</span>
+            <span class="badge badge-NA">Plasmids</span>
+            <span class="badge badge-NA">Guide RNAs</span>
+            <span class="badge badge-NA">CRISPR biology</span>
+            <a class="pill-link" href="https://conjectures.claude.com/genome-gazing/272" target="_blank" rel="noopener">Official Anthropic Catalog Entry &#8599;</a>
+        </div>
+      </div>
+
+      <div style="text-align:right; min-width:230px;">
+        <span class="badge badge-YELLOW" style="font-size:13.5px; padding:7px 14px;">
+&#9650;          YELLOW
+        </span>
+        <div style="margin-top:8px;">
+          <span style="font-size:32px; font-weight:800; color:#0f1f3d;">83.3</span>
+          <span class="muted" style="font-size:15px;">/ 100</span>
+        </div>
+        <div class="muted" style="font-size:12px;">Evidence &amp; Traceability Index</div>
+      </div>
+    </div>
+
+    <div class="alert alert-YELLOW" style="margin-top:16px; margin-bottom:0;">
+      <strong>YELLOW — Expert Review Required (In Silico / Partial Evidence)</strong><br>
+      Biologically plausible and traceable in public databases, but requires domain-expert review and bench validation before treating the mechanism as established (computational-only evidence, partial annotation, or minor prior-art overlap).
+    </div>
+
+  </section>
+
+  <!-- Hard Flags (if any) -->
+  <section class="card">
+    <h2>Triggered Audit Flags &amp; Regulatory Cautions</h2>
+      <div class="alert alert-YELLOW">
+        <strong>[YELLOW · IN_SILICO_ONLY] Computational-only hypothesis awaiting wet-lab proof</strong><br>
+        No wet-lab validation has been performed yet; classified for expert review per regulatory rubric.
+      </div>
+  </section>
+
+  <!-- Section 1: Claim vs Verified Primary Evidence -->
+  <section class="card">
+    <h2>1. Original Claude Conjecture vs. Verified Database Evidence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Audit Dimension</th>
+          <th style="width:41%;">Original Claim (Anthropic Catalog)</th>
+          <th style="width:41%;">Independent Verification Findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Hypothesis &amp; Mechanism</strong></td>
+          <td>
+            <p style="margin:0 0 8px;">CRISPR–Cas complexes usually find their targets with guide RNAs encoded in an array of sequences acquired from invaders. Type IV-B systems, which occur mainly on plasmids, typically lack this array and do not have a known guide. If the conjecture is correct, a small RNA gene on some mycobacterial plasmids would instead supply a single, fixed guide that directs the complex to sites on the plasmid itself. Machinery best known for defense could thus help a plasmid regulate its own genes.</p>
+            <p style="margin:0;" class="muted"><strong>Proposed mechanism:</strong> Type IV-B loci occur mainly on plasmids [1] and encode an RNA-binding complex, Csf, which assembles on heterogeneous RNAs when expressed in Escherichia coli [2][3]. By contrast, some other CRISPR complexes use dedicated guides, encoded outside the array [4][5], to regulate nearby genes [4][6][7] or, as proposed for one array-less type IV-A3 CRISPR-associated transposon, to direct its insertion [8]. DNA sequences from one mycobacterial type IV-B clade now reveal a candidate gene for such a guide. This predicted RNA gene was found at 90 of 93 loci with the clade’s typical gene order and was weakly transcribed in two Mycobacteroides abscessus isolates. Some plasmids with the gene also carry intergenic hairpins that partly match the RNA and tend to covary with it across lineages. The most common mismatches fall six nucleotides apart, a spacing that fits a guide because complexes related to Csf leave every sixth guide base unpaired. In one preparation, Csf-bound E. coli RNAs were enriched f</p>
+          </td>
+          <td>
+            <p style="margin:0 0 8px;"><strong>Literature scan:</strong>
+              4 independent PubMed / Europe PMC hits evaluated
+              (0 contradiction signals,
+              0 prior-art overlaps).
+            </p>
+            <p style="margin:0;"><strong>Anthropic wet-lab disclosure:</strong>
+                Computational / archival reanalysis only (no wet-lab validation reported).
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Target Genes &amp; Proteins</strong></td>
+          <td>
+            <ul>
+                <li>
+                  <strong>A candidate CRISPR guide</strong>
+ · GenBank/RefSeq: <span class="mono">GCF_031599035.1</span>                </li>
+            </ul>
+              <div class="muted" style="font-size:12px; margin-top:6px;">
+                <strong>Primary repository accessions cited (25):</strong>
+                <span class="mono">7JHY, AP028614.1, AP028615.1, AP028626.1, CP000433.1, CP001509.3, CP045326.1, CP126902.1, DRR161236, DRR493688, DRR493690, ERR3337419…</span>
+              </div>
+          </td>
+          <td>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed #e5e7eb;">
+                <strong>A candidate CRISPR guide</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">novel_or_unindexed</span><br>
+                  <span class="muted">Not found in UniProtKB.</span><br>
+                <span class="muted" style="font-size:12.5px;">Not indexed in UniProtKB or NCBI Gene (expected for newly identified phage/metagenomic families or unannotated ORFs; check GenBank/RefSeq directly).</span>
+              </div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Human Clinical Relevance (ClinVar)</strong></td>
+          <td>
+              Non-human organism (Gene regulation).
+          </td>
+          <td>
+              <span class="badge badge-NA">N/A — Non-Human Organism</span>
+              <div class="muted" style="margin-top:4px; font-size:12.5px;">Not applicable — target organism is non-human (Gene regulation). Clinical weight redistributed to database &amp; literature dimensions.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Computational Evidence &amp; Limitations Noted by Anthropic</strong></td>
+          <td>
+            <strong>Bioinformatic evidence:</strong>
+            <ul>
+                <li>Comparison of 33 plasmid sequences from the clade (the reference set) identified a conserved region upstream of the Csf subunit gene csf1. On the strand opposite csf1, this region was predicted to encode an RNA of 80–100 nucleotides (nt) that contains a stem-loop. To test whether other members of the clade share this gene, new loci outside the reference set were searched for the gene’s promoter −10 box and transcription start sequence. The search</li>
+                <li>On individual plasmids of the reference set, the proposed guide segment of the predicted RNA, nucleotides (nt) 11–30, partly matched as many as 12 intergenic hairpins (Fig. 1a). As candidate targets, these hairpins were expected to change along with the RNA. To test this prediction, loci with near-identical RNAs were grouped into lineages. Of 52 new lineages, mostly close kin of the reference lineages and many on short contigs, 23 had hairpins th</li>
+                <li>Public RNA-seq libraries from the two isolates, both from one patient, were examined for the sharp block of read coverage that marks an abundant, discrete RNA. Two control RNAs, signal recognition particle (SRP) RNA and 6C RNA, formed such blocks, showing that the libraries capture RNAs of the predicted size, about 92 nucleotides (nt). Each isolate carries two type IV-B loci (loci 1 and 2), and both copies of the predicted gene were transcribed o</li>
+                <li>Strain JOB5 of M. vanbaalenii also carries the predicted gene, so two public RNA-seq libraries from cells grown on butane were searched for a discrete RNA of about 92 nucleotides (nt). Fragments with the expected 5′ or 3′ end were not found, but two control RNAs of similar size, signal recognition particle (SRP) RNA and 6C RNA, did not yield any full-length fragments either (Fig. 4). By contrast, the longer tmRNA, Ms1 RNA, and RNase P RNA (300–42</li>
+                <li>To ask whether Csf could recognize the predicted RNA, public small RNA-seq libraries for the Mycobacterium sp. JS623 Csf complex purified from E. coli [2] were reanalyzed. The original study reported no sequence preference among the bound RNAs [2]. These E. coli cells also expressed a type I-E Cas6 and CRISPR array but lacked the gene for the predicted RNA, so the analysis looked for host RNAs that begin the same way. RNAs bound to the complex we</li>
+            </ul>
+          </td>
+          <td>
+            <strong>Limitations disclosed by Anthropic:</strong>
+            <ul>
+                <li>The conserved region could be a promoter or mRNA leader rather than an RNA gene. An earlier survey covering at least six reference plasmids did not report potential stem-loops beside type IV-B loci [9].</li>
+                <li>Sequence matches alone do not establish targeting, because shared descent or shared repeats could also produce them. In two of three further comparisons, hairpins matched their own RNA no better than their nearest relative’s RNA.</li>
+                <li>Transcription alone does not show that the RNA loads into the Csf complex. The complex may instead bind other RNAs [2] or borrow guides from another CRISPR system.</li>
+                <li>Even with a silent promoter, an undetectably short guide could be cut from read-through transcripts. For unknown reasons, contigs covered the gene in a third butane library but not in nine libraries from other conditions.</li>
+                <li>The enrichment comes from one preparation without a matched Csf-free strain, and a copurifying host protein or a host nuclease could explain it. Type III-A CRISPR RNAs begin similarly, and loading alone would not show that the RNA directs Csf to a target.</li>
+                <li>A predicted DNA-binding protein encoded nearby, rather than the RNA, could direct the mark. The link to Csf rests on two natural mutants that did not meet the criteria set in advance, and about half of that study’s intact carriers showed little or no DNA loss.</li>
+                <li>Hairpin position alone does not show that Csf represses these promoters. Median RNA levels were 1.4- to 4.8-fold lower behind promoter motifs with a hairpin than without, but the difference was not significant (P = 0.06).</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Score Breakdown & Audit Checklist -->
+  <section class="card">
+    <h2>2. Evidence &amp; Traceability Score Breakdown</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Weighted Scoring Dimensions</h3>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Citation Traceability &amp; Integrity</strong>
+              <span>
+                  <strong>100.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +25.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 100.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">18/18 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 1.00).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Database Grounding &amp; Novelty Gap</strong>
+              <span>
+                  <strong>80.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +24.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 80.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Not curated as a single Swiss-Prot entry; anchored by 25 public repository accession(s) (GenBank/RefSeq/SRA/BioProject/PDB/Ensembl) consistent with novel metagenomic or genomic discoveries.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Literature Novelty (Prior Art &amp; Refutation)</strong>
+              <span>
+                  <strong>92.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +27.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 92.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Scanned 4 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Human Clinical Relevance (ClinVar)</strong>
+              <span>
+                  <span class="muted">N/A (redistributed)</span>
+              </span>
+            </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">N/A — Non-human organism (Gene regulation); clinical weight redistributed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Experimental Maturity (In Silico vs. Wet-Lab)</strong>
+              <span>
+                  <strong>45.0</strong>/100
+                  <span class="muted">(w=15% &rarr; +6.8)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-yellow"
+                     style="width: 45.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+          </div>
+      </div>
+
+      <div>
+        <h3>Regulatory Audit Checklist</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Status</th>
+              <th>Verification Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td class="mono"><strong>CIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Declared PMIDs/DOIs/PMCIDs resolve in official registries without retractions</div>
+                  <div class="muted" style="font-size:12px;">18/18 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 1.00).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>DB-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Target gene/protein verified in UniProtKB / NCBI Gene with documented annotation status</div>
+                  <div class="muted" style="font-size:12px;">Not curated as a single Swiss-Prot entry; anchored by 25 public repository accession(s) (GenBank/RefSeq/SRA/BioProject/PDB/Ensembl) consistent with novel metagenomic or genomic discoveries.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>LIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Independent PubMed &amp; Europe PMC/bioRxiv scan shows no refutation or duplicate prior discovery</div>
+                  <div class="muted" style="font-size:12px;">Scanned 4 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>CLIN-01</strong></td>
+                <td><span class="badge badge-NA">NA</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Human gene checked against ClinVar for pathogenic variants and disease associations</div>
+                  <div class="muted" style="font-size:12px;">N/A — Non-human organism (Gene regulation); clinical weight redistributed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>EXP-01</strong></td>
+                <td><span class="badge badge-WARN">WARN</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Distinguishes purely computational predictions from preliminary wet-lab supported claims</div>
+                  <div class="muted" style="font-size:12px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Citation Verification -->
+  <section class="card">
+    <h2>3. Declared Citation Traceability Audit (18 References)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:13%;">Status</th>
+          <th style="width:32%;">Cited Reference &amp; Claimed Finding</th>
+          <th style="width:35%;">Resolved Official Metadata</th>
+          <th style="width:20%;">Direct Audit Links</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Pinilla-Redondo et al. 2021, Nucleic Acids Research. “CRISPR-Cas systems are widespread accessory elements across bacterial and archaeal plasmids.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A survey of CRISPR-Cas loci across about 17,800 non-redundant plasmids found type IV-B systems enriched on plasmids, primarily plasmid-encoded and lacking CRISPR arrays</div>
+            </td>
+            <td>
+                <div><strong>CRISPR-Cas systems are widespread accessory elements across bacterial and archaeal plasmids</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nucleic acids research
+ (2022)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/34606604/" target="_blank" rel="noopener">PMID: 34606604</a>
+                <a class="pill-link" href="https://doi.org/10.1093/nar/gkab859" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Zhou et al. 2021, iScience. “Structure of a type IV CRISPR-Cas ribonucleoprotein complex.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Cryo-EM of the Mycobacterium sp. JS623 type IV-B Csf complex expressed in E. coli showed assembly on heterogeneous non-crRNA, without resolved Csf1 or Csf3 density</div>
+            </td>
+            <td>
+                <div><strong>Structure of a type IV CRISPR-Cas ribonucleoprotein complex</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  iScience
+ (2021)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/33733066/" target="_blank" rel="noopener">PMID: 33733066</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.isci.2021.102201" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Taylor et al. 2021, Frontiers in Microbiology. “Positioning Diverse Type IV Structures and Functions Within Class 1 CRISPR-Cas Systems.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Reviewed type IV systems, noting that the type IV-B RNP lacks a CRISPR array, binds heterogeneous small RNAs, and may lack sequence preference; its RNA source remains unknown</div>
+            </td>
+            <td>
+                <div><strong>Positioning Diverse Type IV Structures and Functions Within Class 1 CRISPR-Cas Systems</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Frontiers in microbiology
+ (2021)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/34093491/" target="_blank" rel="noopener">PMID: 34093491</a>
+                <a class="pill-link" href="https://doi.org/10.3389/fmicb.2021.671522" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Li et al. 2021, Science. “Toxin-antitoxin RNA pairs safeguard CRISPR-Cas systems.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Identified toxin-antitoxin RNA pairs within CRISPR-Cas loci whose crRNA-mimicking antitoxin directs the CRISPR effector to transcriptionally repress a growth-arresting toxin RNA</div>
+            </td>
+            <td>
+                <div><strong>Toxin-antitoxin RNA pairs safeguard CRISPR-Cas systems</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Science (New York, N.Y.)
+ (2021)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/33926924/" target="_blank" rel="noopener">PMID: 33926924</a>
+                <a class="pill-link" href="https://doi.org/10.1126/science.abe5601" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Workman et al. 2021, Cell. “A natural single-guide RNA repurposes Cas9 to autoregulate CRISPR-Cas expression.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In Streptococcus pyogenes, a long-form tracrRNA folded into a natural single guide directing Cas9 to repress its own promoter; de-repression boosted immunization 3,000-fold but increased autoimmunity</div>
+            </td>
+            <td>
+                <div><strong>A natural single-guide RNA repurposes Cas9 to autoregulate CRISPR-Cas expression</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Cell
+ (2021)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/33421369/" target="_blank" rel="noopener">PMID: 33421369</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.cell.2020.12.017" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Shu et al. 2026, Nature. “CRISPR–Cas regulates expression of embedded anti-phage defence systems.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The study examined how CRISPR–Cas systems regulate the expression of anti-phage defense systems embedded within them</div>
+            </td>
+            <td>
+                <div><strong>CRISPR-Cas regulates expression of embedded anti-phage defence systems</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature
+ (2026)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/42486981/" target="_blank" rel="noopener">PMID: 42486981</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41586-026-10833-9" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Shmakov et al. 2023, Nucleic Acids Research. “Widespread CRISPR-derived RNA regulatory elements in CRISPR-Cas systems.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Mini-arrays with spacers partly complementary to cas or cargo-gene promoters were widespread, mostly in type I loci, and one type I-F1 mini-array acted as a regulatory guide</div>
+            </td>
+            <td>
+                <div><strong>Widespread CRISPR-derived RNA regulatory elements in CRISPR-Cas systems</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nucleic acids research
+ (2023)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/37283088/" target="_blank" rel="noopener">PMID: 37283088</a>
+                <a class="pill-link" href="https://doi.org/10.1093/nar/gkad495" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Rybarski et al. 2021, Proceedings of the National Academy of Sciences. “Metagenomic discovery of CRISPR-associated transposons.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A metagenomic survey found one Tn7-like type IV-A3 CRISPR-associated transposon with no CRISPR array and a putative homing spacer, beside two repeat-like hairpins, complementary to glmS, its likely attachment site</div>
+            </td>
+            <td>
+                <div><strong>Metagenomic discovery of CRISPR-associated transposons</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Proceedings of the National Academy of Sciences of the United States of America
+ (2021)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/34845024/" target="_blank" rel="noopener">PMID: 34845024</a>
+                <a class="pill-link" href="https://doi.org/10.1073/pnas.2112279118" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Pinilla-Redondo et al. 2019, Nucleic Acids Research. “Type IV CRISPR–Cas systems are highly diverse and involved in competition between plasmids.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The study classified diverse type IV CRISPR-Cas cassettes into subtypes, found them mainly on plasmid-like elements, and found spacers predominantly targeting other plasmids</div>
+            </td>
+            <td>
+                <div><strong>Type IV CRISPR-Cas systems are highly diverse and involved in competition between plasmids</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nucleic acids research
+ (2020)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/31879772/" target="_blank" rel="noopener">PMID: 31879772</a>
+                <a class="pill-link" href="https://doi.org/10.1093/nar/gkz1197" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Duan et al. 2024, ISME Communications. “Diversity of Bathyarchaeia viruses in metagenomes and virus-encoded CRISPR system components.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Proposed that a mini-array supplies a crRNA to an archaeal virus type IV-B locus</div>
+            </td>
+            <td>
+                <div><strong>Diversity of Bathyarchaeia viruses in metagenomes and virus-encoded CRISPR system components</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  ISME communications
+ (2024)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/38328448/" target="_blank" rel="noopener">PMID: 38328448</a>
+                <a class="pill-link" href="https://doi.org/10.1093/ismeco/ycad011" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Yano et al. 2026, DNA Research. “Giant linear plasmids in Mycobacterium avium harbour a tRNA array unit.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Pulsed-field gels with and without proteinase K indicated that giant linear plasmids of Mycobacterium avium carry proteins covalently linked to their ends</div>
+            </td>
+            <td>
+                <div><strong>Giant linear plasmids in Mycobacterium avium harbour a tRNA array unit</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  DNA research : an international journal for rapid publication of reports on genes and genomes
+ (2026)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/41482713/" target="_blank" rel="noopener">PMID: 41482713</a>
+                <a class="pill-link" href="https://doi.org/10.1093/dnares/dsaf039" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">van Tonder et al. 2023, European Respiratory Journal. “Mycobacterium avium complex genomics and transmission in a London hospital.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The study sequenced 996 Mycobacterium avium complex isolates from a London hospital to investigate transmission and deposited the reads under PRJEB21813</div>
+            </td>
+            <td>
+                <div><strong>M ycobacterium avium complex genomics and transmission in a London hospital</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  The European respiratory journal
+ (2023)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/36517182/" target="_blank" rel="noopener">PMID: 36517182</a>
+                <a class="pill-link" href="https://doi.org/10.1183/13993003.01237-2022" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Brzostek et al. 2021, Cells. “Dissecting the RecA-(In)dependent Response to Mitomycin C in Mycobacterium tuberculosis Using Transcriptional Profiling and Proteomics Analyses.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Transcriptome profiling of Mycobacterium tuberculosis after mitomycin C treatment found that the PafBC promoter motif known from M. smegmatis, TGTCGG-N10-TA-N3-T, also occurs with TGTCAG and TGTCAC variants</div>
+            </td>
+            <td>
+                <div><strong>Dissecting the RecA-(In)dependent Response to Mitomycin C in Mycobacterium tuberculosis Using Transcriptional Profiling and Proteomics Analyses</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Cells
+ (2021)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/34064944/" target="_blank" rel="noopener">PMID: 34064944</a>
+                <a class="pill-link" href="https://doi.org/10.3390/cells10051168" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Schilling et al. 2025, Science Advances. “Single-stranded DNA binding to the transcription factor PafBC triggers the mycobacterial DNA damage response.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Binding of single-stranded DNA to the WYL domains of PafBC activates this regulator of the mycobacterial DNA damage response, as shown by cryo-EM and biochemistry</div>
+            </td>
+            <td>
+                <div><strong>Single-stranded DNA binding to the transcription factor PafBC triggers the mycobacterial DNA damage response</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Science advances
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/39919186/" target="_blank" rel="noopener">PMID: 39919186</a>
+                <a class="pill-link" href="https://doi.org/10.1126/sciadv.adq9054" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Samuel et al. 2024, Nature. “Diverse anti-defence systems are encoded in the leading region of plasmids.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The leading region of bacterial plasmids, the first to enter recipient cells, was a hotspot for anti-CRISPR, anti-restriction, and other anti-defense genes</div>
+            </td>
+            <td>
+                <div><strong>Diverse anti-defence systems are encoded in the leading region of plasmids</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature
+ (2024)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/39385022/" target="_blank" rel="noopener">PMID: 39385022</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41586-024-07994-w" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Val-Calvo et al. 2021, Microorganisms. “Establishment Genes Present on pLS20 Family of Conjugative Plasmids Are Regulated in Two Different Ways.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In pLS20-family plasmids of Bacillus, establishment genes, whose expression had to be rapid but transient after transfer, were highly variable and organized in multiple operons</div>
+            </td>
+            <td>
+                <div><strong>Establishment Genes Present on pLS20 Family of Conjugative Plasmids Are Regulated in Two Different Ways</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Microorganisms
+ (2021)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/34946067/" target="_blank" rel="noopener">PMID: 34946067</a>
+                <a class="pill-link" href="https://doi.org/10.3390/microorganisms9122465" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Guo et al. 2022, Nature Microbiology. “Characterization of the self-targeting Type IV CRISPR interference system in Pseudomonas oleovorans.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Deleting the self-targeting type IV-A CRISPR array of Pseudomonas oleovorans raised transcription of the host pilN operon, indicating gene regulation without genome cleavage</div>
+            </td>
+            <td>
+                <div><strong>Characterization of the self-targeting Type IV CRISPR interference system in Pseudomonas oleovorans</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature microbiology
+ (2022)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/36175516/" target="_blank" rel="noopener">PMID: 36175516</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41564-022-01229-2" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Ruiz-Masó et al. 2017, Frontiers in Microbiology. “Successful Establishment of Plasmids R1 and pMV158 in a New Host Requires the Relief of the Transcriptional Repression of Their Essential rep Genes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In transformation experiments, excess replication repressor in recipient cells hindered establishment of the cognate plasmids, including pMV158 in Streptococcus pneumoniae, but not of unrelated plasmids</div>
+            </td>
+            <td>
+                <div><strong>Successful Establishment of Plasmids R1 and pMV158 in a New Host Requires the Relief of the Transcriptional Repression of Their Essential rep Genes</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Frontiers in microbiology
+ (2017)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/29250051/" target="_blank" rel="noopener">PMID: 29250051</a>
+                <a class="pill-link" href="https://doi.org/10.3389/fmicb.2017.02367" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Independent Literature / Prior Art Scan -->
+  <section class="card">
+    <h2>4. Independent Literature Scan (PubMed &amp; Europe PMC / Preprints)</h2>
+    <p class="muted" style="margin-top:0;">
+      Independent publications and preprints retrieved excluding papers already cited in the Anthropic conjecture card.
+    </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:16%;">Signal</th>
+            <th style="width:46%;">Publication / Preprint</th>
+            <th style="width:20%;">Audit Rationale</th>
+            <th style="width:18%;">Links</th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 0 cites                </div>
+              </td>
+              <td>
+                <strong>Live-cell imaging of endogenous Egr1 mRNA using an MPBS knock-in mouse model</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Ahn H, Jeong H, Kim DW, Shim JY, Park HY. · iScience
+ (2026)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/42181261/" target="_blank" rel="noopener">PMID: 42181261</a>
+                  <a class="pill-link" href="https://doi.org/10.1016/j.isci.2026.115955" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 6 cites                </div>
+              </td>
+              <td>
+                <strong>CRISPR technology in human diseases</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Feng Q, Li Q, Zhou H, Wang Z, Lin C, Jiang Z, Liu T, Wang D. · MedComm
+ (2024)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/39081515/" target="_blank" rel="noopener">PMID: 39081515</a>
+                  <a class="pill-link" href="https://doi.org/10.1002/mco2.672" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 31 cites                </div>
+              </td>
+              <td>
+                <strong>Crisflash: open-source software to generate CRISPR guide RNAs against genomes annotated with individual variation</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Jacquin ALS, Odom DT, Lukk M. · Bioinformatics (Oxford, England)
+ (2019)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/30649181/" target="_blank" rel="noopener">PMID: 30649181</a>
+                  <a class="pill-link" href="https://doi.org/10.1093/bioinformatics/btz019" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 429 cites                </div>
+              </td>
+              <td>
+                <strong>Permanent alteration of PCSK9 with in vivo CRISPR-Cas9 genome editing</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Ding Q, Strong A, Patel KM, Ng SL, Gosis BS, Regan SN, Cowan CA, Rader DJ, Musunuru K. · Circulation research
+ (2014)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/24916110/" target="_blank" rel="noopener">PMID: 24916110</a>
+                  <a class="pill-link" href="https://doi.org/10.1161/circresaha.115.304351" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+        </tbody>
+      </table>
+  </section>
+
+  <!-- Section 5: Protein / Gene Detailed Annotations -->
+  <section class="card">
+    <h2>5. Detailed Protein &amp; Gene Database Profiles (UniProtKB &amp; NCBI Gene)</h2>
+      <div style="border:1px solid #e5e7eb; border-radius:6px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">A candidate CRISPR guide</strong>
+            <span class="muted">(Gene regulation)</span>
+          </div>
+          <div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <!-- Section 6: Wet-Lab Validation Roadmap -->
+  <section class="card">
+    <h2>6. Conclusion &amp; Required Wet-Lab Validation Plan</h2>
+    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:10px;">
+      <span class="badge badge-info">Recommended Stage: Initial Functional Wet-Lab Validation</span>
+      <span class="badge badge-NA">Estimated Complexity: High (RNP biochemistry, NGS cleavage profiling, structural biology, 4–9 months)</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Priority Bench Experiments</h3>
+        <ol style="margin:6px 0 8px 20px; padding:0;">
+            <li style="margin-bottom:6px;">Purify recombinant nuclease + synthetic dual-guide RNA complexes (beyond PURExpress) and quantify cleavage kinetics, divalent metal ion dependence (Mg2+/Mn2+), and overhang geometry by Sanger/NGS runoff sequencing.</li>
+            <li style="margin-bottom:6px;">Reprogram the 5-nt dual-guide regions systematically against a randomized target library (PAM/core depletion assay) to prove programmable retargeting vs. fixed native specificity.</li>
+            <li style="margin-bottom:6px;">Assess genome-wide cleavage specificity and off-target profile (SITE-seq / Digenome-seq) in bacterial and eukaryotic cellular contexts.</li>
+            <li style="margin-bottom:6px;">Solve high-resolution Cryo-EM structure of the ternary nuclease–RNA–dsDNA complex to verify the predicted dual-strand loop pairing and 1–3 bp overlapping core.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Mandatory Controls</h3>
+        <ul>
+            <li>RuvC catalytic triad Asp-to-Ala mutants expressed and purified at matched molar concentrations (with SDS-PAGE/SEC yield quantification).</li>
+            <li>Scrambled guide RNA and mismatched target DNA duplexes at core and flanking positions.</li>
+            <li>Positive benchmark RNA-guided nuclease (e.g., Cas9 or TIGR-Tas homolog).</li>
+        </ul>
+        <h3>Falsification Criteria (Go / No-Go)</h3>
+        <ul>
+            <li>Guide sequence reprogramming fails to redirect dsDNA cleavage predictably across arbitrary 7–9 bp target sequences.</li>
+            <li>Observed cleavage in cell-free extracts disappears upon purification to homogeneity or is independent of the predicted RNA stem-loop.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Reproducibility & Audit Trail -->
+  <section class="card">
+    <h2>7. Reproducibility &amp; Query Audit Trail</h2>
+    <div class="mono muted" style="font-size:12px; margin-bottom:8px;">
+      Run ID: #223 ·
+      Audited UTC: 2026-12-18 22:20:38 UTC ·
+      Input SHA-256: e1d98476b4f901f47684dc047063f70877a50aef24c595c673015015ca3fd642
+    </div>
+    <details>
+      <summary style="cursor:pointer; font-weight:600; color:#1b3159;">
+        Inspect exact API queries executed (3 calls)
+      </summary>
+      <ul class="mono" style="margin-top:8px; font-size:12px; color:#374151;">
+          <li>EuropePMC batch citation lookup: 17 DOIs, 0 PMCIDs, 1 PMIDs</li>
+          <li>PubMed search: (&#34;A candidate CRISPR guide&#34;[Title/Abstract]) AND (&#34;RNA-guided systems&#34; OR &#34;Gene regulation&#34; OR &#34;CRISPR&#34;)</li>
+          <li>EuropePMC search (incl. preprints): (&#34;A candidate CRISPR guide&#34;) AND (&#34;RNA-guided systems&#34; OR &#34;Gene regulation&#34; OR &#34;CRISPR&#34;)</li>
+      </ul>
+    </details>
+  </section>
+  </main>
+
+  <footer>
+    Reproducible scientific audit generated by <strong>Claude Conjectures Auditor v0.1.0</strong>.
+    All external identifiers resolve directly to authoritative public registries (PubMed, Europe PMC, Crossref, UniProtKB, NCBI Gene, ClinVar).
+  </footer>
+</body>
+</html>

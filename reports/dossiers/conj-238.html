@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Dossier: CONJ-238 — Some CRISPR-Cas13a systems may use an inherited guide to detect Phycocordibacterales bacteria by their ribosomal RNA</title>
+  <style>
+    :root {
+      --navy: #0f1f3d;
+      --navy-soft: #1b3159;
+      --slate-900: #111827;
+      --slate-700: #374151;
+      --slate-500: #6b7280;
+      --slate-200: #e5e7eb;
+      --slate-100: #f3f4f6;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --green-bg: #ecfdf5;
+      --green-fg: #065f46;
+      --green-bd: #10b981;
+      --yellow-bg: #fffbeb;
+      --yellow-fg: #92400e;
+      --yellow-bd: #f59e0b;
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+      --red-bd: #ef4444;
+      --blue-bg: #eff6ff;
+      --blue-fg: #1d4ed8;
+      --blue-bd: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 16px 28px;
+      border-bottom: 4px solid #3b82f6;
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      font-size: 15px;
+      text-transform: uppercase;
+    }
+    .brand span { color: #93c5fd; font-weight: 500; }
+    .topbar-meta { font-size: 12.5px; color: #cbd5e1; }
+    .topbar a { color: #bfdbfe; }
+
+    .container {
+      max-width: 1180px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 2px rgba(15, 31, 61, 0.04);
+    }
+
+    h1 { font-size: 23px; margin: 0 0 8px; color: var(--navy); line-height: 1.28; }
+    h2 {
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy-soft);
+      border-bottom: 2px solid var(--slate-200);
+      padding-bottom: 6px;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 14.5px; color: var(--slate-900); margin: 14px 0 6px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-GREEN { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-YELLOW { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-RED { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-PASS { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-WARN { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-FAIL { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-NA { background: var(--slate-100); color: var(--slate-500); border-color: var(--slate-200); }
+    .badge-info { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); font-weight: 600; }
+
+    .pill-link {
+      display: inline-block;
+      padding: 2px 8px;
+      margin: 2px 4px 2px 0;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+      border: 1px solid var(--blue-bd);
+    }
+    .pill-link:hover { background: #dbeafe; text-decoration: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--navy-soft);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    tr:hover td { background: #f9fafb; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+
+    .kpi-box {
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 11.5px; text-transform: uppercase; color: var(--slate-500); font-weight: 700; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 26px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; background: #2563eb; border-radius: 999px; }
+    .bar-fill-green { background: #10b981; }
+    .bar-fill-yellow { background: #f59e0b; }
+    .bar-fill-red { background: #ef4444; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 6px;
+      border-left: 4px solid;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .alert-RED { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
+    .alert-YELLOW { background: var(--yellow-bg); border-color: var(--yellow-bd); color: var(--yellow-fg); }
+    .alert-GREEN { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-fg); }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .muted { color: var(--slate-500); }
+    ul { margin: 6px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 5px; }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto 36px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      .topbar { background: #0f1f3d !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; break-inside: avoid; border: 1px solid #d1d5db; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        Claude Conjectures Auditor <span>| R&amp;D &amp; Regulatory Preliminary Audit</span>
+      </div>
+      <div class="topbar-meta">
+  <a href="../index.html" class="no-print">&larr; Portfolio Dashboard</a> &nbsp;|&nbsp;
+        Generated 2026-12-18 22:39:35 UTC · v0.1.0
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+  <!-- Executive Header Card -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+      <div style="flex:1; min-width:300px;">
+        <div class="mono muted" style="margin-bottom:4px;">
+          DOSSIER ID: <strong>CONJ-238</strong>
+          · Catalog I &gt; Chapter II: Nature&#39;s gene editors
+· Catalog Version: 2026-12-17        </div>
+        <h1>Some CRISPR-Cas13a systems may use an inherited guide to detect Phycocordibacterales bacteria by their ribosomal RNA</h1>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="badge badge-info">Immunity and defense</span>
+          <span class="badge badge-info">rna_guided_nuclease</span>
+            <span class="badge badge-NA">Non-Human Scope</span>
+            <span class="badge badge-NA">Bacteria</span>
+            <span class="badge badge-NA">RNA-guided systems</span>
+            <span class="badge badge-NA">Immunity and defense</span>
+            <span class="badge badge-NA">Organelles and symbiosis</span>
+            <span class="badge badge-NA">CRISPR</span>
+            <span class="badge badge-NA">Guide RNAs</span>
+            <span class="badge badge-NA">Ribosomes</span>
+            <span class="badge badge-NA">Microbial genomics</span>
+            <a class="pill-link" href="https://conjectures.claude.com/genome-gazing/238" target="_blank" rel="noopener">Official Anthropic Catalog Entry &#8599;</a>
+        </div>
+      </div>
+
+      <div style="text-align:right; min-width:230px;">
+        <span class="badge badge-YELLOW" style="font-size:13.5px; padding:7px 14px;">
+&#9650;          YELLOW
+        </span>
+        <div style="margin-top:8px;">
+          <span style="font-size:32px; font-weight:800; color:#0f1f3d;">83.3</span>
+          <span class="muted" style="font-size:15px;">/ 100</span>
+        </div>
+        <div class="muted" style="font-size:12px;">Evidence &amp; Traceability Index</div>
+      </div>
+    </div>
+
+    <div class="alert alert-YELLOW" style="margin-top:16px; margin-bottom:0;">
+      <strong>YELLOW — Expert Review Required (In Silico / Partial Evidence)</strong><br>
+      Biologically plausible and traceable in public databases, but requires domain-expert review and bench validation before treating the mechanism as established (computational-only evidence, partial annotation, or minor prior-art overlap).
+    </div>
+
+  </section>
+
+  <!-- Hard Flags (if any) -->
+  <section class="card">
+    <h2>Triggered Audit Flags &amp; Regulatory Cautions</h2>
+      <div class="alert alert-YELLOW">
+        <strong>[YELLOW · IN_SILICO_ONLY] Computational-only hypothesis awaiting wet-lab proof</strong><br>
+        No wet-lab validation has been performed yet; classified for expert review per regulatory rubric.
+      </div>
+  </section>
+
+  <!-- Section 1: Claim vs Verified Primary Evidence -->
+  <section class="card">
+    <h2>1. Original Claude Conjecture vs. Verified Database Evidence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Audit Dimension</th>
+          <th style="width:41%;">Original Claim (Anthropic Catalog)</th>
+          <th style="width:41%;">Independent Verification Findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Hypothesis &amp; Mechanism</strong></td>
+          <td>
+            <p style="margin:0 0 8px;">CRISPR systems give bacteria adaptive immunity by acquiring guide sequences, called spacers, from invaders such as phages and plasmids, so spacers usually differ between systems. If the conjecture is correct, an exception would be a spacer that some diverged systems inherited from their common ancestor. This guide would let their RNA-targeting nuclease, Cas13a, detect another bacterium by its ribosomal RNA (rRNA), the most abundant RNA in that cell. An adaptive immune system could thus also have an innate arm.</p>
+            <p style="margin:0;" class="muted"><strong>Proposed mechanism:</strong> Phycocordibacterales is an order of Patescibacteria [1], a phylum that includes symbionts attached to other cells [2]. Microbes can carry spacers that match genes of their attached symbionts [2][3]. Spacers that match rRNA have also been reported, but as isolated cases [4][5] or as sequences that a cell acquired from itself [6]. By contrast, a new analysis of published Cas13 sequences [7] identified six rRNA-matching spacers that recur nearly unchanged in otherwise diverged loci of one Cas13a family (Fig. 1a). These spacers pair only partly with the rRNA of the alphaproteobacterial hosts examined, but fully or almost fully with that of some Phycocordibacterales. Of 172,014 bacterial genomes searched, about 67,000 have both 16S and 23S rRNA genes annotated, at least in part. In the whole set, only members of Phycocordibacterales match all six spacers (pooled from different loci) within one mismatch each (Fig. 1b). Moreover, one spacer is confined to a single Cas13a clade, as expected if</p>
+          </td>
+          <td>
+            <p style="margin:0 0 8px;"><strong>Literature scan:</strong>
+              6 independent PubMed / Europe PMC hits evaluated
+              (0 contradiction signals,
+              0 prior-art overlaps).
+            </p>
+            <p style="margin:0;"><strong>Anthropic wet-lab disclosure:</strong>
+                Computational / archival reanalysis only (no wet-lab validation reported).
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Target Genes &amp; Proteins</strong></td>
+          <td>
+            <ul>
+                <li>
+                  <strong>Cas13a</strong>
+ (Cas13a spacers that match rRNA) · GenBank/RefSeq: <span class="mono">GCF_001888185.1</span>                </li>
+            </ul>
+              <div class="muted" style="font-size:12px; margin-top:6px;">
+                <strong>Primary repository accessions cited (3):</strong>
+                <span class="mono">GCF_001888185.1, GCF_002776695.1, GCF_004358185.1</span>
+              </div>
+          </td>
+          <td>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed #e5e7eb;">
+                <strong>Cas13a</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">novel_or_unindexed</span><br>
+                  <span class="muted">Not found in UniProtKB.</span><br>
+                <span class="muted" style="font-size:12.5px;">Not indexed in UniProtKB or NCBI Gene (expected for newly identified phage/metagenomic families or unannotated ORFs; check GenBank/RefSeq directly).</span>
+              </div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Human Clinical Relevance (ClinVar)</strong></td>
+          <td>
+              Non-human organism (Immunity and defense).
+          </td>
+          <td>
+              <span class="badge badge-NA">N/A — Non-Human Organism</span>
+              <div class="muted" style="margin-top:4px; font-size:12.5px;">Not applicable — target organism is non-human (Immunity and defense). Clinical weight redistributed to database &amp; literature dimensions.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Computational Evidence &amp; Limitations Noted by Anthropic</strong></td>
+          <td>
+            <strong>Bioinformatic evidence:</strong>
+            <ul>
+                <li>In a reanalysis of published sequences [7], spacers were compared among the 65 loci of one Cas13a family. About 300 spacers did not recur in this set, but six (numbered 1–6) were each shared by two to four loci. The loci that share the six spacers are not closely related, as their Cas13a proteins are only about 32–64% identical (Fig. 2a). Because all six spacers match rRNA, they might have been acquired from it repeatedly rather than inherited. I</li>
+                <li>To identify the target, 172,014 bacterial genomes in the Genome Taxonomy Database (GTDB) were searched for Watson–Crick matches to 21–26 nucleotides of each spacer. Five spacers exactly matched the 16S or 23S rRNA of the order Phycocordibacterales (at most four in any one genome), and the remaining spacer had one mismatch (Fig. 3a). Because rRNA is highly conserved, the spacers might have matched related bacteria just as well. However, with one m</li>
+                <li>CRISPR spacers sometimes match genes of their own host [9][10], and the recurring spacers could likewise target host rRNA. However, none of the six came within two mismatches (Watson–Crick pairs) of the rRNA of two cultured hosts, the alphaproteobacteria Antarcticimicrobium luteum and Bradyrhizobium nitroreducens, which together carry three of these spacers (Fig. 4a). Watson–Crick pairing with the rRNA of hosts in metagenome bins was also partial</li>
+                <li>Two members of Phycocordibacterales are presumed symbionts of other bacteria, but their partners have not been identified [1]. Finding this order alongside the Cas13a hosts would support such a partnership between them. Metagenome sequencing runs that contain a recurring spacer were therefore compared in three ways with control runs from the same studies. In the largest comparison, 748 spacer-containing runs were not clearly more likely than thei</li>
+            </ul>
+          </td>
+          <td>
+            <strong>Limitations disclosed by Anthropic:</strong>
+            <ul>
+                <li>Recurrence does not establish inheritance, because spacers could be acquired repeatedly at favored positions. Inheritance predicted that under one-third of genomes with these spacers would encode the acquisition enzyme Cas1, but 5 of 9 did.</li>
+                <li>Pooling the spacers may overstate their specificity, because no locus carries all six. Within one mismatch, spacer 1 also matched 32–44% of examined genomes in three other patescibacterial orders and all those in several small orders.</li>
+                <li>Partial pairing does not exclude Cas13a activation by host rRNA, because consecutive pairs cover most of one spacer. Accessibility data for Escherichia coli rRNA [11] did not support the expectation that host ribosomes bury matching sites.</li>
+                <li>An effective defense could hide an association by making its target less abundant. For one recurring spacer, the odds ratio was only 0.98, showing no excess of the Phycocordibacterales rRNA site over controls.</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Score Breakdown & Audit Checklist -->
+  <section class="card">
+    <h2>2. Evidence &amp; Traceability Score Breakdown</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Weighted Scoring Dimensions</h3>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Citation Traceability &amp; Integrity</strong>
+              <span>
+                  <strong>100.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +25.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 100.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">17/17 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 0.99).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Database Grounding &amp; Novelty Gap</strong>
+              <span>
+                  <strong>80.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +24.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 80.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Not curated as a single Swiss-Prot entry; anchored by 3 public repository accession(s) (GenBank/RefSeq/SRA/BioProject/PDB/Ensembl) consistent with novel metagenomic or genomic discoveries.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Literature Novelty (Prior Art &amp; Refutation)</strong>
+              <span>
+                  <strong>92.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +27.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 92.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Scanned 6 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Human Clinical Relevance (ClinVar)</strong>
+              <span>
+                  <span class="muted">N/A (redistributed)</span>
+              </span>
+            </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">N/A — Non-human organism (Immunity and defense); clinical weight redistributed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Experimental Maturity (In Silico vs. Wet-Lab)</strong>
+              <span>
+                  <strong>45.0</strong>/100
+                  <span class="muted">(w=15% &rarr; +6.8)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-yellow"
+                     style="width: 45.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+          </div>
+      </div>
+
+      <div>
+        <h3>Regulatory Audit Checklist</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Status</th>
+              <th>Verification Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td class="mono"><strong>CIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Declared PMIDs/DOIs/PMCIDs resolve in official registries without retractions</div>
+                  <div class="muted" style="font-size:12px;">17/17 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 0.99).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>DB-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Target gene/protein verified in UniProtKB / NCBI Gene with documented annotation status</div>
+                  <div class="muted" style="font-size:12px;">Not curated as a single Swiss-Prot entry; anchored by 3 public repository accession(s) (GenBank/RefSeq/SRA/BioProject/PDB/Ensembl) consistent with novel metagenomic or genomic discoveries.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>LIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Independent PubMed &amp; Europe PMC/bioRxiv scan shows no refutation or duplicate prior discovery</div>
+                  <div class="muted" style="font-size:12px;">Scanned 6 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>CLIN-01</strong></td>
+                <td><span class="badge badge-NA">NA</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Human gene checked against ClinVar for pathogenic variants and disease associations</div>
+                  <div class="muted" style="font-size:12px;">N/A — Non-human organism (Immunity and defense); clinical weight redistributed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>EXP-01</strong></td>
+                <td><span class="badge badge-WARN">WARN</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Distinguishes purely computational predictions from preliminary wet-lab supported claims</div>
+                  <div class="muted" style="font-size:12px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Citation Verification -->
+  <section class="card">
+    <h2>3. Declared Citation Traceability Audit (17 References)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:13%;">Status</th>
+          <th style="width:32%;">Cited Reference &amp; Claimed Finding</th>
+          <th style="width:35%;">Resolved Official Metadata</th>
+          <th style="width:20%;">Direct Audit Links</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Jonas et al. 2025, mBio. “Two novel Patescibacteria: Phycocordibacter aenigmaticus gen. nov. sp. nov. and Minusculum obligatum gen. nov. sp. nov., both associated with microalgae optimized for carbon dioxide sequestration from flue gas.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Metagenomes from flue-gas-grown Nannochloropsis and Tetradesmus cultures yielded two reduced-genome Patescibacteria, named within the new order Phycocordibacterales, presumed symbionts of unidentified bacteria</div>
+            </td>
+            <td>
+                <div><strong>Two novel Patescibacteria: &amp;lt;i&amp;gt;Phycocordibacter aenigmaticus&amp;lt;/i&amp;gt; gen. nov. sp. nov. and &amp;lt;i&amp;gt;Minusculum obligatum&amp;lt;/i&amp;gt; gen. nov. sp. nov., both associated with microalgae optimized for carbon dioxide sequestration from flue gas</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  mBio
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/40503882/" target="_blank" rel="noopener">PMID: 40503882</a>
+                <a class="pill-link" href="https://doi.org/10.1128/mbio.01231-25" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Hu et al. 2026, bioRxiv. “A Saccharimonadia epibiont interacts with the polyphosphate-accumulating bacterium Candidatus Phosphoribacter in wastewater treatment plants.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The study linked the Saccharimonadia epibiont Candidatus Lutisaccharimonas to Candidatus Phosphoribacter using FISH, correlated population dynamics, horizontal gene transfer evidence, and type III-E CRISPR spacers matching epibiont open reading frames. It reported 44 spacer links between seven phyla and Patescibacteria, some to genomes of Phycocordibacterales (there UBA9983_A). In the present analysis, none matched rRNA</div>
+            </td>
+            <td>
+                <div><strong>A Saccharimonadia epibiont interacts with the polyphosphate-accumulating bacterium  Candidatus  Phosphoribacter in wastewater treatment plants</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  bioRxiv / Preprint
+ (2026)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://doi.org/10.64898/2026.09.16.751625" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Esser et al. 2023, Nature Microbiology. “A predicted CRISPR-mediated symbiosis between uncultivated archaea.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> CRISPR spacers of Candidatus Altiarchaeum hosts matched putative essential genes of their DPANN episymbionts, and some were expressed in situ</div>
+            </td>
+            <td>
+                <div><strong>A predicted CRISPR-mediated symbiosis between uncultivated archaea</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature microbiology
+ (2023)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/37500801/" target="_blank" rel="noopener">PMID: 37500801</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41564-023-01439-2" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Lopatina et al. 2016, Frontiers in Microbiology. “Metagenomic Analysis of Bacterial Communities of Antarctic Surface Snow.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Metagenomic CRISPR analysis of Antarctic snow found that, among 570 unique spacers, one matched exactly a 16S rDNA fragment of Flavobacterium sp. 136G, though lacking a putative PAM</div>
+            </td>
+            <td>
+                <div><strong>Metagenomic Analysis of Bacterial Communities of Antarctic Surface Snow</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Frontiers in microbiology
+ (2016)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/27064693/" target="_blank" rel="noopener">PMID: 27064693</a>
+                <a class="pill-link" href="https://doi.org/10.3389/fmicb.2016.00398" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Burstein et al. 2016, Nature Communications. “Major bacterial lineages are essentially devoid of CRISPR-Cas viral defence systems.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Among groundwater metagenome genomes, CRISPR-Cas was absent from almost all genomes of four bacterial phyla and two superphyla, most of them in the Candidate Phyla Radiation, and one candidate-phyla array carried a spacer 100% identical to the host 16S rRNA gene</div>
+            </td>
+            <td>
+                <div><strong>Major bacterial lineages are essentially devoid of CRISPR-Cas viral defence systems</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature communications
+ (2016)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/26837824/" target="_blank" rel="noopener">PMID: 26837824</a>
+                <a class="pill-link" href="https://doi.org/10.1038/ncomms10613" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">González-Delgado et al. 2019, Nucleic Acids Research. “Spacer acquisition from RNA mediated by a natural reverse transcriptase-Cas1 fusion protein associated with a type III-D CRISPR–Cas system in Vibrio vulnificus.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A reverse transcriptase-Cas1 fusion from a Vibrio vulnificus type III-D system, expressed in E. coli, acquired spacers most often from rRNA genes</div>
+            </td>
+            <td>
+                <div><strong>Spacer acquisition from RNA mediated by a natural reverse transcriptase-Cas1 fusion protein associated with a type III-D CRISPR-Cas system in Vibrio vulnificus</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nucleic acids research
+ (2019)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/31504832/" target="_blank" rel="noopener">PMID: 31504832</a>
+                <a class="pill-link" href="https://doi.org/10.1093/nar/gkz746" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Zilberzwige-Tal et al. 2025, Cell. “Reprogrammable RNA-targeting CRISPR systems evolved from RNA toxin-antitoxins.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Sequence and structure tracing suggested Cas13 evolved from the AbiF toxin-antitoxin, with the miniature RNA-guided Cas13e as an evolutionary intermediate</div>
+            </td>
+            <td>
+                <div><strong>Reprogrammable RNA-targeting CRISPR systems evolved from RNA toxin-antitoxins</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Cell
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/39970912/" target="_blank" rel="noopener">PMID: 39970912</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.cell.2025.01.034" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Toro et al. 2019, Frontiers in Microbiology. “Recruitment of Reverse Transcriptase-Cas1 Fusion Proteins by Type VI-A CRISPR-Cas Systems.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Described a mostly alphaproteobacterial Cas13a clade, in which spacers of the arrays associated with reverse transcriptase-Cas1 fusions did not yield significant database matches</div>
+            </td>
+            <td>
+                <div><strong>Recruitment of Reverse Transcriptase-Cas1 Fusion Proteins by Type VI-A CRISPR-Cas Systems</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Frontiers in microbiology
+ (2019)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/31572350/" target="_blank" rel="noopener">PMID: 31572350</a>
+                <a class="pill-link" href="https://doi.org/10.3389/fmicb.2019.02160" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Watanabe et al. 2019, Frontiers in Microbiology. “Composition and Diversity of CRISPR-Cas13a Systems in the Genus Leptotrichia.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Across 29 Leptotrichia genomes, Cas13a spacers in L. wadei JMUB3933 matched its own rpmG and dnaK genes, and only 4.4% of spacers were shared between strains</div>
+            </td>
+            <td>
+                <div><strong>Composition and Diversity of CRISPR-Cas13a Systems in the Genus Leptotrichia</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Frontiers in microbiology
+ (2019)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/31921024/" target="_blank" rel="noopener">PMID: 31921024</a>
+                <a class="pill-link" href="https://doi.org/10.3389/fmicb.2019.02838" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 0.88</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Stern et al. 2010, Trends in Genetics. “Self-targeting by CRISPR: gene regulation or autoimmunity?”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Asked whether CRISPR spacers matching the host’s own genome reflect gene regulation or autoimmunity, and noted a Lactobacillus acidophilus spacer matching its own 16S rRNA gene</div>
+            </td>
+            <td>
+                <div><strong>Self-targeting by CRISPR: gene regulation or autoimmunity?</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Trends in genetics : TIG
+ (2010)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/20598393/" target="_blank" rel="noopener">PMID: 20598393</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.tig.2010.05.008" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Fuchs et al. 1998, Applied and Environmental Microbiology. “Flow Cytometric Analysis of the In Situ Accessibility of Escherichia coli 16S rRNA for Fluorescently Labeled Oligonucleotide Probes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Measured the in situ accessibility of E. coli 16S rRNA to fluorescent oligonucleotide probes</div>
+            </td>
+            <td>
+                <div><strong>Flow cytometric analysis of the in situ accessibility of Escherichia coli 16S rRNA for fluorescently labeled oligonucleotide probes</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Applied and environmental microbiology
+ (1998)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/9835591/" target="_blank" rel="noopener">PMID: 9835591</a>
+                <a class="pill-link" href="https://doi.org/10.1128/aem.64.12.4973-4982.1998" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Jain et al. 2024, Science Advances. “tRNA anticodon cleavage by target-activated CRISPR-Cas13a effector.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Activated Leptotrichia shahii Cas13a expressed in Escherichia coli cleaved the anticodons of a subset of tRNAs, and this cleavage was accompanied by inhibition of protein synthesis</div>
+            </td>
+            <td>
+                <div><strong>tRNA anticodon cleavage by target-activated CRISPR-Cas13a effector</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Science advances
+ (2024)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/38657076/" target="_blank" rel="noopener">PMID: 38657076</a>
+                <a class="pill-link" href="https://doi.org/10.1126/sciadv.adl0164" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Charubin et al. 2020, mBio. “Interspecies Microbial Fusion and Large-Scale Exchange of Cytoplasmic Proteins and RNA in a Syntrophic Clostridium Coculture.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Two species in a syntrophic Clostridium coculture underwent cell fusion and exchanged large amounts of cellular material, including proteins and RNA</div>
+            </td>
+            <td>
+                <div><strong>Interspecies Microbial Fusion and Large-Scale Exchange of Cytoplasmic Proteins and RNA in a Syntrophic Clostridium Coculture</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  mBio
+ (2020)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/32873766/" target="_blank" rel="noopener">PMID: 32873766</a>
+                <a class="pill-link" href="https://doi.org/10.1128/mbio.02030-20" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Moreira et al. 2021, Nature Communications. “Reductive evolution and unique predatory mode in the CPR bacterium Vampirococcus lugosii.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Vampirococcus lugosii, a member of the Candidate Phyla Radiation (Patescibacteria), lived attached to photosynthetic gammaproteobacteria and fully absorbed their cytoplasmic content</div>
+            </td>
+            <td>
+                <div><strong>Reductive evolution and unique predatory mode in the CPR bacterium Vampirococcus lugosii</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature communications
+ (2021)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/33911080/" target="_blank" rel="noopener">PMID: 33911080</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41467-021-22762-4" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Tambe et al. 2018, Cell Reports. “RNA Binding and HEPN-Nuclease Activation Are Decoupled in CRISPR-Cas13a.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In vitro, Cas13a needed perfect pairing in a central seed to bind its target, and mismatches in a separate region allowed tight binding without nuclease activation</div>
+            </td>
+            <td>
+                <div><strong>RNA Binding and HEPN-Nuclease Activation Are Decoupled in CRISPR-Cas13a</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Cell reports
+ (2018)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/30044970/" target="_blank" rel="noopener">PMID: 30044970</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.celrep.2018.06.105" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Li and Chen 2012, eLife. “Sequence specific detection of bacterial 23S ribosomal RNA by TLR13.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The mouse receptor TLR13 detected bacterial 23S ribosomal RNA through a 13-nucleotide sequence near the active site for peptide bond synthesis</div>
+            </td>
+            <td>
+                <div><strong>Sequence specific detection of bacterial 23S ribosomal RNA by TLR13</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  eLife
+ (2012)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/23110254/" target="_blank" rel="noopener">PMID: 23110254</a>
+                <a class="pill-link" href="https://doi.org/10.7554/elife.00102" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Oldenburg et al. 2012, Science. “TLR13 Recognizes Bacterial 23 S rRNA Devoid of Erythromycin Resistance–Forming Modification.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Mouse TLR13 recognized a conserved antibiotic-binding sequence in 23S ribosomal RNA, but this RNA from erythromycin-resistant Staphylococcus aureus clinical isolates failed to stimulate the receptor</div>
+            </td>
+            <td>
+                <div><strong>TLR13 recognizes bacterial 23S rRNA devoid of erythromycin resistance-forming modification</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Science (New York, N.Y.)
+ (2012)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/22821982/" target="_blank" rel="noopener">PMID: 22821982</a>
+                <a class="pill-link" href="https://doi.org/10.1126/science.1220363" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Independent Literature / Prior Art Scan -->
+  <section class="card">
+    <h2>4. Independent Literature Scan (PubMed &amp; Europe PMC / Preprints)</h2>
+    <p class="muted" style="margin-top:0;">
+      Independent publications and preprints retrieved excluding papers already cited in the Anthropic conjecture card.
+    </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:16%;">Signal</th>
+            <th style="width:46%;">Publication / Preprint</th>
+            <th style="width:20%;">Audit Rationale</th>
+            <th style="width:18%;">Links</th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 9 cites                </div>
+              </td>
+              <td>
+                <strong>TIGR-Tas and the Expanding Universe of RNA-Guided Genome Editing Systems: A New Era Beyond CRISPR-Cas</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Ruden DM. · Genes
+ (2025)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/40869944/" target="_blank" rel="noopener">PMID: 40869944</a>
+                  <a class="pill-link" href="https://doi.org/10.3390/genes16080896" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 14 cites                </div>
+              </td>
+              <td>
+                <strong>CRISPR/Cas-mediated germplasm improvement and new strategies for crop protection</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Dong G, Fan Z. · Crop health
+ (2024)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/41649714/" target="_blank" rel="noopener">PMID: 41649714</a>
+                  <a class="pill-link" href="https://doi.org/10.1007/s44297-023-00020-x" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 65 cites                </div>
+              </td>
+              <td>
+                <strong>Discovery of Diverse CRISPR-Cas Systems and Expansion of the Genome Engineering Toolbox</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Koonin EV, Gootenberg JS, Abudayyeh OO. · Biochemistry
+ (2023)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/37192099/" target="_blank" rel="noopener">PMID: 37192099</a>
+                  <a class="pill-link" href="https://doi.org/10.1021/acs.biochem.3c00159" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 30 cites                </div>
+              </td>
+              <td>
+                <strong>Diverse Class 2 CRISPR-Cas Effector Proteins for Genome Engineering Applications</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Pyzocha NK, Chen S. · ACS chemical biology
+ (2018)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/29121460/" target="_blank" rel="noopener">PMID: 29121460</a>
+                  <a class="pill-link" href="https://doi.org/10.1021/acschembio.7b00800" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 10 cites                </div>
+              </td>
+              <td>
+                <strong>Commentary: RNA editing with CRISPR-Cas13</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Matsoukas IG. · Frontiers in genetics
+ (2018)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/29722368/" target="_blank" rel="noopener">PMID: 29722368</a>
+                  <a class="pill-link" href="https://doi.org/10.3389/fgene.2018.00134" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 511 cites                </div>
+              </td>
+              <td>
+                <strong>Structural Basis for Guide RNA Processing and Seed-Dependent DNA Targeting by CRISPR-Cas12a</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Swarts DC, van der Oost J, Jinek M. · Molecular cell
+ (2017)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/28431230/" target="_blank" rel="noopener">PMID: 28431230</a>
+                  <a class="pill-link" href="https://doi.org/10.1016/j.molcel.2017.03.016" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+        </tbody>
+      </table>
+  </section>
+
+  <!-- Section 5: Protein / Gene Detailed Annotations -->
+  <section class="card">
+    <h2>5. Detailed Protein &amp; Gene Database Profiles (UniProtKB &amp; NCBI Gene)</h2>
+      <div style="border:1px solid #e5e7eb; border-radius:6px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">Cas13a</strong>
+            <span class="muted">(Immunity and defense)</span>
+          </div>
+          <div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <!-- Section 6: Wet-Lab Validation Roadmap -->
+  <section class="card">
+    <h2>6. Conclusion &amp; Required Wet-Lab Validation Plan</h2>
+    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:10px;">
+      <span class="badge badge-info">Recommended Stage: Initial Functional Wet-Lab Validation</span>
+      <span class="badge badge-NA">Estimated Complexity: High (RNP biochemistry, NGS cleavage profiling, structural biology, 4–9 months)</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Priority Bench Experiments</h3>
+        <ol style="margin:6px 0 8px 20px; padding:0;">
+            <li style="margin-bottom:6px;">Purify recombinant nuclease + synthetic dual-guide RNA complexes (beyond PURExpress) and quantify cleavage kinetics, divalent metal ion dependence (Mg2+/Mn2+), and overhang geometry by Sanger/NGS runoff sequencing.</li>
+            <li style="margin-bottom:6px;">Reprogram the 5-nt dual-guide regions systematically against a randomized target library (PAM/core depletion assay) to prove programmable retargeting vs. fixed native specificity.</li>
+            <li style="margin-bottom:6px;">Assess genome-wide cleavage specificity and off-target profile (SITE-seq / Digenome-seq) in bacterial and eukaryotic cellular contexts.</li>
+            <li style="margin-bottom:6px;">Solve high-resolution Cryo-EM structure of the ternary nuclease–RNA–dsDNA complex to verify the predicted dual-strand loop pairing and 1–3 bp overlapping core.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Mandatory Controls</h3>
+        <ul>
+            <li>RuvC catalytic triad Asp-to-Ala mutants expressed and purified at matched molar concentrations (with SDS-PAGE/SEC yield quantification).</li>
+            <li>Scrambled guide RNA and mismatched target DNA duplexes at core and flanking positions.</li>
+            <li>Positive benchmark RNA-guided nuclease (e.g., Cas9 or TIGR-Tas homolog).</li>
+        </ul>
+        <h3>Falsification Criteria (Go / No-Go)</h3>
+        <ul>
+            <li>Guide sequence reprogramming fails to redirect dsDNA cleavage predictably across arbitrary 7–9 bp target sequences.</li>
+            <li>Observed cleavage in cell-free extracts disappears upon purification to homogeneity or is independent of the predicted RNA stem-loop.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Reproducibility & Audit Trail -->
+  <section class="card">
+    <h2>7. Reproducibility &amp; Query Audit Trail</h2>
+    <div class="mono muted" style="font-size:12px; margin-bottom:8px;">
+      Run ID: #201 ·
+      Audited UTC: 2026-12-18 22:20:23 UTC ·
+      Input SHA-256: a6290be6d3237ef9ac99b0727341fcb8ad2856bd16fcdc675f94e5a1e6ef4e84
+    </div>
+    <details>
+      <summary style="cursor:pointer; font-weight:600; color:#1b3159;">
+        Inspect exact API queries executed (5 calls)
+      </summary>
+      <ul class="mono" style="margin-top:8px; font-size:12px; color:#374151;">
+          <li>EuropePMC batch citation lookup: 15 DOIs, 2 PMCIDs, 0 PMIDs</li>
+          <li>PubMed search: (&#34;Cas13a&#34;[Title/Abstract]) AND (&#34;RNA-guided systems&#34; OR &#34;Immunity and defense&#34; OR &#34;Organelles and symbiosis&#34;)</li>
+          <li>EuropePMC search (incl. preprints): (&#34;Cas13a&#34;) AND (&#34;RNA-guided systems&#34; OR &#34;Immunity and defense&#34; OR &#34;Organelles and symbiosis&#34;)</li>
+          <li>UniProtKB search: gene=Cas13a org=Immunity and defense</li>
+          <li>NCBI Gene lookup: symbol=Cas13a id=None org=Immunity and defense</li>
+      </ul>
+    </details>
+  </section>
+  </main>
+
+  <footer>
+    Reproducible scientific audit generated by <strong>Claude Conjectures Auditor v0.1.0</strong>.
+    All external identifiers resolve directly to authoritative public registries (PubMed, Europe PMC, Crossref, UniProtKB, NCBI Gene, ClinVar).
+  </footer>
+</body>
+</html>

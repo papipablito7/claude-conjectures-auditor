@@ -85,10 +85,8 @@ class ConjectureVerifier:
         """Execute full literature, protein/gene, clinical, and scoring audit."""
         queries_executed: list[str] = []
 
-        # 1. Verify declared citations
-        citations_checked = [
-            self._verify_citation(ref, queries_executed) for ref in conjecture.cited_references
-        ]
+        # 1. Batch-verify declared citations via Europe PMC first, with Crossref/PubMed fallback
+        citations_checked = self._verify_all_citations(conjecture.cited_references, queries_executed)
 
         # 2. Independent literature prior-art & refutation search
         literature_hits = self._search_independent_literature(
@@ -136,43 +134,57 @@ class ConjectureVerifier:
         )
 
     # ------------------------------------------------------------------
-    # Citation Verification
+    # Citation Verification (Batched Europe PMC + Crossref/PubMed Fallback)
     # ------------------------------------------------------------------
+    def _verify_all_citations(
+        self, refs: list[CitedReference], queries_executed: list[str]
+    ) -> list[CitationAuditRecord]:
+        dois = [self.crossref.normalize_doi(r.doi) for r in refs if r.doi]
+        pmcids = [r.pmcid.strip().upper() for r in refs if r.pmcid]
+        pmids = [r.pmid.strip() for r in refs if r.pmid]
+
+        epmc_batch: dict[str, dict] = {}
+        if dois or pmcids or pmids:
+            queries_executed.append(
+                f"EuropePMC batch citation lookup: {len(dois)} DOIs, {len(pmcids)} PMCIDs, {len(pmids)} PMIDs"
+            )
+            epmc_batch = self.europe_pmc.batch_lookup(dois=dois, pmcids=pmcids, pmids=pmids)
+
+        return [self._verify_citation(ref, epmc_batch, queries_executed) for ref in refs]
+
     def _verify_citation(
-        self, ref: CitedReference, queries_executed: list[str]
+        self,
+        ref: CitedReference,
+        epmc_batch: dict[str, dict],
+        queries_executed: list[str],
     ) -> CitationAuditRecord:
         if ref.pmid:
-            queries_executed.append(f"NCBI PubMed efetch: PMID={ref.pmid}")
-            rec = self.ncbi.fetch_pubmed_by_pmid(ref.pmid)
+            clean_pmid = ref.pmid.strip()
+            rec = epmc_batch.get(clean_pmid)
             if rec is None:
-                rec = self.europe_pmc.lookup_identifier(pmid=ref.pmid)
-            return self._build_citation_record(ref, "pmid", ref.pmid, rec)
+                queries_executed.append(f"NCBI PubMed efetch: PMID={clean_pmid}")
+                rec = self.ncbi.fetch_pubmed_by_pmid(clean_pmid)
+            return self._build_citation_record(ref, "pmid", clean_pmid, rec)
 
         if ref.doi:
             clean_doi = self.crossref.normalize_doi(ref.doi)
-            queries_executed.append(f"Crossref + EuropePMC lookup: DOI={clean_doi}")
-            cr = self.crossref.lookup_doi(clean_doi)
-            epmc = self.europe_pmc.lookup_identifier(doi=clean_doi)
+            epmc = epmc_batch.get(clean_doi.lower())
+            if epmc is not None:
+                return self._build_citation_record(ref, "doi", clean_doi, epmc)
 
-            if cr.get("found") or epmc is not None:
-                merged = {
-                    "title": (epmc or {}).get("title") or cr.get("title"),
-                    "year": (epmc or {}).get("year") or cr.get("year"),
-                    "journal": (epmc or {}).get("journal") or cr.get("journal"),
-                    "pmid": (epmc or {}).get("pmid"),
-                    "doi": cr.get("doi") or (epmc or {}).get("doi") or clean_doi,
-                    "url": cr.get("url") or (epmc or {}).get("url") or f"https://doi.org/{clean_doi}",
-                    "abstract": (epmc or {}).get("abstract") or cr.get("abstract") or "",
-                    "is_retracted": bool(cr.get("is_retracted") or (epmc or {}).get("is_retracted")),
-                }
-                return self._build_citation_record(ref, "doi", clean_doi, merged)
+            queries_executed.append(f"Crossref fallback lookup: DOI={clean_doi}")
+            cr = self.crossref.lookup_doi(clean_doi)
+            if cr.get("found"):
+                return self._build_citation_record(ref, "doi", clean_doi, cr)
             return self._build_citation_record(ref, "doi", clean_doi, None)
 
         if ref.pmcid:
             clean_pmc = ref.pmcid.strip().upper()
-            queries_executed.append(f"EuropePMC + PubMed lookup: PMCID={clean_pmc}")
-            epmc = self.europe_pmc.lookup_identifier(pmcid=clean_pmc)
+            if not clean_pmc.startswith("PMC"):
+                clean_pmc = f"PMC{clean_pmc}"
+            epmc = epmc_batch.get(clean_pmc)
             if epmc is None:
+                queries_executed.append(f"PubMed fallback lookup: PMCID={clean_pmc}")
                 epmc = self.ncbi.fetch_pubmed_by_pmcid(clean_pmc)
             return self._build_citation_record(ref, "pmcid", clean_pmc, epmc)
 
@@ -266,22 +278,29 @@ class ConjectureVerifier:
         }
 
         primary = next((t for t in conjecture.targets if t.is_primary), conjecture.targets[0])
-        entity_term = primary.gene_symbol or primary.protein_name or conjecture.search_keywords[0]
-        mech_terms = conjecture.prior_art_query_terms or conjecture.search_keywords[:2]
-        mech_clause = " OR ".join(f'"{t}"' for t in mech_terms[:3])
+        entity_term = (
+            primary.gene_symbol
+            or (conjecture.search_keywords[0] if conjecture.search_keywords else None)
+            or primary.protein_name
+            or conjecture.title[:40]
+        )
+        # Keep search term clean (strip quotes/brackets)
+        safe_entity = re.sub(r'["\[\]()]', "", str(entity_term)).strip()
+        mech_terms = [
+            re.sub(r'["\[\]()]', "", t).strip()
+            for t in (conjecture.prior_art_query_terms or conjecture.search_keywords[:2])
+            if t.strip()
+        ]
+        mech_clause = " OR ".join(f'"{t}"' for t in mech_terms[:3]) or f'"{safe_entity}"'
 
-        pm_query_specific = f'({entity_term}[Title/Abstract]) AND ({mech_clause})'
-        pm_query_broad = f'"{entity_term}"[Title/Abstract] AND "{conjecture.search_keywords[0]}"[Title/Abstract]'
-        epmc_query = f'("{entity_term}") AND ({mech_clause})'
+        pm_query_specific = f'("{safe_entity}"[Title/Abstract]) AND ({mech_clause})'
+        epmc_query = f'("{safe_entity}") AND ({mech_clause})'
 
         queries_executed.append(f"PubMed search: {pm_query_specific}")
-        pm_hits = self.ncbi.search_pubmed(pm_query_specific, retmax=6)
-        if len(pm_hits) < 3 and pm_query_broad != pm_query_specific:
-            queries_executed.append(f"PubMed fallback search: {pm_query_broad}")
-            pm_hits.extend(self.ncbi.search_pubmed(pm_query_broad, retmax=5))
+        pm_hits = self.ncbi.search_pubmed(pm_query_specific, retmax=5)
 
         queries_executed.append(f"EuropePMC search (incl. preprints): {epmc_query}")
-        epmc_hits = self.europe_pmc.search(epmc_query, page_size=8)
+        epmc_hits = self.europe_pmc.search(epmc_query, page_size=6)
 
         combined_raw: list[tuple[dict, str]] = [
             (h, pm_query_specific) for h in pm_hits
@@ -385,32 +404,41 @@ class ConjectureVerifier:
     ) -> ProteinGeneRecord:
         label = target.gene_symbol or target.protein_name or target.uniprot_accession or "Unknown"
 
-        # UniProtKB lookup
+        # UniProtKB lookup (only when an explicit accession or plausible gene symbol is present)
         up_data: dict | None = None
         if target.uniprot_accession:
             queries_executed.append(f"UniProtKB accession lookup: {target.uniprot_accession}")
             up_data = self.uniprot.get_by_accession(target.uniprot_accession)
-        if up_data is None and (target.gene_symbol or target.protein_name):
+        if up_data is None and target.gene_symbol:
             queries_executed.append(
-                f"UniProtKB search: gene={target.gene_symbol} protein={target.protein_name} org={conjecture.organism}"
+                f"UniProtKB search: gene={target.gene_symbol} org={conjecture.organism}"
             )
             up_data = self.uniprot.search_protein(
                 gene_symbol=target.gene_symbol,
-                protein_name=target.protein_name,
                 taxonomy_id=conjecture.taxonomy_id,
-                organism_name=conjecture.organism if conjecture.taxonomy_id is None else None,
+                organism_name=(
+                    conjecture.organism
+                    if conjecture.taxonomy_id is None
+                    and conjecture.organism != conjecture.organism_group
+                    else None
+                ),
             )
 
-        # NCBI Gene lookup
+        # NCBI Gene lookup (only when gene ID or clean symbol is present)
         gene_data: dict | None = None
         if target.ncbi_gene_id or target.gene_symbol:
+            org_filter = (
+                conjecture.organism
+                if conjecture.organism != conjecture.organism_group
+                else None
+            )
             queries_executed.append(
-                f"NCBI Gene lookup: symbol={target.gene_symbol} id={target.ncbi_gene_id} org={conjecture.organism}"
+                f"NCBI Gene lookup: symbol={target.gene_symbol} id={target.ncbi_gene_id} org={org_filter or 'any'}"
             )
             gene_data = self.ncbi.lookup_gene(
                 gene_symbol=target.gene_symbol,
                 ncbi_gene_id=target.ncbi_gene_id,
-                organism=conjecture.organism,
+                organism=org_filter,
             )
 
         found_up = up_data is not None

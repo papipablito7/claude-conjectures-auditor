@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Dossier: CONJ-045 — Two proteins of some aquatic phages may pair residue by residue as long antiparallel strands</title>
+  <style>
+    :root {
+      --navy: #0f1f3d;
+      --navy-soft: #1b3159;
+      --slate-900: #111827;
+      --slate-700: #374151;
+      --slate-500: #6b7280;
+      --slate-200: #e5e7eb;
+      --slate-100: #f3f4f6;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --green-bg: #ecfdf5;
+      --green-fg: #065f46;
+      --green-bd: #10b981;
+      --yellow-bg: #fffbeb;
+      --yellow-fg: #92400e;
+      --yellow-bd: #f59e0b;
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+      --red-bd: #ef4444;
+      --blue-bg: #eff6ff;
+      --blue-fg: #1d4ed8;
+      --blue-bd: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 16px 28px;
+      border-bottom: 4px solid #3b82f6;
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      font-size: 15px;
+      text-transform: uppercase;
+    }
+    .brand span { color: #93c5fd; font-weight: 500; }
+    .topbar-meta { font-size: 12.5px; color: #cbd5e1; }
+    .topbar a { color: #bfdbfe; }
+
+    .container {
+      max-width: 1180px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 2px rgba(15, 31, 61, 0.04);
+    }
+
+    h1 { font-size: 23px; margin: 0 0 8px; color: var(--navy); line-height: 1.28; }
+    h2 {
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy-soft);
+      border-bottom: 2px solid var(--slate-200);
+      padding-bottom: 6px;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 14.5px; color: var(--slate-900); margin: 14px 0 6px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-GREEN { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-YELLOW { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-RED { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-PASS { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-WARN { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-FAIL { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-NA { background: var(--slate-100); color: var(--slate-500); border-color: var(--slate-200); }
+    .badge-info { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); font-weight: 600; }
+
+    .pill-link {
+      display: inline-block;
+      padding: 2px 8px;
+      margin: 2px 4px 2px 0;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+      border: 1px solid var(--blue-bd);
+    }
+    .pill-link:hover { background: #dbeafe; text-decoration: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--navy-soft);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    tr:hover td { background: #f9fafb; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+
+    .kpi-box {
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 11.5px; text-transform: uppercase; color: var(--slate-500); font-weight: 700; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 26px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; background: #2563eb; border-radius: 999px; }
+    .bar-fill-green { background: #10b981; }
+    .bar-fill-yellow { background: #f59e0b; }
+    .bar-fill-red { background: #ef4444; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 6px;
+      border-left: 4px solid;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .alert-RED { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
+    .alert-YELLOW { background: var(--yellow-bg); border-color: var(--yellow-bd); color: var(--yellow-fg); }
+    .alert-GREEN { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-fg); }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .muted { color: var(--slate-500); }
+    ul { margin: 6px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 5px; }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto 36px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      .topbar { background: #0f1f3d !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; break-inside: avoid; border: 1px solid #d1d5db; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        Claude Conjectures Auditor <span>| R&amp;D &amp; Regulatory Preliminary Audit</span>
+      </div>
+      <div class="topbar-meta">
+  <a href="../index.html" class="no-print">&larr; Portfolio Dashboard</a> &nbsp;|&nbsp;
+        Generated 2026-12-18 22:39:35 UTC · v0.1.0
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+  <!-- Executive Header Card -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+      <div style="flex:1; min-width:300px;">
+        <div class="mono muted" style="margin-bottom:4px;">
+          DOSSIER ID: <strong>CONJ-045</strong>
+          · Catalog I &gt; Chapter VI: Mobile DNA and gene transfer
+· Catalog Version: 2026-12-17        </div>
+        <h1>Two proteins of some aquatic phages may pair residue by residue as long antiparallel strands</h1>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="badge badge-info">Protein structure</span>
+          <span class="badge badge-info">other</span>
+            <span class="badge badge-NA">Non-Human Scope</span>
+            <span class="badge badge-NA">Phages</span>
+            <span class="badge badge-NA">DNA/RNA binding</span>
+            <span class="badge badge-NA">Protein structure</span>
+            <span class="badge badge-NA">Marine</span>
+            <span class="badge badge-NA">Phages and archaeal viruses</span>
+            <span class="badge badge-NA">DNA-binding and RNA-binding proteins</span>
+            <span class="badge badge-NA">Repeat proteins</span>
+            <span class="badge badge-NA">Protein folds</span>
+            <a class="pill-link" href="https://conjectures.claude.com/genome-gazing/45" target="_blank" rel="noopener">Official Anthropic Catalog Entry &#8599;</a>
+        </div>
+      </div>
+
+      <div style="text-align:right; min-width:230px;">
+        <span class="badge badge-YELLOW" style="font-size:13.5px; padding:7px 14px;">
+&#9650;          YELLOW
+        </span>
+        <div style="margin-top:8px;">
+          <span style="font-size:32px; font-weight:800; color:#0f1f3d;">83.3</span>
+          <span class="muted" style="font-size:15px;">/ 100</span>
+        </div>
+        <div class="muted" style="font-size:12px;">Evidence &amp; Traceability Index</div>
+      </div>
+    </div>
+
+    <div class="alert alert-YELLOW" style="margin-top:16px; margin-bottom:0;">
+      <strong>YELLOW — Expert Review Required (In Silico / Partial Evidence)</strong><br>
+      Biologically plausible and traceable in public databases, but requires domain-expert review and bench validation before treating the mechanism as established (computational-only evidence, partial annotation, or minor prior-art overlap).
+    </div>
+
+  </section>
+
+  <!-- Hard Flags (if any) -->
+  <section class="card">
+    <h2>Triggered Audit Flags &amp; Regulatory Cautions</h2>
+      <div class="alert alert-YELLOW">
+        <strong>[YELLOW · IN_SILICO_ONLY] Computational-only hypothesis awaiting wet-lab proof</strong><br>
+        No wet-lab validation has been performed yet; classified for expert review per regulatory rubric.
+      </div>
+  </section>
+
+  <!-- Section 1: Claim vs Verified Primary Evidence -->
+  <section class="card">
+    <h2>1. Original Claude Conjecture vs. Verified Database Evidence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Audit Dimension</th>
+          <th style="width:41%;">Original Claim (Anthropic Catalog)</th>
+          <th style="width:41%;">Independent Verification Findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Hypothesis &amp; Mechanism</strong></td>
+          <td>
+            <p style="margin:0 0 8px;">DNA strands pair base by base, whereas proteins are known to bind one another through folded surfaces, short repeats or long coiled coils. If the conjecture is correct, two proteins of aquatic phages would instead pair residue by residue over hundreds of positions as antiparallel strands. As in DNA, the sequence of one strand could constrain its partner and determine how the two line up. Life would thus have evolved strand-pairing codes in both nucleic acids and proteins.</p>
+            <p style="margin:0;" class="muted"><strong>Proposed mechanism:</strong> Two different proteins can form one filament, as in spectrin [1] and some phage tail fibers [2][3]. The choice of partner can depend on specific residue pairs, for example in coiled coils [4][5] and collagen-mimetic peptides [6], and theorists have long proposed amino acid pairing codes [7][8]. Aquatic metagenome assemblies now reveal a family of phage gene pairs encoding two repetitive, threonine-rich proteins. When these proteins are aligned in opposite directions, a median 61% of their aromatic residues face lysine, arginine, histidine, or glutamine, compared with 24% when the partner comes from a distant lineage (Fig. 1a, b). This match usually exceeds what the repeats alone would produce, and it favors particular residue pairs, such as tyrosine–histidine. Among related phages, facing regions of the two sequences also tend to change together. The proteins may thus zip into an antiparallel β-ribbon in which a residue-pairing code narrows the choice of partner and sets the register o</p>
+          </td>
+          <td>
+            <p style="margin:0 0 8px;"><strong>Literature scan:</strong>
+              0 independent PubMed / Europe PMC hits evaluated
+              (0 contradiction signals,
+              0 prior-art overlaps).
+            </p>
+            <p style="margin:0;"><strong>Anthropic wet-lab disclosure:</strong>
+                Computational / archival reanalysis only (no wet-lab validation reported).
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Target Genes &amp; Proteins</strong></td>
+          <td>
+            <ul>
+                <li>
+                  <strong>Phage proteins that may pair like DNA strands</strong>
+                </li>
+            </ul>
+              <div class="muted" style="font-size:12px; margin-top:6px;">
+                <strong>Primary repository accessions cited (11):</strong>
+                <span class="mono">ERR10946523, ERR10946524, ERR16662437, ERR9769279, ERR9769280, ERR9769281, ERR9769285, ERR9769298, SRR28395892, SRR31805819, SRR32280803</span>
+              </div>
+          </td>
+          <td>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed #e5e7eb;">
+                <strong>Phage proteins that may pair like DNA strands</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">novel_or_unindexed</span><br>
+                  <span class="muted">Not found in UniProtKB.</span><br>
+                <span class="muted" style="font-size:12.5px;">Not indexed in UniProtKB or NCBI Gene (expected for newly identified phage/metagenomic families or unannotated ORFs; check GenBank/RefSeq directly).</span>
+              </div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Human Clinical Relevance (ClinVar)</strong></td>
+          <td>
+              Non-human organism (Protein structure).
+          </td>
+          <td>
+              <span class="badge badge-NA">N/A — Non-Human Organism</span>
+              <div class="muted" style="margin-top:4px; font-size:12.5px;">Not applicable — target organism is non-human (Protein structure). Clinical weight redistributed to database &amp; literature dimensions.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Computational Evidence &amp; Limitations Noted by Anthropic</strong></td>
+          <td>
+            <strong>Bioinformatic evidence:</strong>
+            <ul>
+                <li>In phage 1, recovered from salt-marsh metatranscriptomes, neighboring genes encode chains A and B, two long, repetitive, threonine-rich proteins of unknown function. When chain B was reversed and slid along chain A without gaps, one register (offset) stood out, in which 195 of the 235 aligned aromatic residues of both chains faced Lys, Arg, His, or Gln (Fig. 2). In the next-best register, 128 were matched in this way. The most frequent matched pa</li>
+                <li>To measure how common the antiparallel match is, gene pairs were selected by two terminal motifs rather than by how well they matched. These motifs, taken from pairs already found to match, recovered 602 gene pairs in 73 sequence clusters. Across these clusters, a median 61% of aromatic residues faced Lys, Arg, His, or Gln when the encoded proteins, chains A and B, were aligned antiparallel. This share fell to 24% in distant pairings, in which ch</li>
+                <li>Closely related phages were compared to test whether a change in one chain is mirrored by a change in the region of the other that faces it in antiparallel alignment. Among 460 insertions and deletions (indels) in gene pairs and in single-chain relatives, which encode A and B as one protein, 54% were mirrored, compared with 11% expected by chance. Moreover, in all 24 lineages of the family that were scored, corresponding indels lay in reverse ord</li>
+                <li>Because repetitive genes can be misassembled, mirrored length changes were also sought in PacBio HiFi metagenomes, in which a single read can span both genes. Six phage populations each contained a variant in which a matched region of chain A had changed in length by 12–86 residues and chain B had changed by the same amount (Fig. 3a). In five populations, the two changes lay at positions consistent with facing each other; in the sixth they appear</li>
+            </ul>
+          </td>
+          <td>
+            <strong>Limitations disclosed by Anthropic:</strong>
+            <ul>
+                <li>These repetitive chains could match in sequence without zipping into a ribbon. In phage 1, strict shuffles that left 78% of chain B in place matched as many residues as the real chain.</li>
+                <li>The chains could match without touching, having inherited the pattern from one hairpin-like protein that later split. B chains from the closest relatives nearly always match chain A as well as its natural partner does.</li>
+                <li>Joint change could reflect the use of only matching gene pairs rather than physical contact. Misaligned or wrongly partnered control chains sometimes showed as large an excess of joint substitutions as correctly aligned partners.</li>
+                <li>The matching changes could be coincidental, because repeats shared by both genes can favor equal sizes. Further long-read searches found both equal and unequal changes, with three molecules lacking 62–146 residues from one chain alone.</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Score Breakdown & Audit Checklist -->
+  <section class="card">
+    <h2>2. Evidence &amp; Traceability Score Breakdown</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Weighted Scoring Dimensions</h3>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Citation Traceability &amp; Integrity</strong>
+              <span>
+                  <strong>100.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +25.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 100.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">14/14 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 0.96).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Database Grounding &amp; Novelty Gap</strong>
+              <span>
+                  <strong>80.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +24.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 80.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Not curated as a single Swiss-Prot entry; anchored by 11 public repository accession(s) (GenBank/RefSeq/SRA/BioProject/PDB/Ensembl) consistent with novel metagenomic or genomic discoveries.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Literature Novelty (Prior Art &amp; Refutation)</strong>
+              <span>
+                  <strong>92.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +27.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 92.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Scanned 0 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Human Clinical Relevance (ClinVar)</strong>
+              <span>
+                  <span class="muted">N/A (redistributed)</span>
+              </span>
+            </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">N/A — Non-human organism (Protein structure); clinical weight redistributed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Experimental Maturity (In Silico vs. Wet-Lab)</strong>
+              <span>
+                  <strong>45.0</strong>/100
+                  <span class="muted">(w=15% &rarr; +6.8)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-yellow"
+                     style="width: 45.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+          </div>
+      </div>
+
+      <div>
+        <h3>Regulatory Audit Checklist</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Status</th>
+              <th>Verification Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td class="mono"><strong>CIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Declared PMIDs/DOIs/PMCIDs resolve in official registries without retractions</div>
+                  <div class="muted" style="font-size:12px;">14/14 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 0.96).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>DB-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Target gene/protein verified in UniProtKB / NCBI Gene with documented annotation status</div>
+                  <div class="muted" style="font-size:12px;">Not curated as a single Swiss-Prot entry; anchored by 11 public repository accession(s) (GenBank/RefSeq/SRA/BioProject/PDB/Ensembl) consistent with novel metagenomic or genomic discoveries.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>LIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Independent PubMed &amp; Europe PMC/bioRxiv scan shows no refutation or duplicate prior discovery</div>
+                  <div class="muted" style="font-size:12px;">Scanned 0 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>CLIN-01</strong></td>
+                <td><span class="badge badge-NA">NA</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Human gene checked against ClinVar for pathogenic variants and disease associations</div>
+                  <div class="muted" style="font-size:12px;">N/A — Non-human organism (Protein structure); clinical weight redistributed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>EXP-01</strong></td>
+                <td><span class="badge badge-WARN">WARN</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Distinguishes purely computational predictions from preliminary wet-lab supported claims</div>
+                  <div class="muted" style="font-size:12px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Citation Verification -->
+  <section class="card">
+    <h2>3. Declared Citation Traceability Audit (14 References)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:13%;">Status</th>
+          <th style="width:32%;">Cited Reference &amp; Claimed Finding</th>
+          <th style="width:35%;">Resolved Official Metadata</th>
+          <th style="width:20%;">Direct Audit Links</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Brown et al. 2015, PLoS Computational Biology. “The Physiological Molecular Shape of Spectrin: A Compact Supercoil Resembling a Chinese Finger Trap.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Modeling with crosslinking and electron microscopy described spectrin α- and β-chains associating laterally antiparallel as a hollow supercoil, pairing specific complementary repeats despite unequal chain lengths</div>
+            </td>
+            <td>
+                <div><strong>The Physiological Molecular Shape of Spectrin: A Compact Supercoil Resembling a Chinese Finger Trap</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  PLoS computational biology
+ (2015)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/26067675/" target="_blank" rel="noopener">PMID: 26067675</a>
+                <a class="pill-link" href="https://doi.org/10.1371/journal.pcbi.1004302" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Valentová et al. 2024, The EMBO Journal. “Structure and replication of Pseudomonas aeruginosa phage JBD30.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Cryo-EM of Pseudomonas aeruginosa phage JBD30 showed each of three baseplate tail fibers built from three gp47–gp48 heterodimers of similar fold, which embrace the type IV pilus</div>
+            </td>
+            <td>
+                <div><strong>Structure and replication of Pseudomonas aeruginosa phage JBD30</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  The EMBO journal
+ (2024)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/39143239/" target="_blank" rel="noopener">PMID: 39143239</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s44318-024-00195-1" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Pang et al. 2026, PLoS Biology. “A split nozzle and two-protein chain-like fibers define the tail architecture of Pseudomonas aeruginosa podophage A1002.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Cryo-EM of Pseudomonas aeruginosa podophage A1002 revealed chain-like tail fibers built from seven gp40 dimers and four gp41 dimers, docked on a nozzle-rope protein</div>
+            </td>
+            <td>
+                <div><strong>A split nozzle and two-protein chain-like fibers define the tail architecture of Pseudomonas aeruginosa podophage A1002</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  PLoS biology
+ (2026)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/42976175/" target="_blank" rel="noopener">PMID: 42976175</a>
+                <a class="pill-link" href="https://doi.org/10.1371/journal.pbio.3004081" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Vinson et al. 1993, Genes &amp; Development. “Dimerization specificity of the leucine zipper-containing bZIP motif on DNA binding: prediction and rational design.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> An interhelical salt bridge rule predicted dimerization partners of bZIP leucine zippers. Gel mobility-shift assays confirmed the predictions, and designed proteins behaved as predicted</div>
+            </td>
+            <td>
+                <div><strong>Dimerization specificity of the leucine zipper-containing bZIP motif on DNA binding: prediction and rational design</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Genes &amp; development
+ (1993)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/8504929/" target="_blank" rel="noopener">PMID: 8504929</a>
+                <a class="pill-link" href="https://doi.org/10.1101/gad.7.6.1047" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Beck et al. 1993, Journal of Molecular Biology. “Ionic Interactions in the Coiled-coil Domain of Laminin Determine the Specificity of Chain Assembly.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In laminin’s 75-nm triple-stranded coiled coil, counts of interchain ionic interactions resembled the chain preferences observed in vitro, whereas counts of hydrophobic interactions were similar for all chain combinations</div>
+            </td>
+            <td>
+                <div><strong>Ionic interactions in the coiled-coil domain of laminin determine the specificity of chain assembly</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Journal of molecular biology
+ (1993)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/8510149/" target="_blank" rel="noopener">PMID: 8510149</a>
+                <a class="pill-link" href="https://doi.org/10.1006/jmbi.1993.1284" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Yao et al. 2025, The Journal of Physical Chemistry B. “Evaluation of Orientation-Dependent Cation−π Pairwise Effects within Collagen Triple Helices.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Collagen-mimetic peptides showed N→C axial Arg–aromatic pairs stabilized triple helices while lateral pairs destabilized them, and two complementary Arg/Tyr peptides formed AAB heterotrimers</div>
+            </td>
+            <td>
+                <div><strong>Evaluation of Orientation-Dependent Cation-π Pairwise Effects within Collagen Triple Helices</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  The journal of physical chemistry. B
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/40307192/" target="_blank" rel="noopener">PMID: 40307192</a>
+                <a class="pill-link" href="https://doi.org/10.1021/acs.jpcb.4c08691" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 0.38</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Root-Bernstein 1982, Journal of Theoretical Biology. “Amino acid pairing.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Model building of all 210 amino acid pairs found at most 26 that could bond, and only on a parallel β-ribbon. The list includes Phe and Tyr with Lys or Arg but not Trp-Arg, Trp-Gln, or Tyr-His</div>
+            </td>
+            <td>
+                <div><strong>Amino acid pairing</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Journal of theoretical biology
+ (1982)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/7078229/" target="_blank" rel="noopener">PMID: 7078229</a>
+                <a class="pill-link" href="https://doi.org/10.1016/0022-5193(82)90083-2" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Biro 2007, Theoretical Biology and Medical Modelling. “The Proteomic Code: a molecular recognition code for proteins.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Reviewed proposed amino acid pairing codes from complementary-codon and hydropathy theories, proposing that co-locating residues are encoded by codons complementary at first and third positions</div>
+            </td>
+            <td>
+                <div><strong>The Proteomic Code: a molecular recognition code for proteins</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Theoretical biology &amp; medical modelling
+ (2007)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/17999762/" target="_blank" rel="noopener">PMID: 17999762</a>
+                <a class="pill-link" href="https://doi.org/10.1186/1742-4682-4-45" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Gallivan &amp; Dougherty 1999, Proceedings of the National Academy of Sciences. “Cation-π interactions in structural biology.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Surveying Protein Data Bank structures for Lys/Arg–aromatic pairs, cation-π interactions proved common, Arg exceeded Lys, and Trp was strongly favored, over one-fourth participating</div>
+            </td>
+            <td>
+                <div><strong>Cation-pi interactions in structural biology</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Proceedings of the National Academy of Sciences of the United States of America
+ (1999)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/10449714/" target="_blank" rel="noopener">PMID: 10449714</a>
+                <a class="pill-link" href="https://doi.org/10.1073/pnas.96.17.9459" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Calinsky &amp; Levy 2024, The Journal of Physical Chemistry B. “Aromatic Residues in Proteins: Re-Evaluating the Geometry and Energetics of π–π, Cation−π, and CH−π Interactions.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Quantum calculations on protein residue pairs found Lys–aromatic cation-π geometries rarely populated and weaker than Arg’s; His was excluded because of protonation ambiguity</div>
+            </td>
+            <td>
+                <div><strong>Aromatic Residues in Proteins: Re-Evaluating the Geometry and Energetics of π-π, Cation-π, and CH-π Interactions</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  The journal of physical chemistry. B
+ (2024)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/39223472/" target="_blank" rel="noopener">PMID: 39223472</a>
+                <a class="pill-link" href="https://doi.org/10.1021/acs.jpcb.4c04774" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Gröger et al. 2017, Angewandte Chemie International Edition. “Strand Displacement in Coiled‐Coil Structures: Controlled Induction and Reversal of Proximity.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A coiled coil of two peptides of unequal size was reversibly disrupted, under non-denaturing conditions, by a third peptide that targeted its overhanging end</div>
+            </td>
+            <td>
+                <div><strong>Strand Displacement in Coiled-Coil Structures: Controlled Induction and Reversal of Proximity</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Angewandte Chemie (International ed. in English)
+ (2017)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/28913864/" target="_blank" rel="noopener">PMID: 28913864</a>
+                <a class="pill-link" href="https://doi.org/10.1002/anie.201705339" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Groth et al. 2018, Chemical Science. “Kinetic studies on strand displacement in de novo designed parallel heterodimeric coiled coils.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A study that included more than 100 strand displacement reactions in heterodimeric coiled coils supported a dissociative mechanism</div>
+            </td>
+            <td>
+                <div><strong>Kinetic studies on strand displacement in de novo designed parallel heterodimeric coiled coils</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Chemical science
+ (2018)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/29780562/" target="_blank" rel="noopener">PMID: 29780562</a>
+                <a class="pill-link" href="https://doi.org/10.1039/c7sc05342h" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Stanojlovic et al. 2021, ChemBioChem. “A Conformationally Stable Acyclic β‐Hairpin Scaffold Tolerating the Incorporation of Poorly β‐Sheet‐Prone Amino Acids.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Cross-strand contacts between cationic and aromatic side chains, together with a turn-inducing dipeptide, stabilized synthetic β-hairpins that tolerated varied residues on the opposite face</div>
+            </td>
+            <td>
+                <div><strong>A Conformationally Stable Acyclic β-Hairpin Scaffold Tolerating the Incorporation of Poorly β-Sheet-Prone Amino Acids</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Chembiochem : a European journal of chemical biology
+ (2022)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/34856053/" target="_blank" rel="noopener">PMID: 34856053</a>
+                <a class="pill-link" href="https://doi.org/10.1002/cbic.202100604" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Gradišar et al. 2013, Nature Chemical Biology. “Design of a single-chain polypeptide tetrahedron assembled from coiled-coil segments.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A designed polypeptide of 12 coiled-coil-forming segments self-assembled into a tetrahedron, and deleting segments or scrambling their order prevented correct assembly</div>
+            </td>
+            <td>
+                <div><strong>Design of a single-chain polypeptide tetrahedron assembled from coiled-coil segments</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature chemical biology
+ (2013)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/23624438/" target="_blank" rel="noopener">PMID: 23624438</a>
+                <a class="pill-link" href="https://doi.org/10.1038/nchembio.1248" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Independent Literature / Prior Art Scan -->
+  <section class="card">
+    <h2>4. Independent Literature Scan (PubMed &amp; Europe PMC / Preprints)</h2>
+    <p class="muted" style="margin-top:0;">
+      Independent publications and preprints retrieved excluding papers already cited in the Anthropic conjecture card.
+    </p>
+      <p class="muted">No additional un-cited publications matched the automated mechanism queries — supporting novelty.</p>
+  </section>
+
+  <!-- Section 5: Protein / Gene Detailed Annotations -->
+  <section class="card">
+    <h2>5. Detailed Protein &amp; Gene Database Profiles (UniProtKB &amp; NCBI Gene)</h2>
+      <div style="border:1px solid #e5e7eb; border-radius:6px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">Phage proteins that may pair like DNA strands</strong>
+            <span class="muted">(Protein structure)</span>
+          </div>
+          <div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <!-- Section 6: Wet-Lab Validation Roadmap -->
+  <section class="card">
+    <h2>6. Conclusion &amp; Required Wet-Lab Validation Plan</h2>
+    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:10px;">
+      <span class="badge badge-info">Recommended Stage: Initial Functional Wet-Lab Validation</span>
+      <span class="badge badge-NA">Estimated Complexity: Moderate to High (Depends on organism tractability)</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Priority Bench Experiments</h3>
+        <ol style="margin:6px 0 8px 20px; padding:0;">
+            <li style="margin-bottom:6px;">Design a direct genetic perturbation (knockout/knockdown with rescue) in the native organism or a tractable heterologous model.</li>
+            <li style="margin-bottom:6px;">Measure the claimed biochemical or molecular phenotype using orthogonal analytical readouts (biochemical assay + sequencing/mass spectrometry).</li>
+            <li style="margin-bottom:6px;">Replicate key findings across at least three independent biological replicates with blinded analysis.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Mandatory Controls</h3>
+        <ul>
+            <li>Catalytic or structural loss-of-function point mutant control.</li>
+            <li>Untreated / mock-perturbed baseline control.</li>
+        </ul>
+        <h3>Falsification Criteria (Go / No-Go)</h3>
+        <ul>
+            <li>Predicted molecular phenotype fails to appear in biological replicates or disappears when controlling for assay artifacts.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Reproducibility & Audit Trail -->
+  <section class="card">
+    <h2>7. Reproducibility &amp; Query Audit Trail</h2>
+    <div class="mono muted" style="font-size:12px; margin-bottom:8px;">
+      Run ID: #282 ·
+      Audited UTC: 2026-12-18 22:39:14 UTC ·
+      Input SHA-256: 72294ea0ec7c2504b0d59b9ececca2235c6963045938639a2019a823480484c1
+    </div>
+    <details>
+      <summary style="cursor:pointer; font-weight:600; color:#1b3159;">
+        Inspect exact API queries executed (3 calls)
+      </summary>
+      <ul class="mono" style="margin-top:8px; font-size:12px; color:#374151;">
+          <li>EuropePMC batch citation lookup: 10 DOIs, 4 PMCIDs, 0 PMIDs</li>
+          <li>PubMed search: (&#34;Phage proteins that may pair like DNA strands&#34;[Title/Abstract]) AND (&#34;DNA/RNA binding&#34; OR &#34;Protein structure&#34; OR &#34;Marine&#34;)</li>
+          <li>EuropePMC search (incl. preprints): (&#34;Phage proteins that may pair like DNA strands&#34;) AND (&#34;DNA/RNA binding&#34; OR &#34;Protein structure&#34; OR &#34;Marine&#34;)</li>
+      </ul>
+    </details>
+  </section>
+  </main>
+
+  <footer>
+    Reproducible scientific audit generated by <strong>Claude Conjectures Auditor v0.1.0</strong>.
+    All external identifiers resolve directly to authoritative public registries (PubMed, Europe PMC, Crossref, UniProtKB, NCBI Gene, ClinVar).
+  </footer>
+</body>
+</html>

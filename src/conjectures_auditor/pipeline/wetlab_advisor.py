@@ -117,6 +117,44 @@ def generate_wetlab_plan(
             estimated_assay_complexity="High (RNA biology, direct RNA sequencing, immunopeptidomics, 6–12 months)",
         )
 
+    if conjecture.mechanism_category == MechanismCategory.GENETIC_CODE:
+        return WetLabRecommendation(
+            validation_stage=stage,
+            priority_experiments=[
+                "Express a defined reporter protein bearing the candidate reassigned codon alongside cognate tRNA/synthetase components in a tractable host or cell-free system, and verify exact residue incorporation by high-resolution LC-MS/MS against synthetic standards.",
+                "Perform in vitro aminoacylation (tRNA charging) assays and acid-urea Northern blots to confirm specific charging of the candidate tRNA with the proposed amino acid or modified base.",
+                "Use targeted ribosome profiling or dual-luciferase readthrough/reassignment reporters to quantify decoding efficiency vs. canonical synonymous codons.",
+            ],
+            key_controls=[
+                "Synonymous canonical codon control reporter expressed in parallel under identical growth/extraction conditions.",
+                "tRNA anticodon or synthetase active-site point mutant negative control.",
+                "Synthetic heavy-isotope peptide standard confirming mass shift is genetic incorporation rather than post-translational modification.",
+            ],
+            falsification_criteria=[
+                "High-resolution MS/MS shows the observed mass shift stems from chemical/post-translational modification or sample-prep artifact rather than co-translational codon decoding.",
+                "Candidate tRNA fails to charge or decode the reassigned codon above background misincorporation rates.",
+            ],
+            estimated_assay_complexity="High (tRNA biochemistry, synthetic biology, high-res proteomics, 6–12 months)",
+        )
+
+    if conjecture.mechanism_category == MechanismCategory.PROTEIN_SPLICING_INTEIN:
+        return WetLabRecommendation(
+            validation_stage=stage,
+            priority_experiments=[
+                "Clone the predicted intein flanked by native extein residues into a heterologous split-reporter construct (e.g., MBP–Intein–GFP) and monitor self-splicing excision by SDS-PAGE, Western blot, and intact-protein MS.",
+                "Mutate conserved catalytic N-terminal (Cys/Ser/Thr) and C-terminal (Asn/His-Asn) splicing motifs to confirm autocatalytic protein splicing vs. proteolytic cleavage.",
+                "Verify endogenous spliced extein production and physiological regulation in native host cells or tissues.",
+            ],
+            key_controls=[
+                "Catalytic C1A / N-to-A double splicing-deficient mutant control.",
+                "Pre-spliced synthetic extein fusion control for size and MS verification.",
+            ],
+            falsification_criteria=[
+                "No ligated extein product appears in recombinant expression across temperature/redox/cofactor screens, or cleavage persists in catalytic-dead mutants.",
+            ],
+            estimated_assay_complexity="Moderate (Recombinant protein expression & biochemical splicing assays, 2–4 months)",
+        )
+
     # Generic fallback for other catalog categories when scaling to 270
     return WetLabRecommendation(
         validation_stage=stage,

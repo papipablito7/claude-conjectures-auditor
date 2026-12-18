@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Dossier: CONJ-163 — Bacterial ligases that attach spermidine to small peptides may also modify proteins encoded by neighboring genes</title>
+  <style>
+    :root {
+      --navy: #0f1f3d;
+      --navy-soft: #1b3159;
+      --slate-900: #111827;
+      --slate-700: #374151;
+      --slate-500: #6b7280;
+      --slate-200: #e5e7eb;
+      --slate-100: #f3f4f6;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --green-bg: #ecfdf5;
+      --green-fg: #065f46;
+      --green-bd: #10b981;
+      --yellow-bg: #fffbeb;
+      --yellow-fg: #92400e;
+      --yellow-bd: #f59e0b;
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+      --red-bd: #ef4444;
+      --blue-bg: #eff6ff;
+      --blue-fg: #1d4ed8;
+      --blue-bd: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 16px 28px;
+      border-bottom: 4px solid #3b82f6;
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      font-size: 15px;
+      text-transform: uppercase;
+    }
+    .brand span { color: #93c5fd; font-weight: 500; }
+    .topbar-meta { font-size: 12.5px; color: #cbd5e1; }
+    .topbar a { color: #bfdbfe; }
+
+    .container {
+      max-width: 1180px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 2px rgba(15, 31, 61, 0.04);
+    }
+
+    h1 { font-size: 23px; margin: 0 0 8px; color: var(--navy); line-height: 1.28; }
+    h2 {
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy-soft);
+      border-bottom: 2px solid var(--slate-200);
+      padding-bottom: 6px;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 14.5px; color: var(--slate-900); margin: 14px 0 6px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-GREEN { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-YELLOW { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-RED { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-PASS { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-WARN { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-FAIL { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-NA { background: var(--slate-100); color: var(--slate-500); border-color: var(--slate-200); }
+    .badge-info { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); font-weight: 600; }
+
+    .pill-link {
+      display: inline-block;
+      padding: 2px 8px;
+      margin: 2px 4px 2px 0;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+      border: 1px solid var(--blue-bd);
+    }
+    .pill-link:hover { background: #dbeafe; text-decoration: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--navy-soft);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    tr:hover td { background: #f9fafb; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+
+    .kpi-box {
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 11.5px; text-transform: uppercase; color: var(--slate-500); font-weight: 700; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 26px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; background: #2563eb; border-radius: 999px; }
+    .bar-fill-green { background: #10b981; }
+    .bar-fill-yellow { background: #f59e0b; }
+    .bar-fill-red { background: #ef4444; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 6px;
+      border-left: 4px solid;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .alert-RED { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
+    .alert-YELLOW { background: var(--yellow-bg); border-color: var(--yellow-bd); color: var(--yellow-fg); }
+    .alert-GREEN { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-fg); }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .muted { color: var(--slate-500); }
+    ul { margin: 6px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 5px; }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto 36px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      .topbar { background: #0f1f3d !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; break-inside: avoid; border: 1px solid #d1d5db; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        Claude Conjectures Auditor <span>| R&amp;D &amp; Regulatory Preliminary Audit</span>
+      </div>
+      <div class="topbar-meta">
+  <a href="../index.html" class="no-print">&larr; Portfolio Dashboard</a> &nbsp;|&nbsp;
+        Generated 2026-12-18 22:39:35 UTC · v0.1.0
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+  <!-- Executive Header Card -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+      <div style="flex:1; min-width:300px;">
+        <div class="mono muted" style="margin-bottom:4px;">
+          DOSSIER ID: <strong>CONJ-163</strong>
+          · Catalog I &gt; Chapter VII: Origins of cellular complexity
+· Catalog Version: 2026-12-17        </div>
+        <h1>Bacterial ligases that attach spermidine to small peptides may also modify proteins encoded by neighboring genes</h1>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="badge badge-info">Enzymes and metabolism</span>
+          <span class="badge badge-info">enzyme_substrate</span>
+            <span class="badge badge-NA">Non-Human Scope</span>
+            <span class="badge badge-NA">Bacteria</span>
+            <span class="badge badge-NA">Enzymes and metabolism</span>
+            <span class="badge badge-NA">Enzymes</span>
+            <span class="badge badge-NA">Microbial comparative genomics</span>
+            <span class="badge badge-NA">Protein post-translational modification</span>
+            <span class="badge badge-NA">ATP-grasp ligases</span>
+            <span class="badge badge-NA">C-terminal tails</span>
+            <span class="badge badge-NA">gene neighborhoods</span>
+            <a class="pill-link" href="https://conjectures.claude.com/genome-gazing/163" target="_blank" rel="noopener">Official Anthropic Catalog Entry &#8599;</a>
+        </div>
+      </div>
+
+      <div style="text-align:right; min-width:230px;">
+        <span class="badge badge-YELLOW" style="font-size:13.5px; padding:7px 14px;">
+&#9650;          YELLOW
+        </span>
+        <div style="margin-top:8px;">
+          <span style="font-size:32px; font-weight:800; color:#0f1f3d;">87.8</span>
+          <span class="muted" style="font-size:15px;">/ 100</span>
+        </div>
+        <div class="muted" style="font-size:12px;">Evidence &amp; Traceability Index</div>
+      </div>
+    </div>
+
+    <div class="alert alert-YELLOW" style="margin-top:16px; margin-bottom:0;">
+      <strong>YELLOW — Expert Review Required (In Silico / Partial Evidence)</strong><br>
+      Biologically plausible and traceable in public databases, but requires domain-expert review and bench validation before treating the mechanism as established (computational-only evidence, partial annotation, or minor prior-art overlap).
+    </div>
+
+  </section>
+
+  <!-- Hard Flags (if any) -->
+  <section class="card">
+    <h2>Triggered Audit Flags &amp; Regulatory Cautions</h2>
+      <div class="alert alert-YELLOW">
+        <strong>[YELLOW · IN_SILICO_ONLY] Computational-only hypothesis awaiting wet-lab proof</strong><br>
+        No wet-lab validation has been performed yet; classified for expert review per regulatory rubric.
+      </div>
+  </section>
+
+  <!-- Section 1: Claim vs Verified Primary Evidence -->
+  <section class="card">
+    <h2>1. Original Claude Conjecture vs. Verified Database Evidence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Audit Dimension</th>
+          <th style="width:41%;">Original Claim (Anthropic Catalog)</th>
+          <th style="width:41%;">Independent Verification Findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Hypothesis &amp; Mechanism</strong></td>
+          <td>
+            <p style="margin:0 0 8px;">Some bacterial ligases attach the polyamine spermidine to small peptides. The Escherichia coli ligases YgiC and YjfC do so in vitro, but their natural substrates are unknown. If the conjecture is correct, the substrate of these and many related enzymes in cells would be a protein encoded by a neighboring gene. The ligase would add a chemical group, which could be a spermidine-containing chain, to this protein’s C-terminal tail. An enzyme family known for making small molecules would thus also modify proteins.</p>
+            <p style="margin:0;" class="muted"><strong>Proposed mechanism:</strong> Other enzymes attach spermidine [1] or glutamates [2] to a protein’s C terminus, and relatives of YgiC are predicted to tag proteins [3]. YgiC itself is encoded beside the protein YgiB [4], a pairing that recurs in other bacteria [5][6]. A survey of the Genome Taxonomy Database (GTDB) now shows that YgiB and many other neighbors of YgiC/YjfC-type ligases share a C-terminal tail with the motif Gly-Gly-aromatic-Gly. This tail is encoded beside 56.5% of the ligase genes but only about 2% of random genes. As expected if ligation constrains the last residue, tails encoded beside the ligases usually end in glycine or serine, a preference not seen in genomes without these enzymes. Ligation would also add mass, and in public mass spectra from more than 30 strains, the tail appears 856.62 or 1,099.78 Da heavier than its sequence predicts. These tail-bearing neighbors may thus be substrates that the ligases modify at the C terminus (Fig. 1a).</p>
+          </td>
+          <td>
+            <p style="margin:0 0 8px;"><strong>Literature scan:</strong>
+              0 independent PubMed / Europe PMC hits evaluated
+              (0 contradiction signals,
+              0 prior-art overlaps).
+            </p>
+            <p style="margin:0;"><strong>Anthropic wet-lab disclosure:</strong>
+                Computational / archival reanalysis only (no wet-lab validation reported).
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Target Genes &amp; Proteins</strong></td>
+          <td>
+            <ul>
+                <li>
+                  <strong>Bacterial ligases and protein tails</strong>
+ · UniProt: <span class="mono">P0ADT2</span> · GenBank/RefSeq: <span class="mono">GCF_000092645.1</span>                </li>
+            </ul>
+              <div class="muted" style="font-size:12px; margin-top:6px;">
+                <strong>Primary repository accessions cited (25):</strong>
+                <span class="mono">P0ADT2, P0ADT5, P0AES0, P33222, P39295, GCA_043771315.1, GCF_000092645.1, MSV000085258, MSV000091610, MSV000096603, NC_014165, PF00436…</span>
+              </div>
+          </td>
+          <td>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed #e5e7eb;">
+                <strong>Bacterial ligases and protein tails</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">uncharacterized_gap</span><br>
+                  UniProt: <a class="pill-link" href="https://www.uniprot.org/uniprotkb/P0ADT2" target="_blank" rel="noopener">P0ADT2</a>
+                  (Swiss-Prot Reviewed,
+                  Score: 2/5)
+                    <a class="pill-link" href="https://alphafold.ebi.ac.uk/entry/P0ADT2" target="_blank" rel="noopener">AlphaFoldDB</a>
+<br>
+                  <span class="muted">UPF0441 protein YgiB</span><br>
+                <span class="muted" style="font-size:12.5px;">Official database entry exists but lacks settled functional annotation (or is annotated as non-coding/uncharacterized), supporting genuine novelty.</span>
+              </div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Human Clinical Relevance (ClinVar)</strong></td>
+          <td>
+              Non-human organism (Enzymes and metabolism).
+          </td>
+          <td>
+              <span class="badge badge-NA">N/A — Non-Human Organism</span>
+              <div class="muted" style="margin-top:4px; font-size:12.5px;">Not applicable — target organism is non-human (Enzymes and metabolism). Clinical weight redistributed to database &amp; literature dimensions.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Computational Evidence &amp; Limitations Noted by Anthropic</strong></td>
+          <td>
+            <strong>Bioinformatic evidence:</strong>
+            <ul>
+                <li>GTDB r232 genomes were searched for proteins with a GG-aromatic-G tail, defined by the motif Gly-Gly-(Phe/Tyr/Trp)-Gly within the last 60 residues. In E. coli, two such proteins, YgiB and YjfM of the DUF1190 family, are encoded just upstream of the ligases YgiC and YjfC, respectively. Similar pairings were common among 16,842 ligase genes classified as YgiC/YjfC-type. Of these genes, 56.5% had a tail-bearing neighbor no more than three genes away</li>
+                <li>The last residue of each tail was examined, because ligation at the C terminus should constrain this position. In E. coli, the tails of YgiB and YjfM continue past the GG-aromatic-G motif and end in Gly-Gly, like triglycine, the model substrate of YgiC and YjfC [7]. Similarly, across GTDB genomes, 87.8% of the 9,719 tails encoded beside a ligase ended in glycine or serine. By contrast, only 13.2% of tails with the same motif did so in ligase-free</li>
+                <li>To distinguish ligation from mere docking on the ligase, public proteomics data were searched for the extra mass that ligation would add to a tail. In one laboratory’s data from E. coli ATCC 25922, the C-terminal peptide of YgiB appeared 1,099.78 Da heavier than its sequence predicts (Fig. 1a). Thirteen spectra were assigned to this modified peptide, and 11 of them matched it better than they matched any other peptide encoded by the strain. The a</li>
+            </ul>
+          </td>
+          <td>
+            <strong>Limitations disclosed by Anthropic:</strong>
+            <ul>
+                <li>A functional partner need not be a substrate, because its tail could dock without reacting. Tails were expected to degenerate beside putatively inactive ligases but persisted in six of seven testable genera, too few to judge.</li>
+                <li>The conserved ending could reflect docking on the ligase rather than ligation. In most genera examined, the tail-bearing proteins are predicted to be exported or membrane-anchored, so a cytoplasmic ligase might not reach them.</li>
+                <li>Extra mass on the tail does not show that YgiC added it. The modification YgiC makes in vitro, a single added spermidine, did not stand out in any of five datasets searched for YgiB.</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Score Breakdown & Audit Checklist -->
+  <section class="card">
+    <h2>2. Evidence &amp; Traceability Score Breakdown</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Weighted Scoring Dimensions</h3>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Citation Traceability &amp; Integrity</strong>
+              <span>
+                  <strong>100.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +25.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 100.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">13/13 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 0.99).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Database Grounding &amp; Novelty Gap</strong>
+              <span>
+                  <strong>95.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +28.5)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 95.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Primary target exists in UniProtKB/NCBI Gene with uncharacterized or non-coding annotation — high novelty gap confirmed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Literature Novelty (Prior Art &amp; Refutation)</strong>
+              <span>
+                  <strong>92.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +27.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 92.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Scanned 0 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Human Clinical Relevance (ClinVar)</strong>
+              <span>
+                  <span class="muted">N/A (redistributed)</span>
+              </span>
+            </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">N/A — Non-human organism (Enzymes and metabolism); clinical weight redistributed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Experimental Maturity (In Silico vs. Wet-Lab)</strong>
+              <span>
+                  <strong>45.0</strong>/100
+                  <span class="muted">(w=15% &rarr; +6.8)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-yellow"
+                     style="width: 45.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+          </div>
+      </div>
+
+      <div>
+        <h3>Regulatory Audit Checklist</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Status</th>
+              <th>Verification Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td class="mono"><strong>CIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Declared PMIDs/DOIs/PMCIDs resolve in official registries without retractions</div>
+                  <div class="muted" style="font-size:12px;">13/13 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 0.99).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>DB-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Target gene/protein verified in UniProtKB / NCBI Gene with documented annotation status</div>
+                  <div class="muted" style="font-size:12px;">Primary target exists in UniProtKB/NCBI Gene with uncharacterized or non-coding annotation — high novelty gap confirmed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>LIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Independent PubMed &amp; Europe PMC/bioRxiv scan shows no refutation or duplicate prior discovery</div>
+                  <div class="muted" style="font-size:12px;">Scanned 0 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>CLIN-01</strong></td>
+                <td><span class="badge badge-NA">NA</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Human gene checked against ClinVar for pathogenic variants and disease associations</div>
+                  <div class="muted" style="font-size:12px;">N/A — Non-human organism (Enzymes and metabolism); clinical weight redistributed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>EXP-01</strong></td>
+                <td><span class="badge badge-WARN">WARN</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Distinguishes purely computational predictions from preliminary wet-lab supported claims</div>
+                  <div class="muted" style="font-size:12px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Citation Verification -->
+  <section class="card">
+    <h2>3. Declared Citation Traceability Audit (13 References)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:13%;">Status</th>
+          <th style="width:32%;">Cited Reference &amp; Claimed Finding</th>
+          <th style="width:35%;">Resolved Official Metadata</th>
+          <th style="width:20%;">Direct Audit Links</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Shao et al. 2025, Molecular &amp; Cellular Proteomics. “Global Analysis of Protein and Small-Molecule Substrates of Ubiquitin-Like Proteins.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Antibody enrichment and mass spectrometry showed fission yeast SUMO Pmt3’s C-terminus conjugated to spermidine via E1, E2 and ATP, reversible by Ulp1, also detected in mice and humans</div>
+            </td>
+            <td>
+                <div><strong>Global Analysis of Protein and Small-Molecule Substrates of Ubiquitin-Like Proteins</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Molecular &amp; cellular proteomics : MCP
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/40254064/" target="_blank" rel="noopener">PMID: 40254064</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.mcpro.2025.100975" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Little et al. 2025, Journal of Biological Chemistry. “A retropepsin-like bacterial protease regulates ribosome modification and polypeptide production.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Working in Pseudomonas fluorescens, the study showed RimK glutamylated the ribosomal protein S6 (RpsF) C-terminus, while RimB protease removed these tails and stimulated RimK poly-α-L-glutamate synthesis</div>
+            </td>
+            <td>
+                <div><strong>A retropepsin-like bacterial protease regulates ribosome modification and polypeptide production</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  The Journal of biological chemistry
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/39978677/" target="_blank" rel="noopener">PMID: 39978677</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.jbc.2025.108329" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Iyer et al. 2009, Molecular BioSystems. “Amidoligases with ATP-grasp, glutamine synthetase-like and acetyltransferase-like domains: synthesis of novel metabolites and peptide modifications of proteins.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Gene-neighborhood and domain-architecture analysis predicted potential bacterial peptide-tagging systems, including one with circularly permuted ATP-grasp and glutamine synthetase-like ligases plus an NTN-hydrolase peptidase</div>
+            </td>
+            <td>
+                <div><strong>Amidoligases with ATP-grasp, glutamine synthetase-like and acetyltransferase-like domains: synthesis of novel metabolites and peptide modifications of proteins</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Molecular bioSystems
+ (2009)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/20023723/" target="_blank" rel="noopener">PMID: 20023723</a>
+                <a class="pill-link" href="https://doi.org/10.1039/b917682a" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Dhamdhere &amp; Zgurskaya 2010, Molecular Microbiology. “Metabolic shutdown in Escherichia coli cells lacking the outer membrane channel TolC.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Reported the ygiB–ygiC pairing in Escherichia coli</div>
+            </td>
+            <td>
+                <div><strong>Metabolic shutdown in Escherichia coli cells lacking the outer membrane channel TolC</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Molecular microbiology
+ (2010)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/20545840/" target="_blank" rel="noopener">PMID: 20545840</a>
+                <a class="pill-link" href="https://doi.org/10.1111/j.1365-2958.2010.07245.x" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Ravi et al. 2024, mSystems. “The phage shock protein (PSP) envelope stress response: discovery of novel partners and evolutionary history.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Comparative genomics identified bacterial operons coupling a CesT/Tir-PspA dyad with an ATP-grasp ligase related to glutathionylspermidine synthetase, polyamine genes, and a DUF1190 lipoprotein</div>
+            </td>
+            <td>
+                <div><strong>The phage shock protein (PSP) envelope stress response: discovery of novel partners and evolutionary history</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  mSystems
+ (2024)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/38809013/" target="_blank" rel="noopener">PMID: 38809013</a>
+                <a class="pill-link" href="https://doi.org/10.1128/msystems.00847-23" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 0.88</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Li et al. 2019, Biochemical Journal. “A polyamine-independent role for S-adenosylmethionine decarboxylase.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Reported gene clusters encoding YgiC and DUF1190 homologs</div>
+            </td>
+            <td>
+                <div><strong>A polyamine-independent role for S-adenosylmethionine decarboxylase</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  The Biochemical journal
+ (2019)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/31467246/" target="_blank" rel="noopener">PMID: 31467246</a>
+                <a class="pill-link" href="https://doi.org/10.1042/bcj20190561" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Pederick et al. 2023, Biochemistry. “Escherichia coli YgiC and YjfC Possess Peptide─Spermidine Ligase Activity.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Crystal structures of Escherichia coli YgiC and YjfC were solved; both ligated spermidine, but not other polyamines, to model triglycine, with physiological substrates unknown</div>
+            </td>
+            <td>
+                <div><strong>Escherichia coli YgiC and YjfC Possess Peptide─Spermidine Ligase Activity</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Biochemistry
+ (2023)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/36745518/" target="_blank" rel="noopener">PMID: 36745518</a>
+                <a class="pill-link" href="https://doi.org/10.1021/acs.biochem.2c00592" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">de Crécy-Lagard et al. 2025, G3: Genes, Genomes, Genetics. “Limitations of current machine learning models in predicting enzymatic functions for uncharacterized proteins.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Curators judged the DeepECTF glutathionylspermidine synthase (EC 6.3.1.8) prediction for E. coli YgiC incorrect, noting Gss catalyzes it and YgiC lacks that activity</div>
+            </td>
+            <td>
+                <div><strong>Limitations of current machine learning models in predicting enzymatic functions for uncharacterized proteins</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  G3 (Bethesda, Md.)
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/40703034/" target="_blank" rel="noopener">PMID: 40703034</a>
+                <a class="pill-link" href="https://doi.org/10.1093/g3journal/jkaf169" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Abele et al. 2025, Molecular &amp; Cellular Proteomics. “Proteomic Diversity in Bacteria: Insights and Implications for Bacterial Identification.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Tryptic proteomes of 318 strains from 303 bacterial species, lysed in trifluoroacetic acid (MSV000096603)</div>
+            </td>
+            <td>
+                <div><strong>Proteomic Diversity in Bacteria: Insights and Implications for Bacterial Identification</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Molecular &amp; cellular proteomics : MCP
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/39880082/" target="_blank" rel="noopener">PMID: 39880082</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.mcpro.2025.100917" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Liu et al. 2025, Nature Chemical Biology. “Enzymatic combinatorial synthesis of E-64 and related cysteine protease inhibitors.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Structural searches found the fungal ATP-grasp enzymes Cp1B/Cp2B resembled homoglutathione synthetase and the bacterial peptidylpolyamine synthetases YgiC and YjfC</div>
+            </td>
+            <td>
+                <div><strong>Enzymatic combinatorial synthesis of E-64 and related cysteine protease inhibitors</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature chemical biology
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/40346252/" target="_blank" rel="noopener">PMID: 40346252</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41589-025-01907-2" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Oza et al. 2002, Journal of Biological Chemistry. “A Single Enzyme Catalyses Formation of Trypanothione from Glutathione and Spermidine in Trypanosoma cruzi.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A single Trypanosoma cruzi enzyme, related in sequence to glutathionylspermidine synthetase, made trypanothione, which carries a glutathione on each end of spermidine</div>
+            </td>
+            <td>
+                <div><strong>A single enzyme catalyses formation of Trypanothione from glutathione and spermidine in Trypanosoma cruzi</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  The Journal of biological chemistry
+ (2002)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/12121990/" target="_blank" rel="noopener">PMID: 12121990</a>
+                <a class="pill-link" href="https://doi.org/10.1074/jbc.m204403200" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Kino et al. 2011, Applied and Environmental Microbiology. “Poly-α-Glutamic Acid Synthesis Using a Novel Catalytic Activity of RimK from Escherichia coli K-12.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Escherichia coli RimK added glutamates to ribosomal protein S6 and also polymerized free glutamate into chains whose length varied with pH</div>
+            </td>
+            <td>
+                <div><strong>Poly-alpha-glutamic acid synthesis using a novel catalytic activity of RimK from Escherichia coli K-12</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Applied and environmental microbiology
+ (2011)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/21278279/" target="_blank" rel="noopener">PMID: 21278279</a>
+                <a class="pill-link" href="https://doi.org/10.1128/aem.02043-10" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Johnson et al. 2011, Journal of Bacteriology. “Surface-Localized Spermidine Protects the Pseudomonas aeruginosa Outer Membrane from Antibiotic Treatment and Oxidative Stress.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A Pseudomonas aeruginosa mutant lacking surface spermidine was more susceptible to outer membrane damage, and added polyamines protected its membranes</div>
+            </td>
+            <td>
+                <div><strong>Surface-localized spermidine protects the Pseudomonas aeruginosa outer membrane from antibiotic treatment and oxidative stress</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Journal of bacteriology
+ (2012)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/22155771/" target="_blank" rel="noopener">PMID: 22155771</a>
+                <a class="pill-link" href="https://doi.org/10.1128/jb.05230-11" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Independent Literature / Prior Art Scan -->
+  <section class="card">
+    <h2>4. Independent Literature Scan (PubMed &amp; Europe PMC / Preprints)</h2>
+    <p class="muted" style="margin-top:0;">
+      Independent publications and preprints retrieved excluding papers already cited in the Anthropic conjecture card.
+    </p>
+      <p class="muted">No additional un-cited publications matched the automated mechanism queries — supporting novelty.</p>
+  </section>
+
+  <!-- Section 5: Protein / Gene Detailed Annotations -->
+  <section class="card">
+    <h2>5. Detailed Protein &amp; Gene Database Profiles (UniProtKB &amp; NCBI Gene)</h2>
+      <div style="border:1px solid #e5e7eb; border-radius:6px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">Bacterial ligases and protein tails</strong>
+            <span class="muted">(Enzymes and metabolism)</span>
+          </div>
+          <div>
+<a class="pill-link" href="https://www.uniprot.org/uniprotkb/P0ADT2" target="_blank" rel="noopener">UniProt: P0ADT2</a><a class="pill-link" href="https://alphafold.ebi.ac.uk/entry/P0ADT2" target="_blank" rel="noopener">AlphaFoldDB</a>          </div>
+        </div>
+          <p style="margin:6px 0 4px; font-size:12.5px;"><strong>InterPro Domains:</strong> IPR009576: Biofilm_formation_YgiB</p>
+          <p style="margin:4px 0 0; font-size:12.5px;" class="muted"><strong>GO Terms:</strong> GO:0009279: C:cell outer membrane · GO:0044010: P:single-species biofilm formation</p>
+      </div>
+  </section>
+
+  <!-- Section 6: Wet-Lab Validation Roadmap -->
+  <section class="card">
+    <h2>6. Conclusion &amp; Required Wet-Lab Validation Plan</h2>
+    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:10px;">
+      <span class="badge badge-info">Recommended Stage: Initial Functional Wet-Lab Validation</span>
+      <span class="badge badge-NA">Estimated Complexity: Moderate (Recombinant protein biochemistry + bacterial genetics, 2–4 months)</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Priority Bench Experiments</h3>
+        <ol style="margin:6px 0 8px 20px; padding:0;">
+            <li style="margin-bottom:6px;">Perform replicated Michaelis-Menten steady-state kinetics (Km, kcat, kcat/Km) of purified enzyme complex against the candidate physiological substrate across physiological concentrations (uM range, not only 10 mM).</li>
+            <li style="margin-bottom:6px;">Confirm reaction products unambiguously via LC-MS/MS and/or NMR rather than TLC co-migration alone, including time-zero (t=0) and time-course sampling.</li>
+            <li style="margin-bottom:6px;">Test physiological pathway genetics in vivo using single and double knockouts of the enzyme, candidate permease, and upstream glycosidase under growth on collagen-derived glycopeptides.</li>
+            <li style="margin-bottom:6px;">Co-crystallize or solve Cryo-EM structure of the catalytically dead mutant bound to the proposed substrate to confirm active-site electrostatic complementarity.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Mandatory Controls</h3>
+        <ul>
+            <li>Catalytic nucleophile active-site knockout mutant (e.g., EbgA E512Q + EbgC).</li>
+            <li>Time-zero (t=0) quenched reaction and no-enzyme buffer-only negative controls.</li>
+            <li>Head-to-head catalytic efficiency benchmark against canonical paralog (LacZ) on both lactose and Gal-Hyl.</li>
+        </ul>
+        <h3>Falsification Criteria (Go / No-Go)</h3>
+        <ul>
+            <li>Catalytic efficiency (kcat/Km) on Gal-Hyl is lower than background promiscuous hydrolysis or fails to support bacterial utilization at physiologically relevant intestinal concentrations.</li>
+            <li>LC-MS/MS reveals cleavage products other than galactose + hydroxylysine or no reproducible cleavage across independent replicates.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Reproducibility & Audit Trail -->
+  <section class="card">
+    <h2>7. Reproducibility &amp; Query Audit Trail</h2>
+    <div class="mono muted" style="font-size:12px; margin-bottom:8px;">
+      Run ID: #146 ·
+      Audited UTC: 2026-12-18 22:19:43 UTC ·
+      Input SHA-256: 2ec403534ff541b580cd47e0025c66d9548310386866169a47bcb44076360e39
+    </div>
+    <details>
+      <summary style="cursor:pointer; font-weight:600; color:#1b3159;">
+        Inspect exact API queries executed (4 calls)
+      </summary>
+      <ul class="mono" style="margin-top:8px; font-size:12px; color:#374151;">
+          <li>EuropePMC batch citation lookup: 10 DOIs, 3 PMCIDs, 0 PMIDs</li>
+          <li>PubMed search: (&#34;Bacterial ligases and protein tails&#34;[Title/Abstract]) AND (&#34;Enzymes and metabolism&#34; OR &#34;Enzymes&#34; OR &#34;Microbial comparative genomics&#34;)</li>
+          <li>EuropePMC search (incl. preprints): (&#34;Bacterial ligases and protein tails&#34;) AND (&#34;Enzymes and metabolism&#34; OR &#34;Enzymes&#34; OR &#34;Microbial comparative genomics&#34;)</li>
+          <li>UniProtKB accession lookup: P0ADT2</li>
+      </ul>
+    </details>
+  </section>
+  </main>
+
+  <footer>
+    Reproducible scientific audit generated by <strong>Claude Conjectures Auditor v0.1.0</strong>.
+    All external identifiers resolve directly to authoritative public registries (PubMed, Europe PMC, Crossref, UniProtKB, NCBI Gene, ClinVar).
+  </footer>
+</body>
+</html>

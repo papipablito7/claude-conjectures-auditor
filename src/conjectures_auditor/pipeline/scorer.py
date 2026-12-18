@@ -132,7 +132,7 @@ def score_audit_evidence(
     any_found = any(r.found_in_uniprot or r.found_in_ncbi_gene for r in protein_records)
     any_uncharacterized = any(r.is_uncharacterized for r in primary_records)
     any_partial = any(r.alignment_assessment == "partially_annotated" for r in protein_records)
-    has_genbank_or_pdb = any(
+    has_genbank_or_pdb = bool(conjecture.data_accessions) or any(
         t.genbank_or_refseq or t.pdb_ids or t.ensembl_id for t in conjecture.targets
     )
 
@@ -149,19 +149,23 @@ def score_audit_evidence(
         db_rationale = "Target is already well-annotated in UniProtKB/NCBI Gene; proposed mechanism must be verified as a genuine novel secondary function."
         db_outcome = "WARN"
     elif has_genbank_or_pdb:
+        acc_count = len(conjecture.data_accessions)
         db_score = 80.0
-        db_rationale = "Not yet curated in Swiss-Prot/NCBI Gene, consistent with newly discovered phage/metagenomic protein families anchored by GenBank/PDB accessions."
+        db_rationale = (
+            f"Not curated as a single Swiss-Prot entry; anchored by {acc_count or 'primary'} public repository "
+            "accession(s) (GenBank/RefSeq/SRA/BioProject/PDB/Ensembl) consistent with novel metagenomic or genomic discoveries."
+        )
         db_outcome = "PASS"
     else:
         db_score = 25.0
-        db_rationale = "Target gene/protein could not be grounded in UniProtKB, NCBI Gene, or accession identifiers."
+        db_rationale = "Target gene/protein could not be grounded in UniProtKB, NCBI Gene, or public repository accessions."
         db_outcome = "FAIL"
         hard_flags.append(
             HardFlag(
                 code="UNGROUNDED_ENTITY",
                 severity="RED",
                 title="Target gene/protein not grounded in official databases",
-                detail="Neither UniProtKB nor NCBI Gene returned a record and no GenBank/RefSeq/Ensembl anchor was provided.",
+                detail="Neither UniProtKB nor NCBI Gene returned a record and no primary sequence/archive accession was provided.",
             )
         )
 

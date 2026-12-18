@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Dossier: CONJ-315 — Some bacteria may encode a homolog of p52, the TFIIH subunit that anchors XPB in eukaryotes</title>
+  <style>
+    :root {
+      --navy: #0f1f3d;
+      --navy-soft: #1b3159;
+      --slate-900: #111827;
+      --slate-700: #374151;
+      --slate-500: #6b7280;
+      --slate-200: #e5e7eb;
+      --slate-100: #f3f4f6;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --green-bg: #ecfdf5;
+      --green-fg: #065f46;
+      --green-bd: #10b981;
+      --yellow-bg: #fffbeb;
+      --yellow-fg: #92400e;
+      --yellow-bd: #f59e0b;
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+      --red-bd: #ef4444;
+      --blue-bg: #eff6ff;
+      --blue-fg: #1d4ed8;
+      --blue-bd: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 16px 28px;
+      border-bottom: 4px solid #3b82f6;
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      font-size: 15px;
+      text-transform: uppercase;
+    }
+    .brand span { color: #93c5fd; font-weight: 500; }
+    .topbar-meta { font-size: 12.5px; color: #cbd5e1; }
+    .topbar a { color: #bfdbfe; }
+
+    .container {
+      max-width: 1180px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 2px rgba(15, 31, 61, 0.04);
+    }
+
+    h1 { font-size: 23px; margin: 0 0 8px; color: var(--navy); line-height: 1.28; }
+    h2 {
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy-soft);
+      border-bottom: 2px solid var(--slate-200);
+      padding-bottom: 6px;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 14.5px; color: var(--slate-900); margin: 14px 0 6px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-GREEN { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-YELLOW { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-RED { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-PASS { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-WARN { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-FAIL { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-NA { background: var(--slate-100); color: var(--slate-500); border-color: var(--slate-200); }
+    .badge-info { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); font-weight: 600; }
+
+    .pill-link {
+      display: inline-block;
+      padding: 2px 8px;
+      margin: 2px 4px 2px 0;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+      border: 1px solid var(--blue-bd);
+    }
+    .pill-link:hover { background: #dbeafe; text-decoration: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--navy-soft);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    tr:hover td { background: #f9fafb; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+
+    .kpi-box {
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 11.5px; text-transform: uppercase; color: var(--slate-500); font-weight: 700; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 26px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; background: #2563eb; border-radius: 999px; }
+    .bar-fill-green { background: #10b981; }
+    .bar-fill-yellow { background: #f59e0b; }
+    .bar-fill-red { background: #ef4444; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 6px;
+      border-left: 4px solid;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .alert-RED { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
+    .alert-YELLOW { background: var(--yellow-bg); border-color: var(--yellow-bd); color: var(--yellow-fg); }
+    .alert-GREEN { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-fg); }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .muted { color: var(--slate-500); }
+    ul { margin: 6px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 5px; }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto 36px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      .topbar { background: #0f1f3d !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; break-inside: avoid; border: 1px solid #d1d5db; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        Claude Conjectures Auditor <span>| R&amp;D &amp; Regulatory Preliminary Audit</span>
+      </div>
+      <div class="topbar-meta">
+  <a href="../index.html" class="no-print">&larr; Portfolio Dashboard</a> &nbsp;|&nbsp;
+        Generated 2026-12-18 22:39:36 UTC · v0.1.0
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+  <!-- Executive Header Card -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+      <div style="flex:1; min-width:300px;">
+        <div class="mono muted" style="margin-bottom:4px;">
+          DOSSIER ID: <strong>CONJ-315</strong>
+          · Catalog I &gt; Chapter VII: Origins of cellular complexity
+· Catalog Version: 2026-12-17        </div>
+        <h1>Some bacteria may encode a homolog of p52, the TFIIH subunit that anchors XPB in eukaryotes</h1>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="badge badge-info">Gene evolution</span>
+          <span class="badge badge-info">other</span>
+            <span class="badge badge-NA">Non-Human Scope</span>
+            <span class="badge badge-NA">Bacteria</span>
+            <span class="badge badge-NA">Gene evolution</span>
+            <span class="badge badge-NA">Protein structure</span>
+            <span class="badge badge-NA">Gene regulation</span>
+            <span class="badge badge-NA">Gene gain and loss</span>
+            <span class="badge badge-NA">Eukaryote origins</span>
+            <span class="badge badge-NA">Protein folds</span>
+            <span class="badge badge-NA">Molecular evolution</span>
+            <a class="pill-link" href="https://conjectures.claude.com/genome-gazing/315" target="_blank" rel="noopener">Official Anthropic Catalog Entry &#8599;</a>
+        </div>
+      </div>
+
+      <div style="text-align:right; min-width:230px;">
+        <span class="badge badge-YELLOW" style="font-size:13.5px; padding:7px 14px;">
+&#9650;          YELLOW
+        </span>
+        <div style="margin-top:8px;">
+          <span style="font-size:32px; font-weight:800; color:#0f1f3d;">87.8</span>
+          <span class="muted" style="font-size:15px;">/ 100</span>
+        </div>
+        <div class="muted" style="font-size:12px;">Evidence &amp; Traceability Index</div>
+      </div>
+    </div>
+
+    <div class="alert alert-YELLOW" style="margin-top:16px; margin-bottom:0;">
+      <strong>YELLOW — Expert Review Required (In Silico / Partial Evidence)</strong><br>
+      Biologically plausible and traceable in public databases, but requires domain-expert review and bench validation before treating the mechanism as established (computational-only evidence, partial annotation, or minor prior-art overlap).
+    </div>
+
+  </section>
+
+  <!-- Hard Flags (if any) -->
+  <section class="card">
+    <h2>Triggered Audit Flags &amp; Regulatory Cautions</h2>
+      <div class="alert alert-YELLOW">
+        <strong>[YELLOW · IN_SILICO_ONLY] Computational-only hypothesis awaiting wet-lab proof</strong><br>
+        No wet-lab validation has been performed yet; classified for expert review per regulatory rubric.
+      </div>
+  </section>
+
+  <!-- Section 1: Claim vs Verified Primary Evidence -->
+  <section class="card">
+    <h2>1. Original Claude Conjecture vs. Verified Database Evidence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Audit Dimension</th>
+          <th style="width:41%;">Original Claim (Anthropic Catalog)</th>
+          <th style="width:41%;">Independent Verification Findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Hypothesis &amp; Mechanism</strong></td>
+          <td>
+            <p style="margin:0 0 8px;">In eukaryotes, the translocase XPB helps open DNA for both transcription initiation and nucleotide excision repair, and it is anchored in the TFIIH complex by its partner, p52. The same type of XPB occurs in certain bacteria, where it is thought to act without such a complex. If the conjecture is correct, a homolog of p52 would give some of these bacteria counterparts of both XPB and its anchor. If these counterparts bind each other, a core partnership of eukaryotic transcription and DNA repair could predate eukaryotes.</p>
+            <p style="margin:0;" class="muted"><strong>Proposed mechanism:</strong> In human TFIIH, p52 contains the same fold as XPB’s N-terminal domain [1][2] and uses this fold to bind XPB [1]. The eukaryote-type XPB of bacteria also contains the fold but is thought to act without a TFIIH-like complex [3]. A survey of 18,625 bacterial genomes now shows that this XPB is co-inherited with a second protein that, like p52, shares the fold but lacks a helicase motor (Fig. 1a). This helicase-less protein was found in 2,942 of 2,979 genomes with XPB, but in only 29 of 520 genomes that lack XPB and come from the same phyla. In Actinomycetota, the phylum that supplied most examples, the protein was closer in sequence to eukaryotic XPB than to p52, but in other phyla it matched both, and searches did not consistently favor either (Fig. 1c). In addition, some phylogenies grouped the protein with p52 rather than with XPB. Outside Actinomycetota, some helicase-less proteins may thus be bacterial homologs of p52.</p>
+          </td>
+          <td>
+            <p style="margin:0 0 8px;"><strong>Literature scan:</strong>
+              11 independent PubMed / Europe PMC hits evaluated
+              (0 contradiction signals,
+              0 prior-art overlaps).
+            </p>
+            <p style="margin:0;"><strong>Anthropic wet-lab disclosure:</strong>
+                Computational / archival reanalysis only (no wet-lab validation reported).
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Target Genes &amp; Proteins</strong></td>
+          <td>
+            <ul>
+                <li>
+                  <strong>TFIIH</strong>
+ (A candidate bacterial p52) · UniProt: <span class="mono">A0R450</span>                </li>
+                <li>
+                  <strong>XPB</strong>
+ (XPB) · UniProt: <span class="mono">O13768</span>                </li>
+            </ul>
+              <div class="muted" style="font-size:12px; margin-top:6px;">
+                <strong>Primary repository accessions cited (9):</strong>
+                <span class="mono">A0R450, O13768, Q6E6J3, 6RO4, PF13625, PRJEB36893, PRJEB60959, PRJEB7261, SRR7819652</span>
+              </div>
+          </td>
+          <td>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed #e5e7eb;">
+                <strong>TFIIH</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">uncharacterized_gap</span><br>
+                  UniProt: <a class="pill-link" href="https://www.uniprot.org/uniprotkb/A0R450" target="_blank" rel="noopener">A0R450</a>
+                  (TrEMBL Unreviewed,
+                  Score: 1/5)
+                    <a class="pill-link" href="https://alphafold.ebi.ac.uk/entry/A0R450" target="_blank" rel="noopener">AlphaFoldDB</a>
+<br>
+                  <span class="muted">Helicase XPB/Ssl2 N-terminal domain-containing protein</span><br>
+                <span class="muted" style="font-size:12.5px;">Official database entry exists but lacks settled functional annotation (or is annotated as non-coding/uncharacterized), supporting genuine novelty.</span>
+              </div>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed #e5e7eb;">
+                <strong>XPB</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">well_characterized</span><br>
+                  UniProt: <a class="pill-link" href="https://www.uniprot.org/uniprotkb/O13768" target="_blank" rel="noopener">O13768</a>
+                  (Swiss-Prot Reviewed,
+                  Score: 5/5)
+                    <a class="pill-link" href="https://alphafold.ebi.ac.uk/entry/O13768" target="_blank" rel="noopener">AlphaFoldDB</a>
+<br>
+                  <span class="muted">General transcription and DNA repair factor IIH helicase/translocase subunit XPB</span><br>
+                <span class="muted" style="font-size:12.5px;">Well-annotated Swiss-Prot / NCBI Gene entry; conjecture proposes a non-canonical or secondary mechanism beyond standard annotation.</span>
+              </div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Human Clinical Relevance (ClinVar)</strong></td>
+          <td>
+              Non-human organism (Gene evolution).
+          </td>
+          <td>
+              <span class="badge badge-NA">N/A — Non-Human Organism</span>
+              <div class="muted" style="margin-top:4px; font-size:12.5px;">Not applicable — target organism is non-human (Gene evolution). Clinical weight redistributed to database &amp; literature dimensions.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Computational Evidence &amp; Limitations Noted by Anthropic</strong></td>
+          <td>
+            <strong>Bioinformatic evidence:</strong>
+            <ul>
+                <li>Of 18,625 bacterial genomes searched, 2,979 encoded eukaryote-type XPB. Nearly all of these (2,942) also encoded a helicase-less protein, which shares XPB’s N-terminal domain but lacks a helicase motor. By contrast, the protein occurred in only 29 of 520 control genomes, which were drawn from the same phyla but lacked XPB (Fig. 1b). A separate count found the protein in 98–99% of 2,109 genomes with XPB versus 7.6% of 529 controls (Fig. 2a), and i</li>
+                <li>Putative relatives of the helicase-less protein have been annotated as p52 (20 bacterial proteins in InterPro 111.0; see also [4]) or, in archaea, as XPB-like [5]. To test whether p52 or XPB is the closer match, whole-protein sequence profiles were built from overlapping subsets of helicase-less proteins and searched against eukaryotic proteins. All 67 profiles from the phylum Actinomycetota ranked XPB first. For the 146 profiles from other phyla</li>
+                <li>To test whether the helicase-less protein could bind XPB as p52 does in human TFIIH [1], the protein’s shared domain and the small unit after it were modeled with the XPB N-terminal domain from the same genome (a native pair). For 15 of 17 native pairs, including 10 of the 12 pairs whose genomes supplied the controls, the program ESMFold2 predicted the pose that p52 and XPB adopt in TFIIH. However, it predicted the same pose for 98 of 132 control</li>
+                <li>A counterpart of the XPB–p52 complex was sought in a reanalysis of affinity-purification mass spectrometry data from M. smegmatis [6]. Four pull-downs had used the RNA polymerase subunit RpoA as bait, and 28 had used other baits. The helicase-less protein appeared only with RpoA, in three of the four pull-downs, whereas XPB appeared only with the other baits, in at least 17 of the 28. These data therefore do not support a complex between the two </li>
+            </ul>
+          </td>
+          <td>
+            <strong>Limitations disclosed by Anthropic:</strong>
+            <ul>
+                <li>Co-inheritance does not show that the proteins interact, because neighboring genes could be transferred together. Where the genes lie apart, an inconclusive test found joint loss in only 5 of 21 cases, versus 70% expected.</li>
+                <li>The helicase-less protein could instead be an independent, ancient copy of XPB’s N-terminal domain. In one analysis of the shared domain, p52 outscored both eukaryotic and bacterial XPB in only 32 of 563 families.</li>
+                <li>Structure predictions alone do not show whether the proteins bind. Confidence scores argue slightly against p52-like binding: eukaryotic XPB–p52 pairs scored far above XPB–XPB controls, whereas native bacterial pairs scored no higher than such controls.</li>
+                <li>The pull-downs argue only weakly against a complex with XPB, because neither protein served as bait. The helicase-less protein did not copurify with RNA polymerase in M. bovis BCG or in three other mycobacterial experiments.</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Score Breakdown & Audit Checklist -->
+  <section class="card">
+    <h2>2. Evidence &amp; Traceability Score Breakdown</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Weighted Scoring Dimensions</h3>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Citation Traceability &amp; Integrity</strong>
+              <span>
+                  <strong>100.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +25.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 100.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">11/11 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 1.00).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Database Grounding &amp; Novelty Gap</strong>
+              <span>
+                  <strong>95.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +28.5)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 95.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Primary target exists in UniProtKB/NCBI Gene with uncharacterized or non-coding annotation — high novelty gap confirmed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Literature Novelty (Prior Art &amp; Refutation)</strong>
+              <span>
+                  <strong>92.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +27.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 92.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Scanned 11 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Human Clinical Relevance (ClinVar)</strong>
+              <span>
+                  <span class="muted">N/A (redistributed)</span>
+              </span>
+            </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">N/A — Non-human organism (Gene evolution); clinical weight redistributed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Experimental Maturity (In Silico vs. Wet-Lab)</strong>
+              <span>
+                  <strong>45.0</strong>/100
+                  <span class="muted">(w=15% &rarr; +6.8)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-yellow"
+                     style="width: 45.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+          </div>
+      </div>
+
+      <div>
+        <h3>Regulatory Audit Checklist</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Status</th>
+              <th>Verification Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td class="mono"><strong>CIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Declared PMIDs/DOIs/PMCIDs resolve in official registries without retractions</div>
+                  <div class="muted" style="font-size:12px;">11/11 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 1.00).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>DB-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Target gene/protein verified in UniProtKB / NCBI Gene with documented annotation status</div>
+                  <div class="muted" style="font-size:12px;">Primary target exists in UniProtKB/NCBI Gene with uncharacterized or non-coding annotation — high novelty gap confirmed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>LIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Independent PubMed &amp; Europe PMC/bioRxiv scan shows no refutation or duplicate prior discovery</div>
+                  <div class="muted" style="font-size:12px;">Scanned 11 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>CLIN-01</strong></td>
+                <td><span class="badge badge-NA">NA</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Human gene checked against ClinVar for pathogenic variants and disease associations</div>
+                  <div class="muted" style="font-size:12px;">N/A — Non-human organism (Gene evolution); clinical weight redistributed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>EXP-01</strong></td>
+                <td><span class="badge badge-WARN">WARN</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Distinguishes purely computational predictions from preliminary wet-lab supported claims</div>
+                  <div class="muted" style="font-size:12px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Citation Verification -->
+  <section class="card">
+    <h2>3. Declared Citation Traceability Audit (11 References)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:13%;">Status</th>
+          <th style="width:32%;">Cited Reference &amp; Claimed Finding</th>
+          <th style="width:35%;">Resolved Official Metadata</th>
+          <th style="width:20%;">Direct Audit Links</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Greber et al. 2019, eLife. “The complete structure of the human TFIIH core complex.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A 3.7 Å cryo-EM structure of human TFIIH core showed p52 clutch residues 306–399 adopt the XPB N-terminal-domain fold, forming a pseudo-symmetric dimer recruiting XPB</div>
+            </td>
+            <td>
+                <div><strong>The complete structure of the human TFIIH core complex</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  eLife
+ (2019)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/30860024/" target="_blank" rel="noopener">PMID: 30860024</a>
+                <a class="pill-link" href="https://doi.org/10.7554/elife.44771" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Luo et al. 2015, Molecular Cell. “Architecture of the Human and Yeast General Transcription and DNA Repair Factor TFIIH.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The study examined the architecture of the human and yeast general transcription and DNA repair factor TFIIH</div>
+            </td>
+            <td>
+                <div><strong>Architecture of the Human and Yeast General Transcription and DNA Repair Factor TFIIH</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Molecular cell
+ (2015)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/26340423/" target="_blank" rel="noopener">PMID: 26340423</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.molcel.2015.07.016" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Balasingham et al. 2012, PLoS ONE. “Enzymatic Activities and DNA Substrate Specificity of Mycobacterium tuberculosis DNA Helicase XPB.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Characterizing Mycobacterium tuberculosis XPB as a 3′→5′ helicase with strand-annealing activity, the study noted that TFIIH p44 and p52 homologs have not been found in bacteria</div>
+            </td>
+            <td>
+                <div><strong>Enzymatic activities and DNA substrate specificity of Mycobacterium tuberculosis DNA helicase XPB</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  PloS one
+ (2012)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/22615856/" target="_blank" rel="noopener">PMID: 22615856</a>
+                <a class="pill-link" href="https://doi.org/10.1371/journal.pone.0036960" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Altae-Tran et al. 2023, Science. “Uncovering the functional diversity of rare CRISPR-Cas systems with deep terascale clustering.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A terascale clustering search identified 188 previously unreported CRISPR-linked gene modules, including adaptation-module associations with genes labeled Tfb2 (transcription factor B subunit 2)</div>
+            </td>
+            <td>
+                <div><strong>Uncovering the functional diversity of rare CRISPR-Cas systems with deep terascale clustering</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Science (New York, N.Y.)
+ (2023)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/37995242/" target="_blank" rel="noopener">PMID: 37995242</a>
+                <a class="pill-link" href="https://doi.org/10.1126/science.adi1910" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Méheust et al. 2022, BMC Biology. “Conserved and lineage-specific hypothetical proteins may have played a central role in the rise and diversification of major archaeal groups.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Identified archaeal TFIIH-like genes in three Theionarchaea and three Asgard genomes, with distant homology to yeast RAD25 (XPB)</div>
+            </td>
+            <td>
+                <div><strong>Conserved and lineage-specific hypothetical proteins may have played a central role in the rise and diversification of major archaeal groups</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  BMC biology
+ (2022)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/35790962/" target="_blank" rel="noopener">PMID: 35790962</a>
+                <a class="pill-link" href="https://doi.org/10.1186/s12915-022-01348-6" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Płociński et al. 2014, PLoS ONE. “Identification of Protein Partners in Mycobacteria Using a Single-Step Affinity Purification Method.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Single-step eGFP affinity purification with mass spectrometry in mycobacteria recovered RNA polymerase core subunits and sigma factors with RpoA as bait, and UV-dependent UvrA partners</div>
+            </td>
+            <td>
+                <div><strong>Identification of protein partners in mycobacteria using a single-step affinity purification method</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  PloS one
+ (2014)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/24664103/" target="_blank" rel="noopener">PMID: 24664103</a>
+                <a class="pill-link" href="https://doi.org/10.1371/journal.pone.0091380" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Fishburn et al. 2015, Proceedings of the National Academy of Sciences. “Double-stranded DNA translocase activity of transcription factor TFIIH and the mechanism of RNA polymerase II open complex formation.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Yeast TFIIH showed an XPB-dependent double-stranded DNA translocase activity, whose direction implied that it unwinds promoters by reeling DNA into the polymerase and creating torsional strain</div>
+            </td>
+            <td>
+                <div><strong>Double-stranded DNA translocase activity of transcription factor TFIIH and the mechanism of RNA polymerase II open complex formation</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Proceedings of the National Academy of Sciences of the United States of America
+ (2015)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/25775526/" target="_blank" rel="noopener">PMID: 25775526</a>
+                <a class="pill-link" href="https://doi.org/10.1073/pnas.1417709112" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Kappenberger et al. 2020, Nucleic Acids Research. “How to limit the speed of a motor: the intricate regulation of the XPB ATPase and translocase in TFIIH.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Eukaryotic p52, with the p8 subunit, both activated the XPB ATPase and limited its speed, and XPB acted as a translocase only within the complete TFIIH core</div>
+            </td>
+            <td>
+                <div><strong>How to limit the speed of a motor: the intricate regulation of the XPB ATPase and translocase in TFIIH</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nucleic acids research
+ (2020)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/33196848/" target="_blank" rel="noopener">PMID: 33196848</a>
+                <a class="pill-link" href="https://doi.org/10.1093/nar/gkaa911" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Liu et al. 2008, Cell. “Structure of the DNA Repair Helicase XPD.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The crystal structure and biochemistry of XPD from the archaeon Sulfolobus tokodaii explained the phenotypes of mutations in its human counterpart, a helicase of TFIIH</div>
+            </td>
+            <td>
+                <div><strong>Structure of the DNA repair helicase XPD</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Cell
+ (2008)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/18510925/" target="_blank" rel="noopener">PMID: 18510925</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.cell.2008.04.029" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">DuPrez et al. 2020, Nucleic Acids Research. “Structural basis of the XPB–Bax1 complex as a dynamic helicase–nuclease machinery for DNA repair.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Crystal structures showed XPB from the archaea Archaeoglobus fulgidus and Sulfolobus tokodaii bound to the nuclease Bax1, which regulated the ATPase activity of XPB</div>
+            </td>
+            <td>
+                <div><strong>Structural basis of the XPB-Bax1 complex as a dynamic helicase-nuclease machinery for DNA repair</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nucleic acids research
+ (2020)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/32374860/" target="_blank" rel="noopener">PMID: 32374860</a>
+                <a class="pill-link" href="https://doi.org/10.1093/nar/gkaa324" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Tobiasson et al. 2026, Nature. “Dominant contribution of Asgard archaea to eukaryogenesis.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Phylogenetic tests traced most conserved eukaryotic systems chiefly to Asgard archaea and implied numerous but sporadic gene acquisitions from bacteria, both before and after mitochondrial endosymbiosis</div>
+            </td>
+            <td>
+                <div><strong>Dominant contribution of Asgard archaea to eukaryogenesis</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature
+ (2026)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/41535464/" target="_blank" rel="noopener">PMID: 41535464</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41586-025-09960-6" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Independent Literature / Prior Art Scan -->
+  <section class="card">
+    <h2>4. Independent Literature Scan (PubMed &amp; Europe PMC / Preprints)</h2>
+    <p class="muted" style="margin-top:0;">
+      Independent publications and preprints retrieved excluding papers already cited in the Anthropic conjecture card.
+    </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:16%;">Signal</th>
+            <th style="width:46%;">Publication / Preprint</th>
+            <th style="width:20%;">Audit Rationale</th>
+            <th style="width:18%;">Links</th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>CDK7 kinase activity promotes RNA polymerase II promoter escape by facilitating initiation factor release</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Velychko T, Mohammad E, Ferrer-Vicens I, Parfentev I et al. · Molecular cell
+ (2024)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/38821049/" target="_blank" rel="noopener">PMID: 38821049</a>
+                  <a class="pill-link" href="https://doi.org/10.1016/j.molcel.2024.05.007" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>Structural polymorphism of the PH domain in TFIIH</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Okuda M, Nishimura Y · Bioscience reports
+ (2023)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/37340985/" target="_blank" rel="noopener">PMID: 37340985</a>
+                  <a class="pill-link" href="https://doi.org/10.1042/BSR20230846" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>Structures of the human Mediator and Mediator-bound preinitiation complex</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Chen X, Yin X, Li J, Wu Z et al. · Science (New York, N.Y.)
+ (2021)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/33958484/" target="_blank" rel="noopener">PMID: 33958484</a>
+                  <a class="pill-link" href="https://doi.org/10.1126/science.abg0635" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 956 cites                </div>
+              </td>
+              <td>
+                <strong>Dual proteome-scale networks reveal cell-specific remodeling of the human interactome</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Huttlin EL, Bruckner RJ, Navarrete-Perea J, Cannon JR, Baltier K, Gebreab F, Gygi MP, Thornock A, Zarraga G, Tam S, Szpyt J, Gassaway BM, Panov A, Parzen H, Fu S, Golbazi A, Maenpaa E, Stricker K, Guha Thakurta S, Zhang T, Rad R, Pan J, Nusinow DP, Paulo JA, Schweppe DK, Vaites LP, Harper JW, Gygi SP. · Cell
+ (2021)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/33961781/" target="_blank" rel="noopener">PMID: 33961781</a>
+                  <a class="pill-link" href="https://doi.org/10.1016/j.cell.2021.04.011" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>Structure and mechanism of the RNA polymerase II transcription machinery</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Schier AC, Taatjes DJ · Genes &amp; development
+ (2020)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/32238450/" target="_blank" rel="noopener">PMID: 32238450</a>
+                  <a class="pill-link" href="https://doi.org/10.1101/gad.335679.119" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>Promoter Distortion and Opening in the RNA Polymerase II Cleft</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Dienemann C, Schwalb B, Schilbach S, Cramer P · Molecular cell
+ (2019)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/30472190/" target="_blank" rel="noopener">PMID: 30472190</a>
+                  <a class="pill-link" href="https://doi.org/10.1016/j.molcel.2018.10.014" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 1556 cites                </div>
+              </td>
+              <td>
+                <strong>The multifaceted roles of PARP1 in DNA repair and chromatin remodelling</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Ray Chaudhuri A, Nussenzweig A. · Nature reviews. Molecular cell biology
+ (2017)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/28676700/" target="_blank" rel="noopener">PMID: 28676700</a>
+                  <a class="pill-link" href="https://doi.org/10.1038/nrm.2017.53" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 1075 cites                </div>
+              </td>
+              <td>
+                <strong>Promoter-proximal pausing of RNA polymerase II: emerging roles in metazoans</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Adelman K, Lis JT. · Nature reviews. Genetics
+ (2012)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/22986266/" target="_blank" rel="noopener">PMID: 22986266</a>
+                  <a class="pill-link" href="https://doi.org/10.1038/nrg3293" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 1130 cites                </div>
+              </td>
+              <td>
+                <strong>Heat shock factors: integrators of cell stress, development and lifespan</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Akerfelt M, Morimoto RI, Sistonen L. · Nature reviews. Molecular cell biology
+ (2010)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/20628411/" target="_blank" rel="noopener">PMID: 20628411</a>
+                  <a class="pill-link" href="https://doi.org/10.1038/nrm2938" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 938 cites                </div>
+              </td>
+              <td>
+                <strong>Understanding protein non-folding</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Uversky VN, Dunker AK. · Biochimica et biophysica acta
+ (2010)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/20117254/" target="_blank" rel="noopener">PMID: 20117254</a>
+                  <a class="pill-link" href="https://doi.org/10.1016/j.bbapap.2010.01.017" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 1086 cites                </div>
+              </td>
+              <td>
+                <strong>RNA-binding proteins: modular design for efficient function</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Lunde BM, Moore C, Varani G. · Nature reviews. Molecular cell biology
+ (2007)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/17473849/" target="_blank" rel="noopener">PMID: 17473849</a>
+                  <a class="pill-link" href="https://doi.org/10.1038/nrm2178" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+        </tbody>
+      </table>
+  </section>
+
+  <!-- Section 5: Protein / Gene Detailed Annotations -->
+  <section class="card">
+    <h2>5. Detailed Protein &amp; Gene Database Profiles (UniProtKB &amp; NCBI Gene)</h2>
+      <div style="border:1px solid #e5e7eb; border-radius:6px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">TFIIH</strong>
+            <span class="muted">(Gene evolution)</span>
+          </div>
+          <div>
+<a class="pill-link" href="https://www.uniprot.org/uniprotkb/A0R450" target="_blank" rel="noopener">UniProt: A0R450</a><a class="pill-link" href="https://alphafold.ebi.ac.uk/entry/A0R450" target="_blank" rel="noopener">AlphaFoldDB</a>          </div>
+        </div>
+          <p style="margin:6px 0 4px; font-size:12.5px;"><strong>InterPro Domains:</strong> IPR032830: XPB/Ssl2_N</p>
+      </div>
+      <div style="border:1px solid #e5e7eb; border-radius:6px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">XPB</strong>
+            <span class="muted">(Gene evolution)</span>
+          </div>
+          <div>
+<a class="pill-link" href="https://www.uniprot.org/uniprotkb/O13768" target="_blank" rel="noopener">UniProt: O13768</a><a class="pill-link" href="https://alphafold.ebi.ac.uk/entry/O13768" target="_blank" rel="noopener">AlphaFoldDB</a>          </div>
+        </div>
+          <p style="margin:8px 0 4px;"><strong>UniProt Function:</strong> Probable ATP-dependent 3&#39;-5&#39; DNA helicase/translocase (Probable) (PubMed:15937491). Binds dsDNA rather than ssDNA, unzipping it in a translocase rather than classical helicase activity (By similarity). Component of the general transcription and DNA repair factor IIH (TFIIH) core complex. When complexed to CDK-activating kinase (CAK), involved in RNA transcription by RNA polymerase II. Also involved in transcription-coupled nucleotide excision repair (NER) of damaged DNA. In NER, TFIIH acts by opening DNA around the lesion to allow the excision of the damaged oligonucleotide and its replacement by a new DNA fragment (By similarity). The ATPase activity of XPB/ptr8, but not its helicase activity, is required for DNA opening (PubMed:15937491). In transcription, TFIIH has an essential role in transcription initiation. When the pre-initiation complex (PIC) has been established, TFIIH is required for promoter opening and promoter escape. The ATP-dependent helicase activity of XPB/ptr8 is required for promoter escape but not for promoter opening (PubMed:15937491). Plays a role in mRNA export (PubMed:15937491, PubMed:17212653)</p>
+          <p style="margin:6px 0 4px; font-size:12.5px;"><strong>InterPro Domains:</strong> IPR050615: ATP-dep_DNA_Helicase · IPR032438: ERCC3_RAD25_C · IPR006935: Helicase/UvrB_N · IPR014001: Helicase_ATP-bd · IPR001650: Helicase_C-like · IPR027417: P-loop_NTPase · IPR001161: XPB/Ssl2 · IPR032830: XPB/Ssl2_N</p>
+          <p style="margin:4px 0 0; font-size:12.5px;" class="muted"><strong>GO Terms:</strong> GO:0000112: C:nucleotide-excision repair factor 3 complex · GO:0005634: C:nucleus · GO:0000439: C:transcription factor TFIIH core complex · GO:0005675: C:transcription factor TFIIH holo complex · GO:0097550: C:transcription preinitiation complex · GO:0043138: F:3&#39;-5&#39; DNA helicase activity · GO:0005524: F:ATP binding · GO:0016887: F:ATP hydrolysis activity · GO:0003677: F:DNA binding · GO:0016251: F:RNA polymerase II general transcription initiation factor activity</p>
+      </div>
+  </section>
+
+  <!-- Section 6: Wet-Lab Validation Roadmap -->
+  <section class="card">
+    <h2>6. Conclusion &amp; Required Wet-Lab Validation Plan</h2>
+    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:10px;">
+      <span class="badge badge-info">Recommended Stage: Initial Functional Wet-Lab Validation</span>
+      <span class="badge badge-NA">Estimated Complexity: Moderate to High (Depends on organism tractability)</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Priority Bench Experiments</h3>
+        <ol style="margin:6px 0 8px 20px; padding:0;">
+            <li style="margin-bottom:6px;">Design a direct genetic perturbation (knockout/knockdown with rescue) in the native organism or a tractable heterologous model.</li>
+            <li style="margin-bottom:6px;">Measure the claimed biochemical or molecular phenotype using orthogonal analytical readouts (biochemical assay + sequencing/mass spectrometry).</li>
+            <li style="margin-bottom:6px;">Replicate key findings across at least three independent biological replicates with blinded analysis.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Mandatory Controls</h3>
+        <ul>
+            <li>Catalytic or structural loss-of-function point mutant control.</li>
+            <li>Untreated / mock-perturbed baseline control.</li>
+        </ul>
+        <h3>Falsification Criteria (Go / No-Go)</h3>
+        <ul>
+            <li>Predicted molecular phenotype fails to appear in biological replicates or disappears when controlling for assay artifacts.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Reproducibility & Audit Trail -->
+  <section class="card">
+    <h2>7. Reproducibility &amp; Query Audit Trail</h2>
+    <div class="mono muted" style="font-size:12px; margin-bottom:8px;">
+      Run ID: #264 ·
+      Audited UTC: 2026-12-18 22:21:13 UTC ·
+      Input SHA-256: 6a193b850c93a50a3bd4385521c8d9a5b8eaf60d7362c8946b7841ec13ba81a9
+    </div>
+    <details>
+      <summary style="cursor:pointer; font-weight:600; color:#1b3159;">
+        Inspect exact API queries executed (7 calls)
+      </summary>
+      <ul class="mono" style="margin-top:8px; font-size:12px; color:#374151;">
+          <li>EuropePMC batch citation lookup: 11 DOIs, 0 PMCIDs, 0 PMIDs</li>
+          <li>PubMed search: (&#34;TFIIH&#34;[Title/Abstract]) AND (&#34;Gene evolution&#34; OR &#34;Protein structure&#34; OR &#34;Gene regulation&#34;)</li>
+          <li>EuropePMC search (incl. preprints): (&#34;TFIIH&#34;) AND (&#34;Gene evolution&#34; OR &#34;Protein structure&#34; OR &#34;Gene regulation&#34;)</li>
+          <li>UniProtKB accession lookup: A0R450</li>
+          <li>NCBI Gene lookup: symbol=TFIIH id=None org=Gene evolution</li>
+          <li>UniProtKB accession lookup: O13768</li>
+          <li>NCBI Gene lookup: symbol=XPB id=None org=Gene evolution</li>
+      </ul>
+    </details>
+  </section>
+  </main>
+
+  <footer>
+    Reproducible scientific audit generated by <strong>Claude Conjectures Auditor v0.1.0</strong>.
+    All external identifiers resolve directly to authoritative public registries (PubMed, Europe PMC, Crossref, UniProtKB, NCBI Gene, ClinVar).
+  </footer>
+</body>
+</html>

@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Dossier: CONJ-233 — Magnetic fields from neuronal currents may directly shift MRI phase during human sleep slow waves</title>
+  <style>
+    :root {
+      --navy: #0f1f3d;
+      --navy-soft: #1b3159;
+      --slate-900: #111827;
+      --slate-700: #374151;
+      --slate-500: #6b7280;
+      --slate-200: #e5e7eb;
+      --slate-100: #f3f4f6;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --green-bg: #ecfdf5;
+      --green-fg: #065f46;
+      --green-bd: #10b981;
+      --yellow-bg: #fffbeb;
+      --yellow-fg: #92400e;
+      --yellow-bd: #f59e0b;
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+      --red-bd: #ef4444;
+      --blue-bg: #eff6ff;
+      --blue-fg: #1d4ed8;
+      --blue-bd: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 16px 28px;
+      border-bottom: 4px solid #3b82f6;
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      font-size: 15px;
+      text-transform: uppercase;
+    }
+    .brand span { color: #93c5fd; font-weight: 500; }
+    .topbar-meta { font-size: 12.5px; color: #cbd5e1; }
+    .topbar a { color: #bfdbfe; }
+
+    .container {
+      max-width: 1180px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 2px rgba(15, 31, 61, 0.04);
+    }
+
+    h1 { font-size: 23px; margin: 0 0 8px; color: var(--navy); line-height: 1.28; }
+    h2 {
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy-soft);
+      border-bottom: 2px solid var(--slate-200);
+      padding-bottom: 6px;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 14.5px; color: var(--slate-900); margin: 14px 0 6px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-GREEN { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-YELLOW { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-RED { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-PASS { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-WARN { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-FAIL { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-NA { background: var(--slate-100); color: var(--slate-500); border-color: var(--slate-200); }
+    .badge-info { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); font-weight: 600; }
+
+    .pill-link {
+      display: inline-block;
+      padding: 2px 8px;
+      margin: 2px 4px 2px 0;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+      border: 1px solid var(--blue-bd);
+    }
+    .pill-link:hover { background: #dbeafe; text-decoration: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--navy-soft);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    tr:hover td { background: #f9fafb; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+
+    .kpi-box {
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 11.5px; text-transform: uppercase; color: var(--slate-500); font-weight: 700; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 26px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; background: #2563eb; border-radius: 999px; }
+    .bar-fill-green { background: #10b981; }
+    .bar-fill-yellow { background: #f59e0b; }
+    .bar-fill-red { background: #ef4444; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 6px;
+      border-left: 4px solid;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .alert-RED { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
+    .alert-YELLOW { background: var(--yellow-bg); border-color: var(--yellow-bd); color: var(--yellow-fg); }
+    .alert-GREEN { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-fg); }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .muted { color: var(--slate-500); }
+    ul { margin: 6px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 5px; }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto 36px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      .topbar { background: #0f1f3d !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; break-inside: avoid; border: 1px solid #d1d5db; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        Claude Conjectures Auditor <span>| R&amp;D &amp; Regulatory Preliminary Audit</span>
+      </div>
+      <div class="topbar-meta">
+  <a href="../index.html" class="no-print">&larr; Portfolio Dashboard</a> &nbsp;|&nbsp;
+        Generated 2026-12-18 22:39:35 UTC · v0.1.0
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+  <!-- Executive Header Card -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+      <div style="flex:1; min-width:300px;">
+        <div class="mono muted" style="margin-bottom:4px;">
+          DOSSIER ID: <strong>CONJ-233</strong>
+          · Catalog I &gt; Chapter VIII: Animal and human biology
+· Catalog Version: 2026-12-17        </div>
+        <h1>Magnetic fields from neuronal currents may directly shift MRI phase during human sleep slow waves</h1>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="badge badge-info">Homo sapiens</span>
+          <span class="badge badge-info">other</span>
+            <span class="badge badge-info">Human Clinical Scope</span>
+            <span class="badge badge-NA">Vertebrates</span>
+            <span class="badge badge-NA">Humans</span>
+            <span class="badge badge-NA">Signaling and physiology</span>
+            <span class="badge badge-NA">Neuroscience</span>
+            <span class="badge badge-NA">Mammals</span>
+            <span class="badge badge-NA">Magnetic resonance imaging</span>
+            <span class="badge badge-NA">sleep slow waves</span>
+            <span class="badge badge-NA">simultaneous EEG-fMRI</span>
+            <a class="pill-link" href="https://conjectures.claude.com/genome-gazing/233" target="_blank" rel="noopener">Official Anthropic Catalog Entry &#8599;</a>
+        </div>
+      </div>
+
+      <div style="text-align:right; min-width:230px;">
+        <span class="badge badge-RED" style="font-size:13.5px; padding:7px 14px;">
+&#9632;          RED
+        </span>
+        <div style="margin-top:8px;">
+          <span style="font-size:32px; font-weight:800; color:#0f1f3d;">67.8</span>
+          <span class="muted" style="font-size:15px;">/ 100</span>
+        </div>
+        <div class="muted" style="font-size:12px;">Evidence &amp; Traceability Index</div>
+      </div>
+    </div>
+
+    <div class="alert alert-RED" style="margin-top:16px; margin-bottom:0;">
+      <strong>RED — Contradiction, Prior Art, or Traceability Alert</strong><br>
+      Critical audit alert triggered. One or more hard flags (retracted/unresolved citations, direct refutation, ungrounded target, or duplicate prior art) prevent endorsement without substantive revision.
+    </div>
+
+  </section>
+
+  <!-- Hard Flags (if any) -->
+  <section class="card">
+    <h2>Triggered Audit Flags &amp; Regulatory Cautions</h2>
+      <div class="alert alert-RED">
+        <strong>[RED · UNGROUNDED_ENTITY] Target gene/protein not grounded in official databases</strong><br>
+        Neither UniProtKB nor NCBI Gene returned a record and no primary sequence/archive accession was provided.
+      </div>
+      <div class="alert alert-YELLOW">
+        <strong>[YELLOW · IN_SILICO_ONLY] Computational-only hypothesis awaiting wet-lab proof</strong><br>
+        No wet-lab validation has been performed yet; classified for expert review per regulatory rubric.
+      </div>
+  </section>
+
+  <!-- Section 1: Claim vs Verified Primary Evidence -->
+  <section class="card">
+    <h2>1. Original Claude Conjecture vs. Verified Database Evidence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Audit Dimension</th>
+          <th style="width:41%;">Original Claim (Anthropic Catalog)</th>
+          <th style="width:41%;">Independent Verification Findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Hypothesis &amp; Mechanism</strong></td>
+          <td>
+            <p style="margin:0 0 8px;">Functional MRI is thought to detect neuronal activity only indirectly, through delayed changes in blood flow. However, neuronal currents also generate a weak magnetic field. If the conjecture is correct, this field would instantly shift image phase, an angle that MRI records alongside brightness, during the slow electrical waves of sleep. This faint shift would emerge when hours of scans are aligned to EEG and averaged. An ordinary MRI sequence could thus capture a direct trace of slow neuronal currents in the sleeping brain.</p>
+            <p style="margin:0;" class="muted"><strong>Proposed mechanism:</strong> Perhaps the best evidence yet that MRI can detect neuronal magnetic fields comes from the isolated turtle cerebellum [1]. In humans, MRI studies have reported fields from delta and theta waves [2] and signal changes during epileptic spikes [3], but results for alpha waves conflict [4][5]. A spin-lock study also reported suggestive evidence (reviewed in [1]). A public dataset of simultaneous EEG and 3-tesla MRI now shows that, during non-REM sleep, the phase (angle) of the MRI signal tracks the magnetic field predicted from slow waves in frontal EEG. In ten adults, the phase shift was estimated at 0.67 times its predicted size, and a separate reanalysis of the same dataset gave a similar value (0.64) in five additional sleepers (Fig. 1a, b). As expected for a weak magnetic field, image brightness did not track the prediction, and phase tracked it best at zero delay. The neuronal currents of slow waves may thus shift MRI phase directly, through their magnetic field (Fig. 1a).</p>
+          </td>
+          <td>
+            <p style="margin:0 0 8px;"><strong>Literature scan:</strong>
+              0 independent PubMed / Europe PMC hits evaluated
+              (0 contradiction signals,
+              0 prior-art overlaps).
+            </p>
+            <p style="margin:0;"><strong>Anthropic wet-lab disclosure:</strong>
+                Computational / archival reanalysis only (no wet-lab validation reported).
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Target Genes &amp; Proteins</strong></td>
+          <td>
+            <ul>
+                <li>
+                  <strong>Sleep slow waves in MRI</strong>
+                </li>
+            </ul>
+          </td>
+          <td>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed #e5e7eb;">
+                <strong>Sleep slow waves in MRI</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">novel_or_unindexed</span><br>
+                  <span class="muted">Not found in UniProtKB.</span><br>
+                <span class="muted" style="font-size:12.5px;">Not indexed in UniProtKB or NCBI Gene (expected for newly identified phage/metagenomic families or unannotated ORFs; check GenBank/RefSeq directly).</span>
+              </div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Human Clinical Relevance (ClinVar)</strong></td>
+          <td>
+              Human biology / translational relevance scope enabled.
+          </td>
+          <td>
+              <strong>Gene:</strong> N/A ·
+              Total ClinVar submissions: <strong>0</strong>
+              (Pathogenic: <strong>0</strong>,
+              Likely Pathogenic: <strong>0</strong>,
+              VUS: 0)<br>
+              <div class="muted" style="margin-top:4px; font-size:12.5px;">Human conjecture without an official HGNC gene symbol; ClinVar lookup skipped.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Computational Evidence &amp; Limitations Noted by Anthropic</strong></td>
+          <td>
+            <strong>Bioinformatic evidence:</strong>
+            <ul>
+                <li>Any phase shift from slow waves would be tiny, so functional MRI scans in a public dataset were averaged across 39 hours of sleep to detect such a shift. The magnetic field of the waves was predicted from frontal EEG, assuming a simple frontal source of current, and phase was regressed on this prediction. The resulting slope expresses the measured shift as a fraction of the predicted one. In a split-sample analysis, this slope was 0.56 ± 0.05 in </li>
+                <li>The reanalysis added five sleepers to the original ten adults and predicted the magnetic field from EEG with a different model of the source currents. Across these 15 sleepers, MRI phase again tracked the prediction, with a slope of 0.59 (95% interval 0.43–0.76; Fig. 3). The five additional sleepers alone gave a similar slope of 0.64 (0.39–0.88), and the result held with the frontal source of the original analysis. The association could, however,</li>
+                <li>In the final analysis of the original ten adults, regression on the predicted magnetic field gave a slope of −0.03 ± 0.04 for brightness, compared with 0.67 ± 0.15 for phase (Fig. 4). This contrast is expected of a weak neuronal field, although one modeling study predicts brightness changes of up to a few percent and phase shifts that can cancel out [7]. Two other tests addressed the cause more directly in 15 sleepers, using a detailed source mod</li>
+                <li>Slow waves look smooth on the scalp, but their currents may follow functional networks, whose layout differs between people. In patients, the correlation pattern of slow potentials recorded on the brain resembled that of spontaneous functional MRI signals, even in deep sleep [8]. To test whether the currents follow functional networks, the magnetic field’s fine detail was predicted from the EEG and a map of each sleeper’s own networks. In the ori</li>
+            </ul>
+          </td>
+          <td>
+            <strong>Limitations disclosed by Anthropic:</strong>
+            <ul>
+                <li>Correlation with the predicted field does not establish the shift’s source. A smooth map of white matter currents explained most of the slope in held-out adults, leaving 0.10 ± 0.11 for the frontal source.</li>
+                <li>The EEG swap does not exclude artifacts locked to the slow waves themselves, such as tiny movements. All sleep data came from one scanner and one scan type, so there is no independent-site replication.</li>
+                <li>The brightness control cannot distinguish a neuronal field from fluid flow or small movements. A much larger movement-like phase gradient tracked the waves, and the strictest artifact control was inconclusive in held-out adults.</li>
+                <li>The network test was chosen after the results in the original ten adults were known. Analyses of the same letter scans with other models of the field disagree, and one found no similar shift in a held-out group of 61 people.</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Score Breakdown & Audit Checklist -->
+  <section class="card">
+    <h2>2. Evidence &amp; Traceability Score Breakdown</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Weighted Scoring Dimensions</h3>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Citation Traceability &amp; Integrity</strong>
+              <span>
+                  <strong>100.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +25.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 100.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">12/12 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 1.00).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Database Grounding &amp; Novelty Gap</strong>
+              <span>
+                  <strong>25.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +6.2)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-red"
+                     style="width: 25.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Target gene/protein could not be grounded in UniProtKB, NCBI Gene, or public repository accessions.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Literature Novelty (Prior Art &amp; Refutation)</strong>
+              <span>
+                  <strong>92.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +23.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 92.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Scanned 0 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Human Clinical Relevance (ClinVar)</strong>
+              <span>
+                  <strong>60.0</strong>/100
+                  <span class="muted">(w=15% &rarr; +9.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-yellow"
+                     style="width: 60.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">No ClinVar variants currently associated with None; human disease relevance remains unestablished.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Experimental Maturity (In Silico vs. Wet-Lab)</strong>
+              <span>
+                  <strong>45.0</strong>/100
+                  <span class="muted">(w=10% &rarr; +4.5)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-yellow"
+                     style="width: 45.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+          </div>
+      </div>
+
+      <div>
+        <h3>Regulatory Audit Checklist</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Status</th>
+              <th>Verification Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td class="mono"><strong>CIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Declared PMIDs/DOIs/PMCIDs resolve in official registries without retractions</div>
+                  <div class="muted" style="font-size:12px;">12/12 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 1.00).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>DB-01</strong></td>
+                <td><span class="badge badge-FAIL">FAIL</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Target gene/protein verified in UniProtKB / NCBI Gene with documented annotation status</div>
+                  <div class="muted" style="font-size:12px;">Target gene/protein could not be grounded in UniProtKB, NCBI Gene, or public repository accessions.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>LIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Independent PubMed &amp; Europe PMC/bioRxiv scan shows no refutation or duplicate prior discovery</div>
+                  <div class="muted" style="font-size:12px;">Scanned 0 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>CLIN-01</strong></td>
+                <td><span class="badge badge-WARN">WARN</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Human gene checked against ClinVar for pathogenic variants and disease associations</div>
+                  <div class="muted" style="font-size:12px;">No ClinVar variants currently associated with None; human disease relevance remains unestablished.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>EXP-01</strong></td>
+                <td><span class="badge badge-WARN">WARN</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Distinguishes purely computational predictions from preliminary wet-lab supported claims</div>
+                  <div class="muted" style="font-size:12px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Citation Verification -->
+  <section class="card">
+    <h2>3. Declared Citation Traceability Audit (12 References)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:13%;">Status</th>
+          <th style="width:32%;">Cited Reference &amp; Claimed Finding</th>
+          <th style="width:35%;">Resolved Official Metadata</th>
+          <th style="width:20%;">Direct Audit Links</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Roth 2023, Sensors. “Can MRI Be Used as a Sensor to Record Neural Activity?”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> This review judged the isolated turtle cerebellum study possibly the best evidence yet for direct neuronal current detection</div>
+            </td>
+            <td>
+                <div><strong>Can MRI Be Used as a Sensor to Record Neural Activity?</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Sensors (Basel, Switzerland)
+ (2023)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/36772381/" target="_blank" rel="noopener">PMID: 36772381</a>
+                <a class="pill-link" href="https://doi.org/10.3390/s23031337" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Chow et al. 2021, IEEE Access. “Investigating the Axonal Magnetic Fields Corresponding to Delta and Theta Waves in the Human Brain Using Direct Detection MRI.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In 3-tesla echo-planar scans of 15 volunteers with closed eyes, the authors reported the magnetic fields of delta and theta waves</div>
+            </td>
+            <td>
+                <div><strong>Investigating the Axonal Magnetic Fields Corresponding to Delta and Theta Waves in the Human Brain Using Direct Detection MRI</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  IEEE Access
+ (2021)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://doi.org/10.1109/access.2021.3120711" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Sundaram et al. 2010, Magnetic Resonance in Medicine. “Fast human brain magnetic resonance responses associated with epileptiform spikes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Reported MRI phase and magnitude changes concurrent with EEG spikes in epilepsy</div>
+            </td>
+            <td>
+                <div><strong>Fast human brain magnetic resonance responses associated with epileptiform spikes</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Magnetic resonance in medicine
+ (2010)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/20806355/" target="_blank" rel="noopener">PMID: 20806355</a>
+                <a class="pill-link" href="https://doi.org/10.1002/mrm.22561" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Konn et al. 2004, Magnetic Resonance Imaging. “Initial attempts at directly detecting alpha wave activity in the brain using MRI.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The study made initial attempts to detect alpha wave activity in the human brain directly with MRI, and its data were consistent with detection in three of four people</div>
+            </td>
+            <td>
+                <div><strong>Initial attempts at directly detecting alpha wave activity in the brain using MRI</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Magnetic resonance imaging
+ (2004)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/15707791/" target="_blank" rel="noopener">PMID: 15707791</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.mri.2004.10.012" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Mandelkow et al. 2007, NeuroImage. “Heart beats brain: The problem of detecting alpha waves by neuronal current imaging in joint EEG–MRI experiments.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Simultaneous EEG and MRI showed no sign of alpha waves, and heartbeat artifacts affected both signals</div>
+            </td>
+            <td>
+                <div><strong>Heart beats brain: The problem of detecting alpha waves by neuronal current imaging in joint EEG-MRI experiments</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  NeuroImage
+ (2007)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/17544703/" target="_blank" rel="noopener">PMID: 17544703</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.neuroimage.2007.04.034" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Fultz et al. 2019, Science. “Coupled electrophysiological, hemodynamic, and cerebrospinal fluid oscillations in human sleep.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Simultaneous EEG and accelerated fMRI in sleeping humans showed neural slow waves during NREM sleep were followed by hemodynamic oscillations coupled to macroscopic CSF flow waves</div>
+            </td>
+            <td>
+                <div><strong>Coupled electrophysiological, hemodynamic, and cerebrospinal fluid oscillations in human sleep</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Science (New York, N.Y.)
+ (2019)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/31672896/" target="_blank" rel="noopener">PMID: 31672896</a>
+                <a class="pill-link" href="https://doi.org/10.1126/science.aax5440" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Xue et al. 2006, NeuroImage. “Direct MRI detection of neuronal magnetic fields in the brain: Theoretical modeling.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Modeled MRI magnitude and phase changes from the magnetic fields of synchronously active dendrites and axons</div>
+            </td>
+            <td>
+                <div><strong>Direct MRI detection of neuronal magnetic fields in the brain: theoretical modeling</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  NeuroImage
+ (2006)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/16504542/" target="_blank" rel="noopener">PMID: 16504542</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.neuroimage.2005.12.041" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">He et al. 2008, Proceedings of the National Academy of Sciences. “Electrophysiological correlates of the brain&#39;s intrinsic large-scale functional architecture.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Slow cortical potentials recorded on the human brain had a correlation structure similar to that of spontaneous fMRI fluctuations across wakefulness, slow-wave sleep, and REM sleep</div>
+            </td>
+            <td>
+                <div><strong>Electrophysiological correlates of the brain&#39;s intrinsic large-scale functional architecture</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Proceedings of the National Academy of Sciences of the United States of America
+ (2008)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/18843113/" target="_blank" rel="noopener">PMID: 18843113</a>
+                <a class="pill-link" href="https://doi.org/10.1073/pnas.0807010105" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Logothetis et al. 2001, Nature. “Neurophysiological investigation of the basis of the fMRI signal.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In monkey visual cortex, local field potentials gave a better estimate of the blood-oxygen MRI response than did multiunit spiking</div>
+            </td>
+            <td>
+                <div><strong>Neurophysiological investigation of the basis of the fMRI signal</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature
+ (2001)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/11449264/" target="_blank" rel="noopener">PMID: 11449264</a>
+                <a class="pill-link" href="https://doi.org/10.1038/35084005" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Massimini et al. 2004, Journal of Neuroscience. “The Sleep Slow Oscillation as a Traveling Wave.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In high-density EEG of sleeping humans, slow oscillations originated more frequently in prefrontal–orbitofrontal regions and traveled over the scalp from front to back</div>
+            </td>
+            <td>
+                <div><strong>The sleep slow oscillation as a traveling wave</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  The Journal of neuroscience : the official journal of the Society for Neuroscience
+ (2004)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/15295020/" target="_blank" rel="noopener">PMID: 15295020</a>
+                <a class="pill-link" href="https://doi.org/10.1523/jneurosci.1318-04.2004" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Murphy et al. 2009, Proceedings of the National Academy of Sciences. “Source modeling sleep slow waves.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Source modeling of high-density EEG found that individual slow waves had distinct cortical origins, which together formed diffuse hot spots centered on the lateral sulci</div>
+            </td>
+            <td>
+                <div><strong>Source modeling sleep slow waves</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Proceedings of the National Academy of Sciences of the United States of America
+ (2009)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/19164756/" target="_blank" rel="noopener">PMID: 19164756</a>
+                <a class="pill-link" href="https://doi.org/10.1073/pnas.0807933106" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Sundaram et al. 2016, NeuroImage. “Direct neural current imaging in an intact cerebellum with magnetic resonance imaging.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In stimulated, isolated turtle cerebellum, MRI phase shifts matched the time course of local field potentials, and the distribution of neuronal current was estimated from an averaged phase map</div>
+            </td>
+            <td>
+                <div><strong>Direct neural current imaging in an intact cerebellum with magnetic resonance imaging</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  NeuroImage
+ (2016)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/26899788/" target="_blank" rel="noopener">PMID: 26899788</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.neuroimage.2016.01.059" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Independent Literature / Prior Art Scan -->
+  <section class="card">
+    <h2>4. Independent Literature Scan (PubMed &amp; Europe PMC / Preprints)</h2>
+    <p class="muted" style="margin-top:0;">
+      Independent publications and preprints retrieved excluding papers already cited in the Anthropic conjecture card.
+    </p>
+      <p class="muted">No additional un-cited publications matched the automated mechanism queries — supporting novelty.</p>
+  </section>
+
+  <!-- Section 5: Protein / Gene Detailed Annotations -->
+  <section class="card">
+    <h2>5. Detailed Protein &amp; Gene Database Profiles (UniProtKB &amp; NCBI Gene)</h2>
+      <div style="border:1px solid #e5e7eb; border-radius:6px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">Sleep slow waves in MRI</strong>
+            <span class="muted">(Homo sapiens)</span>
+          </div>
+          <div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <!-- Section 6: Wet-Lab Validation Roadmap -->
+  <section class="card">
+    <h2>6. Conclusion &amp; Required Wet-Lab Validation Plan</h2>
+    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:10px;">
+      <span class="badge badge-info">Recommended Stage: Initial Functional Wet-Lab Validation</span>
+      <span class="badge badge-NA">Estimated Complexity: Moderate to High (Depends on organism tractability)</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Priority Bench Experiments</h3>
+        <ol style="margin:6px 0 8px 20px; padding:0;">
+            <li style="margin-bottom:6px;">Design a direct genetic perturbation (knockout/knockdown with rescue) in the native organism or a tractable heterologous model.</li>
+            <li style="margin-bottom:6px;">Measure the claimed biochemical or molecular phenotype using orthogonal analytical readouts (biochemical assay + sequencing/mass spectrometry).</li>
+            <li style="margin-bottom:6px;">Replicate key findings across at least three independent biological replicates with blinded analysis.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Mandatory Controls</h3>
+        <ul>
+            <li>Catalytic or structural loss-of-function point mutant control.</li>
+            <li>Untreated / mock-perturbed baseline control.</li>
+        </ul>
+        <h3>Falsification Criteria (Go / No-Go)</h3>
+        <ul>
+            <li>Predicted molecular phenotype fails to appear in biological replicates or disappears when controlling for assay artifacts.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Reproducibility & Audit Trail -->
+  <section class="card">
+    <h2>7. Reproducibility &amp; Query Audit Trail</h2>
+    <div class="mono muted" style="font-size:12px; margin-bottom:8px;">
+      Run ID: #192 ·
+      Audited UTC: 2026-12-18 22:20:18 UTC ·
+      Input SHA-256: abd7f700e9f2a898ddff7d6bbda8022b449b7107b39dccad19647a5e0986029c
+    </div>
+    <details>
+      <summary style="cursor:pointer; font-weight:600; color:#1b3159;">
+        Inspect exact API queries executed (4 calls)
+      </summary>
+      <ul class="mono" style="margin-top:8px; font-size:12px; color:#374151;">
+          <li>EuropePMC batch citation lookup: 11 DOIs, 1 PMCIDs, 0 PMIDs</li>
+          <li>Crossref fallback lookup: DOI=10.1109/access.2021.3120711</li>
+          <li>PubMed search: (&#34;Sleep slow waves in MRI&#34;[Title/Abstract]) AND (&#34;Signaling and physiology&#34; OR &#34;Mammals&#34; OR &#34;Magnetic resonance imaging&#34;)</li>
+          <li>EuropePMC search (incl. preprints): (&#34;Sleep slow waves in MRI&#34;) AND (&#34;Signaling and physiology&#34; OR &#34;Mammals&#34; OR &#34;Magnetic resonance imaging&#34;)</li>
+      </ul>
+    </details>
+  </section>
+  </main>
+
+  <footer>
+    Reproducible scientific audit generated by <strong>Claude Conjectures Auditor v0.1.0</strong>.
+    All external identifiers resolve directly to authoritative public registries (PubMed, Europe PMC, Crossref, UniProtKB, NCBI Gene, ClinVar).
+  </footer>
+</body>
+</html>

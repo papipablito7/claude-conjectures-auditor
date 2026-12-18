@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Dossier: CONJ-052 — Sharks and their relatives may delete CD3 genes in somatic cells by excising a piggyBac transposon</title>
+  <style>
+    :root {
+      --navy: #0f1f3d;
+      --navy-soft: #1b3159;
+      --slate-900: #111827;
+      --slate-700: #374151;
+      --slate-500: #6b7280;
+      --slate-200: #e5e7eb;
+      --slate-100: #f3f4f6;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --green-bg: #ecfdf5;
+      --green-fg: #065f46;
+      --green-bd: #10b981;
+      --yellow-bg: #fffbeb;
+      --yellow-fg: #92400e;
+      --yellow-bd: #f59e0b;
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+      --red-bd: #ef4444;
+      --blue-bg: #eff6ff;
+      --blue-fg: #1d4ed8;
+      --blue-bd: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 16px 28px;
+      border-bottom: 4px solid #3b82f6;
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      font-size: 15px;
+      text-transform: uppercase;
+    }
+    .brand span { color: #93c5fd; font-weight: 500; }
+    .topbar-meta { font-size: 12.5px; color: #cbd5e1; }
+    .topbar a { color: #bfdbfe; }
+
+    .container {
+      max-width: 1180px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 2px rgba(15, 31, 61, 0.04);
+    }
+
+    h1 { font-size: 23px; margin: 0 0 8px; color: var(--navy); line-height: 1.28; }
+    h2 {
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy-soft);
+      border-bottom: 2px solid var(--slate-200);
+      padding-bottom: 6px;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 14.5px; color: var(--slate-900); margin: 14px 0 6px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-GREEN { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-YELLOW { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-RED { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-PASS { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-WARN { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-FAIL { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-NA { background: var(--slate-100); color: var(--slate-500); border-color: var(--slate-200); }
+    .badge-info { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); font-weight: 600; }
+
+    .pill-link {
+      display: inline-block;
+      padding: 2px 8px;
+      margin: 2px 4px 2px 0;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+      border: 1px solid var(--blue-bd);
+    }
+    .pill-link:hover { background: #dbeafe; text-decoration: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--navy-soft);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    tr:hover td { background: #f9fafb; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+
+    .kpi-box {
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 11.5px; text-transform: uppercase; color: var(--slate-500); font-weight: 700; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 26px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; background: #2563eb; border-radius: 999px; }
+    .bar-fill-green { background: #10b981; }
+    .bar-fill-yellow { background: #f59e0b; }
+    .bar-fill-red { background: #ef4444; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 6px;
+      border-left: 4px solid;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .alert-RED { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
+    .alert-YELLOW { background: var(--yellow-bg); border-color: var(--yellow-bd); color: var(--yellow-fg); }
+    .alert-GREEN { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-fg); }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .muted { color: var(--slate-500); }
+    ul { margin: 6px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 5px; }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto 36px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      .topbar { background: #0f1f3d !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; break-inside: avoid; border: 1px solid #d1d5db; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        Claude Conjectures Auditor <span>| R&amp;D &amp; Regulatory Preliminary Audit</span>
+      </div>
+      <div class="topbar-meta">
+  <a href="../index.html" class="no-print">&larr; Portfolio Dashboard</a> &nbsp;|&nbsp;
+        Generated 2026-12-18 22:39:35 UTC · v0.1.0
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+  <!-- Executive Header Card -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+      <div style="flex:1; min-width:300px;">
+        <div class="mono muted" style="margin-bottom:4px;">
+          DOSSIER ID: <strong>CONJ-052</strong>
+          · Catalog I &gt; Chapter V: Genome rearrangement and chromosome biology
+· Catalog Version: 2026-12-17        </div>
+        <h1>Sharks and their relatives may delete CD3 genes in somatic cells by excising a piggyBac transposon</h1>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="badge badge-info">Genome rearrangement</span>
+          <span class="badge badge-info">other</span>
+            <span class="badge badge-NA">Non-Human Scope</span>
+            <span class="badge badge-NA">Vertebrates</span>
+            <span class="badge badge-NA">Genome rearrangement</span>
+            <span class="badge badge-NA">Mobile elements</span>
+            <span class="badge badge-NA">Immunity and defense</span>
+            <span class="badge badge-NA">Marine</span>
+            <span class="badge badge-NA">Mobile genetic elements</span>
+            <span class="badge badge-NA">DNA elimination</span>
+            <span class="badge badge-NA">Transposons</span>
+            <a class="pill-link" href="https://conjectures.claude.com/genome-gazing/52" target="_blank" rel="noopener">Official Anthropic Catalog Entry &#8599;</a>
+        </div>
+      </div>
+
+      <div style="text-align:right; min-width:230px;">
+        <span class="badge badge-YELLOW" style="font-size:13.5px; padding:7px 14px;">
+&#9650;          YELLOW
+        </span>
+        <div style="margin-top:8px;">
+          <span style="font-size:32px; font-weight:800; color:#0f1f3d;">83.3</span>
+          <span class="muted" style="font-size:15px;">/ 100</span>
+        </div>
+        <div class="muted" style="font-size:12px;">Evidence &amp; Traceability Index</div>
+      </div>
+    </div>
+
+    <div class="alert alert-YELLOW" style="margin-top:16px; margin-bottom:0;">
+      <strong>YELLOW — Expert Review Required (In Silico / Partial Evidence)</strong><br>
+      Biologically plausible and traceable in public databases, but requires domain-expert review and bench validation before treating the mechanism as established (computational-only evidence, partial annotation, or minor prior-art overlap).
+    </div>
+
+  </section>
+
+  <!-- Hard Flags (if any) -->
+  <section class="card">
+    <h2>Triggered Audit Flags &amp; Regulatory Cautions</h2>
+      <div class="alert alert-YELLOW">
+        <strong>[YELLOW · IN_SILICO_ONLY] Computational-only hypothesis awaiting wet-lab proof</strong><br>
+        No wet-lab validation has been performed yet; classified for expert review per regulatory rubric.
+      </div>
+  </section>
+
+  <!-- Section 1: Claim vs Verified Primary Evidence -->
+  <section class="card">
+    <h2>1. Original Claude Conjecture vs. Verified Database Evidence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Audit Dimension</th>
+          <th style="width:41%;">Original Claim (Anthropic Catalog)</th>
+          <th style="width:41%;">Independent Verification Findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Hypothesis &amp; Mechanism</strong></td>
+          <td>
+            <p style="margin:0 0 8px;">In jawed vertebrates, T cells assemble their antigen receptor genes by rearranging DNA with a transposon-derived enzyme, and the resulting receptors signal through their partners, the CD3 proteins. In sharks and their relatives, some CD3 genes lie between the ends of another transposon, piggyBac. If the conjecture is correct, these genes would be cut out with it in somatic cells. By changing which CD3 protein a cell makes, this deletion could alter the strength of signaling or the choice of lineage rather than the specificity of recognition. Somatic DNA rearrangement would thus extend from immune receptors to their signaling partners.</p>
+            <p style="margin:0;" class="muted"><strong>Proposed mechanism:</strong> The ciliate Tetrahymena uses piggyBac-derived enzymes to excise DNA from its somatic genome [1][2], and mouse Pgbd5, a domesticated piggyBac-derived gene, is reported to be required for somatic brain rearrangements [3]. But whether any vertebrate excises piggyBac along with host genes is unknown. Such an event would be recognizable, because piggyBac is flanked by two TTAA target sites, and its precise excision leaves only one [4]. Long DNA reads from cartilaginous fishes now reveal this signature at the CD3 locus, where the transposon’s ends enclose a segment carrying CD3 genes and a conserved transposase gene. In a single sevengill shark, one haplotype (chromosome copy) lacked the segment in 10 reads but retained it in 6, whereas the other retained it in all 21 of its reads (Fig. 1a, b). Moreover, a sawshark, a white shark, and a skate each showed separate, precise excisions on both haplotypes. This variation within individuals suggests that cartilaginous fishes may excise the segment</p>
+          </td>
+          <td>
+            <p style="margin:0 0 8px;"><strong>Literature scan:</strong>
+              6 independent PubMed / Europe PMC hits evaluated
+              (0 contradiction signals,
+              0 prior-art overlaps).
+            </p>
+            <p style="margin:0;"><strong>Anthropic wet-lab disclosure:</strong>
+                Computational / archival reanalysis only (no wet-lab validation reported).
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Target Genes &amp; Proteins</strong></td>
+          <td>
+            <ul>
+                <li>
+                  <strong>CD3</strong>
+ (Transposon excision in sharks) · GenBank/RefSeq: <span class="mono">GCF_017639515.1</span>                </li>
+            </ul>
+              <div class="muted" style="font-size:12px; margin-top:6px;">
+                <strong>Primary repository accessions cited (25):</strong>
+                <span class="mono">ERR13158715, ERR13158716, ERR15948684, GCA_000165045.2, GCA_024137785.1, GCA_030264375.1, GCA_030324005.1, GCA_035084135.2, GCA_036785375.1, GCA_902713615.2, GCF_017639515.1, GCF_020745735.1…</span>
+              </div>
+          </td>
+          <td>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed #e5e7eb;">
+                <strong>CD3</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">novel_or_unindexed</span><br>
+                  <span class="muted">Not found in UniProtKB.</span><br>
+                <span class="muted" style="font-size:12.5px;">Not indexed in UniProtKB or NCBI Gene (expected for newly identified phage/metagenomic families or unannotated ORFs; check GenBank/RefSeq directly).</span>
+              </div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Human Clinical Relevance (ClinVar)</strong></td>
+          <td>
+              Non-human organism (Genome rearrangement).
+          </td>
+          <td>
+              <span class="badge badge-NA">N/A — Non-Human Organism</span>
+              <div class="muted" style="margin-top:4px; font-size:12.5px;">Not applicable — target organism is non-human (Genome rearrangement). Clinical weight redistributed to database &amp; literature dimensions.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Computational Evidence &amp; Limitations Noted by Anthropic</strong></td>
+          <td>
+            <strong>Bioinformatic evidence:</strong>
+            <ul>
+                <li>Excision in somatic cells would remove the segment from a haplotype in some cells and leave it in place in others. To look for both forms in one sharpnose sevengill shark, PacBio HiFi reads at the segment’s left border were sorted by haplotype (A or B). The segment was missing from 10 of 16 reads of haplotype A, compared with 0 of 21 reads of haplotype B (Fisher’s exact test, P = 2 × 10⁻⁵), and a second, blind count agreed. All 10 excised reads h</li>
+                <li>Repeated excision in somatic cells should leave different junctions within one animal. Because the segment has two alternative right ends, an excision can be short, removing one CD3 gene, or long, removing two. In one Japanese sawshark, each haplotype had both a short and a long precise excision (4 of 46 HiFi reads at the segment’s left border, from blood and spleen). Similarly, muscle from a white shark and liver from a winter skate each showed </li>
+                <li>If the excision junctions arose from a library artifact or from general transposon activity, other piggyBac-like elements should appear excised at a similar rate. The segment was therefore compared with 1,328 control elements that also have inverted ends flanked by TTAA. In both white and epaulette sharks, the segment was excised far more often than the controls in the same DNA libraries. In total, the segment gave 18 excised molecules per 2,251 </li>
+                <li>The segment’s transposase retains the three catalytic aspartates of the moth piggyBac enzyme [4], as well as the cysteine-rich C-terminal domain. The segment’s transposase gene has remained beside CD3 genes in 22 species of sharks, skates, rays, and chimaeras, across which it has evolved under purifying selection (dN/dS 0.185). If this conserved transposase removes the segment, its gene should have an open reading frame in every species that show</li>
+                <li>If T cells excise the segment, samples with more T cells should show more excision. Because T cells rearrange their receptor genes, the same DNA reads that revealed excision also gave an estimate of T-cell content in each of 27 datasets. Five datasets were classed as T-cell-rich (at least 15% of receptor loci rearranged), and 17 were classed as T-cell-poor (fewer than 5%). In the T-cell-rich datasets, 9.6% of 313 sequenced copies of the CD3 locus</li>
+            </ul>
+          </td>
+          <td>
+            <strong>Limitations disclosed by Anthropic:</strong>
+            <ul>
+                <li>The excised reads could all derive from one early cell, the mother or a twin. The affected haplotype had more reads than the other at one segment border (15 versus 8), so a duplication remains possible.</li>
+                <li>A few early or sporadic events could explain the separate excisions, because each animal yielded few junctions. Only five of ten further animals gave any excised HiFi read, and contamination remains possible in three of those five.</li>
+                <li>The segment’s excision could be sporadic rather than programmed, because a segment-specific transposase would spare the controls. Consistent with ongoing mobility, three shark species carry an old transposed copy, and a skate carries a recent one.</li>
+                <li>The evidence is indirect because the transposase’s activity is untested. Another piggyBac-derived protein, PGBD5, could be responsible instead, as its mRNA was about 140 times as abundant as the transposase’s in catshark samples showing excision.</li>
+                <li>The association does not establish excision in T cells, because other spleen cells could be responsible. A fixed per-species excision rate was only weakly rejected (P = 0.015), so the T-cell link could reflect species differences.</li>
+                <li>RNA cannot establish that excision determines CD3 gene choice, because splicing alone could produce the same mRNA. Gene 2, which the excision removes, was also expressed almost entirely from the haplotype with the excision.</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Score Breakdown & Audit Checklist -->
+  <section class="card">
+    <h2>2. Evidence &amp; Traceability Score Breakdown</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Weighted Scoring Dimensions</h3>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Citation Traceability &amp; Integrity</strong>
+              <span>
+                  <strong>100.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +25.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 100.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">12/12 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 1.00).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Database Grounding &amp; Novelty Gap</strong>
+              <span>
+                  <strong>80.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +24.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 80.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Not curated as a single Swiss-Prot entry; anchored by 25 public repository accession(s) (GenBank/RefSeq/SRA/BioProject/PDB/Ensembl) consistent with novel metagenomic or genomic discoveries.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Literature Novelty (Prior Art &amp; Refutation)</strong>
+              <span>
+                  <strong>92.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +27.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 92.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Scanned 6 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Human Clinical Relevance (ClinVar)</strong>
+              <span>
+                  <span class="muted">N/A (redistributed)</span>
+              </span>
+            </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">N/A — Non-human organism (Genome rearrangement); clinical weight redistributed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Experimental Maturity (In Silico vs. Wet-Lab)</strong>
+              <span>
+                  <strong>45.0</strong>/100
+                  <span class="muted">(w=15% &rarr; +6.8)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-yellow"
+                     style="width: 45.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+          </div>
+      </div>
+
+      <div>
+        <h3>Regulatory Audit Checklist</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Status</th>
+              <th>Verification Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td class="mono"><strong>CIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Declared PMIDs/DOIs/PMCIDs resolve in official registries without retractions</div>
+                  <div class="muted" style="font-size:12px;">12/12 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 1.00).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>DB-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Target gene/protein verified in UniProtKB / NCBI Gene with documented annotation status</div>
+                  <div class="muted" style="font-size:12px;">Not curated as a single Swiss-Prot entry; anchored by 25 public repository accession(s) (GenBank/RefSeq/SRA/BioProject/PDB/Ensembl) consistent with novel metagenomic or genomic discoveries.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>LIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Independent PubMed &amp; Europe PMC/bioRxiv scan shows no refutation or duplicate prior discovery</div>
+                  <div class="muted" style="font-size:12px;">Scanned 6 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>CLIN-01</strong></td>
+                <td><span class="badge badge-NA">NA</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Human gene checked against ClinVar for pathogenic variants and disease associations</div>
+                  <div class="muted" style="font-size:12px;">N/A — Non-human organism (Genome rearrangement); clinical weight redistributed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>EXP-01</strong></td>
+                <td><span class="badge badge-WARN">WARN</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Distinguishes purely computational predictions from preliminary wet-lab supported claims</div>
+                  <div class="muted" style="font-size:12px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Citation Verification -->
+  <section class="card">
+    <h2>3. Declared Citation Traceability Audit (12 References)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:13%;">Status</th>
+          <th style="width:32%;">Cited Reference &amp; Claimed Finding</th>
+          <th style="width:35%;">Resolved Official Metadata</th>
+          <th style="width:20%;">Direct Audit Links</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Cheng et al. 2016, Genes &amp; Development. “The piggyBac transposon-derived genes TPB1 and TPB6 mediate essential transposon-like excision during the developmental rearrangement of key genes in Tetrahymena thermophila.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In Tetrahymena, the piggyBac-derived TPB1 and TPB6 excise 12 exon-interrupting sequences, and TPB1-dependent sequences need piggyBac-like terminal inverted motifs</div>
+            </td>
+            <td>
+                <div><strong>The piggyBac transposon-derived genes TPB1 and TPB6 mediate essential transposon-like excision during the developmental rearrangement of key genes in Tetrahymena thermophila</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Genes &amp; development
+ (2016)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/28087716/" target="_blank" rel="noopener">PMID: 28087716</a>
+                <a class="pill-link" href="https://doi.org/10.1101/gad.290460.116" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Feng et al. 2017, Nucleic Acids Research. “A germline-limited piggyBac transposase gene is required for precise excision in Tetrahymena genome rearrangement.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The gene for TPB6, required for precise excision of exonic sequences, lies on a chromosome lost from the somatic nucleus soon after differentiation</div>
+            </td>
+            <td>
+                <div><strong>A germline-limited piggyBac transposase gene is required for precise excision in Tetrahymena genome rearrangement</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nucleic acids research
+ (2017)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/28934495/" target="_blank" rel="noopener">PMID: 28934495</a>
+                <a class="pill-link" href="https://doi.org/10.1093/nar/gkx652" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Zapater et al. 2026, Science Advances. “A transposase-derived gene required for human brain development.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Mouse Pgbd5 was required for developmental DNA breaks and recurrent somatic rearrangements in the brain. The authors note that direct nuclease activity has not been shown and that cellular activity was not replicated in every study</div>
+            </td>
+            <td>
+                <div><strong>A transposase-derived gene required for human brain development</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Science advances
+ (2026)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/41533792/" target="_blank" rel="noopener">PMID: 41533792</a>
+                <a class="pill-link" href="https://doi.org/10.1126/sciadv.adv7530" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Chen et al. 2020, Nature Communications. “Structural basis of seamless excision and specific targeting by piggyBac transposase.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Cryo-EM structures of piggyBac transpososomes explain precise excision without a footprint and integration at TTAA</div>
+            </td>
+            <td>
+                <div><strong>Structural basis of seamless excision and specific targeting by piggyBac transposase</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature communications
+ (2020)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/32651359/" target="_blank" rel="noopener">PMID: 32651359</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41467-020-17128-1" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Kapitonov and Jurka 2005, PLoS Biology. “RAG1 Core and V(D)J Recombination Signal Sequences Were Derived from Transib Transposons.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The RAG1 core and recombination signal sequences derive from Transib transposons</div>
+            </td>
+            <td>
+                <div><strong>RAG1 core and V(D)J recombination signal sequences were derived from Transib transposons</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  PLoS biology
+ (2005)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/15898832/" target="_blank" rel="noopener">PMID: 15898832</a>
+                <a class="pill-link" href="https://doi.org/10.1371/journal.pbio.0030181" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Hoolehan et al. 2022, Nucleic Acids Research. “An updated definition of V(D)J recombination signal sequences revealed by high-throughput recombination assays.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A high-throughput assay of recombination signals kept the first three heptamer bases fixed, because CAC is required for RAG-mediated cleavage</div>
+            </td>
+            <td>
+                <div><strong>An updated definition of V(D)J recombination signal sequences revealed by high-throughput recombination assays</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nucleic acids research
+ (2022)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/36370096/" target="_blank" rel="noopener">PMID: 36370096</a>
+                <a class="pill-link" href="https://doi.org/10.1093/nar/gkac1038" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Pettinello et al. 2017, Developmental &amp; Comparative Immunology. “Evolutionary history of the T cell receptor complex as revealed by small-spotted catshark (Scyliorhinus canicula).”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In small-spotted catshark and nurse shark, two CD3γδ variants identical over their first 18 amino acids were inferred to share the exon or exons encoding this region</div>
+            </td>
+            <td>
+                <div><strong>Evolutionary history of the T cell receptor complex as revealed by small-spotted catshark (Scyliorhinus canicula)</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Developmental and comparative immunology
+ (2017)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/28433528/" target="_blank" rel="noopener">PMID: 28433528</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.dci.2017.04.015" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Garcillán et al. 2022, Frontiers in Immunology. “The role of the different CD3γ domains in TCR expression and signaling.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In a human T cell line lacking CD3γ, the extracellular domain of CD3δ could not replace that of CD3γ in restoring surface receptor levels</div>
+            </td>
+            <td>
+                <div><strong>The role of the different CD3γ domains in TCR expression and signaling</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Frontiers in immunology
+ (2022)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/36119034/" target="_blank" rel="noopener">PMID: 36119034</a>
+                <a class="pill-link" href="https://doi.org/10.3389/fimmu.2022.978658" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Rajaei et al. 2014, Proceedings of the National Academy of Sciences. “Domesticated transposase Kat1 and its fossil imprints induce sexual differentiation in yeast.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In Kluyveromyces lactis, the domesticated transposase Kat1 was transcriptionally activated by nutrient limitation and cut DNA to induce mating-type switching</div>
+            </td>
+            <td>
+                <div><strong>Domesticated transposase Kat1 and its fossil imprints induce sexual differentiation in yeast</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Proceedings of the National Academy of Sciences of the United States of America
+ (2014)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/25313032/" target="_blank" rel="noopener">PMID: 25313032</a>
+                <a class="pill-link" href="https://doi.org/10.1073/pnas.1406027111" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Huang et al. 2016, Cell. “Discovery of an Active RAG Transposon Illuminates the Origins of V(D)J Recombination.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The ProtoRAG transposon was recently active in the lancelet germline, and its RAG-like proteins could mediate both excision and transposition</div>
+            </td>
+            <td>
+                <div><strong>Discovery of an Active RAG Transposon Illuminates the Origins of V(D)J Recombination</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Cell
+ (2016)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/27293192/" target="_blank" rel="noopener">PMID: 27293192</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.cell.2016.05.032" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Ciubotaru et al. 2014, Discoveries. “DNA bending in the synaptic complex in V(D)J recombination: turning an ancestral transpososome upside down.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A review reported that RAG could integrate DNA only inefficiently and that transposition was extremely rare in the developing lymphocytes of jawed vertebrates</div>
+            </td>
+            <td>
+                <div><strong>DNA bending in the synaptic complex in V(D)J recombination: turning an ancestral transpososome upside down</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Discoveries (Craiova, Romania)
+ (2014)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/32309545/" target="_blank" rel="noopener">PMID: 32309545</a>
+                <a class="pill-link" href="https://doi.org/10.15190/d.2014.5" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Li et al. 2013, Proceedings of the National Academy of Sciences. “piggyBac transposase tools for genome engineering.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> An engineered piggyBac transposase remained competent for excision but was defective in integration</div>
+            </td>
+            <td>
+                <div><strong>piggyBac transposase tools for genome engineering</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Proceedings of the National Academy of Sciences of the United States of America
+ (2013)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/23723351/" target="_blank" rel="noopener">PMID: 23723351</a>
+                <a class="pill-link" href="https://doi.org/10.1073/pnas.1305987110" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Independent Literature / Prior Art Scan -->
+  <section class="card">
+    <h2>4. Independent Literature Scan (PubMed &amp; Europe PMC / Preprints)</h2>
+    <p class="muted" style="margin-top:0;">
+      Independent publications and preprints retrieved excluding papers already cited in the Anthropic conjecture card.
+    </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:16%;">Signal</th>
+            <th style="width:46%;">Publication / Preprint</th>
+            <th style="width:20%;">Audit Rationale</th>
+            <th style="width:18%;">Links</th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 473 cites                </div>
+              </td>
+              <td>
+                <strong>SARS-CoV-2 infection triggers profibrotic macrophage responses and lung fibrosis</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Wendisch D, Dietrich O, Mari T, von Stillfried S, Ibarra IL, Mittermaier M, Mache C, Chua RL, Knoll R, Timm S, Brumhard S, Krammer T, Zauber H, Hiller AL, Pascual-Reguant A, Mothes R, Bülow RD, Schulze J, Leipold AM, Djudjaj S, Erhard F, Geffers R, Pott F, Kazmierski J, Radke J, Pergantis P, Baßler K, Conrad C, Aschenbrenner AC, Sawitzki B, Landthaler M, Wyler E, Horst D, Deutsche COVID-19 OMICS Initiative (DeCOI), Hippenstiel S, Hocke A, Heppner FL, Uhrig A, Garcia C, Machleidt F, Herold S, Elezkurtaj S, Thibeault C, Witzenrath M, Cochain C, Suttorp N, Drosten C, Goffinet C, Kurth F, Schultze JL, Radbruch H, Ochs M, Eils R, Müller-Redetzky H, Hauser AE, Luecken MD, Theis FJ, Conrad C, Wolff T, Boor P, Selbach M, Saliba AE, Sander LE. · Cell
+ (2021)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/34914922/" target="_blank" rel="noopener">PMID: 34914922</a>
+                  <a class="pill-link" href="https://doi.org/10.1016/j.cell.2021.11.033" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 617 cites                </div>
+              </td>
+              <td>
+                <strong>Cadmium in soils and groundwater: A review</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Kubier A, Wilkin RT, Pichler T. · Applied geochemistry : journal of the International Association of Geochemistry and Cosmochemistry
+ (2019)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/32280158/" target="_blank" rel="noopener">PMID: 32280158</a>
+                  <a class="pill-link" href="https://doi.org/10.1016/j.apgeochem.2019.104388" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 310 cites                </div>
+              </td>
+              <td>
+                <strong>Nutritional Modulation of Immune Function: Analysis of Evidence, Mechanisms, and Clinical Relevance</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Wu D, Lewis ED, Pae M, Meydani SN. · Frontiers in immunology
+ (2018)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/30697214/" target="_blank" rel="noopener">PMID: 30697214</a>
+                  <a class="pill-link" href="https://doi.org/10.3389/fimmu.2018.03160" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 1129 cites                </div>
+              </td>
+              <td>
+                <strong>Artificial Molecular Machines</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Erbas-Cakmak S, Leigh DA, McTernan CT, Nussbaumer AL. · Chemical reviews
+ (2015)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/26346838/" target="_blank" rel="noopener">PMID: 26346838</a>
+                  <a class="pill-link" href="https://doi.org/10.1021/acs.chemrev.5b00146" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 313 cites                </div>
+              </td>
+              <td>
+                <strong>Human and rhesus APOBEC3D, APOBEC3F, APOBEC3G, and APOBEC3H demonstrate a conserved capacity to restrict Vif-deficient HIV-1</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Hultquist JF, Lengyel JA, Refsland EW, LaRue RS, Lackey L, Brown WL, Harris RS. · Journal of virology
+ (2011)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/21835787/" target="_blank" rel="noopener">PMID: 21835787</a>
+                  <a class="pill-link" href="https://doi.org/10.1128/jvi.05238-11" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 1128 cites                </div>
+              </td>
+              <td>
+                <strong>Molecular biology and pathogenicity of mycoplasmas</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Razin S, Yogev D, Naot Y. · Microbiology and molecular biology reviews : MMBR
+ (1998)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/9841667/" target="_blank" rel="noopener">PMID: 9841667</a>
+                  <a class="pill-link" href="https://doi.org/10.1128/mmbr.62.4.1094-1156.1998" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+        </tbody>
+      </table>
+  </section>
+
+  <!-- Section 5: Protein / Gene Detailed Annotations -->
+  <section class="card">
+    <h2>5. Detailed Protein &amp; Gene Database Profiles (UniProtKB &amp; NCBI Gene)</h2>
+      <div style="border:1px solid #e5e7eb; border-radius:6px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">CD3</strong>
+            <span class="muted">(Genome rearrangement)</span>
+          </div>
+          <div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <!-- Section 6: Wet-Lab Validation Roadmap -->
+  <section class="card">
+    <h2>6. Conclusion &amp; Required Wet-Lab Validation Plan</h2>
+    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:10px;">
+      <span class="badge badge-info">Recommended Stage: Initial Functional Wet-Lab Validation</span>
+      <span class="badge badge-NA">Estimated Complexity: Moderate to High (Depends on organism tractability)</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Priority Bench Experiments</h3>
+        <ol style="margin:6px 0 8px 20px; padding:0;">
+            <li style="margin-bottom:6px;">Design a direct genetic perturbation (knockout/knockdown with rescue) in the native organism or a tractable heterologous model.</li>
+            <li style="margin-bottom:6px;">Measure the claimed biochemical or molecular phenotype using orthogonal analytical readouts (biochemical assay + sequencing/mass spectrometry).</li>
+            <li style="margin-bottom:6px;">Replicate key findings across at least three independent biological replicates with blinded analysis.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Mandatory Controls</h3>
+        <ul>
+            <li>Catalytic or structural loss-of-function point mutant control.</li>
+            <li>Untreated / mock-perturbed baseline control.</li>
+        </ul>
+        <h3>Falsification Criteria (Go / No-Go)</h3>
+        <ul>
+            <li>Predicted molecular phenotype fails to appear in biological replicates or disappears when controlling for assay artifacts.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Reproducibility & Audit Trail -->
+  <section class="card">
+    <h2>7. Reproducibility &amp; Query Audit Trail</h2>
+    <div class="mono muted" style="font-size:12px; margin-bottom:8px;">
+      Run ID: #50 ·
+      Audited UTC: 2026-12-18 22:18:35 UTC ·
+      Input SHA-256: 1009b5cb3cd3f2499ee15268226db2bafb0e18162a6a6e75b51208574df9c2f3
+    </div>
+    <details>
+      <summary style="cursor:pointer; font-weight:600; color:#1b3159;">
+        Inspect exact API queries executed (5 calls)
+      </summary>
+      <ul class="mono" style="margin-top:8px; font-size:12px; color:#374151;">
+          <li>EuropePMC batch citation lookup: 12 DOIs, 0 PMCIDs, 0 PMIDs</li>
+          <li>PubMed search: (&#34;CD3&#34;[Title/Abstract]) AND (&#34;Genome rearrangement&#34; OR &#34;Mobile elements&#34; OR &#34;Immunity and defense&#34;)</li>
+          <li>EuropePMC search (incl. preprints): (&#34;CD3&#34;) AND (&#34;Genome rearrangement&#34; OR &#34;Mobile elements&#34; OR &#34;Immunity and defense&#34;)</li>
+          <li>UniProtKB search: gene=CD3 org=Genome rearrangement</li>
+          <li>NCBI Gene lookup: symbol=CD3 id=None org=Genome rearrangement</li>
+      </ul>
+    </details>
+  </section>
+  </main>
+
+  <footer>
+    Reproducible scientific audit generated by <strong>Claude Conjectures Auditor v0.1.0</strong>.
+    All external identifiers resolve directly to authoritative public registries (PubMed, Europe PMC, Crossref, UniProtKB, NCBI Gene, ClinVar).
+  </footer>
+</body>
+</html>

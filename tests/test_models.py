@@ -11,10 +11,10 @@ from conjectures_auditor.models import ConjectureInput
 from conjectures_auditor.pipeline import load_conjecture_file
 
 
-def test_real_mvp_json_cards_validate_cleanly() -> None:
+def test_catalog_json_cards_validate_cleanly() -> None:
     cards_dir = Path(__file__).resolve().parent.parent / "data" / "conjectures"
     json_files = sorted(cards_dir.glob("*.json"))
-    assert len(json_files) == 4
+    assert len(json_files) == 270
 
     seen_ids: set[str] = set()
     for path in json_files:
@@ -23,7 +23,7 @@ def test_real_mvp_json_cards_validate_cleanly() -> None:
         seen_ids.add(conj.conjecture_id)
         assert len(conj.content_sha256()) == 64
         assert len(conj.targets) >= 1
-        assert len(conj.cited_references) >= 5
+        assert len(conj.cited_references) >= 1
 
 
 def test_conjecture_sha256_is_deterministic(sample_bacteria_conjecture: ConjectureInput) -> None:

@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Dossier: CONJ-242 — Patescibacteriota may harbor small, overlooked genetic elements that stack in tandem without encoding a recombinase</title>
+  <style>
+    :root {
+      --navy: #0f1f3d;
+      --navy-soft: #1b3159;
+      --slate-900: #111827;
+      --slate-700: #374151;
+      --slate-500: #6b7280;
+      --slate-200: #e5e7eb;
+      --slate-100: #f3f4f6;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --green-bg: #ecfdf5;
+      --green-fg: #065f46;
+      --green-bd: #10b981;
+      --yellow-bg: #fffbeb;
+      --yellow-fg: #92400e;
+      --yellow-bd: #f59e0b;
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+      --red-bd: #ef4444;
+      --blue-bg: #eff6ff;
+      --blue-fg: #1d4ed8;
+      --blue-bd: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 16px 28px;
+      border-bottom: 4px solid #3b82f6;
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      font-size: 15px;
+      text-transform: uppercase;
+    }
+    .brand span { color: #93c5fd; font-weight: 500; }
+    .topbar-meta { font-size: 12.5px; color: #cbd5e1; }
+    .topbar a { color: #bfdbfe; }
+
+    .container {
+      max-width: 1180px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 2px rgba(15, 31, 61, 0.04);
+    }
+
+    h1 { font-size: 23px; margin: 0 0 8px; color: var(--navy); line-height: 1.28; }
+    h2 {
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy-soft);
+      border-bottom: 2px solid var(--slate-200);
+      padding-bottom: 6px;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 14.5px; color: var(--slate-900); margin: 14px 0 6px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-GREEN { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-YELLOW { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-RED { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-PASS { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-WARN { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-FAIL { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-NA { background: var(--slate-100); color: var(--slate-500); border-color: var(--slate-200); }
+    .badge-info { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); font-weight: 600; }
+
+    .pill-link {
+      display: inline-block;
+      padding: 2px 8px;
+      margin: 2px 4px 2px 0;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+      border: 1px solid var(--blue-bd);
+    }
+    .pill-link:hover { background: #dbeafe; text-decoration: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--navy-soft);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    tr:hover td { background: #f9fafb; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+
+    .kpi-box {
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 11.5px; text-transform: uppercase; color: var(--slate-500); font-weight: 700; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 26px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; background: #2563eb; border-radius: 999px; }
+    .bar-fill-green { background: #10b981; }
+    .bar-fill-yellow { background: #f59e0b; }
+    .bar-fill-red { background: #ef4444; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 6px;
+      border-left: 4px solid;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .alert-RED { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
+    .alert-YELLOW { background: var(--yellow-bg); border-color: var(--yellow-bd); color: var(--yellow-fg); }
+    .alert-GREEN { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-fg); }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .muted { color: var(--slate-500); }
+    ul { margin: 6px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 5px; }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto 36px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      .topbar { background: #0f1f3d !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; break-inside: avoid; border: 1px solid #d1d5db; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        Claude Conjectures Auditor <span>| R&amp;D &amp; Regulatory Preliminary Audit</span>
+      </div>
+      <div class="topbar-meta">
+  <a href="../index.html" class="no-print">&larr; Portfolio Dashboard</a> &nbsp;|&nbsp;
+        Generated 2026-12-18 22:39:35 UTC · v0.1.0
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+  <!-- Executive Header Card -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+      <div style="flex:1; min-width:300px;">
+        <div class="mono muted" style="margin-bottom:4px;">
+          DOSSIER ID: <strong>CONJ-242</strong>
+          · Catalog I &gt; Chapter VI: Mobile DNA and gene transfer
+· Catalog Version: 2026-12-17        </div>
+        <h1>Patescibacteriota may harbor small, overlooked genetic elements that stack in tandem without encoding a recombinase</h1>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="badge badge-info">Mobile elements</span>
+          <span class="badge badge-info">uncharacterized_gene</span>
+            <span class="badge badge-NA">Non-Human Scope</span>
+            <span class="badge badge-NA">Bacteria</span>
+            <span class="badge badge-NA">Mobile elements</span>
+            <span class="badge badge-NA">Mobile genetic elements</span>
+            <span class="badge badge-NA">Recombination</span>
+            <span class="badge badge-NA">Tandem repeats</span>
+            <span class="badge badge-NA">Microbial genetics</span>
+            <span class="badge badge-NA">Molecular evolution</span>
+            <span class="badge badge-NA">tRNA genes</span>
+            <a class="pill-link" href="https://conjectures.claude.com/genome-gazing/242" target="_blank" rel="noopener">Official Anthropic Catalog Entry &#8599;</a>
+        </div>
+      </div>
+
+      <div style="text-align:right; min-width:230px;">
+        <span class="badge badge-RED" style="font-size:13.5px; padding:7px 14px;">
+&#9632;          RED
+        </span>
+        <div style="margin-top:8px;">
+          <span style="font-size:32px; font-weight:800; color:#0f1f3d;">66.8</span>
+          <span class="muted" style="font-size:15px;">/ 100</span>
+        </div>
+        <div class="muted" style="font-size:12px;">Evidence &amp; Traceability Index</div>
+      </div>
+    </div>
+
+    <div class="alert alert-RED" style="margin-top:16px; margin-bottom:0;">
+      <strong>RED — Contradiction, Prior Art, or Traceability Alert</strong><br>
+      Critical audit alert triggered. One or more hard flags (retracted/unresolved citations, direct refutation, ungrounded target, or duplicate prior art) prevent endorsement without substantive revision.
+    </div>
+
+  </section>
+
+  <!-- Hard Flags (if any) -->
+  <section class="card">
+    <h2>Triggered Audit Flags &amp; Regulatory Cautions</h2>
+      <div class="alert alert-RED">
+        <strong>[RED · UNGROUNDED_ENTITY] Target gene/protein not grounded in official databases</strong><br>
+        Neither UniProtKB nor NCBI Gene returned a record and no primary sequence/archive accession was provided.
+      </div>
+      <div class="alert alert-YELLOW">
+        <strong>[YELLOW · IN_SILICO_ONLY] Computational-only hypothesis awaiting wet-lab proof</strong><br>
+        No wet-lab validation has been performed yet; classified for expert review per regulatory rubric.
+      </div>
+  </section>
+
+  <!-- Section 1: Claim vs Verified Primary Evidence -->
+  <section class="card">
+    <h2>1. Original Claude Conjecture vs. Verified Database Evidence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Audit Dimension</th>
+          <th style="width:41%;">Original Claim (Anthropic Catalog)</th>
+          <th style="width:41%;">Independent Verification Findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Hypothesis &amp; Mechanism</strong></td>
+          <td>
+            <p style="margin:0 0 8px;">Bacteria acquire genes on genomic islands, blocks of DNA that a recombinase inserts into the chromosome, often at tRNA genes. Islands typically encode this enzyme, and many genome surveys use its gene to find them. If the conjecture is correct, small elements in the phylum Patescibacteriota would accumulate in tandem without encoding a recombinase, although an enzyme encoded elsewhere could move single elements. Some bacteria would thus carry genetic elements that such surveys overlook.</p>
+            <p style="margin:0;" class="muted"><strong>Proposed mechanism:</strong> Genomic islands can accumulate in tandem at one site, as in Dehalococcoides [1], where many lack an integrase gene [2]. However, a published map of islands in prokaryotes excludes elements that lack this gene or are shorter than 2 kb [3]. A search of Patescibacteriota genomes now reveals about 7,000 DNA segments, termed units, that end in a shared 23-nucleotide motif. A typical unit carries one or two genes, is only about 1 kb long, and does not encode a recombinase, so the island map would miss it (Fig. 1a). About 40% of the units lie end to end in arrays, which often begin a short distance downstream of a tRNA gene. Within a species, the arrays show little turnover, but units directly following a tRNA gene are occasionally gained or lost at precise boundaries. The recombinase-free units may therefore represent overlooked genetic elements that stack in tandem, often near tRNA genes.</p>
+          </td>
+          <td>
+            <p style="margin:0 0 8px;"><strong>Literature scan:</strong>
+              0 independent PubMed / Europe PMC hits evaluated
+              (0 contradiction signals,
+              0 prior-art overlaps).
+            </p>
+            <p style="margin:0;"><strong>Anthropic wet-lab disclosure:</strong>
+                Computational / archival reanalysis only (no wet-lab validation reported).
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Target Genes &amp; Proteins</strong></td>
+          <td>
+            <ul>
+                <li>
+                  <strong>Stacked genetic elements</strong>
+                </li>
+            </ul>
+          </td>
+          <td>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed #e5e7eb;">
+                <strong>Stacked genetic elements</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">novel_or_unindexed</span><br>
+                  <span class="muted">Not found in UniProtKB.</span><br>
+                <span class="muted" style="font-size:12.5px;">Not indexed in UniProtKB or NCBI Gene (expected for newly identified phage/metagenomic families or unannotated ORFs; check GenBank/RefSeq directly).</span>
+              </div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Human Clinical Relevance (ClinVar)</strong></td>
+          <td>
+              Non-human organism (Mobile elements).
+          </td>
+          <td>
+              <span class="badge badge-NA">N/A — Non-Human Organism</span>
+              <div class="muted" style="margin-top:4px; font-size:12.5px;">Not applicable — target organism is non-human (Mobile elements). Clinical weight redistributed to database &amp; literature dimensions.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Computational Evidence &amp; Limitations Noted by Anthropic</strong></td>
+          <td>
+            <strong>Bioinformatic evidence:</strong>
+            <ul>
+                <li>One genome per species was searched with sequence profiles of the shared 23-nt motif, termed the arm. A DNA segment was counted as a unit if it ran from a tRNA gene or an arm to the end of the next arm. Depending on the profile, the search found about 7,000–7,900 units, compared with 178–432 chance matches with decoy profiles (these find far fewer arms; with as many arms placed at random, about 1,200 units are expected). Units in the largest set </li>
+                <li>The DNA upstream of each array was searched for a tRNA gene on the same strand. About half of the arrays with enough upstream sequence to assess (423 of 808) had such a gene within 3.5 kb of their first arm, compared with 5.9% of random positions in the same genomes (Fig. 3). These arrays had been found with a profile trained using tRNA ends, but the pattern persisted with a profile trained on sequences away from tRNA genes. With this second prof</li>
+                <li>To detect gain or loss, pairs of genomes from the same species were searched for loci at which one genome carried a unit and the other lacked exactly that segment. Such a difference was found in 36 of 5,313 pairwise comparisons of recombinase-free units that directly follow a tRNA gene, but was not found in any of 37,101 comparisons of 10,060 random segments (Fig. 4). None of these 36 cases, however, lay in an array of three or more arms. Two fur</li>
+                <li>To move site-specifically, a recombinase-free unit would need an enzyme encoded elsewhere. The candidates examined were large serine recombinases, which integrate a mobile element by recombining its attP site with an attB site in the chromosome [6]. About half of the genes with a large serine recombinase domain (6,492 of 12,761) were oriented to face a tRNA end, compared with only 3.3% of tyrosine integrase genes (most of which resemble housekeep</li>
+            </ul>
+          </td>
+          <td>
+            <strong>Limitations disclosed by Anthropic:</strong>
+            <ul>
+                <li>The arrays could have formed without a site-specific enzyme, through RecA-mediated recombination or replication slippage between near-identical arms. In the held-back genomes, 63 of 107 arrays have only two arms, the minimum required.</li>
+                <li>The arrays could simply occupy a general hotspot, because many mobile elements integrate at tRNA genes [4]. In held-back genomes, arrays were enriched 2.6-fold within 6 kb of tRNA genes, below the predicted threefold minimum.</li>
+                <li>Genomic islands that accumulate [2] and then decay [5] would leave the same arrays. Low turnover within arrays rests mostly on near-identical genomes, where 1 of 1,153 junctions varied, versus 4 of 52 in more diverged genomes.</li>
+                <li>Gene orientation and motif spacing alone do not show that these recombinases move the units. The arms resembled serine recombinase sites from other genomes about as much as sites from their own genome.</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Score Breakdown & Audit Checklist -->
+  <section class="card">
+    <h2>2. Evidence &amp; Traceability Score Breakdown</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Weighted Scoring Dimensions</h3>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Citation Traceability &amp; Integrity</strong>
+              <span>
+                  <strong>100.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +25.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 100.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">12/12 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 0.99).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Database Grounding &amp; Novelty Gap</strong>
+              <span>
+                  <strong>25.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +7.5)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-red"
+                     style="width: 25.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Target gene/protein could not be grounded in UniProtKB, NCBI Gene, or public repository accessions.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Literature Novelty (Prior Art &amp; Refutation)</strong>
+              <span>
+                  <strong>92.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +27.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 92.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Scanned 0 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Human Clinical Relevance (ClinVar)</strong>
+              <span>
+                  <span class="muted">N/A (redistributed)</span>
+              </span>
+            </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">N/A — Non-human organism (Mobile elements); clinical weight redistributed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Experimental Maturity (In Silico vs. Wet-Lab)</strong>
+              <span>
+                  <strong>45.0</strong>/100
+                  <span class="muted">(w=15% &rarr; +6.8)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-yellow"
+                     style="width: 45.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+          </div>
+      </div>
+
+      <div>
+        <h3>Regulatory Audit Checklist</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Status</th>
+              <th>Verification Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td class="mono"><strong>CIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Declared PMIDs/DOIs/PMCIDs resolve in official registries without retractions</div>
+                  <div class="muted" style="font-size:12px;">12/12 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 0.99).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>DB-01</strong></td>
+                <td><span class="badge badge-FAIL">FAIL</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Target gene/protein verified in UniProtKB / NCBI Gene with documented annotation status</div>
+                  <div class="muted" style="font-size:12px;">Target gene/protein could not be grounded in UniProtKB, NCBI Gene, or public repository accessions.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>LIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Independent PubMed &amp; Europe PMC/bioRxiv scan shows no refutation or duplicate prior discovery</div>
+                  <div class="muted" style="font-size:12px;">Scanned 0 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>CLIN-01</strong></td>
+                <td><span class="badge badge-NA">NA</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Human gene checked against ClinVar for pathogenic variants and disease associations</div>
+                  <div class="muted" style="font-size:12px;">N/A — Non-human organism (Mobile elements); clinical weight redistributed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>EXP-01</strong></td>
+                <td><span class="badge badge-WARN">WARN</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Distinguishes purely computational predictions from preliminary wet-lab supported claims</div>
+                  <div class="muted" style="font-size:12px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Citation Verification -->
+  <section class="card">
+    <h2>3. Declared Citation Traceability Audit (12 References)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:13%;">Status</th>
+          <th style="width:32%;">Cited Reference &amp; Claimed Finding</th>
+          <th style="width:35%;">Resolved Official Metadata</th>
+          <th style="width:20%;">Direct Audit Links</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">McMurdie et al. 2009, PLoS Genetics. “Localized Plasticity in the Streamlined Genomes of Vinyl Chloride Respiring Dehalococcoides.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Dehalococcoides genomes carried repeated ssrA direct repeats downstream of ssrA (11 in strain VS), flanking tandem genomic islands carrying vcrAB and most strain-specific rdhA</div>
+            </td>
+            <td>
+                <div><strong>Localized plasticity in the streamlined genomes of vinyl chloride respiring Dehalococcoides</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  PLoS genetics
+ (2009)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/19893622/" target="_blank" rel="noopener">PMID: 19893622</a>
+                <a class="pill-link" href="https://doi.org/10.1371/journal.pgen.1000714" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">McMurdie et al. 2011, BMC Genomics. “Site-Specific Mobilization of Vinyl Chloride Respiration Islands by a Mechanism Common in Dehalococcoides.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Across Dehalococcoides, 31 tandem ssrA-specific islands occurred; 16 carried a CcrB-like serine recombinase module, whereas 15 lacked integrases and were proposed to mobilize by accretion</div>
+            </td>
+            <td>
+                <div><strong>Site-specific mobilization of vinyl chloride respiration islands by a mechanism common in Dehalococcoides</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  BMC genomics
+ (2011)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/21635780/" target="_blank" rel="noopener">PMID: 21635780</a>
+                <a class="pill-link" href="https://doi.org/10.1186/1471-2164-12-287" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 0.88</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Yu et al. 2025, Microbiology Resource Announcements. “The TIGER/Islander resource for genomic islands.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Mapping islands across 458,681 prokaryotic genomes yielded 1,757,053 assignments, excluding islands under 2 kbp or over 200 kbp and requiring an integrase gene</div>
+            </td>
+            <td>
+                <div><strong>The TIGER/Islander resource for genomic islands</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Microbiology resource announcements
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/40788136/" target="_blank" rel="noopener">PMID: 40788136</a>
+                <a class="pill-link" href="https://doi.org/10.1128/mra.00492-25" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Hackl et al. 2020, bioRxiv. “Novel integrative elements and genomic plasticity in ocean ecosystems.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Across 623 Prochlorococcus genomes, cargo-carrying transposons (tycheposons) excised and integrated at seven tRNA genes, remodeling larger genomic islands containing most flexible genes</div>
+            </td>
+            <td>
+                <div><strong>Novel integrative elements and genomic plasticity in ocean ecosystems</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  bioRxiv / Preprint
+ (2020)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://doi.org/10.1101/2020.12.28.424599" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Guédon et al. 2017, Genes. “The Obscure World of Integrative and Mobilizable Elements, Highly Widespread Elements that Pirate Bacterial Conjugative Systems.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Reviewed integrative and mobilizable elements, including their decay into cis-mobilizable elements that lose integration and transfer genes but keep attL and attR, forming tandems</div>
+            </td>
+            <td>
+                <div><strong>The Obscure World of Integrative and Mobilizable Elements, Highly Widespread Elements that Pirate Bacterial Conjugative Systems</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Genes
+ (2017)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/29165361/" target="_blank" rel="noopener">PMID: 29165361</a>
+                <a class="pill-link" href="https://doi.org/10.3390/genes8110337" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Durrant et al. 2022, Nature Biotechnology. “Systematic discovery of recombinases for efficient integration of large DNA sequences into the human genome.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A comparative genomics pipeline across bacterial genomes cataloged 6,207 unique large serine recombinases with reconstructed attP/attB sites, expanding known diversity over 100-fold</div>
+            </td>
+            <td>
+                <div><strong>Systematic discovery of recombinases for efficient integration of large DNA sequences into the human genome</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature biotechnology
+ (2023)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/36217031/" target="_blank" rel="noopener">PMID: 36217031</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41587-022-01494-w" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Rutherford et al. 2013, Nucleic Acids Research. “Attachment site recognition and regulation of directionality by the serine integrases.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The zinc-domain recognition motif in Listeria integrase attB sat 5 bp closer to the crossover than in attP, reorienting the coiled-coil motifs and governing directionality</div>
+            </td>
+            <td>
+                <div><strong>Attachment site recognition and regulation of directionality by the serine integrases</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nucleic acids research
+ (2013)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/23821671/" target="_blank" rel="noopener">PMID: 23821671</a>
+                <a class="pill-link" href="https://doi.org/10.1093/nar/gkt580" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Li et al. 2025, Nature Communications. “The defensome of prokaryotes in aquifers.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Among prokaryotes in groundwater from across China, candidate phyla radiation bacteria, largely Patescibacteriota, had a comparatively high density and diversity of defense systems</div>
+            </td>
+            <td>
+                <div><strong>The defensome of prokaryotes in aquifers</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature communications
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/40659683/" target="_blank" rel="noopener">PMID: 40659683</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41467-025-61467-w" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Tian et al. 2020, Microbiome. “Small and mighty: adaptation of superphylum Patescibacteria to groundwater environment drives their genome simplicity.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Groundwater Patescibacteriota had reduced genomes of about 1 Mbp and lacked CRISPR defense, possibly evading phages by other means</div>
+            </td>
+            <td>
+                <div><strong>Small and mighty: adaptation of superphylum Patescibacteria to groundwater environment drives their genome simplicity</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Microbiome
+ (2020)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/32252814/" target="_blank" rel="noopener">PMID: 32252814</a>
+                <a class="pill-link" href="https://doi.org/10.1186/s40168-020-00825-w" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Darracq et al. 2025, Science. “Sedentary chromosomal integrons as biobanks of bacterial antiphage defense systems.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Many cassettes of sedentary chromosomal integrons encoded small variants of known antiphage systems, and nearly 10% of all cassettes in one Vibrio cholerae strain encoded novel antiphage functions</div>
+            </td>
+            <td>
+                <div><strong>Sedentary chromosomal integrons as biobanks of bacterial antiphage defense systems</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Science (New York, N.Y.)
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/40339013/" target="_blank" rel="noopener">PMID: 40339013</a>
+                <a class="pill-link" href="https://doi.org/10.1126/science.ads0768" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Eickbush and Eickbush 2015, Microbiology Spectrum. “Integration, Regulation, and Long-Term Stability of R2 Retrotransposons.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> R2 retrotransposons inserted exclusively in the 28S rRNA genes of animals and were expressed through cotranscription with those genes and self-cleavage by a ribozyme</div>
+            </td>
+            <td>
+                <div><strong>Integration, Regulation, and Long-Term Stability of R2 Retrotransposons</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Microbiology spectrum
+ (2015)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/26104703/" target="_blank" rel="noopener">PMID: 26104703</a>
+                <a class="pill-link" href="https://doi.org/10.1128/microbiolspec.mdna3-0011-2014" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Fonseca and Vicente 2015, F1000Research. “Polycistronic transcription of fused cassettes and identification of translation initiation signals in an unusual gene cassette array from Pseudomonas aeruginosa.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In an integron cassette array from Pseudomonas aeruginosa, the cassette closer to the promoter had a higher transcription level, indicating that position affected transcript amounts</div>
+            </td>
+            <td>
+                <div><strong>Polycistronic transcription of fused cassettes and identification of translation initiation signals in an unusual gene cassette array from Pseudomonas aeruginosa</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  bioRxiv / Preprint
+ (2015)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://doi.org/10.12688/f1000research.2-99.v3" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Independent Literature / Prior Art Scan -->
+  <section class="card">
+    <h2>4. Independent Literature Scan (PubMed &amp; Europe PMC / Preprints)</h2>
+    <p class="muted" style="margin-top:0;">
+      Independent publications and preprints retrieved excluding papers already cited in the Anthropic conjecture card.
+    </p>
+      <p class="muted">No additional un-cited publications matched the automated mechanism queries — supporting novelty.</p>
+  </section>
+
+  <!-- Section 5: Protein / Gene Detailed Annotations -->
+  <section class="card">
+    <h2>5. Detailed Protein &amp; Gene Database Profiles (UniProtKB &amp; NCBI Gene)</h2>
+      <div style="border:1px solid #e5e7eb; border-radius:6px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">Stacked genetic elements</strong>
+            <span class="muted">(Mobile elements)</span>
+          </div>
+          <div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <!-- Section 6: Wet-Lab Validation Roadmap -->
+  <section class="card">
+    <h2>6. Conclusion &amp; Required Wet-Lab Validation Plan</h2>
+    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:10px;">
+      <span class="badge badge-info">Recommended Stage: Initial Functional Wet-Lab Validation</span>
+      <span class="badge badge-NA">Estimated Complexity: High (Human iPSC neurobiology + targeted proteomics, 6–12 months)</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Priority Bench Experiments</h3>
+        <ol style="margin:6px 0 8px 20px; padding:0;">
+            <li style="margin-bottom:6px;">Verify endogenous microprotein translation and stability in human brain / iPSC-derived neurons via CRISPR knock-in epitope tagging (HiBiT/HA/FLAG) and targeted PRM/SRM mass spectrometry using synthetic heavy-isotope peptide standards.</li>
+            <li style="margin-bottom:6px;">Determine subcellular localization (ER/plasma membrane) and membrane topology via immunofluorescence and protease-protection assays to test the predicted single-pass transmembrane helix.</li>
+            <li style="margin-bottom:6px;">Perform CRISPRi / start-codon point mutation (ATG-&gt;ATT, preserving lncRNA sequence) in human iPSC-derived neurons followed by calcium imaging and RNA-seq to separate peptide function from non-coding RNA or cis-DHRSX effects.</li>
+            <li style="margin-bottom:6px;">Identify physical binding partners (e.g., testing candidate ion pumps like SERCA2) via co-immunoprecipitation mass spectrometry (IP-MS) or proximity labeling (TurboID).</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Mandatory Controls</h3>
+        <ul>
+            <li>Start-codon-mutated (frameshift / ATG-null) full-length transcript rescue control to distinguish microprotein function from lncRNA cis/trans effects.</li>
+            <li>Synthetic 42-aa peptide standard for MS retention time and fragment-ion matching.</li>
+            <li>Overlapping upstream ORF start-codon control to rule out translational interference.</li>
+        </ul>
+        <h3>Falsification Criteria (Go / No-Go)</h3>
+        <ul>
+            <li>No endogenous peptide is detectable by knock-in tagging or targeted MS in human cortical/hypothalamic neurons despite robust transcript expression.</li>
+            <li>ATG-null rescue fully phenocopies wild-type transcript, demonstrating function (if any) is RNA-mediated rather than peptide-mediated.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Reproducibility & Audit Trail -->
+  <section class="card">
+    <h2>7. Reproducibility &amp; Query Audit Trail</h2>
+    <div class="mono muted" style="font-size:12px; margin-bottom:8px;">
+      Run ID: #197 ·
+      Audited UTC: 2026-12-18 22:20:21 UTC ·
+      Input SHA-256: 683830b24b9e7c12aff687c2650dca9596ddb0bccf169742afb9a9945c025651
+    </div>
+    <details>
+      <summary style="cursor:pointer; font-weight:600; color:#1b3159;">
+        Inspect exact API queries executed (3 calls)
+      </summary>
+      <ul class="mono" style="margin-top:8px; font-size:12px; color:#374151;">
+          <li>EuropePMC batch citation lookup: 10 DOIs, 2 PMCIDs, 0 PMIDs</li>
+          <li>PubMed search: (&#34;Stacked genetic elements&#34;[Title/Abstract]) AND (&#34;Mobile elements&#34; OR &#34;Mobile genetic elements&#34; OR &#34;Recombination&#34;)</li>
+          <li>EuropePMC search (incl. preprints): (&#34;Stacked genetic elements&#34;) AND (&#34;Mobile elements&#34; OR &#34;Mobile genetic elements&#34; OR &#34;Recombination&#34;)</li>
+      </ul>
+    </details>
+  </section>
+  </main>
+
+  <footer>
+    Reproducible scientific audit generated by <strong>Claude Conjectures Auditor v0.1.0</strong>.
+    All external identifiers resolve directly to authoritative public registries (PubMed, Europe PMC, Crossref, UniProtKB, NCBI Gene, ClinVar).
+  </footer>
+</body>
+</html>

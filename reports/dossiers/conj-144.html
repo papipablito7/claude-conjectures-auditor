@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Dossier: CONJ-144 — Intronless human HSP70 mRNAs may be trans-spliced onto transcripts of hundreds of distant genes</title>
+  <style>
+    :root {
+      --navy: #0f1f3d;
+      --navy-soft: #1b3159;
+      --slate-900: #111827;
+      --slate-700: #374151;
+      --slate-500: #6b7280;
+      --slate-200: #e5e7eb;
+      --slate-100: #f3f4f6;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --green-bg: #ecfdf5;
+      --green-fg: #065f46;
+      --green-bd: #10b981;
+      --yellow-bg: #fffbeb;
+      --yellow-fg: #92400e;
+      --yellow-bd: #f59e0b;
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+      --red-bd: #ef4444;
+      --blue-bg: #eff6ff;
+      --blue-fg: #1d4ed8;
+      --blue-bd: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 16px 28px;
+      border-bottom: 4px solid #3b82f6;
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      font-size: 15px;
+      text-transform: uppercase;
+    }
+    .brand span { color: #93c5fd; font-weight: 500; }
+    .topbar-meta { font-size: 12.5px; color: #cbd5e1; }
+    .topbar a { color: #bfdbfe; }
+
+    .container {
+      max-width: 1180px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 2px rgba(15, 31, 61, 0.04);
+    }
+
+    h1 { font-size: 23px; margin: 0 0 8px; color: var(--navy); line-height: 1.28; }
+    h2 {
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy-soft);
+      border-bottom: 2px solid var(--slate-200);
+      padding-bottom: 6px;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 14.5px; color: var(--slate-900); margin: 14px 0 6px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-GREEN { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-YELLOW { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-RED { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-PASS { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-WARN { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-FAIL { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-NA { background: var(--slate-100); color: var(--slate-500); border-color: var(--slate-200); }
+    .badge-info { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); font-weight: 600; }
+
+    .pill-link {
+      display: inline-block;
+      padding: 2px 8px;
+      margin: 2px 4px 2px 0;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+      border: 1px solid var(--blue-bd);
+    }
+    .pill-link:hover { background: #dbeafe; text-decoration: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--navy-soft);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    tr:hover td { background: #f9fafb; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+
+    .kpi-box {
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 11.5px; text-transform: uppercase; color: var(--slate-500); font-weight: 700; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 26px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; background: #2563eb; border-radius: 999px; }
+    .bar-fill-green { background: #10b981; }
+    .bar-fill-yellow { background: #f59e0b; }
+    .bar-fill-red { background: #ef4444; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 6px;
+      border-left: 4px solid;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .alert-RED { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
+    .alert-YELLOW { background: var(--yellow-bg); border-color: var(--yellow-bd); color: var(--yellow-fg); }
+    .alert-GREEN { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-fg); }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .muted { color: var(--slate-500); }
+    ul { margin: 6px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 5px; }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto 36px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      .topbar { background: #0f1f3d !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; break-inside: avoid; border: 1px solid #d1d5db; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        Claude Conjectures Auditor <span>| R&amp;D &amp; Regulatory Preliminary Audit</span>
+      </div>
+      <div class="topbar-meta">
+  <a href="../index.html" class="no-print">&larr; Portfolio Dashboard</a> &nbsp;|&nbsp;
+        Generated 2026-12-18 22:39:35 UTC · v0.1.0
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+  <!-- Executive Header Card -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+      <div style="flex:1; min-width:300px;">
+        <div class="mono muted" style="margin-bottom:4px;">
+          DOSSIER ID: <strong>CONJ-144</strong>
+          · Catalog I &gt; Chapter III: Novelties and oddities in splicing
+· Catalog Version: 2026-12-17        </div>
+        <h1>Intronless human HSP70 mRNAs may be trans-spliced onto transcripts of hundreds of distant genes</h1>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="badge badge-info">Homo sapiens</span>
+          <span class="badge badge-info">rna_splicing</span>
+            <span class="badge badge-info">Human Clinical Scope</span>
+            <span class="badge badge-NA">Vertebrates</span>
+            <span class="badge badge-NA">Humans</span>
+            <span class="badge badge-NA">RNA processing</span>
+            <span class="badge badge-NA">Splicing and RNA processing</span>
+            <span class="badge badge-NA">Trans-splicing</span>
+            <span class="badge badge-NA">Introns and inteins</span>
+            <span class="badge badge-NA">Mammals</span>
+            <span class="badge badge-NA">RNA splicing</span>
+            <a class="pill-link" href="https://conjectures.claude.com/genome-gazing/144" target="_blank" rel="noopener">Official Anthropic Catalog Entry &#8599;</a>
+        </div>
+      </div>
+
+      <div style="text-align:right; min-width:230px;">
+        <span class="badge badge-YELLOW" style="font-size:13.5px; padding:7px 14px;">
+&#9650;          YELLOW
+        </span>
+        <div style="margin-top:8px;">
+          <span style="font-size:32px; font-weight:800; color:#0f1f3d;">79.5</span>
+          <span class="muted" style="font-size:15px;">/ 100</span>
+        </div>
+        <div class="muted" style="font-size:12px;">Evidence &amp; Traceability Index</div>
+      </div>
+    </div>
+
+    <div class="alert alert-YELLOW" style="margin-top:16px; margin-bottom:0;">
+      <strong>YELLOW — Expert Review Required (In Silico / Partial Evidence)</strong><br>
+      Biologically plausible and traceable in public databases, but requires domain-expert review and bench validation before treating the mechanism as established (computational-only evidence, partial annotation, or minor prior-art overlap).
+    </div>
+
+  </section>
+
+  <!-- Hard Flags (if any) -->
+  <section class="card">
+    <h2>Triggered Audit Flags &amp; Regulatory Cautions</h2>
+      <div class="alert alert-YELLOW">
+        <strong>[YELLOW · IN_SILICO_ONLY] Computational-only hypothesis awaiting wet-lab proof</strong><br>
+        No wet-lab validation has been performed yet; classified for expert review per regulatory rubric.
+      </div>
+  </section>
+
+  <!-- Section 1: Claim vs Verified Primary Evidence -->
+  <section class="card">
+    <h2>1. Original Claude Conjecture vs. Verified Database Evidence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Audit Dimension</th>
+          <th style="width:41%;">Original Claim (Anthropic Catalog)</th>
+          <th style="width:41%;">Independent Verification Findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Hypothesis &amp; Mechanism</strong></td>
+          <td>
+            <p style="margin:0 0 8px;">Splicing normally joins exons within one transcript, but it can also join separate RNAs. Such trans-splicing attaches short noncoding leaders to many mRNAs in trypanosomes and nematodes, whereas in humans it is considered rare. If the conjecture is correct, the single-exon mRNA of the human chaperone HSP70 would be an exception, donating most of its protein-coding sequence to transcripts of many other genes. Even a gene without introns could thus give rise to a wide variety of RNAs.</p>
+            <p style="margin:0;" class="muted"><strong>Proposed mechanism:</strong> Few trans-spliced human genes are known [1], although engineered [2] and adenoviral [3] RNAs can be spliced to multiple cellular transcripts. Macrophages also make chimeric mRNAs from distant genes [4], and stress can promote unusual splicing [5][6]. Public RNA-seq data from some stressed human cell lines now reveal chimeras between HSP70 mRNA (HSPA1A or HSPA1B) and RNA from hundreds of distant genes. These chimeras join a splice donor motif at HSP70 codon 601 to apparent splice acceptors, marked by a genomic AG. In hemin-treated K562 cells, this AG precedes 99.7% of the junctions, compared with 13% at control sites elsewhere in HSP70 mRNA (Fig. 1a, b). Direct RNA sequencing, which avoids reverse-transcription artifacts, also detects such junctions in deadenylation-blocked cells. However, ribosome profiling gives almost no sign that the chimeras are translated. Human HSP70 mRNAs may thus be trans-spliced from one donor onto hundreds of acceptors (Fig. 1a), forming the chimeras largely </p>
+          </td>
+          <td>
+            <p style="margin:0 0 8px;"><strong>Literature scan:</strong>
+              11 independent PubMed / Europe PMC hits evaluated
+              (0 contradiction signals,
+              0 prior-art overlaps).
+            </p>
+            <p style="margin:0;"><strong>Anthropic wet-lab disclosure:</strong>
+                Computational / archival reanalysis only (no wet-lab validation reported).
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Target Genes &amp; Proteins</strong></td>
+          <td>
+            <ul>
+                <li>
+                  <strong>HSP70</strong>
+ (Chimeric HSP70 RNAs) · Ensembl: <span class="mono">ENST00000649802</span>                </li>
+            </ul>
+              <div class="muted" style="font-size:12px; margin-top:6px;">
+                <strong>Primary repository accessions cited (25):</strong>
+                <span class="mono">ENST00000649802, ERP160697, ERR13103636, ERR13103637, ERR13726196, ERR13726630, ERR13726633, ERR15198287, ERR15198288, GSE198630, GSE244584, GSE254951…</span>
+              </div>
+          </td>
+          <td>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed #e5e7eb;">
+                <strong>HSP70</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">well_characterized</span><br>
+                  UniProt: <a class="pill-link" href="https://www.uniprot.org/uniprotkb/P38646" target="_blank" rel="noopener">P38646</a>
+                  (Swiss-Prot Reviewed,
+                  Score: 5/5)
+                    <a class="pill-link" href="https://alphafold.ebi.ac.uk/entry/P38646" target="_blank" rel="noopener">AlphaFoldDB</a>
+<br>
+                  <span class="muted">Stress-70 protein, mitochondrial</span><br>
+                  NCBI Gene: <a class="pill-link" href="https://www.ncbi.nlm.nih.gov/gene/3308" target="_blank" rel="noopener">HSPA4 (ID: 3308)</a>
+ · Chr 5<br>
+                <span class="muted" style="font-size:12.5px;">Well-annotated Swiss-Prot / NCBI Gene entry; conjecture proposes a non-canonical or secondary mechanism beyond standard annotation.</span>
+              </div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Human Clinical Relevance (ClinVar)</strong></td>
+          <td>
+              Human biology / translational relevance scope enabled.
+          </td>
+          <td>
+              <strong>Gene:</strong> HSP70 ·
+              Total ClinVar submissions: <strong>0</strong>
+              (Pathogenic: <strong>0</strong>,
+              Likely Pathogenic: <strong>0</strong>,
+              VUS: 0)<br>
+                <a class="pill-link" href="https://www.ncbi.nlm.nih.gov/clinvar/?term=HSP70%5Bgene%5D" target="_blank" rel="noopener">ClinVar Records &#8599;</a>
+              <div class="muted" style="margin-top:4px; font-size:12.5px;">No ClinVar variant records found for HSP70 — consistent with an unstudied or non-coding human locus lacking clinical characterization.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Computational Evidence &amp; Limitations Noted by Anthropic</strong></td>
+          <td>
+            <strong>Bioinformatic evidence:</strong>
+            <ul>
+                <li>Public RNA-seq data contained reads that matched HSP70 mRNA up to codon 601 and then continued into a distant gene. Nearby partners within 1.5 Mb (30–89% of junctions, including the neighboring gene SNHG32 and sites within HSP70 mRNA itself) were excluded, because read-through transcription [7] and splicing within one transcript can partly explain reads that continue into them. In most cell lines, chimeras with distant genes made up under 4% of H</li>
+                <li>By reading native molecules, nanopore direct RNA sequencing avoids artifacts of reverse transcription and PCR. HSP70 chimeras were therefore sought in public direct RNA data, mainly two runs from one study of cells in which poly(A) tail shortening (deadenylation) was blocked. In these runs, 437 of about 41,500 reads at codon 601 continued into a distant gene. By contrast, only 3 of about 575,000 reads did so at 20 control sites elsewhere in HSP70</li>
+                <li>Public RNA-seq data from human solid organs and blood were searched for HSP70 reads that continue from codon 601 into a distant gene. Such chimeras were rare in most solid organs, making up under 0.05% of the reads at this codon. In the blood datasets, they were similarly rare among healthy controls (0.01% in one cohort and at most 0.15% in another). By contrast, the proportion reached 4.5–28% in red blood cells from patients with thalassemia and</li>
+                <li>Some junctions preserve the HSP70 reading frame and could therefore yield a chimeric protein. The main junction with UBB, for example, places ubiquitin in frame with the first 601 codons of HSP70. If the chimeras are translated, ribosomes should leave footprints that cross from codon 601 into the distant gene. In public ribosome profiling of hemin-treated human cells, 1,400 footprints covered this codon, and 20–34 of them were expected to cross, </li>
+            </ul>
+          </td>
+          <td>
+            <strong>Limitations disclosed by Anthropic:</strong>
+            <ul>
+                <li>The chimeras, even if spliced, could be functionless products of a leaky splice donor [10]. The high trans-spliced fraction in sorbitol-treated HEK293T cells (about 28%) comes from one laboratory; osmotic stress studies using other cells or conditions gave 0–2.7%.</li>
+                <li>Blocking deadenylation could have stabilized rare splicing by-products in the two runs that supplied over half the surveyed junctions.</li>
+                <li>The high chimera proportions in patients could reflect red-cell precursors rather than disease, because precursor content was not controlled. Normal precursors from two datasets reached the patients’ range, although most datasets stayed under 1%.</li>
+                <li>Scarce crossing footprints do not exclude some translation, because the counts are small. RNA-seq showed certain out-of-frame chimeras were rarer than in-frame ones in two of four cell types, an inconclusive sign of translation-triggered decay.</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Score Breakdown & Audit Checklist -->
+  <section class="card">
+    <h2>2. Evidence &amp; Traceability Score Breakdown</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Weighted Scoring Dimensions</h3>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Citation Traceability &amp; Integrity</strong>
+              <span>
+                  <strong>100.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +25.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 100.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">16/16 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 1.00).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Database Grounding &amp; Novelty Gap</strong>
+              <span>
+                  <strong>72.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +18.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-yellow"
+                     style="width: 72.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Target is already well-annotated in UniProtKB/NCBI Gene; proposed mechanism must be verified as a genuine novel secondary function.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Literature Novelty (Prior Art &amp; Refutation)</strong>
+              <span>
+                  <strong>92.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +23.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 92.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Scanned 11 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Human Clinical Relevance (ClinVar)</strong>
+              <span>
+                  <strong>60.0</strong>/100
+                  <span class="muted">(w=15% &rarr; +9.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-yellow"
+                     style="width: 60.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">No ClinVar variants currently associated with HSP70; human disease relevance remains unestablished.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Experimental Maturity (In Silico vs. Wet-Lab)</strong>
+              <span>
+                  <strong>45.0</strong>/100
+                  <span class="muted">(w=10% &rarr; +4.5)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-yellow"
+                     style="width: 45.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+          </div>
+      </div>
+
+      <div>
+        <h3>Regulatory Audit Checklist</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Status</th>
+              <th>Verification Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td class="mono"><strong>CIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Declared PMIDs/DOIs/PMCIDs resolve in official registries without retractions</div>
+                  <div class="muted" style="font-size:12px;">16/16 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 1.00).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>DB-01</strong></td>
+                <td><span class="badge badge-WARN">WARN</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Target gene/protein verified in UniProtKB / NCBI Gene with documented annotation status</div>
+                  <div class="muted" style="font-size:12px;">Target is already well-annotated in UniProtKB/NCBI Gene; proposed mechanism must be verified as a genuine novel secondary function.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>LIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Independent PubMed &amp; Europe PMC/bioRxiv scan shows no refutation or duplicate prior discovery</div>
+                  <div class="muted" style="font-size:12px;">Scanned 11 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>CLIN-01</strong></td>
+                <td><span class="badge badge-WARN">WARN</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Human gene checked against ClinVar for pathogenic variants and disease associations</div>
+                  <div class="muted" style="font-size:12px;">No ClinVar variants currently associated with HSP70; human disease relevance remains unestablished.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>EXP-01</strong></td>
+                <td><span class="badge badge-WARN">WARN</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Distinguishes purely computational predictions from preliminary wet-lab supported claims</div>
+                  <div class="muted" style="font-size:12px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Citation Verification -->
+  <section class="card">
+    <h2>3. Declared Citation Traceability Audit (16 References)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:13%;">Status</th>
+          <th style="width:32%;">Cited Reference &amp; Claimed Finding</th>
+          <th style="width:35%;">Resolved Official Metadata</th>
+          <th style="width:20%;">Direct Audit Links</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Yokomori et al. 2024, NAR Genomics and Bioinformatics. “Characterization of trans-spliced chimeric RNAs: insights into the mechanism of trans-splicing.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Comparing Ciona and human trans-spliced genes, it identified 9850 in Ciona but only 52 in humans, noting that spliced-leader trans-splicing remains unobserved in vertebrates</div>
+            </td>
+            <td>
+                <div><strong>Characterization of trans-spliced chimeric RNAs: insights into the mechanism of trans-splicing</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  NAR genomics and bioinformatics
+ (2024)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/38846348/" target="_blank" rel="noopener">PMID: 38846348</a>
+                <a class="pill-link" href="https://doi.org/10.1093/nargab/lqae067" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Kikumori et al. 2001, Human Gene Therapy. “Promiscuity of Pre-mRNA Spliceosome-Mediated Trans Splicing: A Problem for Gene Therapy?”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A RET-targeted pre-trans-splicing molecule carrying a 3′ splice site spliced onto many endogenous pre-mRNAs in TT cells, while specific RET trans splicing was rare</div>
+            </td>
+            <td>
+                <div><strong>Promiscuity of pre-mRNA spliceosome-mediated trans splicing: a problem for gene therapy?</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Human gene therapy
+ (2001)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/11485634/" target="_blank" rel="noopener">PMID: 11485634</a>
+                <a class="pill-link" href="https://doi.org/10.1089/104303401750298580" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Kikumori et al. 2002, FEBS Letters. “Naturally occurring heterologous trans‐splicing of adenovirus RNA with host cellular transcripts during infection.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> During infection with an E1B 55 kDa-deficient adenovirus mutant, viral RNA was trans-spliced with several host pre-mRNAs, including beta-actin and GAPDH, and overexpressing a trans-splicing RNA in a model system inhibited proliferation</div>
+            </td>
+            <td>
+                <div><strong>Naturally occurring heterologous trans-splicing of adenovirus RNA with host cellular transcripts during infection</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  FEBS letters
+ (2002)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/12095616/" target="_blank" rel="noopener">PMID: 12095616</a>
+                <a class="pill-link" href="https://doi.org/10.1016/s0014-5793(02)02878-8" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Venezia et al. 2026, Nature. “Functional chimeric mRNAs encode proteins in mammalian immunity.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Direct RNA sequencing of mouse and human macrophages found chimeric mRNAs joining annotated splice sites of distant genes, including an inflammation-induced Gsdmd-Tmem106a transcript that encodes a functional protein</div>
+            </td>
+            <td>
+                <div><strong>Functional chimeric mRNAs encode proteins in mammalian immunity</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature
+ (2026)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/42686912/" target="_blank" rel="noopener">PMID: 42686912</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41586-026-10982-x" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Nevo et al. 2012, Nucleic Acids Research. “Genome-wide activation of latent donor splice sites in stress and disease.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Exon-array analysis of heat-shocked human HEK 293T cells found 508 latent 5′ splice sites, mostly preceded by in-frame stop codons, activated at least 1.5-fold, with similar activation in hypoxia and cancers</div>
+            </td>
+            <td>
+                <div><strong>Genome-wide activation of latent donor splice sites in stress and disease</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nucleic acids research
+ (2012)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/23002147/" target="_blank" rel="noopener">PMID: 23002147</a>
+                <a class="pill-link" href="https://doi.org/10.1093/nar/gks834" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Chwalenia et al. 2017, Genes. “Connections between Transcription Downstream of Genes and cis-SAGe Chimeric RNA.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In HEK293T cells, osmotic stress left most tested neighbor-gene chimeric RNAs unchanged or reduced at 1 h but raised them by 24 h; in another study’s RNA-Seq, 1 h of KCl increased their number</div>
+            </td>
+            <td>
+                <div><strong>Connections between Transcription Downstream of Genes and cis-SAGe Chimeric RNA</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Genes
+ (2017)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/29165374/" target="_blank" rel="noopener">PMID: 29165374</a>
+                <a class="pill-link" href="https://doi.org/10.3390/genes8110338" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Hadar et al. 2022, iScience. “Stress-induced transcriptional readthrough into neighboring genes is linked to intron retention.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In mouse fibroblasts, heat, oxidative or osmotic stress induced readthrough into neighboring genes, seen in polyadenylated RNA and linked to intron retention</div>
+            </td>
+            <td>
+                <div><strong>Stress-induced transcriptional readthrough into neighboring genes is linked to intron retention</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  iScience
+ (2022)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/36505935/" target="_blank" rel="noopener">PMID: 36505935</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.isci.2022.105543" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Roy 2017, PeerJ. “Transcriptomic analysis of diplomonad parasites reveals a trans-spliced intron in a helicase gene in Giardia.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Transcriptome screening of diplomonads found one new trans-spliced Giardia intron, noted under ten confirmed human genic trans-splicing cases, and attributed most chimeric reads to reverse-transcriptase artifacts</div>
+            </td>
+            <td>
+                <div><strong>Transcriptomic analysis of diplomonad parasites reveals a trans-spliced intron in a helicase gene in Giardia</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  PeerJ
+ (2017)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/28090405/" target="_blank" rel="noopener">PMID: 28090405</a>
+                <a class="pill-link" href="https://doi.org/10.7717/peerj.2861" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Marquez et al. 2015, Genome Research. “Unmasking alternative splicing inside protein-coding exons defines exitrons and their role in proteome plasticity.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Characterized exitron splicing in Arabidopsis and human, including an exitron in intronless human HSPA1A whose splicing removes an ATPase subdomain and matches three Ciona exons</div>
+            </td>
+            <td>
+                <div><strong>Unmasking alternative splicing inside protein-coding exons defines exitrons and their role in proteome plasticity</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Genome research
+ (2015)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/25934563/" target="_blank" rel="noopener">PMID: 25934563</a>
+                <a class="pill-link" href="https://doi.org/10.1101/gr.186585.114" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Kowarz et al. 2012, Cancers. “Do Non-Genomically Encoded Fusion Transcripts Cause Recurrent Chromosomal Translocations?”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Early-terminated transcripts of genes at translocation breakpoints carry an unsaturated splice donor that can be spliced to cryptic exons or in trans to other transcripts</div>
+            </td>
+            <td>
+                <div><strong>Do non-genomically encoded fusion transcripts cause recurrent chromosomal translocations?</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Cancers
+ (2012)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/24213499/" target="_blank" rel="noopener">PMID: 24213499</a>
+                <a class="pill-link" href="https://doi.org/10.3390/cancers4041036" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Haddox et al. 2024, Genes &amp; Diseases. “Landscape of chimeric RNAs in COVID-19 patient blood.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Three fusion-detection programs were applied to whole-blood RNA-seq from 178 COVID-19 patients, yielding over 30,000 chimeric RNA predictions and roughly 500 high-confidence ones</div>
+            </td>
+            <td>
+                <div><strong>Landscape of chimeric RNAs in COVID-19 patient blood</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Genes &amp; diseases
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/40110491/" target="_blank" rel="noopener">PMID: 40110491</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.gendis.2024.101348" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Davidson et al. 2022, Genome Biology. “JAFFAL: detecting fusion genes with long-read transcriptome sequencing.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Introduced a long-read fusion finder, applied to MCF-7 among other cell lines, that ranked breakpoints away from exon boundaries as low confidence, often library-preparation chimeras</div>
+            </td>
+            <td>
+                <div><strong>JAFFAL: detecting fusion genes with long-read transcriptome sequencing</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Genome biology
+ (2022)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/34991664/" target="_blank" rel="noopener">PMID: 34991664</a>
+                <a class="pill-link" href="https://doi.org/10.1186/s13059-021-02588-5" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Kim et al. 2019, The Journal of Cell Biology. “Gene expression amplification by nuclear speckle association.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> After heat shock, HSPA1B transgenes and endogenous HSP70 genes had higher levels of nascent transcripts when they were associated with nuclear speckles</div>
+            </td>
+            <td>
+                <div><strong>Gene expression amplification by nuclear speckle association</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  The Journal of cell biology
+ (2020)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/31757787/" target="_blank" rel="noopener">PMID: 31757787</a>
+                <a class="pill-link" href="https://doi.org/10.1083/jcb.201904046" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Wu et al. 2024, Science Advances. “Dynamics of RNA localization to nuclear speckles are connected to splicing efficiency.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Human transcripts stably enriched in nuclear speckles contained inefficiently excised introns, and disrupting speckles specifically affected the splicing of speckle-enriched transcripts</div>
+            </td>
+            <td>
+                <div><strong>Dynamics of RNA localization to nuclear speckles are connected to splicing efficiency</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Science advances
+ (2024)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/39413186/" target="_blank" rel="noopener">PMID: 39413186</a>
+                <a class="pill-link" href="https://doi.org/10.1126/sciadv.adp7727" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Garre et al. 2013, PLoS ONE. “Nonsense-Mediated mRNA Decay Controls the Changes in Yeast Ribosomal Protein Pre-mRNAs Levels upon Osmotic Stress.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In Saccharomyces cerevisiae under osmotic stress, ribosomal protein genes had lowered transcription rates, although these rates did not fully explain the drop in the genes’ pre-mRNA levels</div>
+            </td>
+            <td>
+                <div><strong>Nonsense-mediated mRNA decay controls the changes in yeast ribosomal protein pre-mRNAs levels upon osmotic stress</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  PloS one
+ (2013)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/23620734/" target="_blank" rel="noopener">PMID: 23620734</a>
+                <a class="pill-link" href="https://doi.org/10.1371/journal.pone.0061240" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Talkish et al. 2019, PLoS Genetics. “Rapidly evolving protointrons in Saccharomyces genomes revealed by a hungry spliceosome.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In budding yeast, repressing the highly transcribed, intron-containing ribosomal protein genes reduced competition for the spliceosome, and splicing then occurred at more than 150 previously unannotated locations</div>
+            </td>
+            <td>
+                <div><strong>Rapidly evolving protointrons in Saccharomyces genomes revealed by a hungry spliceosome</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  PLoS genetics
+ (2019)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/31437148/" target="_blank" rel="noopener">PMID: 31437148</a>
+                <a class="pill-link" href="https://doi.org/10.1371/journal.pgen.1008249" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Independent Literature / Prior Art Scan -->
+  <section class="card">
+    <h2>4. Independent Literature Scan (PubMed &amp; Europe PMC / Preprints)</h2>
+    <p class="muted" style="margin-top:0;">
+      Independent publications and preprints retrieved excluding papers already cited in the Anthropic conjecture card.
+    </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:16%;">Signal</th>
+            <th style="width:46%;">Publication / Preprint</th>
+            <th style="width:20%;">Audit Rationale</th>
+            <th style="width:18%;">Links</th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>NAD&lt;sup&gt;+&lt;/sup&gt; restores proteostasis through splicing-dependent autophagy</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Ai R, Fang EF · Autophagy
+ (2026)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/41313318/" target="_blank" rel="noopener">PMID: 41313318</a>
+                  <a class="pill-link" href="https://doi.org/10.1080/15548627.2025.2596679" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>Integrative RNA profiling of TBEV-infected neurons and astrocytes reveals potential pathogenic effectors</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Selinger M, Věchtová P, Tykalová H, Ošlejšková P et al. · Computational and structural biotechnology journal
+ (2022)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/35685361/" target="_blank" rel="noopener">PMID: 35685361</a>
+                  <a class="pill-link" href="https://doi.org/10.1016/j.csbj.2022.05.052" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 1795 cites                </div>
+              </td>
+              <td>
+                <strong>Circ-ZNF609 Is a Circular RNA that Can Be Translated and Functions in Myogenesis</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Legnini I, Di Timoteo G, Rossi F, Morlando M, Briganti F, Sthandier O, Fatica A, Santini T, Andronache A, Wade M, Laneve P, Rajewsky N, Bozzoni I. · Molecular cell
+ (2017)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/28344082/" target="_blank" rel="noopener">PMID: 28344082</a>
+                  <a class="pill-link" href="https://doi.org/10.1016/j.molcel.2017.02.017" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 1634 cites                </div>
+              </td>
+              <td>
+                <strong>Converging mechanisms in ALS and FTD: disrupted RNA and protein homeostasis</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Ling SC, Polymenidou M, Cleveland DW. · Neuron
+ (2013)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/23931993/" target="_blank" rel="noopener">PMID: 23931993</a>
+                  <a class="pill-link" href="https://doi.org/10.1016/j.neuron.2013.07.033" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>Regulation of survival gene hsp70</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Silver JT, Noble EG · Cell stress &amp; chaperones
+ (2012)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/21874533/" target="_blank" rel="noopener">PMID: 21874533</a>
+                  <a class="pill-link" href="https://doi.org/10.1007/s12192-011-0290-6" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 2652 cites                </div>
+              </td>
+              <td>
+                <strong>Activation and function of the MAPKs and their substrates, the MAPK-activated protein kinases</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Cargnello M, Roux PP. · Microbiology and molecular biology reviews : MMBR
+ (2011)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/21372320/" target="_blank" rel="noopener">PMID: 21372320</a>
+                  <a class="pill-link" href="https://doi.org/10.1128/mmbr.00031-10" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 1768 cites                </div>
+              </td>
+              <td>
+                <strong>The genetic landscape of a cell</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Costanzo M, Baryshnikova A, Bellay J, Kim Y, Spear ED, Sevier CS, Ding H, Koh JL, Toufighi K, Mostafavi S, Prinz J, St Onge RP, VanderSluis B, Makhnevych T, Vizeacoumar FJ, Alizadeh S, Bahr S, Brost RL, Chen Y, Cokol M, Deshpande R, Li Z, Lin ZY, Liang W, Marback M, Paw J, San Luis BJ, Shuteriqi E, Tong AH, van Dyk N, Wallace IM, Whitney JA, Weirauch MT, Zhong G, Zhu H, Houry WA, Brudno M, Ragibizadeh S, Papp B, Pál C, Roth FP, Giaever G, Nislow C, Troyanskaya OG, Bussey H, Bader GD, Gingras AC, Morris QD, Kim PM, Kaiser CA, Myers CL, Andrews BJ, Boone C. · Science (New York, N.Y.)
+ (2010)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/20093466/" target="_blank" rel="noopener">PMID: 20093466</a>
+                  <a class="pill-link" href="https://doi.org/10.1126/science.1180823" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 1623 cites                </div>
+              </td>
+              <td>
+                <strong>The Drosha-DGCR8 complex in primary microRNA processing</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Han J, Lee Y, Yeom KH, Kim YK, Jin H, Kim VN. · Genes &amp; development
+ (2004)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/15574589/" target="_blank" rel="noopener">PMID: 15574589</a>
+                  <a class="pill-link" href="https://doi.org/10.1101/gad.1262504" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>Intron-independent association of splicing factors with active genes</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Jolly C, Vourc&#39;h C, Robert-Nicoud M, Morimoto RI · The Journal of cell biology
+ (1999)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/10366587/" target="_blank" rel="noopener">PMID: 10366587</a>
+                  <a class="pill-link" href="https://doi.org/10.1083/jcb.145.6.1133" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>The HSP70 multigene family of Caenorhabditis elegans</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Heschl MF, Baillie DL · Comparative biochemistry and physiology. B, Comparative biochemistry
+ (1990)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/2225768/" target="_blank" rel="noopener">PMID: 2225768</a>
+                  <a class="pill-link" href="https://doi.org/10.1016/0305-0491(90)90206-9" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 2793 cites                </div>
+              </td>
+              <td>
+                <strong>The scanning model for translation: an update</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Kozak M. · The Journal of cell biology
+ (1989)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/2645293/" target="_blank" rel="noopener">PMID: 2645293</a>
+                  <a class="pill-link" href="https://doi.org/10.1083/jcb.108.2.229" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+        </tbody>
+      </table>
+  </section>
+
+  <!-- Section 5: Protein / Gene Detailed Annotations -->
+  <section class="card">
+    <h2>5. Detailed Protein &amp; Gene Database Profiles (UniProtKB &amp; NCBI Gene)</h2>
+      <div style="border:1px solid #e5e7eb; border-radius:6px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">HSP70</strong>
+            <span class="muted">(Homo sapiens)</span>
+          </div>
+          <div>
+<a class="pill-link" href="https://www.uniprot.org/uniprotkb/P38646" target="_blank" rel="noopener">UniProt: P38646</a><a class="pill-link" href="https://alphafold.ebi.ac.uk/entry/P38646" target="_blank" rel="noopener">AlphaFoldDB</a><a class="pill-link" href="https://www.ncbi.nlm.nih.gov/gene/3308" target="_blank" rel="noopener">NCBI Gene: 3308</a>          </div>
+        </div>
+          <p style="margin:8px 0 4px;"><strong>UniProt Function:</strong> Mitochondrial chaperone that plays a key role in mitochondrial protein import, folding, and assembly. Plays an essential role in the protein quality control system, the correct folding of proteins, the re-folding of misfolded proteins, and the targeting of proteins for subsequent degradation. These processes are achieved through cycles of ATP binding, ATP hydrolysis, and ADP release, mediated by co-chaperones (PubMed:18632665, PubMed:25615450, PubMed:28848044, PubMed:30933555, PubMed:31177526). In mitochondria, it associates with the TIM (translocase of the inner membrane) protein complex to assist in the import and folding of mitochondrial proteins (By similarity). Plays an important role in mitochondrial iron-sulfur cluster (ISC) biogenesis, interacts with and stabilizes ISC cluster assembly proteins FXN, NFU1, NFS1 and ISCU (PubMed:26702583). Regulates erythropoiesis via stabilization of ISC assembly (PubMed:21123823, PubMed:26702583). Regulates mitochondrial calcium-dependent apoptosis by coupling two calcium channels, ITPR1 and VDAC1, at the mitochondria-associated endoplasmic reticulum (ER) membrane to facilitate calcium transport from the ER lumen to the mitochondria intermembrane space, providing calcium for the downstream calcium channel MCU, which releases it into the mitochondrial matrix (By similarity). Although primarily located in the mitochondria, it is also found in other cellular compartments. In the cytosol, it associates with proteins involved in signaling, apoptosis, or senescence. It may play a role in cell cycle regulation via its interaction with and promotion of degradation of TP53 (PubMed:24625977, PubMed:26634371). May play a role in the control of cell proliferation and cellular aging (By similarity). Protects against reactive oxygen species (ROS) (By similarity). Extracellular HSPA9 plays a cytoprotective role by preventing cell lysis following immune attack by the membrane attack complex by disrupting formation of the complex (PubMed:16091382)</p>
+          <p style="margin:6px 0 4px;"><strong>NCBI Gene Summary:</strong> Predicted to enable adenyl-nucleotide exchange factor activity. Involved in chaperone-mediated protein complex assembly and protein import into mitochondrial matrix. Located in cytosol and extracellular exosome. Implicated in Chagas disease. Biomarker of chronic obstructive pulmonary disease; rheumatoid arthritis; type 2 diabetes mellitus; and ulcerative colitis. [provided by Alliance of Genome Resources, Jun 2026]</p>
+          <p style="margin:6px 0 4px; font-size:12.5px;"><strong>InterPro Domains:</strong> IPR043129: ATPase_NBD · IPR012725: Chaperone_DnaK · IPR018181: Heat_shock_70_CS · IPR029048: HSP70_C_sf · IPR029047: HSP70_peptide-bd_sf · IPR013126: Hsp_70_fam</p>
+          <p style="margin:4px 0 0; font-size:12.5px;" class="muted"><strong>GO Terms:</strong> GO:0005737: C:cytoplasm · GO:0070062: C:extracellular exosome · GO:0005925: C:focal adhesion · GO:0140275: C:MIB complex · GO:0005743: C:mitochondrial inner membrane · GO:0005759: C:mitochondrial matrix · GO:0042645: C:mitochondrial nucleoid · GO:0005739: C:mitochondrion · GO:0005730: C:nucleolus · GO:0001405: C:PAM complex, Tim23 associated import motor</p>
+      </div>
+  </section>
+
+  <!-- Section 6: Wet-Lab Validation Roadmap -->
+  <section class="card">
+    <h2>6. Conclusion &amp; Required Wet-Lab Validation Plan</h2>
+    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:10px;">
+      <span class="badge badge-info">Recommended Stage: Initial Functional Wet-Lab Validation</span>
+      <span class="badge badge-NA">Estimated Complexity: High (RNA biology, direct RNA sequencing, immunopeptidomics, 6–12 months)</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Priority Bench Experiments</h3>
+        <ol style="margin:6px 0 8px 20px; padding:0;">
+            <li style="margin-bottom:6px;">Prove intracellular religation (ruling out post-lysis ligation and RT template switching) using spike-in synthetic pre-cleaved RNA reporters added immediately at lysis + RNase-free direct ligation controls.</li>
+            <li style="margin-bottom:6px;">Perform orthogonal RT-independent detection (Northern blot, splint-ligation probe assay, or targeted Nanopore direct RNA sequencing with synthetic positive/negative spike-ins) in poly(I:C) / 2-5A stimulated WT vs. RNASEL-KO and RTCB-KO cells.</li>
+            <li style="margin-bottom:6px;">Test whether religated junction transcripts yield detectable non-genomic peptides via targeted immunopeptidomics (HLA-I elution + PRM-MS) and ribosome profiling with harringtonine/lactimidomycin initiation trapping.</li>
+            <li style="margin-bottom:6px;">Validate disease specificity in matched purified neutrophil cohorts (interferon-high lupus vs. viral infection vs. healthy controls) with rigorous DNase/RNase-inhibitor processing. Leverage known clinical/genetic variation in HSP70 (ClinVar) to stratify donor cohorts.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Mandatory Controls</h3>
+        <ul>
+            <li>In vitro RNase A / RNase L cleaved naked RNA spiked into lysis buffer as a post-lysis chimera &amp; RT template-switching control.</li>
+            <li>RNASEL catalytically dead mutant (H672N) and double RTCB/RNA ligase depletion.</li>
+            <li>Synthetic RNA molecules containing exact UU/UA deletion junctions to calibrate sequencing/MS sensitivity.</li>
+        </ul>
+        <h3>Falsification Criteria (Go / No-Go)</h3>
+        <ul>
+            <li>Spike-in cleaved RNA generates equivalent UU/UA junction rates during extraction/library preparation, demonstrating a technical artifact.</li>
+            <li>Targeted HLA immunopeptidomics and reporter assays find zero translation across deletion junctions in living cells.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Reproducibility & Audit Trail -->
+  <section class="card">
+    <h2>7. Reproducibility &amp; Query Audit Trail</h2>
+    <div class="mono muted" style="font-size:12px; margin-bottom:8px;">
+      Run ID: #289 ·
+      Audited UTC: 2026-12-18 22:39:15 UTC ·
+      Input SHA-256: 2f6451634b2622330e3e3bf31cb4a8fd071ac6ddc7bf171f39930b367c679e5e
+    </div>
+    <details>
+      <summary style="cursor:pointer; font-weight:600; color:#1b3159;">
+        Inspect exact API queries executed (6 calls)
+      </summary>
+      <ul class="mono" style="margin-top:8px; font-size:12px; color:#374151;">
+          <li>EuropePMC batch citation lookup: 14 DOIs, 2 PMCIDs, 0 PMIDs</li>
+          <li>PubMed search: (&#34;HSP70&#34;[Title/Abstract]) AND (&#34;RNA processing&#34; OR &#34;Splicing and RNA processing&#34; OR &#34;Trans-splicing&#34;)</li>
+          <li>EuropePMC search (incl. preprints): (&#34;HSP70&#34;) AND (&#34;RNA processing&#34; OR &#34;Splicing and RNA processing&#34; OR &#34;Trans-splicing&#34;)</li>
+          <li>UniProtKB search: gene=HSP70 org=Homo sapiens</li>
+          <li>NCBI Gene lookup: symbol=HSP70 id=None org=Homo sapiens</li>
+          <li>NCBI ClinVar search: HSP70[gene]</li>
+      </ul>
+    </details>
+  </section>
+  </main>
+
+  <footer>
+    Reproducible scientific audit generated by <strong>Claude Conjectures Auditor v0.1.0</strong>.
+    All external identifiers resolve directly to authoritative public registries (PubMed, Europe PMC, Crossref, UniProtKB, NCBI Gene, ClinVar).
+  </footer>
+</body>
+</html>

@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Dossier: CONJ-198 — Three genes controlling recombination hot spots in the fungus Neurospora may encode relatives of homing endonucleases</title>
+  <style>
+    :root {
+      --navy: #0f1f3d;
+      --navy-soft: #1b3159;
+      --slate-900: #111827;
+      --slate-700: #374151;
+      --slate-500: #6b7280;
+      --slate-200: #e5e7eb;
+      --slate-100: #f3f4f6;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --green-bg: #ecfdf5;
+      --green-fg: #065f46;
+      --green-bd: #10b981;
+      --yellow-bg: #fffbeb;
+      --yellow-fg: #92400e;
+      --yellow-bd: #f59e0b;
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+      --red-bd: #ef4444;
+      --blue-bg: #eff6ff;
+      --blue-fg: #1d4ed8;
+      --blue-bd: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 16px 28px;
+      border-bottom: 4px solid #3b82f6;
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      font-size: 15px;
+      text-transform: uppercase;
+    }
+    .brand span { color: #93c5fd; font-weight: 500; }
+    .topbar-meta { font-size: 12.5px; color: #cbd5e1; }
+    .topbar a { color: #bfdbfe; }
+
+    .container {
+      max-width: 1180px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 2px rgba(15, 31, 61, 0.04);
+    }
+
+    h1 { font-size: 23px; margin: 0 0 8px; color: var(--navy); line-height: 1.28; }
+    h2 {
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy-soft);
+      border-bottom: 2px solid var(--slate-200);
+      padding-bottom: 6px;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 14.5px; color: var(--slate-900); margin: 14px 0 6px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-GREEN { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-YELLOW { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-RED { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-PASS { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-WARN { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-FAIL { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-NA { background: var(--slate-100); color: var(--slate-500); border-color: var(--slate-200); }
+    .badge-info { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); font-weight: 600; }
+
+    .pill-link {
+      display: inline-block;
+      padding: 2px 8px;
+      margin: 2px 4px 2px 0;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+      border: 1px solid var(--blue-bd);
+    }
+    .pill-link:hover { background: #dbeafe; text-decoration: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--navy-soft);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    tr:hover td { background: #f9fafb; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+
+    .kpi-box {
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 11.5px; text-transform: uppercase; color: var(--slate-500); font-weight: 700; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 26px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; background: #2563eb; border-radius: 999px; }
+    .bar-fill-green { background: #10b981; }
+    .bar-fill-yellow { background: #f59e0b; }
+    .bar-fill-red { background: #ef4444; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 6px;
+      border-left: 4px solid;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .alert-RED { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
+    .alert-YELLOW { background: var(--yellow-bg); border-color: var(--yellow-bd); color: var(--yellow-fg); }
+    .alert-GREEN { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-fg); }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .muted { color: var(--slate-500); }
+    ul { margin: 6px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 5px; }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto 36px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      .topbar { background: #0f1f3d !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; break-inside: avoid; border: 1px solid #d1d5db; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        Claude Conjectures Auditor <span>| R&amp;D &amp; Regulatory Preliminary Audit</span>
+      </div>
+      <div class="topbar-meta">
+  <a href="../index.html" class="no-print">&larr; Portfolio Dashboard</a> &nbsp;|&nbsp;
+        Generated 2026-12-18 22:39:35 UTC · v0.1.0
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+  <!-- Executive Header Card -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+      <div style="flex:1; min-width:300px;">
+        <div class="mono muted" style="margin-bottom:4px;">
+          DOSSIER ID: <strong>CONJ-198</strong>
+          · Catalog I &gt; Chapter V: Genome rearrangement and chromosome biology
+· Catalog Version: 2026-12-17        </div>
+        <h1>Three genes controlling recombination hot spots in the fungus Neurospora may encode relatives of homing endonucleases</h1>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="badge badge-info">Chromosome biology</span>
+          <span class="badge badge-info">other</span>
+            <span class="badge badge-NA">Non-Human Scope</span>
+            <span class="badge badge-NA">Fungi</span>
+            <span class="badge badge-NA">Chromosome biology</span>
+            <span class="badge badge-NA">Mobile elements</span>
+            <span class="badge badge-NA">DNA/RNA binding</span>
+            <span class="badge badge-NA">Protein structure</span>
+            <span class="badge badge-NA">Mobile genetic elements</span>
+            <span class="badge badge-NA">DNA-binding and RNA-binding proteins</span>
+            <span class="badge badge-NA">Recombination</span>
+            <a class="pill-link" href="https://conjectures.claude.com/genome-gazing/198" target="_blank" rel="noopener">Official Anthropic Catalog Entry &#8599;</a>
+        </div>
+      </div>
+
+      <div style="text-align:right; min-width:230px;">
+        <span class="badge badge-YELLOW" style="font-size:13.5px; padding:7px 14px;">
+&#9650;          YELLOW
+        </span>
+        <div style="margin-top:8px;">
+          <span style="font-size:32px; font-weight:800; color:#0f1f3d;">87.8</span>
+          <span class="muted" style="font-size:15px;">/ 100</span>
+        </div>
+        <div class="muted" style="font-size:12px;">Evidence &amp; Traceability Index</div>
+      </div>
+    </div>
+
+    <div class="alert alert-YELLOW" style="margin-top:16px; margin-bottom:0;">
+      <strong>YELLOW — Expert Review Required (In Silico / Partial Evidence)</strong><br>
+      Biologically plausible and traceable in public databases, but requires domain-expert review and bench validation before treating the mechanism as established (computational-only evidence, partial annotation, or minor prior-art overlap).
+    </div>
+
+  </section>
+
+  <!-- Hard Flags (if any) -->
+  <section class="card">
+    <h2>Triggered Audit Flags &amp; Regulatory Cautions</h2>
+      <div class="alert alert-YELLOW">
+        <strong>[YELLOW · IN_SILICO_ONLY] Computational-only hypothesis awaiting wet-lab proof</strong><br>
+        No wet-lab validation has been performed yet; classified for expert review per regulatory rubric.
+      </div>
+  </section>
+
+  <!-- Section 1: Claim vs Verified Primary Evidence -->
+  <section class="card">
+    <h2>1. Original Claude Conjecture vs. Verified Database Evidence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Audit Dimension</th>
+          <th style="width:41%;">Original Claim (Anthropic Catalog)</th>
+          <th style="width:41%;">Independent Verification Findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Hypothesis &amp; Mechanism</strong></td>
+          <td>
+            <p style="margin:0 0 8px;">Meiotic recombination begins at hot spots, which in most mammals are selected by one protein, PRDM9, and cut by another, Spo11. In the fungus Neurospora, three rec genes, previously likened to PRDM9, control particular hot spots by an unknown mechanism. If the conjecture is correct, the products of one of these genes and of candidates for the other two would resemble homing endonucleases, which spread selfish genes by recognizing and cutting specific DNA sequences, so a single protein could both select and cut a hot spot. Relatives of selfish genes would thus help determine where chromosomes recombine.</p>
+            <p style="margin:0;" class="muted"><strong>Proposed mechanism:</strong> Programmed recombination does not always begin with Spo11. In yeast, a domesticated homing endonuclease starts mating-type switching [1], and in Neurospora crassa, a locus controlled by rec-2 [2] still recombines without Spo11 [3]. The three rec genes were once proposed to protect hot spots from an endonuclease [4], but active rec-2 instead raises recombination [2], and the rec genes have been suggested to initiate recombination themselves [5]. Genome reads of seven laboratory stocks now reveal just two complete homologs of rec-2 that, like it, are absent from the reference strain. Their positions, in introns within the map intervals of rec-1 and rec-3, make them candidates for these genes (Fig. 1a). REC-2 and both candidate proteins retain most catalytic residues of the GIY-YIG homing endonuclease I-TevI (Fig. 1c). Moreover, AlphaFold models of 14 other homologs have a median structural similarity (TM-score) of 0.76 to this enzyme but score 0.26–0.48 against unrelated folds (Fig. 1b).</p>
+          </td>
+          <td>
+            <p style="margin:0 0 8px;"><strong>Literature scan:</strong>
+              0 independent PubMed / Europe PMC hits evaluated
+              (0 contradiction signals,
+              0 prior-art overlaps).
+            </p>
+            <p style="margin:0;"><strong>Anthropic wet-lab disclosure:</strong>
+                Computational / archival reanalysis only (no wet-lab validation reported).
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Target Genes &amp; Proteins</strong></td>
+          <td>
+            <ul>
+                <li>
+                  <strong>Homing endonucleases and recombination hot spots</strong>
+ · UniProt: <span class="mono">A0A072PFY4</span>                </li>
+            </ul>
+              <div class="muted" style="font-size:12px; margin-top:6px;">
+                <strong>Primary repository accessions cited (25):</strong>
+                <span class="mono">A0A072PFY4, A0A1V8TNW7, A0A2G5HMD3, A0A7U2I2J0, A0A8H4PMH9, A0A9P4NED9, A0A9P4TY34, A0AAE0J7K9, A0AAE0JA40, A0AAE0JMW0, A0AAE0JN61, A0AAE0MPJ5…</span>
+              </div>
+          </td>
+          <td>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed #e5e7eb;">
+                <strong>Homing endonucleases and recombination hot spots</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">uncharacterized_gap</span><br>
+                  UniProt: <a class="pill-link" href="https://www.uniprot.org/uniprotkb/A0A072PFY4" target="_blank" rel="noopener">A0A072PFY4</a>
+                  (TrEMBL Unreviewed,
+                  Score: 1/5)
+                    <a class="pill-link" href="https://alphafold.ebi.ac.uk/entry/A0A072PFY4" target="_blank" rel="noopener">AlphaFoldDB</a>
+<br>
+                  <span class="muted">Uncharacterized protein</span><br>
+                <span class="muted" style="font-size:12.5px;">Official database entry exists but lacks settled functional annotation (or is annotated as non-coding/uncharacterized), supporting genuine novelty.</span>
+              </div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Human Clinical Relevance (ClinVar)</strong></td>
+          <td>
+              Non-human organism (Chromosome biology).
+          </td>
+          <td>
+              <span class="badge badge-NA">N/A — Non-Human Organism</span>
+              <div class="muted" style="margin-top:4px; font-size:12.5px;">Not applicable — target organism is non-human (Chromosome biology). Clinical weight redistributed to database &amp; literature dimensions.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Computational Evidence &amp; Limitations Noted by Anthropic</strong></td>
+          <td>
+            <strong>Bioinformatic evidence:</strong>
+            <ul>
+                <li>Because the reference strain [6] is inferred to lack all three active rec genes [2], homologs of rec-2 were sought in DNA absent from its genome. Across seven laboratory stocks, this nonreference DNA contained rec-2 itself and only two homologs with a complete predicted nuclease domain (at least one other of the 28 stocks examined, Mauriceville, carries a further homolog outside both intervals). One lies in an intron, absent from the reference, o</li>
+                <li>REC-2 and both candidate proteins consist of a shared domain and a tail, which contains C2H2 zinc fingers in the candidates but eight 15-residue helices in REC-2. Because AlphaFold DB does not include these three proteins, the fold of the shared domain was assessed from models of 14 other homologs, two of which UniProt already names GIY-YIG domain-containing proteins. Each model was compared with the catalytic domain of the phage enzyme I-TevI, t</li>
+                <li>The nuclease domain and zinc-finger tail of each candidate were compared across alleles from genome assemblies and laboratory stocks. The comparison used 6 distinct sequences of the rec-3 candidate and 12 of the rec-1 candidate, the latter from four species. In the rec-3 candidate, the ratio of nonsynonymous to synonymous polymorphism (pN/pS) was 0.49 in the tail but only 0.10 in the nuclease domain (Fig. 3a). The rec-1 candidate showed a similar</li>
+                <li>A homolog of the rec-1 candidate occurs in relatives of N. crassa, where its insertion site was examined for traces of DNA cutting in 55 wild isolates (Neurospora sp. CHS-2018a, b, and c). The ancestral 33-nucleotide sequence at this site was altered in every isolate (Fig. 4a), whereas it was intact in all 49 isolates of two control species that lack the gene (N. tetraspora and N. cerealis). The alterations included substitutions, apparent deleti</li>
+            </ul>
+          </td>
+          <td>
+            <strong>Limitations disclosed by Anthropic:</strong>
+            <ul>
+                <li>Map position alone cannot distinguish the true rec genes from nearby selfish homing genes. Any nonreference gene in a 1.3-Mb block around the rec-3 candidate would also fit the strain distribution predicted from crosses.</li>
+                <li>A predicted fold does not show that REC-2 binds or cuts DNA. Scores against unrelated folds reached the range of solved GIY-YIG domains, so the controls failed to separate cleanly.</li>
+                <li>Zinc-finger variation without demonstrated positive selection could reflect relaxed constraint or homing rather than target choice. Nuclease-domain constraint in wild isolates was significant for only one candidate (rec-3), shared by five non-rec loci, and undetected in REC-2.</li>
+                <li>Insertion-site traces could reflect ordinary selfish homing [10] or excision rather than a rec function. The telomere-repeat inserts and most apparent deletions represent only about four independent events, which could have arisen without DNA cutting.</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Score Breakdown & Audit Checklist -->
+  <section class="card">
+    <h2>2. Evidence &amp; Traceability Score Breakdown</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Weighted Scoring Dimensions</h3>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Citation Traceability &amp; Integrity</strong>
+              <span>
+                  <strong>100.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +25.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 100.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">16/16 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 0.95).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Database Grounding &amp; Novelty Gap</strong>
+              <span>
+                  <strong>95.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +28.5)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 95.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Primary target exists in UniProtKB/NCBI Gene with uncharacterized or non-coding annotation — high novelty gap confirmed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Literature Novelty (Prior Art &amp; Refutation)</strong>
+              <span>
+                  <strong>92.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +27.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 92.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Scanned 0 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Human Clinical Relevance (ClinVar)</strong>
+              <span>
+                  <span class="muted">N/A (redistributed)</span>
+              </span>
+            </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">N/A — Non-human organism (Chromosome biology); clinical weight redistributed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Experimental Maturity (In Silico vs. Wet-Lab)</strong>
+              <span>
+                  <strong>45.0</strong>/100
+                  <span class="muted">(w=15% &rarr; +6.8)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-yellow"
+                     style="width: 45.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+          </div>
+      </div>
+
+      <div>
+        <h3>Regulatory Audit Checklist</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Status</th>
+              <th>Verification Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td class="mono"><strong>CIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Declared PMIDs/DOIs/PMCIDs resolve in official registries without retractions</div>
+                  <div class="muted" style="font-size:12px;">16/16 resolvable citations verified (0 unresolved, 0 retracted; avg lexical alignment 0.95).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>DB-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Target gene/protein verified in UniProtKB / NCBI Gene with documented annotation status</div>
+                  <div class="muted" style="font-size:12px;">Primary target exists in UniProtKB/NCBI Gene with uncharacterized or non-coding annotation — high novelty gap confirmed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>LIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Independent PubMed &amp; Europe PMC/bioRxiv scan shows no refutation or duplicate prior discovery</div>
+                  <div class="muted" style="font-size:12px;">Scanned 0 independent PubMed/Europe PMC hits; no direct refutation or duplicate mechanism discovery found.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>CLIN-01</strong></td>
+                <td><span class="badge badge-NA">NA</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Human gene checked against ClinVar for pathogenic variants and disease associations</div>
+                  <div class="muted" style="font-size:12px;">N/A — Non-human organism (Chromosome biology); clinical weight redistributed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>EXP-01</strong></td>
+                <td><span class="badge badge-WARN">WARN</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Distinguishes purely computational predictions from preliminary wet-lab supported claims</div>
+                  <div class="muted" style="font-size:12px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Citation Verification -->
+  <section class="card">
+    <h2>3. Declared Citation Traceability Audit (17 References)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:13%;">Status</th>
+          <th style="width:32%;">Cited Reference &amp; Claimed Finding</th>
+          <th style="width:35%;">Resolved Official Metadata</th>
+          <th style="width:20%;">Direct Audit Links</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Coughlan et al. 2020, eLife. “The yeast mating-type switching endonuclease HO is a domesticated member of an unorthodox homing genetic element family.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> HO, which starts mating-type switching in yeast, was shown to be a domesticated member of the WHO family of homing elements</div>
+            </td>
+            <td>
+                <div><strong>The yeast mating-type switching endonuclease HO is a domesticated member of an unorthodox homing genetic element family</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  eLife
+ (2020)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/32338594/" target="_blank" rel="noopener">PMID: 32338594</a>
+                <a class="pill-link" href="https://doi.org/10.7554/elife.55336" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Yeadon et al. 2024, Genetics. “Recombination hotspots in Neurospora crassa controlled by idiomorphic sequences and meiotic silencing.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The rec-2 alleles proved to be idiomorphs, with dominance at all three rec genes due to meiotic silencing, and the predicted REC-2 sequence suggested a recombination mechanism unlike any known</div>
+            </td>
+            <td>
+                <div><strong>Recombination hotspots in Neurospora crassa controlled by idiomorphic sequences and meiotic silencing</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Genetics
+ (2024)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/38124387/" target="_blank" rel="noopener">PMID: 38124387</a>
+                <a class="pill-link" href="https://doi.org/10.1093/genetics/iyad213" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Bowring et al. 2013, Molecular Genetics and Genomics. “Residual recombination in Neurospora crassa spo11 deletion homozygotes occurs during meiosis.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Allelic recombination occurred during meiosis in Neurospora crassa spo11 deletion homozygotes, indicating a spo11-independent mechanism for initiating recombination</div>
+            </td>
+            <td>
+                <div><strong>Residual recombination in Neurospora crassa spo11 deletion homozygotes occurs during meiosis</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Molecular genetics and genomics : MGG
+ (2013)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/23801409/" target="_blank" rel="noopener">PMID: 23801409</a>
+                <a class="pill-link" href="https://doi.org/10.1007/s00438-013-0761-9" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 0.88</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Catcheside 1986, Genetics Research. “A restriction and modification model for the initiation and control of recombination in Neurospora.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Proposed that Neurospora rec+ products modify and mask recombinators like cog, while a separate type I restriction-like endonuclease recognizes unmodified sites and cuts at a variable distance, initiating conversion</div>
+            </td>
+            <td>
+                <div><strong>A restriction and modification model for the initiation and control of recombination in Neurospora</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Genetical research
+ (1986)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/2943635/" target="_blank" rel="noopener">PMID: 2943635</a>
+                <a class="pill-link" href="https://doi.org/10.1017/s0016672300023077" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 0.38</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Yeadon et al. 2010, in Cellular and Molecular Biology of Filamentous Fungi (ASM Press), pages 96–112. “DNA Repair and Recombination.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A review of DNA repair and recombination in filamentous fungi that, from normal recombination near his-3 in spo11 mutants, suggested that the rec genes may initiate recombination</div>
+            </td>
+            <td>
+                <div><strong>DNA Repair and Recombination</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Cellular and Molecular Biology of Filamentous Fungi
+ (2014)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://doi.org/10.1128/9781555816636.ch8" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Galagan et al. 2003, Nature. “The genome sequence of the filamentous fungus Neurospora crassa.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A high-quality draft Neurospora crassa genome of about 40 Mb encoding roughly 10,000 protein-coding genes was reported, with repeat-induced point mutation shaping its evolution</div>
+            </td>
+            <td>
+                <div><strong>The genome sequence of the filamentous fungus Neurospora crassa</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature
+ (2003)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/12712197/" target="_blank" rel="noopener">PMID: 12712197</a>
+                <a class="pill-link" href="https://doi.org/10.1038/nature01554" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-NA">EXTERNAL</span>
+            </td>
+            <td>
+              <div style="font-weight:600;">Bowring et al. 2014, Neurospora 2014 meeting, poster 51. “A homology based search for Neurospora rec genes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Of three candidate indels, a 4.7-kb insertion unique to a rec-1 strain has homology to the predicted rec-2 gene</div>
+            </td>
+            <td>
+              <div class="muted" style="font-size:12px; margin-top:3px;">No PMID/DOI/PMCID provided (e.g., thesis or technical report); manual verification required.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://www.fgsc.net/asil2014/Neurospora2014program.pdf" target="_blank" rel="noopener">Source &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Kim et al. 2014, Scientific Data. “Long-read, whole-genome shotgun sequence data for five model organisms.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> PacBio whole-genome reads of five model organisms, including N. crassa strain T1 (SRX533606)</div>
+            </td>
+            <td>
+                <div><strong>Long-read, whole-genome shotgun sequence data for five model organisms</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Scientific data
+ (2014)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/25977796/" target="_blank" rel="noopener">PMID: 25977796</a>
+                <a class="pill-link" href="https://doi.org/10.1038/sdata.2014.45" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Catcheside &amp; Austin 1971, Australian Journal of Biological Sciences. “Common Regulation of Recombination at the Amination-1 and Histidine-2 Loci In Neurospora Crassa.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In Neurospora crassa, rec-3+ reduced allelic recombination at am-1 and apparently also his-2, mapping on linkage group I between acr-3 and arg-3</div>
+            </td>
+            <td>
+                <div><strong>Common regulation of recombination at the amination-1 and histidine-2 loci in Neurospora crassa</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Australian journal of biological sciences
+ (1971)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/5553663/" target="_blank" rel="noopener">PMID: 5553663</a>
+                <a class="pill-link" href="https://doi.org/10.1071/bi9710107" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Stoddard 2014, Mobile DNA. “Homing endonucleases from mobile group I introns: discovery to genome engineering.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Reviewed GIY-YIG among six homing endonuclease families, typified by phage I-TevI, and framed these enzymes as selfish DNA driving their own mobility without obvious host benefit</div>
+            </td>
+            <td>
+                <div><strong>Homing endonucleases from mobile group I introns: discovery to genome engineering</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Mobile DNA
+ (2014)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/24589358/" target="_blank" rel="noopener">PMID: 24589358</a>
+                <a class="pill-link" href="https://doi.org/10.1186/1759-8753-5-7" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Van Roey et al. 2001, The EMBO Journal. “Intertwined structure of the DNA‐binding domain of intron endonuclease I‐TevI with its substrate.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Determined an intertwined structure of the DNA-binding domain of intron endonuclease I-TevI in complex with its DNA substrate</div>
+            </td>
+            <td>
+                <div><strong>Intertwined structure of the DNA-binding domain of intron endonuclease I-TevI with its substrate</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  The EMBO journal
+ (2001)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/11447104/" target="_blank" rel="noopener">PMID: 11447104</a>
+                <a class="pill-link" href="https://doi.org/10.1093/emboj/20.14.3631" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Catcheside 1975, Australian Journal of Biological Sciences. “Occurrence in Wild Strains of Neurospora crassa of Genes Controlling Genetic Recombination.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The rec-3L allele from Lindegren A gave intermediate am-1 recombination (1:8:25) but matched rec-3+ at his-2, attributed to differing con sites</div>
+            </td>
+            <td>
+                <div><strong>Occurrence in wild strains of Neurospora crassa of genes controlling genetic recombination</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Australian journal of biological sciences
+ (1975)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/126680/" target="_blank" rel="noopener">PMID: 126680</a>
+                <a class="pill-link" href="https://doi.org/10.1071/bi9750213" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Wang et al. 2015, G3: Genes, Genomes, Genetics. “Endogenous Small RNA Mediates Meiotic Silencing of a Novel DNA Transposon.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In Neurospora crassa, a natural transposon left unpaired in a cross triggered the small RNAs of meiotic silencing, a defense that prevents expression of unpaired DNA</div>
+            </td>
+            <td>
+                <div><strong>Endogenous Small RNA Mediates Meiotic Silencing of a Novel DNA Transposon</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  G3 (Bethesda, Md.)
+ (2015)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/26109355/" target="_blank" rel="noopener">PMID: 26109355</a>
+                <a class="pill-link" href="https://doi.org/10.1534/g3.115.017921" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Petek et al. 2010, Molecular Therapy. “Frequent Endonuclease Cleavage at Off-target Locations In Vivo.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The rare-cutting endonuclease I-SceI frequently cut noncanonical sites in the human genome</div>
+            </td>
+            <td>
+                <div><strong>Frequent endonuclease cleavage at off-target locations in vivo</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Molecular therapy : the journal of the American Society of Gene Therapy
+ (2010)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/20216527/" target="_blank" rel="noopener">PMID: 20216527</a>
+                <a class="pill-link" href="https://doi.org/10.1038/mt.2010.35" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Medhi et al. 2016, eLife. “Local chromosome context is a major determinant of crossover pathway biochemistry during budding yeast meiosis.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In budding yeast meiosis, the sequence-specific endonuclease VDE initiated crossovers, and local chromosome structure helped determine which pathway formed them</div>
+            </td>
+            <td>
+                <div><strong>Local chromosome context is a major determinant of crossover pathway biochemistry during budding yeast meiosis</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  eLife
+ (2016)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/27855779/" target="_blank" rel="noopener">PMID: 27855779</a>
+                <a class="pill-link" href="https://doi.org/10.7554/elife.19669" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Huff et al. 2016, Nature. “Mechanism for DNA transposons to generate introns on genomic scales.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Short DNA transposons independently generated hundreds to thousands of introns in the algae Micromonas pusilla and Aureococcus anophagefferens</div>
+            </td>
+            <td>
+                <div><strong>Mechanism for DNA transposons to generate introns on genomic scales</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature
+ (2016)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/27760113/" target="_blank" rel="noopener">PMID: 27760113</a>
+                <a class="pill-link" href="https://doi.org/10.1038/nature20110" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: 1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Goddard and Burt 1999, Proceedings of the National Academy of Sciences. “Recurrent invasion and extinction of a selfish gene.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A survey of 20 yeast species for a homing endonuclease gene and its group I intron supported a cycle of invasion, degeneration, loss, and reinvasion</div>
+            </td>
+            <td>
+                <div><strong>Recurrent invasion and extinction of a selfish gene</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Proceedings of the National Academy of Sciences of the United States of America
+ (1999)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Resolved in official registry; strong topical alignment.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/10570167/" target="_blank" rel="noopener">PMID: 10570167</a>
+                <a class="pill-link" href="https://doi.org/10.1073/pnas.96.24.13880" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Independent Literature / Prior Art Scan -->
+  <section class="card">
+    <h2>4. Independent Literature Scan (PubMed &amp; Europe PMC / Preprints)</h2>
+    <p class="muted" style="margin-top:0;">
+      Independent publications and preprints retrieved excluding papers already cited in the Anthropic conjecture card.
+    </p>
+      <p class="muted">No additional un-cited publications matched the automated mechanism queries — supporting novelty.</p>
+  </section>
+
+  <!-- Section 5: Protein / Gene Detailed Annotations -->
+  <section class="card">
+    <h2>5. Detailed Protein &amp; Gene Database Profiles (UniProtKB &amp; NCBI Gene)</h2>
+      <div style="border:1px solid #e5e7eb; border-radius:6px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">Homing endonucleases and recombination hot spots</strong>
+            <span class="muted">(Chromosome biology)</span>
+          </div>
+          <div>
+<a class="pill-link" href="https://www.uniprot.org/uniprotkb/A0A072PFY4" target="_blank" rel="noopener">UniProt: A0A072PFY4</a><a class="pill-link" href="https://alphafold.ebi.ac.uk/entry/A0A072PFY4" target="_blank" rel="noopener">AlphaFoldDB</a>          </div>
+        </div>
+      </div>
+  </section>
+
+  <!-- Section 6: Wet-Lab Validation Roadmap -->
+  <section class="card">
+    <h2>6. Conclusion &amp; Required Wet-Lab Validation Plan</h2>
+    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:10px;">
+      <span class="badge badge-info">Recommended Stage: Initial Functional Wet-Lab Validation</span>
+      <span class="badge badge-NA">Estimated Complexity: Moderate to High (Depends on organism tractability)</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Priority Bench Experiments</h3>
+        <ol style="margin:6px 0 8px 20px; padding:0;">
+            <li style="margin-bottom:6px;">Design a direct genetic perturbation (knockout/knockdown with rescue) in the native organism or a tractable heterologous model.</li>
+            <li style="margin-bottom:6px;">Measure the claimed biochemical or molecular phenotype using orthogonal analytical readouts (biochemical assay + sequencing/mass spectrometry).</li>
+            <li style="margin-bottom:6px;">Replicate key findings across at least three independent biological replicates with blinded analysis.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Mandatory Controls</h3>
+        <ul>
+            <li>Catalytic or structural loss-of-function point mutant control.</li>
+            <li>Untreated / mock-perturbed baseline control.</li>
+        </ul>
+        <h3>Falsification Criteria (Go / No-Go)</h3>
+        <ul>
+            <li>Predicted molecular phenotype fails to appear in biological replicates or disappears when controlling for assay artifacts.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Reproducibility & Audit Trail -->
+  <section class="card">
+    <h2>7. Reproducibility &amp; Query Audit Trail</h2>
+    <div class="mono muted" style="font-size:12px; margin-bottom:8px;">
+      Run ID: #164 ·
+      Audited UTC: 2026-12-18 22:19:55 UTC ·
+      Input SHA-256: 23996314a7146a8ebe01f7257093faceddf9b5b3195c4918038f0fb4015091cc
+    </div>
+    <details>
+      <summary style="cursor:pointer; font-weight:600; color:#1b3159;">
+        Inspect exact API queries executed (5 calls)
+      </summary>
+      <ul class="mono" style="margin-top:8px; font-size:12px; color:#374151;">
+          <li>EuropePMC batch citation lookup: 14 DOIs, 2 PMCIDs, 0 PMIDs</li>
+          <li>Crossref fallback lookup: DOI=10.1128/9781555816636.ch8</li>
+          <li>PubMed search: (&#34;Homing endonucleases and recombination hot spots&#34;[Title/Abstract]) AND (&#34;Chromosome biology&#34; OR &#34;Mobile elements&#34; OR &#34;DNA/RNA binding&#34;)</li>
+          <li>EuropePMC search (incl. preprints): (&#34;Homing endonucleases and recombination hot spots&#34;) AND (&#34;Chromosome biology&#34; OR &#34;Mobile elements&#34; OR &#34;DNA/RNA binding&#34;)</li>
+          <li>UniProtKB accession lookup: A0A072PFY4</li>
+      </ul>
+    </details>
+  </section>
+  </main>
+
+  <footer>
+    Reproducible scientific audit generated by <strong>Claude Conjectures Auditor v0.1.0</strong>.
+    All external identifiers resolve directly to authoritative public registries (PubMed, Europe PMC, Crossref, UniProtKB, NCBI Gene, ClinVar).
+  </footer>
+</body>
+</html>

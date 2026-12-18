@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Claude Conjectures Auditor — Portfolio Dashboard{% endblock %}
+{% block title %}Claude Conjectures Auditor — Full Catalog Portfolio ({{ counts.total }} Conjectures){% endblock %}
 
 {% block content %}
   <section class="card">
@@ -15,51 +15,88 @@
       <div class="kpi-box">
         <div class="kpi-label">Conjectures Audited</div>
         <div class="kpi-value">{{ counts.total }}</div>
+        <div class="muted" style="font-size:12px;">Avg Score: {{ "%.1f"|format(counts.avg_score) }}/100</div>
       </div>
       <div class="kpi-box" style="background:#ecfdf5; border-color:#a7f3d0;">
         <div class="kpi-label" style="color:#065f46;">Green — High Traceability</div>
         <div class="kpi-value" style="color:#065f46;">{{ counts.green }}</div>
+        <div class="muted" style="font-size:12px; color:#047857;">
+          {% if counts.total %}{{ "%.1f"|format((counts.green / counts.total) * 100) }}% of catalog{% endif %}
+        </div>
       </div>
       <div class="kpi-box" style="background:#fffbeb; border-color:#fde68a;">
         <div class="kpi-label" style="color:#92400e;">Yellow — Expert Review</div>
         <div class="kpi-value" style="color:#92400e;">{{ counts.yellow }}</div>
+        <div class="muted" style="font-size:12px; color:#b45309;">
+          {% if counts.total %}{{ "%.1f"|format((counts.yellow / counts.total) * 100) }}% of catalog{% endif %}
+        </div>
       </div>
       <div class="kpi-box" style="background:#fef2f2; border-color:#fecaca;">
         <div class="kpi-label" style="color:#991b1b;">Red — Alert / Prior Art</div>
         <div class="kpi-value" style="color:#991b1b;">{{ counts.red }}</div>
+        <div class="muted" style="font-size:12px; color:#b91c1c;">
+          {% if counts.total %}{{ "%.1f"|format((counts.red / counts.total) * 100) }}% of catalog{% endif %}
+        </div>
       </div>
     </div>
   </section>
 
   <section class="card">
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
-      <h2 style="margin:0; border:none; padding:0;">Audited Conjectures (Avg Score: {{ "%.1f"|format(counts.avg_score) }}/100)</h2>
-      <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
-        <select id="filterLight" style="padding:6px 10px; border:1px solid #d1d5db; border-radius:6px; font-size:13px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+      <div>
+        <h2 style="margin:0; border:none; padding:0;">Audited Conjectures</h2>
+        <div id="visibleCount" class="muted" style="font-size:12.5px; margin-top:2px;">
+          Showing {{ counts.total }} of {{ counts.total }} conjectures
+        </div>
+      </div>
+      <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <select id="filterLight" style="padding:6px 9px; border:1px solid #d1d5db; border-radius:6px; font-size:12.5px;">
           <option value="">All Traffic Lights</option>
-          <option value="GREEN">GREEN</option>
-          <option value="YELLOW">YELLOW</option>
-          <option value="RED">RED</option>
+          <option value="GREEN">GREEN ({{ counts.green }})</option>
+          <option value="YELLOW">YELLOW ({{ counts.yellow }})</option>
+          <option value="RED">RED ({{ counts.red }})</option>
         </select>
-        <select id="filterOrg" style="padding:6px 10px; border:1px solid #d1d5db; border-radius:6px; font-size:13px;">
-          <option value="">All Organism Groups</option>
+        <select id="filterOrg" style="padding:6px 9px; border:1px solid #d1d5db; border-radius:6px; font-size:12.5px;">
+          <option value="">All Organisms</option>
           {% for grp in organism_groups %}
             <option value="{{ grp }}">{{ grp }}</option>
           {% endfor %}
         </select>
-        <input id="filterSearch" type="search" placeholder="Search title, gene, ID..."
-               style="padding:6px 10px; border:1px solid #d1d5db; border-radius:6px; font-size:13px; min-width:210px;">
+        <select id="filterChapter" style="padding:6px 9px; border:1px solid #d1d5db; border-radius:6px; font-size:12.5px; max-width:220px;">
+          <option value="">All Chapters</option>
+          {% for ch in chapters %}
+            <option value="{{ ch }}">{{ ch.replace("Catalog I > ", "") }}</option>
+          {% endfor %}
+        </select>
+        <select id="filterStatus" style="padding:6px 9px; border:1px solid #d1d5db; border-radius:6px; font-size:12.5px;">
+          <option value="">All Validation States</option>
+          <option value="preliminary_wetlab_by_anthropic">Preliminary Wet-Lab</option>
+          <option value="being_tested">Being Tested</option>
+          <option value="computational_only">In Silico Only</option>
+        </select>
+        <select id="sortOrder" style="padding:6px 9px; border:1px solid #d1d5db; border-radius:6px; font-size:12.5px;">
+          <option value="slug_asc">Sort: Catalog #</option>
+          <option value="score_desc">Sort: Score (High &rarr; Low)</option>
+          <option value="score_asc">Sort: Score (Low &rarr; High)</option>
+          <option value="light">Sort: Traffic Light (Red first)</option>
+        </select>
+        <input id="filterSearch" type="search" placeholder="Search title, gene, ID, topic..."
+               style="padding:6px 10px; border:1px solid #d1d5db; border-radius:6px; font-size:12.5px; min-width:210px;">
+        <button id="exportCsvBtn" type="button"
+                style="padding:6px 11px; border:1px solid #1d4ed8; background:#eff6ff; color:#1d4ed8; border-radius:6px; font-size:12.5px; font-weight:600; cursor:pointer;">
+          Export CSV
+        </button>
       </div>
     </div>
 
     <table id="portfolioTable">
       <thead>
         <tr>
-          <th style="width:12%;">ID / Slug</th>
-          <th style="width:33%;">Conjecture Title</th>
+          <th style="width:11%;">ID / Slug</th>
+          <th style="width:35%;">Conjecture Title &amp; Audit Signals</th>
           <th style="width:14%;">Organism</th>
           <th style="width:13%;">Anthropic Status</th>
-          <th style="width:10%;">Score</th>
+          <th style="width:9%;">Score</th>
           <th style="width:10%;">Traffic Light</th>
           <th style="width:8%;">Dossier</th>
         </tr>
@@ -67,18 +104,25 @@
       <tbody>
         {% for entry in entries %}
           {% set d = entry.dossier %}
+          {% set verified_cnt = d.citations_checked|selectattr("status.value", "equalto", "verified")|list|length %}
           <tr data-light="{{ d.score.traffic_light.value }}"
               data-org="{{ d.conjecture.organism_group }}"
-              data-search="{{ (d.conjecture.conjecture_id ~ ' ' ~ d.conjecture.title ~ ' ' ~ d.conjecture.organism)|lower }}">
+              data-chapter="{{ d.conjecture.catalog_chapter }}"
+              data-status="{{ d.conjecture.anthropic_validation_status.value }}"
+              data-score="{{ d.score.total_score }}"
+              data-slug="{{ d.conjecture.catalog_slug }}"
+              data-id="{{ d.conjecture.conjecture_id }}"
+              data-title="{{ d.conjecture.title }}"
+              data-search="{{ (d.conjecture.conjecture_id ~ ' ' ~ d.conjecture.catalog_slug ~ ' ' ~ d.conjecture.title ~ ' ' ~ d.conjecture.organism ~ ' ' ~ d.conjecture.topics|join(' '))|lower }}">
             <td class="mono">
               <strong>{{ d.conjecture.conjecture_id }}</strong><br>
-              <span class="muted">Catalog #{{ d.conjecture.catalog_slug }}</span>
+              <span class="muted">#{{ d.conjecture.catalog_slug }}</span>
             </td>
             <td>
               <a href="{{ entry.rel_href }}" style="font-weight:700; color:#0f1f3d;">{{ d.conjecture.title }}</a><br>
               <span class="muted" style="font-size:12px;">
-                {{ d.citations_checked|selectattr("status.value", "equalto", "verified")|list|length }}/{{ d.citations_checked|length }} citations verified ·
-                {{ d.literature_hits|length }} independent lit hits ·
+                {{ verified_cnt }}/{{ d.citations_checked|length }} citations verified ·
+                {{ d.literature_hits|length }} lit hits ·
                 {{ d.score.hard_flags|length }} flags
               </span>
             </td>
@@ -86,15 +130,17 @@
               {{ d.conjecture.organism }}<br>
               <span class="badge badge-NA" style="margin-top:3px; font-size:11px;">{{ d.conjecture.organism_group }}</span>
             </td>
-            <td style="font-size:12.5px;">
+            <td style="font-size:12px;">
               {% if d.conjecture.anthropic_validation_status.value == "preliminary_wetlab_by_anthropic" %}
                 <span class="badge badge-PASS" style="font-size:11px;">Preliminary Wet-Lab</span>
+              {% elif d.conjecture.anthropic_validation_status.value == "being_tested" %}
+                <span class="badge badge-info" style="font-size:11px;">Being Tested</span>
               {% else %}
                 <span class="badge badge-WARN" style="font-size:11px;">In Silico Only</span>
               {% endif %}
             </td>
             <td>
-              <strong style="font-size:16px;">{{ "%.1f"|format(d.score.total_score) }}</strong>
+              <strong style="font-size:15.5px;">{{ "%.1f"|format(d.score.total_score) }}</strong>
               <span class="muted">/100</span>
             </td>
             <td>
@@ -113,23 +159,70 @@
     (function () {
       const lightSel = document.getElementById('filterLight');
       const orgSel = document.getElementById('filterOrg');
+      const chSel = document.getElementById('filterChapter');
+      const statusSel = document.getElementById('filterStatus');
+      const sortSel = document.getElementById('sortOrder');
       const searchIn = document.getElementById('filterSearch');
-      const rows = Array.from(document.querySelectorAll('#portfolioTable tbody tr'));
+      const countEl = document.getElementById('visibleCount');
+      const tbody = document.querySelector('#portfolioTable tbody');
+      const rows = Array.from(tbody.querySelectorAll('tr'));
+      const lightRank = { RED: 0, YELLOW: 1, GREEN: 2 };
 
-      function applyFilters() {
+      function applyFiltersAndSort() {
         const light = lightSel.value;
         const org = orgSel.value;
+        const ch = chSel.value;
+        const st = statusSel.value;
         const q = (searchIn.value || '').trim().toLowerCase();
-        rows.forEach((tr) => {
-          const okLight = !light || tr.dataset.light === light;
-          const okOrg = !org || tr.dataset.org === org;
-          const okSearch = !q || tr.dataset.search.includes(q);
-          tr.style.display = (okLight && okOrg && okSearch) ? '' : 'none';
+        const sortMode = sortSel.value;
+
+        rows.sort((a, b) => {
+          if (sortMode === 'score_desc') return parseFloat(b.dataset.score) - parseFloat(a.dataset.score);
+          if (sortMode === 'score_asc') return parseFloat(a.dataset.score) - parseFloat(b.dataset.score);
+          if (sortMode === 'light') {
+            const d = lightRank[a.dataset.light] - lightRank[b.dataset.light];
+            return d !== 0 ? d : parseFloat(a.dataset.score) - parseFloat(b.dataset.score);
+          }
+          return (parseInt(a.dataset.slug, 10) || 9999) - (parseInt(b.dataset.slug, 10) || 9999);
         });
+
+        let visible = 0;
+        const frag = document.createDocumentFragment();
+        rows.forEach((tr) => {
+          const ok = (!light || tr.dataset.light === light)
+            && (!org || tr.dataset.org === org)
+            && (!ch || tr.dataset.chapter === ch)
+            && (!st || tr.dataset.status === st)
+            && (!q || tr.dataset.search.includes(q));
+          tr.style.display = ok ? '' : 'none';
+          if (ok) visible += 1;
+          frag.appendChild(tr);
+        });
+        tbody.appendChild(frag);
+        countEl.textContent = `Showing ${visible} of ${rows.length} conjectures`;
       }
-      lightSel.addEventListener('change', applyFilters);
-      orgSel.addEventListener('change', applyFilters);
-      searchIn.addEventListener('input', applyFilters);
+
+      [lightSel, orgSel, chSel, statusSel, sortSel].forEach((el) => el.addEventListener('change', applyFiltersAndSort));
+      searchIn.addEventListener('input', applyFiltersAndSort);
+
+      document.getElementById('exportCsvBtn').addEventListener('click', () => {
+        const header = ['conjecture_id', 'catalog_slug', 'title', 'organism_group', 'chapter', 'status', 'score', 'traffic_light'];
+        const lines = [header.join(',')];
+        rows.filter((tr) => tr.style.display !== 'none').forEach((tr) => {
+          const vals = [
+            tr.dataset.id, tr.dataset.slug, tr.dataset.title, tr.dataset.org,
+            tr.dataset.chapter, tr.dataset.status, tr.dataset.score, tr.dataset.light,
+          ].map((v) => '"' + String(v || '').replace(/"/g, '""') + '"');
+          lines.push(vals.join(','));
+        });
+        const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'claude_conjectures_audit_filtered.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+      });
     })();
   </script>
 {% endblock %}

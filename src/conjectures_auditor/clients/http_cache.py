@@ -41,12 +41,13 @@ class DiskApiCache:
         self.db_path = Path(db_path)
         self.ttl_seconds = ttl_seconds
         self.enabled = enabled
+        self._lock = threading.Lock()
         if self.enabled:
             self.db_path.parent.mkdir(parents=True, exist_ok=True)
             self._init_db()
 
     def _connect(self) -> sqlite3.Connection:
-        return sqlite3.connect(self.db_path)
+        return sqlite3.connect(self.db_path, timeout=30.0)
 
     def _init_db(self) -> None:
         with self._connect() as conn:
@@ -70,7 +71,7 @@ class DiskApiCache:
         if not self.enabled or self.ttl_seconds == 0:
             return None
         key = self.make_key(namespace, params)
-        with self._connect() as conn:
+        with self._lock, self._connect() as conn:
             row = conn.execute(
                 "SELECT payload_json, cached_at FROM api_cache WHERE cache_key = ?",
                 (key,),
@@ -86,7 +87,7 @@ class DiskApiCache:
         if not self.enabled or self.ttl_seconds == 0:
             return
         key = self.make_key(namespace, params)
-        with self._connect() as conn:
+        with self._lock, self._connect() as conn:
             conn.execute(
                 """
                 INSERT OR REPLACE INTO api_cache (cache_key, namespace, payload_json, cached_at)

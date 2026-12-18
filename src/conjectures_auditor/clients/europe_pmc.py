@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 from typing import Any
+from urllib.parse import unquote
 
 import httpx
 
@@ -88,6 +89,46 @@ class EuropePmcClient:
 
         results = self.search(query, page_size=3)
         return results[0] if results else None
+
+    def batch_lookup(
+        self,
+        *,
+        dois: list[str] | None = None,
+        pmcids: list[str] | None = None,
+        pmids: list[str] | None = None,
+    ) -> dict[str, dict[str, Any]]:
+        """Resolve up to ~20 DOIs/PMCIDs/PMIDs in minimal Europe PMC batch calls.
+
+        Returns a dict keyed by lowercase DOI, uppercase PMCID, and PMID string.
+        """
+        clauses: list[str] = []
+        for d in dois or []:
+            clean = unquote(d.strip()).replace("https://doi.org/", "").replace("http://doi.org/", "")
+            if clean:
+                clauses.append(f'DOI:"{clean}"')
+        for pmc in pmcids or []:
+            clean = pmc.strip().upper()
+            if clean:
+                if not clean.startswith("PMC"):
+                    clean = f"PMC{clean}"
+                clauses.append(f"PMCID:{clean}")
+        for pm in pmids or []:
+            clean = pm.strip()
+            if clean:
+                clauses.append(f"(EXT_ID:{clean} AND SRC:MED)")
+
+        resolved: dict[str, dict[str, Any]] = {}
+        chunk_size = 12
+        for i in range(0, len(clauses), chunk_size):
+            batch_query = " OR ".join(clauses[i : i + chunk_size])
+            for item in self.search(batch_query, page_size=chunk_size * 2):
+                if item.get("doi"):
+                    resolved[str(item["doi"]).lower()] = item
+                if item.get("pmcid"):
+                    resolved[str(item["pmcid"]).upper()] = item
+                if item.get("pmid"):
+                    resolved[str(item["pmid"])] = item
+        return resolved
 
     @staticmethod
     def _normalize_item(item: dict[str, Any]) -> dict[str, Any]:
