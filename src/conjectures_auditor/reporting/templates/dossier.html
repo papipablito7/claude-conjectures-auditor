@@ -1,0 +1,466 @@
+{% extends "base.html" %}
+
+{% block title %}Audit Dossier: {{ dossier.conjecture.conjecture_id }} — {{ dossier.conjecture.title }}{% endblock %}
+
+{% block topbar_nav %}
+  <a href="../index.html" class="no-print">&larr; Portfolio Dashboard</a> &nbsp;|&nbsp;
+{% endblock %}
+
+{% block content %}
+  <!-- Executive Header Card -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+      <div style="flex:1; min-width:300px;">
+        <div class="mono muted" style="margin-bottom:4px;">
+          DOSSIER ID: <strong>{{ dossier.conjecture.conjecture_id }}</strong>
+          · {{ dossier.conjecture.catalog_chapter }}
+          {% if dossier.conjecture.catalog_version_date %}· Catalog Version: {{ dossier.conjecture.catalog_version_date }}{% endif %}
+        </div>
+        <h1>{{ dossier.conjecture.title }}</h1>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="badge badge-info">{{ dossier.conjecture.organism }}</span>
+          <span class="badge badge-info">{{ dossier.conjecture.mechanism_category.value }}</span>
+          {% if dossier.conjecture.is_human %}
+            <span class="badge badge-info">Human Clinical Scope</span>
+          {% else %}
+            <span class="badge badge-NA">Non-Human Scope</span>
+          {% endif %}
+          {% for topic in dossier.conjecture.topics %}
+            <span class="badge badge-NA">{{ topic }}</span>
+          {% endfor %}
+          {% if dossier.conjecture.catalog_url %}
+            <a class="pill-link" href="{{ dossier.conjecture.catalog_url }}" target="_blank" rel="noopener">Official Anthropic Catalog Entry &#8599;</a>
+          {% endif %}
+        </div>
+      </div>
+
+      <div style="text-align:right; min-width:230px;">
+        <span class="badge badge-{{ dossier.score.traffic_light.value }}" style="font-size:13.5px; padding:7px 14px;">
+          {% if dossier.score.traffic_light.value == "GREEN" %}&#9679;{% elif dossier.score.traffic_light.value == "YELLOW" %}&#9650;{% else %}&#9632;{% endif %}
+          {{ dossier.score.traffic_light.value }}
+        </span>
+        <div style="margin-top:8px;">
+          <span style="font-size:32px; font-weight:800; color:#0f1f3d;">{{ "%.1f"|format(dossier.score.total_score) }}</span>
+          <span class="muted" style="font-size:15px;">/ 100</span>
+        </div>
+        <div class="muted" style="font-size:12px;">Evidence &amp; Traceability Index</div>
+      </div>
+    </div>
+
+    <div class="alert alert-{{ dossier.score.traffic_light.value }}" style="margin-top:16px; margin-bottom:0;">
+      <strong>{{ dossier.score.traffic_light_label }}</strong><br>
+      {{ dossier.score.executive_verdict }}
+    </div>
+
+    {% if dossier.conjecture.patent_disclosure %}
+      <div class="muted" style="margin-top:10px; font-size:12.5px;">
+        <strong>IP / Disclosure Note:</strong> {{ dossier.conjecture.patent_disclosure }}
+      </div>
+    {% endif %}
+  </section>
+
+  <!-- Hard Flags (if any) -->
+  {% if dossier.score.hard_flags %}
+  <section class="card">
+    <h2>Triggered Audit Flags &amp; Regulatory Cautions</h2>
+    {% for flag in dossier.score.hard_flags %}
+      <div class="alert alert-{{ flag.severity }}">
+        <strong>[{{ flag.severity }} · {{ flag.code }}] {{ flag.title }}</strong><br>
+        {{ flag.detail }}
+      </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  <!-- Section 1: Claim vs Verified Primary Evidence -->
+  <section class="card">
+    <h2>1. Original Claude Conjecture vs. Verified Database Evidence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Audit Dimension</th>
+          <th style="width:41%;">Original Claim (Anthropic Catalog)</th>
+          <th style="width:41%;">Independent Verification Findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Hypothesis &amp; Mechanism</strong></td>
+          <td>
+            <p style="margin:0 0 8px;">{{ dossier.conjecture.summary_hypothesis }}</p>
+            <p style="margin:0;" class="muted"><strong>Proposed mechanism:</strong> {{ dossier.conjecture.proposed_mechanism }}</p>
+          </td>
+          <td>
+            <p style="margin:0 0 8px;"><strong>Literature scan:</strong>
+              {{ dossier.literature_hits|length }} independent PubMed / Europe PMC hits evaluated
+              ({{ dossier.literature_hits|selectattr("signal.value", "equalto", "potential_contradiction")|list|length }} contradiction signals,
+              {{ dossier.literature_hits|selectattr("signal.value", "equalto", "prior_art_overlap")|list|length }} prior-art overlaps).
+            </p>
+            <p style="margin:0;"><strong>Anthropic wet-lab disclosure:</strong>
+              {% if dossier.conjecture.anthropic_validation_summary %}
+                {{ dossier.conjecture.anthropic_validation_summary }}
+              {% else %}
+                Computational / archival reanalysis only (no wet-lab validation reported).
+              {% endif %}
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Target Genes &amp; Proteins</strong></td>
+          <td>
+            <ul>
+              {% for t in dossier.conjecture.targets %}
+                <li>
+                  <strong>{{ t.gene_symbol or t.protein_name }}</strong>
+                  {% if t.protein_name and t.gene_symbol %} ({{ t.protein_name }}){% endif %}
+                  {% if t.uniprot_accession %} · UniProt: <span class="mono">{{ t.uniprot_accession }}</span>{% endif %}
+                  {% if t.genbank_or_refseq %} · GenBank/RefSeq: <span class="mono">{{ t.genbank_or_refseq }}</span>{% endif %}
+                  {% if t.ensembl_id %} · Ensembl: <span class="mono">{{ t.ensembl_id }}</span>{% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+          </td>
+          <td>
+            {% for rec in dossier.protein_gene_records %}
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed #e5e7eb;">
+                <strong>{{ rec.queried_entity }}</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">{{ rec.alignment_assessment }}</span><br>
+                {% if rec.found_in_uniprot %}
+                  UniProt: <a class="pill-link" href="{{ rec.uniprot_url }}" target="_blank" rel="noopener">{{ rec.uniprot_accession }}</a>
+                  ({{ "Swiss-Prot Reviewed" if rec.uniprot_reviewed else "TrEMBL Unreviewed" }},
+                  Score: {{ rec.uniprot_annotation_score or "?" }}/5)
+                  {% if rec.alphafold_url %}
+                    <a class="pill-link" href="{{ rec.alphafold_url }}" target="_blank" rel="noopener">AlphaFoldDB</a>
+                  {% endif %}<br>
+                  <span class="muted">{{ rec.uniprot_protein_name }}</span><br>
+                {% else %}
+                  <span class="muted">Not found in UniProtKB.</span><br>
+                {% endif %}
+                {% if rec.found_in_ncbi_gene %}
+                  NCBI Gene: <a class="pill-link" href="{{ rec.ncbi_gene_url }}" target="_blank" rel="noopener">{{ rec.ncbi_official_symbol or rec.ncbi_gene_id }} (ID: {{ rec.ncbi_gene_id }})</a>
+                  {% if rec.ncbi_gene_type %} · Type: {{ rec.ncbi_gene_type }}{% endif %}
+                  {% if rec.ncbi_chromosome %} · Chr {{ rec.ncbi_chromosome }}{% endif %}<br>
+                {% endif %}
+                <span class="muted" style="font-size:12.5px;">{{ rec.notes }}</span>
+              </div>
+            {% endfor %}
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Human Clinical Relevance (ClinVar)</strong></td>
+          <td>
+            {% if dossier.conjecture.is_human %}
+              Human biology / translational relevance scope enabled.
+            {% else %}
+              Non-human organism ({{ dossier.conjecture.organism }}).
+            {% endif %}
+          </td>
+          <td>
+            {% if dossier.clinical_summary.applicable %}
+              <strong>Gene:</strong> {{ dossier.clinical_summary.gene_symbol or "N/A" }} ·
+              Total ClinVar submissions: <strong>{{ dossier.clinical_summary.total_clinvar_records }}</strong>
+              (Pathogenic: <strong>{{ dossier.clinical_summary.pathogenic_count }}</strong>,
+              Likely Pathogenic: <strong>{{ dossier.clinical_summary.likely_pathogenic_count }}</strong>,
+              VUS: {{ dossier.clinical_summary.vus_count }})<br>
+              {% if dossier.clinical_summary.clinvar_search_url %}
+                <a class="pill-link" href="{{ dossier.clinical_summary.clinvar_search_url }}" target="_blank" rel="noopener">ClinVar Records &#8599;</a>
+              {% endif %}
+              {% if dossier.clinical_summary.associated_conditions %}
+                <div class="muted" style="margin-top:4px; font-size:12.5px;">
+                  <strong>Associated conditions:</strong> {{ dossier.clinical_summary.associated_conditions|join("; ") }}
+                </div>
+              {% endif %}
+              <div class="muted" style="margin-top:4px; font-size:12.5px;">{{ dossier.clinical_summary.notes }}</div>
+            {% else %}
+              <span class="badge badge-NA">N/A — Non-Human Organism</span>
+              <div class="muted" style="margin-top:4px; font-size:12.5px;">{{ dossier.clinical_summary.notes }}</div>
+            {% endif %}
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Computational Evidence &amp; Limitations Noted by Anthropic</strong></td>
+          <td>
+            <strong>Bioinformatic evidence:</strong>
+            <ul>
+              {% for ev in dossier.conjecture.bioinformatic_evidence %}
+                <li>{{ ev }}</li>
+              {% endfor %}
+            </ul>
+          </td>
+          <td>
+            <strong>Limitations disclosed by Anthropic:</strong>
+            <ul>
+              {% for lim in dossier.conjecture.limitations_noted_by_anthropic %}
+                <li>{{ lim }}</li>
+              {% endfor %}
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Score Breakdown & Audit Checklist -->
+  <section class="card">
+    <h2>2. Evidence &amp; Traceability Score Breakdown</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Weighted Scoring Dimensions</h3>
+        {% for dim in dossier.score.dimensions %}
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>{{ dim.name }}</strong>
+              <span>
+                {% if dim.applicable %}
+                  <strong>{{ "%.1f"|format(dim.raw_score) }}</strong>/100
+                  <span class="muted">(w={{ "%.0f"|format(dim.weight * 100) }}% &rarr; +{{ "%.1f"|format(dim.weighted_contribution) }})</span>
+                {% else %}
+                  <span class="muted">N/A (redistributed)</span>
+                {% endif %}
+              </span>
+            </div>
+            {% if dim.applicable %}
+              <div class="bar-track">
+                <div class="bar-fill {% if dim.raw_score >= 75 %}bar-fill-green{% elif dim.raw_score >= 45 %}bar-fill-yellow{% else %}bar-fill-red{% endif %}"
+                     style="width: {{ dim.raw_score }}%;"></div>
+              </div>
+            {% endif %}
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">{{ dim.rationale }}</div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <div>
+        <h3>Regulatory Audit Checklist</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Status</th>
+              <th>Verification Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for rule in dossier.score.rule_checks %}
+              <tr>
+                <td class="mono"><strong>{{ rule.rule_id }}</strong></td>
+                <td><span class="badge badge-{{ rule.outcome }}">{{ rule.outcome }}</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">{{ rule.description }}</div>
+                  <div class="muted" style="font-size:12px;">{{ rule.evidence_summary }}</div>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Citation Verification -->
+  <section class="card">
+    <h2>3. Declared Citation Traceability Audit ({{ dossier.citations_checked|length }} References)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:13%;">Status</th>
+          <th style="width:32%;">Cited Reference &amp; Claimed Finding</th>
+          <th style="width:35%;">Resolved Official Metadata</th>
+          <th style="width:20%;">Direct Audit Links</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for cit in dossier.citations_checked %}
+          <tr>
+            <td>
+              {% if cit.status.value == "verified" %}
+                <span class="badge badge-PASS">VERIFIED</span>
+              {% elif cit.status.value == "verified_retracted" %}
+                <span class="badge badge-FAIL">RETRACTED</span>
+              {% elif cit.status.value == "not_found" %}
+                <span class="badge badge-FAIL">NOT FOUND</span>
+              {% else %}
+                <span class="badge badge-NA">EXTERNAL</span>
+              {% endif %}
+              {% if cit.status.value == "verified" %}
+                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: {{ "%.2f"|format(cit.keyword_overlap_score) }}</div>
+              {% endif %}
+            </td>
+            <td>
+              <div style="font-weight:600;">{{ cit.raw_citation }}</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> {{ cit.claimed_finding }}</div>
+            </td>
+            <td>
+              {% if cit.resolved_title %}
+                <div><strong>{{ cit.resolved_title }}</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  {{ cit.resolved_journal or "Journal n/a" }}
+                  {% if cit.resolved_year %} ({{ cit.resolved_year }}){% endif %}
+                </div>
+              {% endif %}
+              <div class="muted" style="font-size:12px; margin-top:3px;">{{ cit.notes }}</div>
+            </td>
+            <td>
+              {% if cit.resolved_pmid %}
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/{{ cit.resolved_pmid }}/" target="_blank" rel="noopener">PMID: {{ cit.resolved_pmid }}</a>
+              {% endif %}
+              {% if cit.resolved_doi %}
+                <a class="pill-link" href="https://doi.org/{{ cit.resolved_doi }}" target="_blank" rel="noopener">DOI &#8599;</a>
+              {% endif %}
+              {% if cit.resolved_url and not cit.resolved_doi and not cit.resolved_pmid %}
+                <a class="pill-link" href="{{ cit.resolved_url }}" target="_blank" rel="noopener">Source &#8599;</a>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Independent Literature / Prior Art Scan -->
+  <section class="card">
+    <h2>4. Independent Literature Scan (PubMed &amp; Europe PMC / Preprints)</h2>
+    <p class="muted" style="margin-top:0;">
+      Independent publications and preprints retrieved excluding papers already cited in the Anthropic conjecture card.
+    </p>
+    {% if dossier.literature_hits %}
+      <table>
+        <thead>
+          <tr>
+            <th style="width:16%;">Signal</th>
+            <th style="width:46%;">Publication / Preprint</th>
+            <th style="width:20%;">Audit Rationale</th>
+            <th style="width:18%;">Links</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for hit in dossier.literature_hits %}
+            <tr>
+              <td>
+                {% if hit.signal.value == "potential_contradiction" %}
+                  <span class="badge badge-FAIL">CONTRADICTION</span>
+                {% elif hit.signal.value == "prior_art_overlap" %}
+                  <span class="badge badge-WARN">PRIOR ART</span>
+                {% elif hit.signal.value == "supporting_context" %}
+                  <span class="badge badge-PASS">CONTEXT</span>
+                {% else %}
+                  <span class="badge badge-NA">BACKGROUND</span>
+                {% endif %}
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  {{ hit.source|upper }}{% if hit.is_preprint %} · Preprint{% endif %}
+                  {% if hit.cited_by_count is not none %} · {{ hit.cited_by_count }} cites{% endif %}
+                </div>
+              </td>
+              <td>
+                <strong>{{ hit.title }}</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  {{ hit.authors or "Authors n/a" }} · {{ hit.journal or "Unknown venue" }}
+                  {% if hit.year %} ({{ hit.year }}){% endif %}
+                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">{{ hit.signal_reason }}</td>
+              <td>
+                {% if hit.pmid %}
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/{{ hit.pmid }}/" target="_blank" rel="noopener">PMID: {{ hit.pmid }}</a>
+                {% endif %}
+                {% if hit.doi %}
+                  <a class="pill-link" href="https://doi.org/{{ hit.doi }}" target="_blank" rel="noopener">DOI &#8599;</a>
+                {% elif hit.url %}
+                  <a class="pill-link" href="{{ hit.url }}" target="_blank" rel="noopener">View &#8599;</a>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted">No additional un-cited publications matched the automated mechanism queries — supporting novelty.</p>
+    {% endif %}
+  </section>
+
+  <!-- Section 5: Protein / Gene Detailed Annotations -->
+  <section class="card">
+    <h2>5. Detailed Protein &amp; Gene Database Profiles (UniProtKB &amp; NCBI Gene)</h2>
+    {% for rec in dossier.protein_gene_records %}
+      <div style="border:1px solid #e5e7eb; border-radius:6px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">{{ rec.queried_entity }}</strong>
+            <span class="muted">({{ rec.organism_queried }})</span>
+          </div>
+          <div>
+            {% if rec.uniprot_url %}<a class="pill-link" href="{{ rec.uniprot_url }}" target="_blank" rel="noopener">UniProt: {{ rec.uniprot_accession }}</a>{% endif %}
+            {% if rec.alphafold_url %}<a class="pill-link" href="{{ rec.alphafold_url }}" target="_blank" rel="noopener">AlphaFoldDB</a>{% endif %}
+            {% if rec.ncbi_gene_url %}<a class="pill-link" href="{{ rec.ncbi_gene_url }}" target="_blank" rel="noopener">NCBI Gene: {{ rec.ncbi_gene_id }}</a>{% endif %}
+          </div>
+        </div>
+        {% if rec.uniprot_function_summary %}
+          <p style="margin:8px 0 4px;"><strong>UniProt Function:</strong> {{ rec.uniprot_function_summary }}</p>
+        {% endif %}
+        {% if rec.ncbi_summary %}
+          <p style="margin:6px 0 4px;"><strong>NCBI Gene Summary:</strong> {{ rec.ncbi_summary }}</p>
+        {% endif %}
+        {% if rec.interpro_domains %}
+          <p style="margin:6px 0 4px; font-size:12.5px;"><strong>InterPro Domains:</strong> {{ rec.interpro_domains|join(" · ") }}</p>
+        {% endif %}
+        {% if rec.go_terms %}
+          <p style="margin:4px 0 0; font-size:12.5px;" class="muted"><strong>GO Terms:</strong> {{ rec.go_terms|join(" · ") }}</p>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </section>
+
+  <!-- Section 6: Wet-Lab Validation Roadmap -->
+  <section class="card">
+    <h2>6. Conclusion &amp; Required Wet-Lab Validation Plan</h2>
+    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:10px;">
+      <span class="badge badge-info">Recommended Stage: {{ dossier.wetlab_plan.validation_stage }}</span>
+      <span class="badge badge-NA">Estimated Complexity: {{ dossier.wetlab_plan.estimated_assay_complexity }}</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Priority Bench Experiments</h3>
+        <ol style="margin:6px 0 8px 20px; padding:0;">
+          {% for exp in dossier.wetlab_plan.priority_experiments %}
+            <li style="margin-bottom:6px;">{{ exp }}</li>
+          {% endfor %}
+        </ol>
+      </div>
+      <div>
+        <h3>Mandatory Controls</h3>
+        <ul>
+          {% for ctrl in dossier.wetlab_plan.key_controls %}
+            <li>{{ ctrl }}</li>
+          {% endfor %}
+        </ul>
+        <h3>Falsification Criteria (Go / No-Go)</h3>
+        <ul>
+          {% for crit in dossier.wetlab_plan.falsification_criteria %}
+            <li>{{ crit }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Reproducibility & Audit Trail -->
+  <section class="card">
+    <h2>7. Reproducibility &amp; Query Audit Trail</h2>
+    <div class="mono muted" style="font-size:12px; margin-bottom:8px;">
+      Run ID: #{{ dossier.run_id or "ephemeral" }} ·
+      Audited UTC: {{ dossier.audited_at_utc.strftime("%Y-%m-%d %H:%M:%S UTC") }} ·
+      Input SHA-256: {{ dossier.conjecture_sha256 }}
+    </div>
+    <details>
+      <summary style="cursor:pointer; font-weight:600; color:#1b3159;">
+        Inspect exact API queries executed ({{ dossier.queries_executed|length }} calls)
+      </summary>
+      <ul class="mono" style="margin-top:8px; font-size:12px; color:#374151;">
+        {% for q in dossier.queries_executed %}
+          <li>{{ q }}</li>
+        {% endfor %}
+      </ul>
+    </details>
+  </section>
+{% endblock %}

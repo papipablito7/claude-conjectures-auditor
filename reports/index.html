@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude Conjectures Auditor — Portfolio Dashboard</title>
+  <style>
+    :root {
+      --navy: #0f1f3d;
+      --navy-soft: #1b3159;
+      --slate-900: #111827;
+      --slate-700: #374151;
+      --slate-500: #6b7280;
+      --slate-200: #e5e7eb;
+      --slate-100: #f3f4f6;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --green-bg: #ecfdf5;
+      --green-fg: #065f46;
+      --green-bd: #10b981;
+      --yellow-bg: #fffbeb;
+      --yellow-fg: #92400e;
+      --yellow-bd: #f59e0b;
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+      --red-bd: #ef4444;
+      --blue-bg: #eff6ff;
+      --blue-fg: #1d4ed8;
+      --blue-bd: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 16px 28px;
+      border-bottom: 4px solid #3b82f6;
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      font-size: 15px;
+      text-transform: uppercase;
+    }
+    .brand span { color: #93c5fd; font-weight: 500; }
+    .topbar-meta { font-size: 12.5px; color: #cbd5e1; }
+    .topbar a { color: #bfdbfe; }
+
+    .container {
+      max-width: 1180px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 2px rgba(15, 31, 61, 0.04);
+    }
+
+    h1 { font-size: 23px; margin: 0 0 8px; color: var(--navy); line-height: 1.28; }
+    h2 {
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy-soft);
+      border-bottom: 2px solid var(--slate-200);
+      padding-bottom: 6px;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 14.5px; color: var(--slate-900); margin: 14px 0 6px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-GREEN { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-YELLOW { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-RED { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-PASS { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-WARN { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-FAIL { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-NA { background: var(--slate-100); color: var(--slate-500); border-color: var(--slate-200); }
+    .badge-info { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); font-weight: 600; }
+
+    .pill-link {
+      display: inline-block;
+      padding: 2px 8px;
+      margin: 2px 4px 2px 0;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+      border: 1px solid var(--blue-bd);
+    }
+    .pill-link:hover { background: #dbeafe; text-decoration: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--navy-soft);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    tr:hover td { background: #f9fafb; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+
+    .kpi-box {
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 11.5px; text-transform: uppercase; color: var(--slate-500); font-weight: 700; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 26px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; background: #2563eb; border-radius: 999px; }
+    .bar-fill-green { background: #10b981; }
+    .bar-fill-yellow { background: #f59e0b; }
+    .bar-fill-red { background: #ef4444; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 6px;
+      border-left: 4px solid;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .alert-RED { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
+    .alert-YELLOW { background: var(--yellow-bg); border-color: var(--yellow-bd); color: var(--yellow-fg); }
+    .alert-GREEN { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-fg); }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .muted { color: var(--slate-500); }
+    ul { margin: 6px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 5px; }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto 36px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      .topbar { background: #0f1f3d !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; break-inside: avoid; border: 1px solid #d1d5db; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        Claude Conjectures Auditor <span>| R&amp;D &amp; Regulatory Preliminary Audit</span>
+      </div>
+      <div class="topbar-meta">
+        Generated 2026-12-18 12:20:56 UTC · v0.1.0
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+  <section class="card">
+    <h1>Claude Conjectures — Traceable Scientific Audit Portfolio</h1>
+    <p class="muted" style="margin:4px 0 18px;">
+      Independent, reproducible verification of biological hypotheses from Anthropic's
+      <a href="https://conjectures.claude.com/" target="_blank" rel="noopener">Catalog I: Genome Gazing</a>
+      against PubMed, Europe PMC (incl. bioRxiv preprints), Crossref, UniProtKB, NCBI Gene, and ClinVar.
+    </p>
+
+    <div class="grid-4">
+      <div class="kpi-box">
+        <div class="kpi-label">Conjectures Audited</div>
+        <div class="kpi-value">4</div>
+      </div>
+      <div class="kpi-box" style="background:#ecfdf5; border-color:#a7f3d0;">
+        <div class="kpi-label" style="color:#065f46;">Green — High Traceability</div>
+        <div class="kpi-value" style="color:#065f46;">2</div>
+      </div>
+      <div class="kpi-box" style="background:#fffbeb; border-color:#fde68a;">
+        <div class="kpi-label" style="color:#92400e;">Yellow — Expert Review</div>
+        <div class="kpi-value" style="color:#92400e;">2</div>
+      </div>
+      <div class="kpi-box" style="background:#fef2f2; border-color:#fecaca;">
+        <div class="kpi-label" style="color:#991b1b;">Red — Alert / Prior Art</div>
+        <div class="kpi-value" style="color:#991b1b;">0</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
+      <h2 style="margin:0; border:none; padding:0;">Audited Conjectures (Avg Score: 87.8/100)</h2>
+      <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+        <select id="filterLight" style="padding:6px 10px; border:1px solid #d1d5db; border-radius:6px; font-size:13px;">
+          <option value="">All Traffic Lights</option>
+          <option value="GREEN">GREEN</option>
+          <option value="YELLOW">YELLOW</option>
+          <option value="RED">RED</option>
+        </select>
+        <select id="filterOrg" style="padding:6px 10px; border:1px solid #d1d5db; border-radius:6px; font-size:13px;">
+          <option value="">All Organism Groups</option>
+            <option value="Bacteria">Bacteria</option>
+            <option value="Humans">Humans</option>
+            <option value="Phages">Phages</option>
+        </select>
+        <input id="filterSearch" type="search" placeholder="Search title, gene, ID..."
+               style="padding:6px 10px; border:1px solid #d1d5db; border-radius:6px; font-size:13px; min-width:210px;">
+      </div>
+    </div>
+
+    <table id="portfolioTable">
+      <thead>
+        <tr>
+          <th style="width:12%;">ID / Slug</th>
+          <th style="width:33%;">Conjecture Title</th>
+          <th style="width:14%;">Organism</th>
+          <th style="width:13%;">Anthropic Status</th>
+          <th style="width:10%;">Score</th>
+          <th style="width:10%;">Traffic Light</th>
+          <th style="width:8%;">Dossier</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr data-light="YELLOW"
+              data-org="Humans"
+              data-search="conj-025-linc03112 the human noncoding rna linc03112 may encode a peptide conserved across jawed vertebrates homo sapiens">
+            <td class="mono">
+              <strong>CONJ-025-LINC03112</strong><br>
+              <span class="muted">Catalog #25</span>
+            </td>
+            <td>
+              <a href="dossiers/conj-025-linc03112.html" style="font-weight:700; color:#0f1f3d;">The human noncoding RNA LINC03112 may encode a peptide conserved across jawed vertebrates</a><br>
+              <span class="muted" style="font-size:12px;">
+                10/10 citations verified ·
+                0 independent lit hits ·
+                1 flags
+              </span>
+            </td>
+            <td>
+              Homo sapiens<br>
+              <span class="badge badge-NA" style="margin-top:3px; font-size:11px;">Humans</span>
+            </td>
+            <td style="font-size:12.5px;">
+                <span class="badge badge-WARN" style="font-size:11px;">In Silico Only</span>
+            </td>
+            <td>
+              <strong style="font-size:16px;">89.8</strong>
+              <span class="muted">/100</span>
+            </td>
+            <td>
+              <span class="badge badge-YELLOW">YELLOW</span>
+            </td>
+            <td>
+              <a class="pill-link" href="dossiers/conj-025-linc03112.html">Open &rarr;</a>
+            </td>
+          </tr>
+          <tr data-light="YELLOW"
+              data-org="Humans"
+              data-search="conj-026-rnasel human cells may religate and translate mrnas cleaved by the antiviral enzyme rnase l homo sapiens">
+            <td class="mono">
+              <strong>CONJ-026-RNASEL</strong><br>
+              <span class="muted">Catalog #26</span>
+            </td>
+            <td>
+              <a href="dossiers/conj-026-rnasel.html" style="font-weight:700; color:#0f1f3d;">Human cells may religate and translate mRNAs cleaved by the antiviral enzyme RNase L</a><br>
+              <span class="muted" style="font-size:12px;">
+                10/10 citations verified ·
+                7 independent lit hits ·
+                1 flags
+              </span>
+            </td>
+            <td>
+              Homo sapiens<br>
+              <span class="badge badge-NA" style="margin-top:3px; font-size:11px;">Humans</span>
+            </td>
+            <td style="font-size:12.5px;">
+                <span class="badge badge-WARN" style="font-size:11px;">In Silico Only</span>
+            </td>
+            <td>
+              <strong style="font-size:16px;">84.0</strong>
+              <span class="muted">/100</span>
+            </td>
+            <td>
+              <span class="badge badge-YELLOW">YELLOW</span>
+            </td>
+            <td>
+              <a class="pill-link" href="dossiers/conj-026-rnasel.html">Open &rarr;</a>
+            </td>
+          </tr>
+          <tr data-light="GREEN"
+              data-org="Phages"
+              data-search="conj-031-fridge a family of phage nucleases may use short rna guides to cut dna at 8-bp sites bacteriophages (e.g., microbacterium phage paulodiaboli)">
+            <td class="mono">
+              <strong>CONJ-031-FRIDGE</strong><br>
+              <span class="muted">Catalog #31</span>
+            </td>
+            <td>
+              <a href="dossiers/conj-031-fridge.html" style="font-weight:700; color:#0f1f3d;">A family of phage nucleases may use short RNA guides to cut DNA at 8-bp sites</a><br>
+              <span class="muted" style="font-size:12px;">
+                9/9 citations verified ·
+                0 independent lit hits ·
+                0 flags
+              </span>
+            </td>
+            <td>
+              Bacteriophages (e.g., Microbacterium phage PauloDiaboli)<br>
+              <span class="badge badge-NA" style="margin-top:3px; font-size:11px;">Phages</span>
+            </td>
+            <td style="font-size:12.5px;">
+                <span class="badge badge-PASS" style="font-size:11px;">Preliminary Wet-Lab</span>
+            </td>
+            <td>
+              <strong style="font-size:16px;">89.8</strong>
+              <span class="muted">/100</span>
+            </td>
+            <td>
+              <span class="badge badge-GREEN">GREEN</span>
+            </td>
+            <td>
+              <a class="pill-link" href="dossiers/conj-031-fridge.html">Open &rarr;</a>
+            </td>
+          </tr>
+          <tr data-light="GREEN"
+              data-org="Bacteria"
+              data-search="conj-032-ebg the natural substrate of escherichia coli&#39;s second beta-galactosidase, ebg, may be galactosyl-hydroxylysine from collagen escherichia coli k-12 mg1655">
+            <td class="mono">
+              <strong>CONJ-032-EBG</strong><br>
+              <span class="muted">Catalog #32</span>
+            </td>
+            <td>
+              <a href="dossiers/conj-032-ebg.html" style="font-weight:700; color:#0f1f3d;">The natural substrate of Escherichia coli&#39;s second beta-galactosidase, Ebg, may be galactosyl-hydroxylysine from collagen</a><br>
+              <span class="muted" style="font-size:12px;">
+                9/10 citations verified ·
+                2 independent lit hits ·
+                0 flags
+              </span>
+            </td>
+            <td>
+              Escherichia coli K-12 MG1655<br>
+              <span class="badge badge-NA" style="margin-top:3px; font-size:11px;">Bacteria</span>
+            </td>
+            <td style="font-size:12.5px;">
+                <span class="badge badge-PASS" style="font-size:11px;">Preliminary Wet-Lab</span>
+            </td>
+            <td>
+              <strong style="font-size:16px;">87.4</strong>
+              <span class="muted">/100</span>
+            </td>
+            <td>
+              <span class="badge badge-GREEN">GREEN</span>
+            </td>
+            <td>
+              <a class="pill-link" href="dossiers/conj-032-ebg.html">Open &rarr;</a>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <script>
+    (function () {
+      const lightSel = document.getElementById('filterLight');
+      const orgSel = document.getElementById('filterOrg');
+      const searchIn = document.getElementById('filterSearch');
+      const rows = Array.from(document.querySelectorAll('#portfolioTable tbody tr'));
+
+      function applyFilters() {
+        const light = lightSel.value;
+        const org = orgSel.value;
+        const q = (searchIn.value || '').trim().toLowerCase();
+        rows.forEach((tr) => {
+          const okLight = !light || tr.dataset.light === light;
+          const okOrg = !org || tr.dataset.org === org;
+          const okSearch = !q || tr.dataset.search.includes(q);
+          tr.style.display = (okLight && okOrg && okSearch) ? '' : 'none';
+        });
+      }
+      lightSel.addEventListener('change', applyFilters);
+      orgSel.addEventListener('change', applyFilters);
+      searchIn.addEventListener('input', applyFilters);
+    })();
+  </script>
+  </main>
+
+  <footer>
+    Reproducible scientific audit generated by <strong>Claude Conjectures Auditor v0.1.0</strong>.
+    All external identifiers resolve directly to authoritative public registries (PubMed, Europe PMC, Crossref, UniProtKB, NCBI Gene, ClinVar).
+  </footer>
+</body>
+</html>

@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=69.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "claude-conjectures-auditor"
+version = "0.1.0"
+description = "Reproducible, traceable scientific audit pipeline for Anthropic's Claude Conjectures catalog."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [
+    { name = "Claude Conjectures Auditor Contributors" }
+]
+keywords = [
+    "bioinformatics",
+    "scientific-audit",
+    "pubmed",
+    "uniprot",
+    "clinvar",
+    "europe-pmc",
+    "regulatory-affairs",
+    "reproducibility",
+    "claude-conjectures",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+dependencies = [
+    "pydantic>=2.8.0,<3.0.0",
+    "pydantic-settings>=2.4.0,<3.0.0",
+    "biopython>=1.84",
+    "httpx>=0.27.0,<1.0.0",
+    "jinja2>=3.1.4,<4.0.0",
+    "typer>=0.12.0,<1.0.0",
+    "rich>=13.7.0,<14.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-mock>=3.14.0",
+    "respx>=0.21.0",
+    "ruff>=0.6.0",
+]
+
+[project.scripts]
+conjectures-auditor = "conjectures_auditor.cli:app"
+cca = "conjectures_auditor.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+conjectures_auditor = ["reporting/templates/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]

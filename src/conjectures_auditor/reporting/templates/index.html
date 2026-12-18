@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}Claude Conjectures Auditor — Portfolio Dashboard{% endblock %}
+
+{% block content %}
+  <section class="card">
+    <h1>Claude Conjectures — Traceable Scientific Audit Portfolio</h1>
+    <p class="muted" style="margin:4px 0 18px;">
+      Independent, reproducible verification of biological hypotheses from Anthropic's
+      <a href="https://conjectures.claude.com/" target="_blank" rel="noopener">Catalog I: Genome Gazing</a>
+      against PubMed, Europe PMC (incl. bioRxiv preprints), Crossref, UniProtKB, NCBI Gene, and ClinVar.
+    </p>
+
+    <div class="grid-4">
+      <div class="kpi-box">
+        <div class="kpi-label">Conjectures Audited</div>
+        <div class="kpi-value">{{ counts.total }}</div>
+      </div>
+      <div class="kpi-box" style="background:#ecfdf5; border-color:#a7f3d0;">
+        <div class="kpi-label" style="color:#065f46;">Green — High Traceability</div>
+        <div class="kpi-value" style="color:#065f46;">{{ counts.green }}</div>
+      </div>
+      <div class="kpi-box" style="background:#fffbeb; border-color:#fde68a;">
+        <div class="kpi-label" style="color:#92400e;">Yellow — Expert Review</div>
+        <div class="kpi-value" style="color:#92400e;">{{ counts.yellow }}</div>
+      </div>
+      <div class="kpi-box" style="background:#fef2f2; border-color:#fecaca;">
+        <div class="kpi-label" style="color:#991b1b;">Red — Alert / Prior Art</div>
+        <div class="kpi-value" style="color:#991b1b;">{{ counts.red }}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
+      <h2 style="margin:0; border:none; padding:0;">Audited Conjectures (Avg Score: {{ "%.1f"|format(counts.avg_score) }}/100)</h2>
+      <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+        <select id="filterLight" style="padding:6px 10px; border:1px solid #d1d5db; border-radius:6px; font-size:13px;">
+          <option value="">All Traffic Lights</option>
+          <option value="GREEN">GREEN</option>
+          <option value="YELLOW">YELLOW</option>
+          <option value="RED">RED</option>
+        </select>
+        <select id="filterOrg" style="padding:6px 10px; border:1px solid #d1d5db; border-radius:6px; font-size:13px;">
+          <option value="">All Organism Groups</option>
+          {% for grp in organism_groups %}
+            <option value="{{ grp }}">{{ grp }}</option>
+          {% endfor %}
+        </select>
+        <input id="filterSearch" type="search" placeholder="Search title, gene, ID..."
+               style="padding:6px 10px; border:1px solid #d1d5db; border-radius:6px; font-size:13px; min-width:210px;">
+      </div>
+    </div>
+
+    <table id="portfolioTable">
+      <thead>
+        <tr>
+          <th style="width:12%;">ID / Slug</th>
+          <th style="width:33%;">Conjecture Title</th>
+          <th style="width:14%;">Organism</th>
+          <th style="width:13%;">Anthropic Status</th>
+          <th style="width:10%;">Score</th>
+          <th style="width:10%;">Traffic Light</th>
+          <th style="width:8%;">Dossier</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for entry in entries %}
+          {% set d = entry.dossier %}
+          <tr data-light="{{ d.score.traffic_light.value }}"
+              data-org="{{ d.conjecture.organism_group }}"
+              data-search="{{ (d.conjecture.conjecture_id ~ ' ' ~ d.conjecture.title ~ ' ' ~ d.conjecture.organism)|lower }}">
+            <td class="mono">
+              <strong>{{ d.conjecture.conjecture_id }}</strong><br>
+              <span class="muted">Catalog #{{ d.conjecture.catalog_slug }}</span>
+            </td>
+            <td>
+              <a href="{{ entry.rel_href }}" style="font-weight:700; color:#0f1f3d;">{{ d.conjecture.title }}</a><br>
+              <span class="muted" style="font-size:12px;">
+                {{ d.citations_checked|selectattr("status.value", "equalto", "verified")|list|length }}/{{ d.citations_checked|length }} citations verified ·
+                {{ d.literature_hits|length }} independent lit hits ·
+                {{ d.score.hard_flags|length }} flags
+              </span>
+            </td>
+            <td>
+              {{ d.conjecture.organism }}<br>
+              <span class="badge badge-NA" style="margin-top:3px; font-size:11px;">{{ d.conjecture.organism_group }}</span>
+            </td>
+            <td style="font-size:12.5px;">
+              {% if d.conjecture.anthropic_validation_status.value == "preliminary_wetlab_by_anthropic" %}
+                <span class="badge badge-PASS" style="font-size:11px;">Preliminary Wet-Lab</span>
+              {% else %}
+                <span class="badge badge-WARN" style="font-size:11px;">In Silico Only</span>
+              {% endif %}
+            </td>
+            <td>
+              <strong style="font-size:16px;">{{ "%.1f"|format(d.score.total_score) }}</strong>
+              <span class="muted">/100</span>
+            </td>
+            <td>
+              <span class="badge badge-{{ d.score.traffic_light.value }}">{{ d.score.traffic_light.value }}</span>
+            </td>
+            <td>
+              <a class="pill-link" href="{{ entry.rel_href }}">Open &rarr;</a>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <script>
+    (function () {
+      const lightSel = document.getElementById('filterLight');
+      const orgSel = document.getElementById('filterOrg');
+      const searchIn = document.getElementById('filterSearch');
+      const rows = Array.from(document.querySelectorAll('#portfolioTable tbody tr'));
+
+      function applyFilters() {
+        const light = lightSel.value;
+        const org = orgSel.value;
+        const q = (searchIn.value || '').trim().toLowerCase();
+        rows.forEach((tr) => {
+          const okLight = !light || tr.dataset.light === light;
+          const okOrg = !org || tr.dataset.org === org;
+          const okSearch = !q || tr.dataset.search.includes(q);
+          tr.style.display = (okLight && okOrg && okSearch) ? '' : 'none';
+        });
+      }
+      lightSel.addEventListener('change', applyFilters);
+      orgSel.addEventListener('change', applyFilters);
+      searchIn.addEventListener('input', applyFilters);
+    })();
+  </script>
+{% endblock %}
