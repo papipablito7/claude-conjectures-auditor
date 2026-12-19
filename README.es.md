@@ -22,13 +22,14 @@ Las **270 conjeturas oficiales** se descargaron directamente desde `https://conj
 | **Citas Declaradas Auditadas** | **3.686 en total** — **3.631 / 3.644 (99.6%)** DOIs/PMCIDs/PMIDs verificados oficialmente; **0 retractadas**; 13 citas aisladas sin resolver; 42 fuentes externas sin DOI |
 | **Resultados Independientes de Literatura** | **594** artículos no citados por Anthropic en PubMed/Europe PMC (`4` señales de *prior art*, `97` contexto, `493` *background*) |
 
-> **Explora el panel interactivo de las 270 conjeturas** (filtros por Semáforo, Organismo, Capítulo, Estado de Validación, ordenación, buscador en vivo y exportación a CSV): **[`reports/index.html`](reports/index.html)**.
+> **Explora el panel interactivo de las 270 conjeturas** (filtros por Semáforo, Organismo, Capítulo, Estado de Validación, ordenación, buscador en vivo y exportación a CSV): **[`reports/index.html`](reports/index.html)**.  
+> **Lee el informe publicable completo con la autopsia de los 5 casos rojos y patrones sistémicos:** **[`INFORME_AUDITORIA_270.md`](INFORME_AUDITORIA_270.md)**.
 
 ### Dossieres Destacados (Ejemplos Verde, Amarillo y Rojo)
 
 | ID Dossier | Catálogo # | Hipótesis Biológica | Organismo | Estado | Índice | Semáforo | Dossier HTML |
 | :--- | :---: | :--- | :--- | :--- | :---: | :---: | :--- |
-| `CONJ-033` | [#33](https://conjectures.claude.com/genome-gazing/33) | Corales pétreos codifican homólogos catalíticamente activos de cGAS animal | Invertebrados | Wet-lab preliminar | **94.3 / 100** | 🟢 **VERDE** | [Abrir Dossier](reports/dossiers/conj-033.html) |
+| `CONJ-033` | [#33](https://conjectures.claude.com/genome-gazing/33) | Corales pétreos codifican homólogos catalíticamente activos de la enzima de restricción bacteriana Eco29kI | Invertebrados | Wet-lab preliminar | **94.3 / 100** | 🟢 **VERDE** | [Abrir Dossier](reports/dossiers/conj-033.html) |
 | `CONJ-031` | [#31](https://conjectures.claude.com/genome-gazing/31) | Nucleasas RuvC de fagos (FRIDGE) con doble ARN guía de 5 nt que cortan ADN de 8 pb | Fagos | Wet-lab preliminar | **89.8 / 100** | 🟢 **VERDE** | [Abrir Dossier](reports/dossiers/conj-031.html) |
 | `CONJ-034` | [#34](https://conjectures.claude.com/genome-gazing/34) | Genomas animales contienen inteínas auto-splicing que se mueven entre ADN polimerasas | Invertebrados | Wet-lab preliminar | **89.8 / 100** | 🟢 **VERDE** | [Abrir Dossier](reports/dossiers/conj-034.html) |
 | `CONJ-032` | [#32](https://conjectures.claude.com/genome-gazing/32) | El sustrato natural de la β-galactosidasa Ebg de *E. coli* es Gal-Hyl del colágeno | *E. coli* K-12 | Wet-lab preliminar | **87.4 / 100** | 🟢 **VERDE** | [Abrir Dossier](reports/dossiers/conj-032.html) |

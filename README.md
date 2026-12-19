@@ -22,13 +22,14 @@ All **270 official conjectures** were downloaded directly from `https://conjectu
 | **Declared Citations Audited** | **3,686 total** — **3,631 / 3,644 (99.6%)** machine-resolvable DOIs/PMCIDs/PMIDs verified; **0 retracted**; 13 single unresolved flags; 42 external non-DOI sources |
 | **Independent Literature Hits Scanned** | **594** un-cited PubMed/Europe PMC hits (`4` prior-art overlap signals, `97` supporting context, `493` background) |
 
-> **Explore the full interactive 270-conjecture dashboard** (filter by Traffic Light, Organism, Chapter, Anthropic Validation Status, search, sort, and one-click CSV export): **[`reports/index.html`](reports/index.html)**.
+> **Explore the full interactive 270-conjecture dashboard** (filter by Traffic Light, Organism, Chapter, Anthropic Validation Status, search, sort, and one-click CSV export): **[`reports/index.html`](reports/index.html)**.  
+> **Read the full publishable audit findings & forensic red-flag analysis (Spanish):** **[`INFORME_AUDITORIA_270.md`](INFORME_AUDITORIA_270.md)**.
 
 ### Featured Dossiers (Highlights Across Green, Yellow & Red)
 
 | Dossier ID | Catalog # | Biological Hypothesis | Organism | Status | Score | Traffic Light | HTML Dossier |
 | :--- | :---: | :--- | :--- | :--- | :---: | :---: | :--- |
-| `CONJ-033` | [#33](https://conjectures.claude.com/genome-gazing/33) | Stony corals encode catalytically active homologs of animal cGAS | Invertebrates | Preliminary wet-lab | **94.3 / 100** | 🟢 **GREEN** | [Open Dossier](reports/dossiers/conj-033.html) |
+| `CONJ-033` | [#33](https://conjectures.claude.com/genome-gazing/33) | Stony corals encode catalytically active homologs of bacterial restriction enzyme Eco29kI | Invertebrates | Preliminary wet-lab | **94.3 / 100** | 🟢 **GREEN** | [Open Dossier](reports/dossiers/conj-033.html) |
 | `CONJ-031` | [#31](https://conjectures.claude.com/genome-gazing/31) | FRIDGE phage RuvC nucleases using dual 5-nt RNA guides to cut 8-bp dsDNA | Phages | Preliminary wet-lab | **89.8 / 100** | 🟢 **GREEN** | [Open Dossier](reports/dossiers/conj-031.html) |
 | `CONJ-034` | [#34](https://conjectures.claude.com/genome-gazing/34) | Animal genomes contain self-splicing inteins moving between DNA polymerases | Invertebrates | Preliminary wet-lab | **89.8 / 100** | 🟢 **GREEN** | [Open Dossier](reports/dossiers/conj-034.html) |
 | `CONJ-032` | [#32](https://conjectures.claude.com/genome-gazing/32) | Natural substrate of *E. coli* Ebg β-galactosidase is collagen Gal-Hyl | *E. coli* K-12 | Preliminary wet-lab | **87.4 / 100** | 🟢 **GREEN** | [Open Dossier](reports/dossiers/conj-032.html) |
