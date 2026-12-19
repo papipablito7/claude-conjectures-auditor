@@ -3,7 +3,7 @@
 {% block title %}Audit Dossier: {{ dossier.conjecture.conjecture_id }} — {{ dossier.conjecture.title }}{% endblock %}
 
 {% block topbar_nav %}
-  <a href="../index.html" class="no-print">&larr; Portfolio Dashboard</a> &nbsp;|&nbsp;
+  <a id="backToDashboardLink" href="../index.html" class="no-print">&larr; Portfolio Dashboard</a> &nbsp;|&nbsp;
 {% endblock %}
 
 {% block content %}
@@ -13,8 +13,9 @@
       <div style="flex:1; min-width:300px;">
         <div class="mono muted" style="margin-bottom:4px;">
           DOSSIER ID: <strong>{{ dossier.conjecture.conjecture_id }}</strong>
+          {% if dossier.conjecture.catalog_order %} · Official Catalog Pos #{{ dossier.conjecture.catalog_order }}{% endif %}
           · {{ dossier.conjecture.catalog_chapter }}
-          {% if dossier.conjecture.catalog_version_date %}· Catalog Version: {{ dossier.conjecture.catalog_version_date }}{% endif %}
+          {% if dossier.conjecture.catalog_version_date %} · Version: {{ dossier.conjecture.catalog_version_date }}{% endif %}
         </div>
         <h1>{{ dossier.conjecture.title }}</h1>
         <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
@@ -25,8 +26,11 @@
           {% else %}
             <span class="badge badge-NA">Non-Human Scope</span>
           {% endif %}
+          <span class="badge badge-NA">Audit Confidence: {{ dossier.score.audit_confidence }}</span>
           {% for topic in dossier.conjecture.topics %}
-            <span class="badge badge-NA">{{ topic }}</span>
+            {% if topic != dossier.conjecture.organism %}
+              <span class="badge badge-NA">{{ topic }}</span>
+            {% endif %}
           {% endfor %}
           {% if dossier.conjecture.catalog_url %}
             <a class="pill-link" href="{{ dossier.conjecture.catalog_url }}" target="_blank" rel="noopener">Official Anthropic Catalog Entry &#8599;</a>
@@ -36,11 +40,14 @@
 
       <div style="text-align:right; min-width:230px;">
         <span class="badge badge-{{ dossier.score.traffic_light.value }}" style="font-size:13.5px; padding:7px 14px;">
-          {% if dossier.score.traffic_light.value == "GREEN" %}&#9679;{% elif dossier.score.traffic_light.value == "YELLOW" %}&#9650;{% else %}&#9632;{% endif %}
+          {% if dossier.score.traffic_light.value == "GREEN" %}&#9679;
+          {% elif dossier.score.traffic_light.value == "AMBER" %}&#9650;
+          {% elif dossier.score.traffic_light.value == "GRAY" %}&#9670;
+          {% else %}&#9632;{% endif %}
           {{ dossier.score.traffic_light.value }}
         </span>
         <div style="margin-top:8px;">
-          <span style="font-size:32px; font-weight:800; color:#0f1f3d;">{{ "%.1f"|format(dossier.score.total_score) }}</span>
+          <span style="font-size:32px; font-weight:800; color:var(--navy);">{{ "%.1f"|format(dossier.score.total_score) }}</span>
           <span class="muted" style="font-size:15px;">/ 100</span>
         </div>
         <div class="muted" style="font-size:12px;">Evidence &amp; Traceability Index</div>
@@ -59,13 +66,16 @@
     {% endif %}
   </section>
 
-  <!-- Hard Flags (if any) -->
+  <!-- Severity-Classified Flags (RED Confirmed / AMBER Manual Review / GRAY Technical Error) -->
   {% if dossier.score.hard_flags %}
   <section class="card">
-    <h2>Triggered Audit Flags &amp; Regulatory Cautions</h2>
+    <h2>Severity-Classified Audit Flags</h2>
     {% for flag in dossier.score.hard_flags %}
       <div class="alert alert-{{ flag.severity }}">
-        <strong>[{{ flag.severity }} · {{ flag.code }}] {{ flag.title }}</strong><br>
+        <strong>
+          [{% if flag.severity == "RED" %}CONFIRMED RED ALERT{% elif flag.severity == "GRAY" %}TECHNICAL ERROR (GRAY){% else %}MANUAL REVIEW (AMBER){% endif %} · {{ flag.code }}]
+          {{ flag.title }}
+        </strong><br>
         {{ flag.detail }}
       </div>
     {% endfor %}
@@ -74,7 +84,7 @@
 
   <!-- Section 1: Claim vs Verified Primary Evidence -->
   <section class="card">
-    <h2>1. Original Claude Conjecture vs. Verified Database Evidence</h2>
+    <h2>1. Original Claude Conjecture vs. Verified Primary-Registry Evidence</h2>
     <table>
       <thead>
         <tr>
@@ -91,12 +101,12 @@
             <p style="margin:0;" class="muted"><strong>Proposed mechanism:</strong> {{ dossier.conjecture.proposed_mechanism }}</p>
           </td>
           <td>
-            <p style="margin:0 0 8px;"><strong>Literature scan:</strong>
-              {{ dossier.literature_hits|length }} independent PubMed / Europe PMC hits evaluated
+            <p style="margin:0 0 8px;"><strong>Primary literature scan:</strong>
+              {{ dossier.literature_hits|length }} independent PubMed / Europe PMC / OpenAlex hits evaluated
               ({{ dossier.literature_hits|selectattr("signal.value", "equalto", "potential_contradiction")|list|length }} contradiction signals,
-              {{ dossier.literature_hits|selectattr("signal.value", "equalto", "prior_art_overlap")|list|length }} prior-art overlaps).
+              {{ dossier.literature_hits|selectattr("signal.value", "equalto", "prior_art_overlap")|list|length }} high-specificity prior-art overlaps).
             </p>
-            <p style="margin:0;"><strong>Anthropic wet-lab disclosure:</strong>
+            <p style="margin:0;"><strong>Anthropic validation disclosure:</strong>
               {% if dossier.conjecture.anthropic_validation_summary %}
                 {{ dossier.conjecture.anthropic_validation_summary }}
               {% else %}
@@ -106,7 +116,7 @@
           </td>
         </tr>
         <tr>
-          <td><strong>Target Genes &amp; Proteins</strong></td>
+          <td><strong>Target Entities &amp; Data Accessions</strong></td>
           <td>
             <ul>
               {% for t in dossier.conjecture.targets %}
@@ -122,13 +132,13 @@
             {% if dossier.conjecture.data_accessions %}
               <div class="muted" style="font-size:12px; margin-top:6px;">
                 <strong>Primary repository accessions cited ({{ dossier.conjecture.data_accessions|length }}):</strong>
-                <span class="mono">{{ dossier.conjecture.data_accessions[:12]|join(", ") }}{% if dossier.conjecture.data_accessions|length > 12 %}…{% endif %}</span>
+                <span class="mono">{{ dossier.conjecture.data_accessions[:14]|join(", ") }}{% if dossier.conjecture.data_accessions|length > 14 %}&hellip;{% endif %}</span>
               </div>
             {% endif %}
           </td>
           <td>
             {% for rec in dossier.protein_gene_records %}
-              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed #e5e7eb;">
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed var(--slate-200);">
                 <strong>{{ rec.queried_entity }}</strong>
                 <span class="badge badge-NA" style="margin-left:4px;">{{ rec.alignment_assessment }}</span><br>
                 {% if rec.found_in_uniprot %}
@@ -140,7 +150,7 @@
                   {% endif %}<br>
                   <span class="muted">{{ rec.uniprot_protein_name }}</span><br>
                 {% else %}
-                  <span class="muted">Not found in UniProtKB.</span><br>
+                  <span class="muted">Not indexed as a single UniProtKB protein entry.</span><br>
                 {% endif %}
                 {% if rec.found_in_ncbi_gene %}
                   NCBI Gene: <a class="pill-link" href="{{ rec.ncbi_gene_url }}" target="_blank" rel="noopener">{{ rec.ncbi_official_symbol or rec.ncbi_gene_id }} (ID: {{ rec.ncbi_gene_id }})</a>
@@ -227,7 +237,7 @@
             </div>
             {% if dim.applicable %}
               <div class="bar-track">
-                <div class="bar-fill {% if dim.raw_score >= 75 %}bar-fill-green{% elif dim.raw_score >= 45 %}bar-fill-yellow{% else %}bar-fill-red{% endif %}"
+                <div class="bar-fill {% if dim.raw_score >= 75 %}bar-fill-green{% elif dim.raw_score >= 45 %}bar-fill-amber{% else %}bar-fill-red{% endif %}"
                      style="width: {{ dim.raw_score }}%;"></div>
               </div>
             {% endif %}
@@ -269,9 +279,9 @@
     <table>
       <thead>
         <tr>
-          <th style="width:13%;">Status</th>
-          <th style="width:32%;">Cited Reference &amp; Claimed Finding</th>
-          <th style="width:35%;">Resolved Official Metadata</th>
+          <th style="width:15%;">Severity / Status</th>
+          <th style="width:31%;">Cited Reference &amp; Claimed Finding</th>
+          <th style="width:34%;">Resolved Official Registry Metadata</th>
           <th style="width:20%;">Direct Audit Links</th>
         </tr>
       </thead>
@@ -281,15 +291,23 @@
             <td>
               {% if cit.status.value == "verified" %}
                 <span class="badge badge-PASS">VERIFIED</span>
+              {% elif cit.status.value == "verified_erratum" %}
+                <span class="badge badge-AMBER">AMBER · ERRATUM</span>
+              {% elif cit.status.value == "verified_preprint" %}
+                <span class="badge badge-AMBER">AMBER · PREPRINT</span>
+              {% elif cit.status.value == "verified_low_overlap" %}
+                <span class="badge badge-AMBER">AMBER · LOW MATCH</span>
               {% elif cit.status.value == "verified_retracted" %}
-                <span class="badge badge-FAIL">RETRACTED</span>
-              {% elif cit.status.value == "not_found" %}
-                <span class="badge badge-FAIL">NOT FOUND</span>
+                <span class="badge badge-RED">RED · RETRACTED</span>
+              {% elif cit.status.value == "not_found_confirmed" %}
+                <span class="badge badge-RED">RED · 404 CONFIRMED</span>
+              {% elif cit.status.value == "technical_error" %}
+                <span class="badge badge-GRAY">GRAY · API ERROR</span>
               {% else %}
                 <span class="badge badge-NA">EXTERNAL</span>
               {% endif %}
-              {% if cit.status.value == "verified" %}
-                <div class="muted mono" style="margin-top:4px; font-size:11.5px;">Overlap: {{ "%.2f"|format(cit.keyword_overlap_score) }}</div>
+              {% if cit.resolved_registry %}
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via {{ cit.resolved_registry }} · ov={{ "%.2f"|format(cit.keyword_overlap_score) }}</div>
               {% endif %}
             </td>
             <td>
@@ -300,7 +318,7 @@
               {% if cit.resolved_title %}
                 <div><strong>{{ cit.resolved_title }}</strong></div>
                 <div class="muted" style="font-size:12.5px;">
-                  {{ cit.resolved_journal or "Journal n/a" }}
+                  {{ cit.resolved_journal or "Venue n/a" }}
                   {% if cit.resolved_year %} ({{ cit.resolved_year }}){% endif %}
                 </div>
               {% endif %}
@@ -323,9 +341,9 @@
     </table>
   </section>
 
-  <!-- Section 4: Independent Literature / Prior Art Scan -->
+  <!-- Section 4: Independent Literature Scan -->
   <section class="card">
-    <h2>4. Independent Literature Scan (PubMed &amp; Europe PMC / Preprints)</h2>
+    <h2>4. Independent Literature Scan (PubMed, Europe PMC &amp; OpenAlex)</h2>
     <p class="muted" style="margin-top:0;">
       Independent publications and preprints retrieved excluding papers already cited in the Anthropic conjecture card.
     </p>
@@ -344,9 +362,9 @@
             <tr>
               <td>
                 {% if hit.signal.value == "potential_contradiction" %}
-                  <span class="badge badge-FAIL">CONTRADICTION</span>
+                  <span class="badge badge-RED">CONTRADICTION</span>
                 {% elif hit.signal.value == "prior_art_overlap" %}
-                  <span class="badge badge-WARN">PRIOR ART</span>
+                  <span class="badge badge-AMBER">PRIOR ART</span>
                 {% elif hit.signal.value == "supporting_context" %}
                   <span class="badge badge-PASS">CONTEXT</span>
                 {% else %}
@@ -380,7 +398,7 @@
         </tbody>
       </table>
     {% else %}
-      <p class="muted">No additional un-cited publications matched the automated mechanism queries — supporting novelty.</p>
+      <p class="muted">No additional un-cited publications matched the high-specificity mechanism queries — supporting novelty.</p>
     {% endif %}
   </section>
 
@@ -388,7 +406,7 @@
   <section class="card">
     <h2>5. Detailed Protein &amp; Gene Database Profiles (UniProtKB &amp; NCBI Gene)</h2>
     {% for rec in dossier.protein_gene_records %}
-      <div style="border:1px solid #e5e7eb; border-radius:6px; padding:14px 16px; margin-bottom:12px;">
+      <div style="border:1px solid var(--slate-200); border-radius:8px; padding:14px 16px; margin-bottom:12px;">
         <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
           <div>
             <strong style="font-size:15px;">{{ rec.queried_entity }}</strong>
@@ -419,7 +437,7 @@
   <!-- Section 6: Wet-Lab Validation Roadmap -->
   <section class="card">
     <h2>6. Conclusion &amp; Required Wet-Lab Validation Plan</h2>
-    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:10px;">
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
       <span class="badge badge-info">Recommended Stage: {{ dossier.wetlab_plan.validation_stage }}</span>
       <span class="badge badge-NA">Estimated Complexity: {{ dossier.wetlab_plan.estimated_assay_complexity }}</span>
     </div>
@@ -459,14 +477,34 @@
       Input SHA-256: {{ dossier.conjecture_sha256 }}
     </div>
     <details>
-      <summary style="cursor:pointer; font-weight:600; color:#1b3159;">
+      <summary style="cursor:pointer; font-weight:600; color:var(--navy-soft);">
         Inspect exact API queries executed ({{ dossier.queries_executed|length }} calls)
       </summary>
-      <ul class="mono" style="margin-top:8px; font-size:12px; color:#374151;">
+      <ul class="mono" style="margin-top:8px; font-size:12px; color:var(--slate-700);">
         {% for q in dossier.queries_executed %}
           <li>{{ q }}</li>
         {% endfor %}
       </ul>
     </details>
   </section>
+
+  <script>
+    (function () {
+      const backLink = document.getElementById('backToDashboardLink');
+      if (!backLink) return;
+      try {
+        const saved = JSON.parse(sessionStorage.getItem('cca_dashboard_state_v2') || '{}') || {};
+        const params = new URLSearchParams();
+        if (saved.light) params.set('light', saved.light);
+        if (saved.org) params.set('org', saved.org);
+        if (saved.chapter) params.set('chapter', saved.chapter);
+        if (saved.status) params.set('status', saved.status);
+        if (saved.sort && saved.sort !== 'catalog_order') params.set('sort', saved.sort);
+        if (saved.q) params.set('q', saved.q);
+        if (saved.view && saved.view !== 'cards') params.set('view', saved.view);
+        const qs = params.toString();
+        if (qs) backLink.href = '../index.html?' + qs;
+      } catch (_) {}
+    })();
+  </script>
 {% endblock %}

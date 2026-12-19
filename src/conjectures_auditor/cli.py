@@ -22,10 +22,12 @@ from rich.table import Table
 
 from conjectures_auditor.clients import (
     CrossrefClient,
+    DataCiteClient,
     DiskApiCache,
     EuropePmcClient,
     HostRateLimiter,
     NcbiEntrezClient,
+    OpenAlexClient,
     UniProtClient,
 )
 from conjectures_auditor.config import AuditorSettings
@@ -53,7 +55,9 @@ def _build_verifier(settings: AuditorSettings, use_cache: bool) -> ConjectureVer
             NcbiEntrezClient.HOST_KEY: settings.ncbi_requests_per_second,
             UniProtClient.HOST_KEY: 8.0,
             EuropePmcClient.HOST_KEY: 8.0,
-            CrossrefClient.HOST_KEY: 8.0,
+            CrossrefClient.HOST_KEY: 6.0,
+            DataCiteClient.HOST_KEY: 6.0,
+            OpenAlexClient.HOST_KEY: 7.0,
         }
     )
     return ConjectureVerifier(
@@ -61,6 +65,8 @@ def _build_verifier(settings: AuditorSettings, use_cache: bool) -> ConjectureVer
         europe_pmc=EuropePmcClient(settings=settings, cache=cache, rate_limiter=limiter),
         uniprot=UniProtClient(settings=settings, cache=cache, rate_limiter=limiter),
         crossref=CrossrefClient(settings=settings, cache=cache, rate_limiter=limiter),
+        datacite=DataCiteClient(settings=settings, cache=cache, rate_limiter=limiter),
+        openalex=OpenAlexClient(settings=settings, cache=cache, rate_limiter=limiter),
     )
 
 
@@ -182,7 +188,12 @@ def audit(
 
     verifier = _build_verifier(settings, use_cache=not no_cache)
     db_lock = threading.Lock()
-    counts = {TrafficLight.GREEN: 0, TrafficLight.YELLOW: 0, TrafficLight.RED: 0}
+    counts = {
+        TrafficLight.GREEN: 0,
+        TrafficLight.AMBER: 0,
+        TrafficLight.RED: 0,
+        TrafficLight.GRAY: 0,
+    }
     errors: list[tuple[str, str]] = []
 
     def _run_one(conj: ConjectureInput) -> tuple[str, str, float, TrafficLight, int, int, int]:
@@ -190,7 +201,11 @@ def audit(
         dossier = verifier.audit(conj)
         with db_lock:
             repo.save_audit_dossier(dossier, started_at_utc=started)
-        verified_cits = sum(1 for c in dossier.citations_checked if c.status.value == "verified")
+        verified_cits = sum(
+            1
+            for c in dossier.citations_checked
+            if c.status.value in ("verified", "verified_erratum", "verified_preprint", "verified_low_overlap")
+        )
         return (
             conj.conjecture_id,
             conj.catalog_slug,
@@ -227,24 +242,35 @@ def audit(
                     advance=1,
                     description=(
                         f"Auditing (G:{counts[TrafficLight.GREEN]} "
-                        f"Y:{counts[TrafficLight.YELLOW]} R:{counts[TrafficLight.RED]})"
+                        f"A:{counts[TrafficLight.AMBER]} "
+                        f"R:{counts[TrafficLight.RED]} "
+                        f"E:{counts[TrafficLight.GRAY]})"
                     ),
                 )
 
     rows_summary.sort(key=lambda r: (int(r[1]) if r[1].isdigit() else 9999, r[0]))
 
-    # Print compact summary table (full table if <= 20, else top/bottom + breakdown)
+    # Print compact summary table (full table if <= 20, else breakdown)
     if len(rows_summary) <= 20:
         table = Table(title="Claude Conjectures Audit Summary")
         table.add_column("ID", style="bold cyan")
         table.add_column("Catalog #")
         table.add_column("Score", justify="right")
-        table.add_column("Traffic Light")
+        table.add_column("Severity")
         table.add_column("Citations Verified")
         table.add_column("Flags")
         for cid, slug, sc, light, vc, tc, fl in rows_summary:
-            color = {"GREEN": "green", "YELLOW": "yellow", "RED": "red"}[light.value]
-            table.add_row(cid, slug, f"{sc:.1f}/100", f"[bold {color}]{light.value}[/bold {color}]", f"{vc}/{tc}", str(fl))
+            color = {"GREEN": "green", "AMBER": "yellow", "RED": "red", "GRAY": "bright_black"}[
+                light.value
+            ]
+            table.add_row(
+                cid,
+                slug,
+                f"{sc:.1f}/100",
+                f"[bold {color}]{light.value}[/bold {color}]",
+                f"{vc}/{tc}",
+                str(fl),
+            )
         console.print(table)
     else:
         avg = sum(r[2] for r in rows_summary) / len(rows_summary)
@@ -252,8 +278,9 @@ def audit(
             f"\n[bold green]Completed {len(rows_summary)} conjecture audits[/bold green] "
             f"(Avg score: [bold]{avg:.1f}/100[/bold]) — "
             f"[green]GREEN: {counts[TrafficLight.GREEN]}[/green] | "
-            f"[yellow]YELLOW: {counts[TrafficLight.YELLOW]}[/yellow] | "
-            f"[red]RED: {counts[TrafficLight.RED]}[/red]"
+            f"[yellow]AMBER: {counts[TrafficLight.AMBER]}[/yellow] | "
+            f"[red]RED: {counts[TrafficLight.RED]}[/red] | "
+            f"[bright_black]GRAY: {counts[TrafficLight.GRAY]}[/bright_black]"
         )
 
     if errors:

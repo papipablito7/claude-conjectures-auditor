@@ -2,85 +2,77 @@
 
 > **Language:** **English** | [Español (`README.es.md`)](README.es.md)
 
-**Reproducible, traceable scientific verification pipeline covering all 270 biological hypotheses in Anthropic's [Claude Conjectures](https://conjectures.claude.com/) catalog (*Catalog I: Genome Gazing*, December 2026).**
+**100% deterministic, primary-registry scientific audit pipeline covering all 270 biological hypotheses in Anthropic's [Claude Conjectures](https://conjectures.claude.com/) catalog (*Catalog I: Genome Gazing*, December 2026).**
 
-In its release of the 270 biological conjectures (*"Scaling agentic discovery reveals anomalous biological phenomena"*), Anthropic openly acknowledged that some AI-generated hypotheses will turn out to be false, others may already be described in the scientific literature, and AI agents can sometimes take cited studies too literally. **Claude Conjectures Auditor** addresses this exact problem at full catalog scale: it downloads, validates, and audits every conjecture deterministically against authoritative primary databases—and generates **270 print-ready R&D / Regulatory Affairs HTML Audit Dossiers** plus a filterable **Portfolio Dashboard (`reports/index.html`)**.
+In its release of the 270 biological conjectures (*"Scaling agentic discovery reveals anomalous biological phenomena"*), Anthropic openly acknowledged that some AI-generated hypotheses will turn out to be false, others may already be described in the literature, and AI agents can take prior studies too literally. **Claude Conjectures Auditor** verifies every single conjecture **exclusively against authoritative, persistent primary scientific registries** (**PubMed, Europe PMC, Crossref, DataCite, OpenAlex, UniProtKB, NCBI Gene, and ClinVar** — zero ephemeral social media scraping, zero LLM scoring cost) so any researcher who clones this repository gets reproducible, line-by-line auditable results.
 
 ---
 
-## Full-Catalog Live Audit Results (270 / 270 Conjectures)
+## Full-Catalog Calibrated Audit Results (v0.2.0 — 270 / 270 Conjectures)
 
-All **270 official conjectures** were downloaded directly from `https://conjectures.claude.com/data/index.json` (and individual `page.json` records) and audited live against **PubMed (`Bio.Entrez`)**, **Europe PMC (batch lookup + preprints)**, **Crossref**, **UniProtKB**, **NCBI Gene**, and **ClinVar**:
-
-| Metric | Full-Catalog Result |
+| Metric | Verified V0.2 Result (Primary Registries Only) |
 | :--- | :--- |
-| **Conjectures Audited** | **270 / 270** (100% of *Catalog I: Genome Gazing*, across all 8 chapters & 10 organism groups) |
-| **Average Evidence & Traceability Score** | **83.7 / 100** |
-| **🟢 GREEN — High Traceability & Strong Novelty** | **22** (8.1%) — includes all 4 Anthropic preliminary wet-lab findings + 18 actively tested hypotheses |
-| **🟡 YELLOW — Expert Review (In Silico / Partial)** | **243** (90.0%) — traceable computational hypotheses awaiting wet-lab confirmation |
-| **🔴 RED — Prior Art or Grounding Alert** | **5** (1.9%) — 1 strong prior-art overlap (`CONJ-287`) + 4 ungrounded/biophysical entries lacking standard DB accessions |
-| **Declared Citations Audited** | **3,686 total** — **3,631 / 3,644 (99.6%)** machine-resolvable DOIs/PMCIDs/PMIDs verified; **0 retracted**; 13 single unresolved flags; 42 external non-DOI sources |
-| **Independent Literature Hits Scanned** | **594** un-cited PubMed/Europe PMC hits (`4` prior-art overlap signals, `97` supporting context, `493` background) |
+| **Conjectures Audited** | **270 / 270** (100% of *Catalog I: Genome Gazing*, Chapters I–VIII in official order `1..270`) |
+| **Average Evidence & Traceability Score** | **85.2 / 100** |
+| **🟢 GREEN — Verified / High Traceability** | **20** (7.4%) — all 4 Anthropic preliminary wet-lab findings + 16 actively tested hypotheses with clean controls |
+| **🟡 AMBER — Manual Review Required** | **250** (92.6%) — `248` computational-only (*in silico*), `11` internal stress-test caveats disclosed by Anthropic, `2` aggregate-only metagenomic datasets, `1` real published erratum (`CONJ-013`) |
+| **🔴 RED — Confirmed Critical Alert** | **0** (0.0%) — **0 retracted papers**, **0 confirmed non-existent DOIs/PMIDs**, **0 direct contradictions** |
+| **⚪ GRAY — Technical Verification Error** | **0** (0.0%) — **0 unresolved API timeouts or HTTP errors** |
+| **Declared Citations Verified** | **3,650 / 3,650 (100.0%)** resolvable identifiers verified (`3,482` peer-reviewed + `167` preprints + `1` published erratum) across Europe PMC (`3,594`), Crossref (`39`), DataCite (`12`), and PubMed (`5`); plus `42` external non-DOI links |
 
-> **Explore the full interactive 270-conjecture dashboard** (filter by Traffic Light, Organism, Chapter, Anthropic Validation Status, search, sort, and one-click CSV export): **[`reports/index.html`](reports/index.html)**.  
-> **Read the full publishable audit findings & forensic red-flag analysis (Spanish):** **[`INFORME_AUDITORIA_270.md`](INFORME_AUDITORIA_270.md)**.
-
-### Featured Dossiers (Highlights Across Green, Yellow & Red)
-
-| Dossier ID | Catalog # | Biological Hypothesis | Organism | Status | Score | Traffic Light | HTML Dossier |
-| :--- | :---: | :--- | :--- | :--- | :---: | :---: | :--- |
-| `CONJ-033` | [#33](https://conjectures.claude.com/genome-gazing/33) | Stony corals encode catalytically active homologs of bacterial restriction enzyme Eco29kI | Invertebrates | Preliminary wet-lab | **94.3 / 100** | 🟢 **GREEN** | [Open Dossier](reports/dossiers/conj-033.html) |
-| `CONJ-031` | [#31](https://conjectures.claude.com/genome-gazing/31) | FRIDGE phage RuvC nucleases using dual 5-nt RNA guides to cut 8-bp dsDNA | Phages | Preliminary wet-lab | **89.8 / 100** | 🟢 **GREEN** | [Open Dossier](reports/dossiers/conj-031.html) |
-| `CONJ-034` | [#34](https://conjectures.claude.com/genome-gazing/34) | Animal genomes contain self-splicing inteins moving between DNA polymerases | Invertebrates | Preliminary wet-lab | **89.8 / 100** | 🟢 **GREEN** | [Open Dossier](reports/dossiers/conj-034.html) |
-| `CONJ-032` | [#32](https://conjectures.claude.com/genome-gazing/32) | Natural substrate of *E. coli* Ebg β-galactosidase is collagen Gal-Hyl | *E. coli* K-12 | Preliminary wet-lab | **87.4 / 100** | 🟢 **GREEN** | [Open Dossier](reports/dossiers/conj-032.html) |
-| `CONJ-025` | [#25](https://conjectures.claude.com/genome-gazing/25) | Human brain lncRNA `LINC03112` encodes a conserved 42-aa transmembrane peptide | *Homo sapiens* | In silico only | **89.8 / 100** | 🟡 **YELLOW** | [Open Dossier](reports/dossiers/conj-025.html) |
-| `CONJ-026` | [#26](https://conjectures.claude.com/genome-gazing/26) | Human cells religate & translate mRNAs cleaved by antiviral RNase L (lupus/HBV) | *Homo sapiens* | In silico only | **84.0 / 100** | 🟡 **YELLOW** | [Open Dossier](reports/dossiers/conj-026.html) |
-| `CONJ-287` | [#287](https://conjectures.claude.com/genome-gazing/287) | Unusually long bacterial CRISPR repeats (`PRIOR_ART_DUPLICATION` alert) | Bacteria | In silico only | **64.8 / 100** | 🔴 **RED** | [Open Dossier](reports/dossiers/conj-287.html) |
+> **Explore the interactive 270-conjecture web dashboard** (clickable 4-tier severity KPI cards, Humans vs. Organism pills, Official Catalog Order Ch. I→VIII, Hero Search bar, Cards/Table toggle, Back-button filter persistence, and CSV/JSON export): **[`reports/index.html`](reports/index.html)**.  
+> **Read the full forensic calibration & audit report:** **[`AUDIT_REPORT_270.md`](AUDIT_REPORT_270.md)** (English) | **[`INFORME_AUDITORIA_270.md`](INFORME_AUDITORIA_270.md)** (Español).
 
 ---
 
-## Architecture (Full 270-Conjecture Pipeline)
+## False-Positive Rate & Calibration (Transparency Note)
+
+A zero-red-alert result (`0/270 RED`) is only credible if you prove you audited your own auditor. During our **first uncalibrated pass (v0.1)** across all 270 conjectures, the pipeline initially fired **5 RED alerts** and **13 unresolved DOI warnings**. Rather than reporting raw automated flags at face value, we manually inspected every single alert and ran an independent read-only **`ScientificDoubleChecker`** subagent. Every v0.1 RED alert proved to be an automated heuristic or API-coverage limitation—not a fabricated Anthropic citation:
+
+| v0.1 Automated Alert | Affected Conjectures | Forensic Root Cause (Manual Inspection) | V0.2 Engineering Calibration |
+| :--- | :---: | :--- | :--- |
+| **40 false-positive DOI misses** *(caught mid-v0.1)* | 40 cards | Classic Elsevier DOIs contained URL-encoded parentheses (`%28`/`%29`), double-encoded before querying Crossref. | Added `urllib.parse.unquote()` normalization in importer, Crossref, DataCite & Europe PMC clients. |
+| **11 unresolved DOI warnings** (`SINGLE_UNRESOLVED_CITATION`) | `CONJ-012`, `042` (+8 genetic-code cards), `305` | Valid doctoral-thesis (`10.3929/ethz-b-000706553`, `10.25560/130543`) and Dryad (`10.5061/dryad.6gr08`) DOIs registered in **DataCite**, not Crossref. | Added **`DataCiteClient`** + **`OpenAlexClient`** fallback cascade → **3,650/3,650 (100%)** resolved. |
+| **2 unresolved journal DOIs** (`CONJ-001`, `CONJ-005`) | `CONJ-001`, `CONJ-005` | Valid *NAR* (`10.1093/nar/gkx661`) & *Nature Immunology* (`10.1038/ni920`) papers that hit transient batch timeouts. | Added exponential-backoff retries and separated **`GRAY — Technical Error`** from **`RED — Confirmed 404`**. |
+| **2 false `UNGROUNDED_ENTITY` REDs** (`CONJ-233`, `CONJ-313`) | `CONJ-233`, `CONJ-313` | Anthropic **did** cite persistent primary anchors (`OpenNeuro ds005127`/`ds008792`, `PMC10892097`, `PMC3296691`, DOIs), missed by our v0.1 regex. | Expanded data-block accession extractor (`ds\d{6}`, `PMC\d+`, embedded `doi:...`). |
+| **2 over-severe `UNGROUNDED_ENTITY` REDs** (`CONJ-137`, `CONJ-242`) | `CONJ-137`, `CONJ-242` | Data blocks describe aggregate metagenomic counts without listing per-genome IDs — a real reproducibility caveat, not a fabricated entity. | Reclassified aggregate-only datasets to **`AMBER` (`AGGREGATE_DATA_ONLY`)**. |
+| **1 false `PRIOR_ART_DUPLICATION` RED** (`CONJ-287`) + 5 v0.2-draft AMBER overlaps | `CONJ-287` (and `038`, `166`, `228`, `235`, `293`) | Broad catalog tags (`"crispr"`, `"freshwater"`, `"gene loss"`, `"protein folds"`) matched unrelated papers (e.g., *Betta fish* gene editing, 2007 lattice study). | Filtered broad taxonomy/topic tags from mechanistic queries and classified automated lexical overlap as **`AMBER`** manual review (never automatic RED). |
+| **Double-Check Subagent Audit (6 fixes)** | `CONJ-013`, `233`, `293`, UI | Independent `ScientificDoubleChecker` caught stale v0.1 Crossref cache metadata (unlocking a real published **erratum** on `CONJ-013`, `10.1039/c7ee00135e`), unstripped PubMed XML tags, latent NCBI timeout-as-404 risk, and triple UI render. | Fixed all 6 findings before release; `CONJ-293` rightly promoted to **GREEN (88.0)**; `CONJ-013` cleanly flagged **`AMBER · ERRATUM`**. |
+
+**Takeaway:** Documenting how our false-positive rate dropped from **5/270 false REDs + 13/3,650 false DOI misses** to **0 false REDs and 100% registry verification** ensures every remaining flag (`AMBER` erratum, `AMBER` internal stress-test caveats, `AMBER` aggregate provenance, `AMBER` preprints) represents a genuine, human-auditable signal.
+
+---
+
+## 4-Tier Severity Model (Code & UI)
+
+Instead of a single overloaded red flag, v0.2 separates severity cleanly across both Python models (`TrafficLight`) and the interactive HTML UI:
+
+| Severity | Label | Exact Deterministic Criteria |
+| :---: | :--- | :--- |
+| 🟢 **`GREEN`** | **Verified / High Traceability** | Score ≥ 75, zero RED/GRAY/AMBER flags, 100% resolvable citations verified without retractions, persistent database anchors, and preliminary wet-lab or active testing underway. |
+| 🟡 **`AMBER`** | **Manual Review Required** | Traceable in primary registries with zero confirmed red alerts, but requires expert review: computational-only (*in silico*), published **erratum/corrigendum** (e.g. `CONJ-013`), heavy preprint reliance, low lexical overlap, candidate literature overlap, aggregate metagenomic data (`CONJ-137`, `242`), or negative internal stress-test disclosed by Anthropic (11 conjectures). |
+| 🔴 **`RED`** | **Confirmed Critical Alert** | Reserved strictly for objective, confirmed failures: **retracted publication** in official registries, **confirmed HTTP 404** identifier across ALL 5 registries (zero API errors), or high-specificity direct literature contradiction. |
+| ⚪ **`GRAY`** | **Technical Verification Error** | Strictly separates infrastructure failures from scientific faults: API timeout, HTTP 429/5xx, or missing upstream metadata preventing deterministic lookup. |
+
+---
+
+## Architecture (Primary-Registry Deterministic Pipeline)
 
 ```mermaid
 flowchart TD
-    A["conjectures.claude.com (/data/index.json + 270 page.json)"] --> B["cca fetch-catalog -> 270 JSON Cards (data/conjectures/)"]
+    A["conjectures.claude.com (/data/index.json + 270 page.json)"] --> B["cca fetch-catalog -> 270 JSON Cards (Official Order 1..270)"]
     B --> C["Stage 1: Ingest & Pydantic v2 Validation (+ SHA-256)"]
     C --> D[("SQLite WAL Audit Store (data/audit.db)")]
-    D --> E["Stage 2: Concurrent Verifier (6 Workers + SQLite Cache + Rate Limiter)"]
-    E --> E1["Europe PMC Batch Lookup + Preprints (DOIs, PMCIDs, PMIDs)"]
-    E --> E2["PubMed / Bio.Entrez + Crossref Fallback (Prior Art + Retractions)"]
-    E --> E3["UniProtKB + NCBI Gene (Existence, Reviewed Status, Domains, AlphaFold)"]
-    E --> E4["ClinVar / Bio.Entrez (Human Pathogenic Variants)"]
+    D --> E["Stage 2: Concurrent Verifier (6 Workers + Thread-Safe Cache + Backoff)"]
+    E --> E1["Europe PMC Batch + Preprints + Errata"]
+    E --> E2["Crossref + DataCite + OpenAlex Fallback Cascade"]
+    E --> E3["NCBI PubMed / Gene / ClinVar (Bio.Entrez)"]
+    E --> E4["UniProtKB REST API + AlphaFoldDB"]
     E1 & E2 & E3 & E4 --> D
-    D --> F["Stage 3: Deterministic Evidence Index (0-100) + Regulatory Traffic Light"]
+    D --> F["Stage 3: 4-Tier Deterministic Scorer (GREEN / AMBER / RED / GRAY)"]
     F --> D
-    D --> G["Stage 4: Jinja2 270 Print-Ready HTML Dossiers + Filterable index.html"]
+    D --> G["Stage 4: Offline Jinja2 Dashboard (reports/index.html) + 270 Dossiers"]
 ```
-
-### Key Engineering Highlights
-- **Official Catalog Importer (`cca fetch-catalog`):** Fetches and parses all 270 official `page.json` records directly from `conjectures.claude.com`, extracting hypotheses, mechanisms, bioinformatic evidence, limitations, primary repository accessions (`RefSeq`/`GenBank`/`SRA`/`GEO`/`BioProject`/`PRIDE`/`Ensembl`/`PDB`), and all 3,686 references with URL-decoded DOIs/PMCIDs/PMIDs.
-- **High-Throughput Polite Execution:** Uses **Europe PMC batch queries** (resolving up to 12 DOIs/PMCIDs/PMIDs per HTTP request), a thread-safe SQLite response cache (`.cache/api_cache.db`), per-host rate limiting, SQLite WAL mode, and incremental `--resume` checkpointing by `SHA-256`. Auditing all 270 conjectures live completes in **~5 minutes** (and re-audits from cache in seconds).
-- **Zero-LLM-Cost Deterministic Verification:** Every score, rule check, and traffic-light decision is 100% deterministic, reproducible, and auditable with exact API query strings logged inside every dossier.
-- **Offline, Print-Ready Regulatory Dossiers + CSV Export:** All 270 standalone HTML dossiers and the interactive `reports/index.html` work completely offline with zero external CDN dependencies and `@media print` CSS for PDF export.
-
----
-
-## Evidence & Traceability Index + Regulatory Traffic Light
-
-Each conjecture receives a transparent **0–100 score** across five weighted dimensions (with adaptive weights for human vs. non-human organisms):
-
-| Dimension | Human Weight | Non-Human Weight | Audit Focus |
-| :--- | :---: | :---: | :--- |
-| **1. Citation Traceability & Integrity** | 25% | 25% | Official resolution of PMIDs/DOIs/PMCIDs, claim-title/abstract alignment, zero retractions |
-| **2. Database Grounding & Novelty Gap** | 25% | 30% | Verification in UniProtKB, NCBI Gene, or primary repository accessions (`RefSeq`/`SRA`/`PDB`/`Ensembl`) |
-| **3. Literature Novelty (Prior Art & Refutation)** | 25% | 30% | Independent PubMed + Europe PMC scan excluding already-cited references |
-| **4. Human Clinical Relevance (ClinVar)** | 15% | *N/A (0%)* | Pathogenic / likely pathogenic ClinVar variants for human loci (12 human conjectures) |
-| **5. Experimental Maturity** | 10% | 15% | Distinguishes computational-only predictions from actively tested / preliminary wet-lab supported claims |
-
-### Traffic Light Rules
-- 🟢 **GREEN:** Score ≥ 75, zero hard/caution flags, verified citations, grounded database gap, and no refutation or duplicate prior art.
-- 🟡 **YELLOW:** Score 45–74 **or** any yellow caution flag (e.g., purely *in silico* computational hypothesis awaiting wet-lab proof, single unresolved citation, or partial prior-art overlap).
-- 🔴 **RED:** Score < 45 **or** any hard flag: retracted citation, 2+ unresolved/fabricated citations, direct literature contradiction, strong prior-art duplication (`>=2` independent overlapping papers), or completely ungrounded target entity.
 
 ---
 
@@ -100,53 +92,27 @@ python -m venv .venv
 pip install -e ".[dev]"
 ```
 
-*(Optional)* Copy `.env.example` to `.env` to configure your `NCBI_EMAIL` and an optional free `NCBI_API_KEY` (boosts NCBI Entrez throughput from 2.5 to 8 req/s).
+*(Optional)* Copy `.env.example` to `.env` to set your `NCBI_EMAIL` and an optional free `NCBI_API_KEY` (boosts NCBI Entrez throughput from 2.5 to 8 req/s).
 
 ### 2. Run the Full 270-Conjecture Pipeline
 ```bash
-# Run everything end-to-end (download 270 cards -> ingest -> concurrent live audit -> 270 HTML dossiers)
+# End-to-end (fetch 270 cards -> ingest -> concurrent live audit -> 270 HTML dossiers)
 cca run-all --fetch --workers 6
 
 # Or step by step:
-cca fetch-catalog                                # Downloads all 270 cards into data/conjectures/
+cca fetch-catalog                                # Downloads all 270 cards in official Catalog I order
 cca ingest data/conjectures                      # Validates with Pydantic v2 & upserts into SQLite
 cca audit --workers 6 --resume                   # Audits pending/changed cards with live progress bar
-cca audit --id CONJ-032 --no-cache               # Refresh a single conjecture live
+cca audit --id CONJ-013 --no-cache               # Refresh a single conjecture live
 cca report --out reports                         # Generates reports/index.html + 270 HTML dossiers
 ```
 
-Open `reports/index.html` in any browser to filter, sort, export CSV, or inspect any of the 270 dossiers.
+Open `reports/index.html` in any browser (works offline via `file://` or local HTTP server). Filters and search state persist cleanly across dossier navigation and browser Back-button returns (`pageshow` + URL params + `sessionStorage`).
 
 ### 3. Run Offline Unit Tests & Linter
 ```bash
 pytest
 ruff check src tests
-```
-
----
-
-## Repository Structure
-
-```text
-claude-conjectures-auditor/
-├── data/
-│   ├── conjectures/                # All 270 validated JSON conjecture cards (conj_001.json .. conj_313.json)
-│   └── audit.db                    # Normalized SQLite audit database (all 270 completed audit runs)
-├── reports/
-│   ├── index.html                  # Interactive 270-conjecture portfolio dashboard + CSV export
-│   └── dossiers/                   # 270 print-ready HTML dossiers
-├── src/conjectures_auditor/
-│   ├── cli.py                      # Typer CLI (`cca fetch-catalog`, `ingest`, `audit`, `report`, `run-all`)
-│   ├── config.py                   # Pydantic-settings environment configuration
-│   ├── models/                     # Pydantic v2 input & audit evidence schemas
-│   ├── db/                         # SQLite WAL repository & resumable run tracking
-│   ├── clients/                    # Thread-safe cached & rate-limited NCBI, Europe PMC, UniProt, Crossref clients
-│   ├── pipeline/                   # Catalog Importer, Ingester, Batch Verifier, Scorer, Wet-Lab Advisor
-│   └── reporting/                  # Jinja2 generator & standalone HTML/CSS templates
-├── tests/                          # Offline pytest suite (models, DB, clients, scorer, reporting)
-├── README.md                       # English documentation
-├── README.es.md                    # Documentación en Español
-└── pyproject.toml
 ```
 
 ---

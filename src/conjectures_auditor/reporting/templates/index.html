@@ -1,219 +1,740 @@
 {% extends "base.html" %}
 
-{% block title %}Claude Conjectures Auditor — Full Catalog Portfolio ({{ counts.total }} Conjectures){% endblock %}
+{% block title %}Claude Conjectures Auditor — Interactive Portfolio ({{ counts.total }} Conjectures){% endblock %}
+
+{% block extra_head %}
+<style>
+  .hero-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+  .kpi-btn {
+    text-align: left;
+    background: #ffffff;
+    border: 2px solid var(--slate-200);
+    border-radius: 10px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+    font-family: inherit;
+    position: relative;
+  }
+  .kpi-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08); }
+  .kpi-btn.active { box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.28); border-color: #2563eb !important; }
+  .kpi-btn-GREEN { background: var(--green-bg); border-color: #a7f3d0; }
+  .kpi-btn-AMBER { background: var(--amber-bg); border-color: #fde68a; }
+  .kpi-btn-RED { background: var(--red-bg); border-color: #fecaca; }
+  .kpi-btn-GRAY { background: var(--gray-bg); border-color: #cbd5e1; }
+  .kpi-label { font-size: 11px; text-transform: uppercase; font-weight: 800; letter-spacing: 0.05em; }
+  .kpi-num { font-size: 28px; font-weight: 800; line-height: 1.15; margin-top: 3px; }
+  .kpi-sub { font-size: 11.5px; margin-top: 3px; opacity: 0.85; }
+
+  .stacked-bar {
+    display: flex;
+    height: 12px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--slate-200);
+    margin: 16px 0 8px;
+  }
+  .stacked-seg { height: 100%; transition: width 0.25s ease; }
+
+  .search-hero {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    background: #f8fafc;
+    border: 2px solid var(--slate-300);
+    border-radius: 10px;
+    padding: 8px 14px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    margin-bottom: 14px;
+  }
+  .search-hero:focus-within {
+    border-color: var(--accent);
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  }
+  .search-hero input {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+    font-size: 15px;
+    color: var(--slate-900);
+  }
+  .search-clear {
+    border: none;
+    background: var(--slate-200);
+    color: var(--slate-700);
+    border-radius: 999px;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    font-weight: 700;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .search-clear.visible { display: inline-flex; }
+
+  .filter-section {
+    margin-bottom: 12px;
+  }
+  .filter-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    font-weight: 800;
+    color: var(--slate-500);
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+    display: block;
+  }
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .chip {
+    border: 1px solid var(--slate-300);
+    background: #ffffff;
+    color: var(--slate-700);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.12s ease;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); background: #f8fafc; }
+  .chip.active { background: var(--navy); color: #ffffff; border-color: var(--navy); }
+  .chip-human.active { background: #7c3aed; border-color: #7c3aed; color: #ffffff; }
+
+  .toolbar-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--slate-200);
+    margin-top: 12px;
+  }
+  .control-select {
+    padding: 6px 10px;
+    border: 1px solid var(--slate-300);
+    border-radius: 7px;
+    font-size: 12.5px;
+    background: #ffffff;
+    color: var(--slate-900);
+    font-family: inherit;
+  }
+  .btn-secondary {
+    padding: 6px 12px;
+    border: 1px solid var(--slate-300);
+    background: #ffffff;
+    color: var(--slate-700);
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-secondary:hover { background: var(--slate-100); border-color: var(--slate-500); }
+  .btn-primary-soft {
+    padding: 6px 12px;
+    border: 1px solid #93c5fd;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-primary-soft:hover { background: #dbeafe; }
+
+  /* Card Grid View */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 14px;
+    margin-top: 12px;
+  }
+  .conj-card {
+    border: 1px solid var(--slate-200);
+    border-left: 5px solid var(--slate-300);
+    border-radius: 10px;
+    padding: 15px 16px;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    transition: box-shadow 0.14s ease, transform 0.14s ease;
+  }
+  .conj-card:hover { box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08); transform: translateY(-1px); }
+  .conj-card[data-light="GREEN"] { border-left-color: var(--green-bd); }
+  .conj-card[data-light="AMBER"] { border-left-color: var(--amber-bd); }
+  .conj-card[data-light="RED"] { border-left-color: var(--red-bd); }
+  .conj-card[data-light="GRAY"] { border-left-color: var(--gray-bd); }
+  .conj-card-title { font-weight: 700; font-size: 14.5px; color: var(--navy); line-height: 1.35; }
+  .conj-card-meta { font-size: 12px; color: var(--slate-500); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+  .chapter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .chapter-pill {
+    text-align: left;
+    background: #f8fafc;
+    border: 1px solid var(--slate-200);
+    border-radius: 8px;
+    padding: 9px 12px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.12s ease;
+  }
+  .chapter-pill:hover { border-color: var(--accent); background: #ffffff; }
+  .chapter-pill.active { border-color: var(--navy); background: #eff6ff; box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18); }
+
+  .empty-state {
+    display: none;
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--slate-500);
+  }
+  .empty-state.visible { display: block; }
+  .view-hidden { display: none !important; }
+</style>
+{% endblock %}
 
 {% block content %}
+  <!-- Overview & Clickable 4-Tier Severity KPIs -->
   <section class="card">
-    <h1>Claude Conjectures — Traceable Scientific Audit Portfolio</h1>
-    <p class="muted" style="margin:4px 0 18px;">
-      Independent, reproducible verification of biological hypotheses from Anthropic's
-      <a href="https://conjectures.claude.com/" target="_blank" rel="noopener">Catalog I: Genome Gazing</a>
-      against PubMed, Europe PMC (incl. bioRxiv preprints), Crossref, UniProtKB, NCBI Gene, and ClinVar.
-    </p>
-
-    <div class="grid-4">
-      <div class="kpi-box">
-        <div class="kpi-label">Conjectures Audited</div>
-        <div class="kpi-value">{{ counts.total }}</div>
-        <div class="muted" style="font-size:12px;">Avg Score: {{ "%.1f"|format(counts.avg_score) }}/100</div>
+    <div class="hero-header">
+      <div>
+        <h1>Claude Conjectures — Traceable Scientific Audit Portfolio</h1>
+        <p class="muted" style="margin:0; max-width:820px;">
+          100% deterministic audit of Anthropic's <a href="https://conjectures.claude.com/" target="_blank" rel="noopener">Catalog I: Genome Gazing</a>
+          against primary scientific registries (PubMed, Europe PMC, Crossref, DataCite, OpenAlex, UniProtKB, NCBI Gene &amp; ClinVar).
+          Click any severity card below to filter.
+        </p>
       </div>
-      <div class="kpi-box" style="background:#ecfdf5; border-color:#a7f3d0;">
-        <div class="kpi-label" style="color:#065f46;">Green — High Traceability</div>
-        <div class="kpi-value" style="color:#065f46;">{{ counts.green }}</div>
-        <div class="muted" style="font-size:12px; color:#047857;">
-          {% if counts.total %}{{ "%.1f"|format((counts.green / counts.total) * 100) }}% of catalog{% endif %}
-        </div>
-      </div>
-      <div class="kpi-box" style="background:#fffbeb; border-color:#fde68a;">
-        <div class="kpi-label" style="color:#92400e;">Yellow — Expert Review</div>
-        <div class="kpi-value" style="color:#92400e;">{{ counts.yellow }}</div>
-        <div class="muted" style="font-size:12px; color:#b45309;">
-          {% if counts.total %}{{ "%.1f"|format((counts.yellow / counts.total) * 100) }}% of catalog{% endif %}
-        </div>
-      </div>
-      <div class="kpi-box" style="background:#fef2f2; border-color:#fecaca;">
-        <div class="kpi-label" style="color:#991b1b;">Red — Alert / Prior Art</div>
-        <div class="kpi-value" style="color:#991b1b;">{{ counts.red }}</div>
-        <div class="muted" style="font-size:12px; color:#b91c1c;">
-          {% if counts.total %}{{ "%.1f"|format((counts.red / counts.total) * 100) }}% of catalog{% endif %}
-        </div>
+      <div style="text-align:right;">
+        <div class="muted" style="font-size:11.5px; text-transform:uppercase; font-weight:700;">Catalog Average</div>
+        <div style="font-size:28px; font-weight:800; color:var(--navy);">{{ "%.1f"|format(counts.avg_score) }}<span class="muted" style="font-size:15px;">/100</span></div>
       </div>
     </div>
+
+    <div class="grid-5">
+      <button type="button" class="kpi-btn" data-kpi-light="">
+        <div class="kpi-label" style="color:var(--slate-500);">All Conjectures</div>
+        <div class="kpi-num" style="color:var(--navy);">{{ counts.total }}</div>
+        <div class="kpi-sub muted">100% of Catalog I</div>
+      </button>
+      <button type="button" class="kpi-btn kpi-btn-GREEN" data-kpi-light="GREEN">
+        <div class="kpi-label" style="color:var(--green-fg);">&#9679; Green — Verified</div>
+        <div class="kpi-num" style="color:var(--green-fg);">{{ counts.green }}</div>
+        <div class="kpi-sub" style="color:var(--green-fg);">{% if counts.total %}{{ "%.1f"|format((counts.green / counts.total) * 100) }}% · High traceability{% endif %}</div>
+      </button>
+      <button type="button" class="kpi-btn kpi-btn-AMBER" data-kpi-light="AMBER">
+        <div class="kpi-label" style="color:var(--amber-fg);">&#9650; Amber — Manual Review</div>
+        <div class="kpi-num" style="color:var(--amber-fg);">{{ counts.amber }}</div>
+        <div class="kpi-sub" style="color:var(--amber-fg);">{% if counts.total %}{{ "%.1f"|format((counts.amber / counts.total) * 100) }}% · In silico / caveats{% endif %}</div>
+      </button>
+      <button type="button" class="kpi-btn kpi-btn-RED" data-kpi-light="RED">
+        <div class="kpi-label" style="color:var(--red-fg);">&#9632; Red — Confirmed Alert</div>
+        <div class="kpi-num" style="color:var(--red-fg);">{{ counts.red }}</div>
+        <div class="kpi-sub" style="color:var(--red-fg);">{% if counts.total %}{{ "%.1f"|format((counts.red / counts.total) * 100) }}% · Retracted / 404 / prior art{% endif %}</div>
+      </button>
+      <button type="button" class="kpi-btn kpi-btn-GRAY" data-kpi-light="GRAY">
+        <div class="kpi-label" style="color:var(--gray-fg);">&#9670; Gray — Technical Error</div>
+        <div class="kpi-num" style="color:var(--gray-fg);">{{ counts.gray }}</div>
+        <div class="kpi-sub" style="color:var(--gray-fg);">{% if counts.total %}{{ "%.1f"|format((counts.gray / counts.total) * 100) }}% · API timeout / metadata{% endif %}</div>
+      </button>
+    </div>
+
+    {% if counts.total %}
+    <div class="stacked-bar" title="Distribution across all {{ counts.total }} conjectures">
+      <div class="stacked-seg" style="width:{{ (counts.green / counts.total) * 100 }}%; background:#10b981;"></div>
+      <div class="stacked-seg" style="width:{{ (counts.amber / counts.total) * 100 }}%; background:#f59e0b;"></div>
+      <div class="stacked-seg" style="width:{{ (counts.red / counts.total) * 100 }}%; background:#ef4444;"></div>
+      <div class="stacked-seg" style="width:{{ (counts.gray / counts.total) * 100 }}%; background:#64748b;"></div>
+    </div>
+    {% endif %}
+
+    <!-- Clickable Official Chapters Bar (Catalog I Order) -->
+    <details style="margin-top:10px;">
+      <summary style="cursor:pointer; font-size:12.5px; font-weight:700; color:var(--navy-soft);">
+        Filter by Official Anthropic Catalog Chapters (I &ndash; VIII)
+      </summary>
+      <div class="chapter-grid">
+        <button type="button" class="chapter-pill active" data-chapter-pill="">
+          <div style="font-weight:700; font-size:12.5px; color:var(--navy);">All Chapters (I &ndash; VIII)</div>
+          <div class="muted" style="font-size:11.5px;">{{ counts.total }} conjectures in official order</div>
+        </button>
+        {% for ch in chapters %}
+        <button type="button" class="chapter-pill" data-chapter-pill="{{ ch.label }}">
+          <div style="font-weight:700; font-size:12px; color:var(--navy);">{{ ch.short }}</div>
+          <div style="font-size:11px; margin-top:3px;">
+            <strong>{{ ch.total }}</strong> ·
+            <span style="color:var(--green-fg);">G:{{ ch.green }}</span> ·
+            <span style="color:var(--amber-fg);">A:{{ ch.amber }}</span> ·
+            <span style="color:var(--red-fg);">R:{{ ch.red }}</span>
+            {% if ch.gray %} · <span style="color:var(--gray-fg);">E:{{ ch.gray }}</span>{% endif %}
+          </div>
+        </button>
+        {% endfor %}
+      </div>
+    </details>
   </section>
 
+  <!-- Interactive Search, Visual Filters & Results -->
   <section class="card">
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
-      <div>
-        <h2 style="margin:0; border:none; padding:0;">Audited Conjectures</h2>
-        <div id="visibleCount" class="muted" style="font-size:12.5px; margin-top:2px;">
-          Showing {{ counts.total }} of {{ counts.total }} conjectures
-        </div>
-      </div>
-      <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-        <select id="filterLight" style="padding:6px 9px; border:1px solid #d1d5db; border-radius:6px; font-size:12.5px;">
-          <option value="">All Traffic Lights</option>
-          <option value="GREEN">GREEN ({{ counts.green }})</option>
-          <option value="YELLOW">YELLOW ({{ counts.yellow }})</option>
-          <option value="RED">RED ({{ counts.red }})</option>
-        </select>
-        <select id="filterOrg" style="padding:6px 9px; border:1px solid #d1d5db; border-radius:6px; font-size:12.5px;">
-          <option value="">All Organisms</option>
-          {% for grp in organism_groups %}
-            <option value="{{ grp }}">{{ grp }}</option>
-          {% endfor %}
-        </select>
-        <select id="filterChapter" style="padding:6px 9px; border:1px solid #d1d5db; border-radius:6px; font-size:12.5px; max-width:220px;">
-          <option value="">All Chapters</option>
-          {% for ch in chapters %}
-            <option value="{{ ch }}">{{ ch.replace("Catalog I > ", "") }}</option>
-          {% endfor %}
-        </select>
-        <select id="filterStatus" style="padding:6px 9px; border:1px solid #d1d5db; border-radius:6px; font-size:12.5px;">
-          <option value="">All Validation States</option>
-          <option value="preliminary_wetlab_by_anthropic">Preliminary Wet-Lab</option>
-          <option value="being_tested">Being Tested</option>
-          <option value="computational_only">In Silico Only</option>
-        </select>
-        <select id="sortOrder" style="padding:6px 9px; border:1px solid #d1d5db; border-radius:6px; font-size:12.5px;">
-          <option value="slug_asc">Sort: Catalog #</option>
-          <option value="score_desc">Sort: Score (High &rarr; Low)</option>
-          <option value="score_asc">Sort: Score (Low &rarr; High)</option>
-          <option value="light">Sort: Traffic Light (Red first)</option>
-        </select>
-        <input id="filterSearch" type="search" placeholder="Search title, gene, ID, topic..."
-               style="padding:6px 10px; border:1px solid #d1d5db; border-radius:6px; font-size:12.5px; min-width:210px;">
-        <button id="exportCsvBtn" type="button"
-                style="padding:6px 11px; border:1px solid #1d4ed8; background:#eff6ff; color:#1d4ed8; border-radius:6px; font-size:12.5px; font-weight:600; cursor:pointer;">
-          Export CSV
-        </button>
+    <!-- Hero Search Bar -->
+    <div class="search-hero no-print">
+      <span style="font-size:16px; color:var(--slate-500);" aria-hidden="true">&#128269;</span>
+      <input id="filterSearch" type="text" autocomplete="off"
+             placeholder="Search across all {{ counts.total }} conjectures by title, gene (ebgA, LINC03112, RNASEL), organism, topic, ID, or flag... (Press / to focus)">
+      <button id="clearSearchBtn" type="button" class="search-clear" title="Clear search">&times;</button>
+    </div>
+
+    <!-- Humans vs Organism Group Quick Pills -->
+    <div class="filter-section no-print">
+      <span class="filter-label">Organism Scope &amp; Taxonomy Group</span>
+      <div class="chip-row" id="orgChips">
+        <button type="button" class="chip active" data-org-chip="">All Organisms ({{ counts.total }})</button>
+        <button type="button" class="chip chip-human" data-org-chip="__HUMANS__">Humans Only ({{ counts.humans }})</button>
+        <button type="button" class="chip" data-org-chip="__NON_HUMANS__">Non-Human ({{ counts.non_humans }})</button>
+        {% for grp, cnt in organism_groups %}
+          {% if grp != "Humans" %}
+            <button type="button" class="chip" data-org-chip="{{ grp }}">{{ grp }} ({{ cnt }})</button>
+          {% endif %}
+        {% endfor %}
       </div>
     </div>
 
-    <table id="portfolioTable">
-      <thead>
-        <tr>
-          <th style="width:11%;">ID / Slug</th>
-          <th style="width:35%;">Conjecture Title &amp; Audit Signals</th>
-          <th style="width:14%;">Organism</th>
-          <th style="width:13%;">Anthropic Status</th>
-          <th style="width:9%;">Score</th>
-          <th style="width:10%;">Traffic Light</th>
-          <th style="width:8%;">Dossier</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for entry in entries %}
-          {% set d = entry.dossier %}
-          {% set verified_cnt = d.citations_checked|selectattr("status.value", "equalto", "verified")|list|length %}
-          <tr data-light="{{ d.score.traffic_light.value }}"
-              data-org="{{ d.conjecture.organism_group }}"
-              data-chapter="{{ d.conjecture.catalog_chapter }}"
-              data-status="{{ d.conjecture.anthropic_validation_status.value }}"
-              data-score="{{ d.score.total_score }}"
-              data-slug="{{ d.conjecture.catalog_slug }}"
-              data-id="{{ d.conjecture.conjecture_id }}"
-              data-title="{{ d.conjecture.title }}"
-              data-search="{{ (d.conjecture.conjecture_id ~ ' ' ~ d.conjecture.catalog_slug ~ ' ' ~ d.conjecture.title ~ ' ' ~ d.conjecture.organism ~ ' ' ~ d.conjecture.topics|join(' '))|lower }}">
-            <td class="mono">
-              <strong>{{ d.conjecture.conjecture_id }}</strong><br>
-              <span class="muted">#{{ d.conjecture.catalog_slug }}</span>
-            </td>
-            <td>
-              <a href="{{ entry.rel_href }}" style="font-weight:700; color:#0f1f3d;">{{ d.conjecture.title }}</a><br>
-              <span class="muted" style="font-size:12px;">
-                {{ verified_cnt }}/{{ d.citations_checked|length }} citations verified ·
-                {{ d.literature_hits|length }} lit hits ·
-                {{ d.score.hard_flags|length }} flags
+    <!-- Validation Status Quick Pills -->
+    <div class="filter-section no-print">
+      <span class="filter-label">Anthropic Experimental Status</span>
+      <div class="chip-row" id="statusChips">
+        <button type="button" class="chip active" data-status-chip="">All States ({{ counts.total }})</button>
+        <button type="button" class="chip" data-status-chip="preliminary_wetlab_by_anthropic">Preliminary Wet-Lab ({{ counts.wetlab }})</button>
+        <button type="button" class="chip" data-status-chip="being_tested">Being Tested ({{ counts.being_tested }})</button>
+        <button type="button" class="chip" data-status-chip="computational_only">In Silico Only ({{ counts.in_silico }})</button>
+      </div>
+    </div>
+
+    <!-- Sort, View Toggle, Active Count & Export Toolbar -->
+    <div class="toolbar-row no-print">
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <strong id="visibleCount" style="color:var(--navy); font-size:13.5px;">Showing {{ counts.total }} of {{ counts.total }} conjectures</strong>
+        <button id="resetAllBtn" type="button" class="btn-secondary" style="display:none;">Reset All Filters</button>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <label for="sortOrder" class="muted" style="font-size:12px; font-weight:700;">Order:</label>
+        <select id="sortOrder" class="control-select">
+          <option value="catalog_order">Official Catalog Order (Ch. I &rarr; VIII)</option>
+          <option value="slug_asc">Catalog ID (#1 &rarr; #324)</option>
+          <option value="score_desc">Audit Score (High &rarr; Low)</option>
+          <option value="score_asc">Audit Score (Low &rarr; High)</option>
+          <option value="severity">Severity (Red &rarr; Gray &rarr; Amber &rarr; Green)</option>
+        </select>
+
+        <select id="filterChapterSelect" class="control-select" style="max-width:210px;" title="Filter by Chapter">
+          <option value="">All Chapters</option>
+          {% for ch in chapters %}
+            <option value="{{ ch.label }}">{{ ch.short }} ({{ ch.total }})</option>
+          {% endfor %}
+        </select>
+
+        <div style="display:inline-flex; border:1px solid var(--slate-300); border-radius:7px; overflow:hidden;">
+          <button type="button" id="viewCardsBtn" class="btn-secondary" style="border:none; border-radius:0;">Cards</button>
+          <button type="button" id="viewTableBtn" class="btn-secondary" style="border:none; border-left:1px solid var(--slate-300); border-radius:0;">Table</button>
+        </div>
+
+        <button id="exportCsvBtn" type="button" class="btn-primary-soft">Export CSV</button>
+        <button id="exportJsonBtn" type="button" class="btn-secondary">Export JSON</button>
+      </div>
+    </div>
+
+    <!-- Cards View -->
+    <div id="cardsContainer" class="cards-grid">
+      {% for entry in entries %}
+        {% set d = entry.dossier %}
+        {% set ok_cits = d.citations_checked|selectattr("status.value", "in", ["verified", "verified_erratum", "verified_preprint", "verified_low_overlap"])|list|length %}
+        {% set flag_codes = d.score.hard_flags|map(attribute="code")|join(" ") %}
+        {% set gene_names = d.conjecture.targets|map(attribute="gene_symbol")|select|join(" ") %}
+        <article class="conj-card item-record"
+                 data-light="{{ d.score.traffic_light.value }}"
+                 data-org="{{ d.conjecture.organism_group }}"
+                 data-human="{{ '1' if d.conjecture.is_human else '0' }}"
+                 data-chapter="{{ d.conjecture.catalog_chapter }}"
+                 data-chapter-num="{{ d.conjecture.chapter_number }}"
+                 data-order="{{ d.conjecture.catalog_order or loop.index }}"
+                 data-status="{{ d.conjecture.anthropic_validation_status.value }}"
+                 data-score="{{ d.score.total_score }}"
+                 data-slug="{{ d.conjecture.catalog_slug }}"
+                 data-id="{{ d.conjecture.conjecture_id }}"
+                 data-title="{{ d.conjecture.title }}"
+                 data-flags="{{ flag_codes }}"
+                 data-search="{{ (d.conjecture.conjecture_id ~ ' #' ~ d.conjecture.catalog_slug ~ ' ' ~ d.conjecture.title ~ ' ' ~ d.conjecture.organism ~ ' ' ~ d.conjecture.organism_group ~ ' ' ~ gene_names ~ ' ' ~ d.conjecture.topics|join(' ') ~ ' ' ~ d.conjecture.catalog_chapter ~ ' ' ~ flag_codes)|lower }}">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+              <span class="mono muted" style="font-weight:700;">
+                {{ d.conjecture.conjecture_id }} · #{{ d.conjecture.catalog_slug }}
+                {% if d.conjecture.catalog_order %} · Pos {{ d.conjecture.catalog_order }}{% endif %}
               </span>
-            </td>
-            <td>
-              {{ d.conjecture.organism }}<br>
-              <span class="badge badge-NA" style="margin-top:3px; font-size:11px;">{{ d.conjecture.organism_group }}</span>
-            </td>
-            <td style="font-size:12px;">
-              {% if d.conjecture.anthropic_validation_status.value == "preliminary_wetlab_by_anthropic" %}
-                <span class="badge badge-PASS" style="font-size:11px;">Preliminary Wet-Lab</span>
-              {% elif d.conjecture.anthropic_validation_status.value == "being_tested" %}
-                <span class="badge badge-info" style="font-size:11px;">Being Tested</span>
-              {% else %}
-                <span class="badge badge-WARN" style="font-size:11px;">In Silico Only</span>
-              {% endif %}
-            </td>
-            <td>
-              <strong style="font-size:15.5px;">{{ "%.1f"|format(d.score.total_score) }}</strong>
-              <span class="muted">/100</span>
-            </td>
-            <td>
-              <span class="badge badge-{{ d.score.traffic_light.value }}">{{ d.score.traffic_light.value }}</span>
-            </td>
-            <td>
-              <a class="pill-link" href="{{ entry.rel_href }}">Open &rarr;</a>
-            </td>
+              <span class="badge badge-{{ d.score.traffic_light.value }}">{{ d.score.traffic_light.value }} · {{ "%.1f"|format(d.score.total_score) }}</span>
+            </div>
+            <a href="{{ entry.rel_href }}" class="conj-card-title dossier-link">{{ d.conjecture.title }}</a>
+            <div class="muted" style="font-size:12px; margin-top:4px;">{{ d.conjecture.catalog_chapter.replace("Catalog I > ", "") }}</div>
+          </div>
+
+          <div class="conj-card-meta">
+            <span class="badge {% if d.conjecture.is_human %}badge-info{% else %}badge-NA{% endif %}">{{ d.conjecture.organism_group }}</span>
+            {% if d.conjecture.anthropic_validation_status.value == "preliminary_wetlab_by_anthropic" %}
+              <span class="badge badge-PASS">Preliminary Wet-Lab</span>
+            {% elif d.conjecture.anthropic_validation_status.value == "being_tested" %}
+              <span class="badge badge-info">Being Tested</span>
+            {% else %}
+              <span class="badge badge-AMBER">In Silico</span>
+            {% endif %}
+            <span>{{ ok_cits }}/{{ d.citations_checked|length }} cites</span>
+            <span>· {{ d.literature_hits|length }} lit</span>
+            {% if d.score.hard_flags %}
+              <span>· {{ d.score.hard_flags|length }} note(s)</span>
+            {% endif %}
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; padding-top:8px; border-top:1px solid var(--slate-100);">
+            <span class="muted" style="font-size:11.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:240px;">
+              {{ d.conjecture.organism }}
+            </span>
+            <a class="pill-link dossier-link" href="{{ entry.rel_href }}" style="margin:0;">Inspect Dossier &rarr;</a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+
+    <!-- Compact Table View -->
+    <div id="tableContainer" class="view-hidden" style="overflow-x:auto;">
+      <table id="portfolioTable">
+        <thead>
+          <tr>
+            <th style="width:13%; white-space:nowrap;">Order / ID</th>
+            <th style="width:35%;">Conjecture Title &amp; Chapter</th>
+            <th style="width:14%;">Organism</th>
+            <th style="width:10%;">Validation</th>
+            <th style="width:9%;">Score</th>
+            <th style="width:9%;">Severity</th>
+            <th style="width:10%; white-space:nowrap;">Dossier</th>
           </tr>
-        {% endfor %}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {% for entry in entries %}
+            {% set d = entry.dossier %}
+            {% set ok_cits = d.citations_checked|selectattr("status.value", "in", ["verified", "verified_erratum", "verified_preprint", "verified_low_overlap"])|list|length %}
+            {% set flag_codes = d.score.hard_flags|map(attribute="code")|join(" ") %}
+            {% set gene_names = d.conjecture.targets|map(attribute="gene_symbol")|select|join(" ") %}
+            <tr class="table-record"
+                data-light="{{ d.score.traffic_light.value }}"
+                data-org="{{ d.conjecture.organism_group }}"
+                data-human="{{ '1' if d.conjecture.is_human else '0' }}"
+                data-chapter="{{ d.conjecture.catalog_chapter }}"
+                data-chapter-num="{{ d.conjecture.chapter_number }}"
+                data-order="{{ d.conjecture.catalog_order or loop.index }}"
+                data-status="{{ d.conjecture.anthropic_validation_status.value }}"
+                data-score="{{ d.score.total_score }}"
+                data-slug="{{ d.conjecture.catalog_slug }}"
+                data-id="{{ d.conjecture.conjecture_id }}"
+                data-title="{{ d.conjecture.title }}"
+                data-flags="{{ flag_codes }}"
+                data-search="{{ (d.conjecture.conjecture_id ~ ' #' ~ d.conjecture.catalog_slug ~ ' ' ~ d.conjecture.title ~ ' ' ~ d.conjecture.organism ~ ' ' ~ d.conjecture.organism_group ~ ' ' ~ gene_names ~ ' ' ~ d.conjecture.topics|join(' ') ~ ' ' ~ d.conjecture.catalog_chapter ~ ' ' ~ flag_codes)|lower }}">
+              <td class="mono" style="white-space:nowrap;">
+                <strong>{{ d.conjecture.conjecture_id }}</strong><br>
+                <span class="muted">Pos {{ d.conjecture.catalog_order or loop.index }} · #{{ d.conjecture.catalog_slug }}</span>
+              </td>
+              <td>
+                <a href="{{ entry.rel_href }}" class="dossier-link" style="font-weight:700; color:var(--navy);">{{ d.conjecture.title }}</a><br>
+                <span class="muted" style="font-size:12px;">
+                  {{ d.conjecture.catalog_chapter.replace("Catalog I > ", "") }} ·
+                  {{ ok_cits }}/{{ d.citations_checked|length }} citations · {{ d.literature_hits|length }} lit hits
+                </span>
+              </td>
+              <td>
+                {{ d.conjecture.organism }}<br>
+                <span class="badge {% if d.conjecture.is_human %}badge-info{% else %}badge-NA{% endif %}" style="margin-top:3px; font-size:10.5px;">{{ d.conjecture.organism_group }}</span>
+              </td>
+              <td>
+                {% if d.conjecture.anthropic_validation_status.value == "preliminary_wetlab_by_anthropic" %}
+                  <span class="badge badge-PASS" style="font-size:10.5px;">Wet-Lab</span>
+                {% elif d.conjecture.anthropic_validation_status.value == "being_tested" %}
+                  <span class="badge badge-info" style="font-size:10.5px;">Testing</span>
+                {% else %}
+                  <span class="badge badge-AMBER" style="font-size:10.5px;">In Silico</span>
+                {% endif %}
+              </td>
+              <td><strong>{{ "%.1f"|format(d.score.total_score) }}</strong><span class="muted">/100</span></td>
+              <td><span class="badge badge-{{ d.score.traffic_light.value }}">{{ d.score.traffic_light.value }}</span></td>
+              <td style="white-space:nowrap;"><a class="pill-link dossier-link" href="{{ entry.rel_href }}" style="white-space:nowrap;">Open &rarr;</a></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div id="emptyState" class="empty-state">
+      <div style="font-size:20px; font-weight:700; color:var(--navy); margin-bottom:6px;">No conjectures match your current filters</div>
+      <div class="muted" style="margin-bottom:14px;">Try clearing the search term or resetting one of the active severity / organism filters.</div>
+      <button type="button" id="emptyResetBtn" class="btn-primary-soft">Reset All Filters</button>
+    </div>
   </section>
 
   <script>
     (function () {
-      const lightSel = document.getElementById('filterLight');
-      const orgSel = document.getElementById('filterOrg');
-      const chSel = document.getElementById('filterChapter');
-      const statusSel = document.getElementById('filterStatus');
-      const sortSel = document.getElementById('sortOrder');
+      const STORAGE_KEY = 'cca_dashboard_state_v2';
+      const state = {
+        light: '',
+        org: '',
+        chapter: '',
+        status: '',
+        sort: 'catalog_order',
+        q: '',
+        view: 'cards',
+      };
+
       const searchIn = document.getElementById('filterSearch');
-      const countEl = document.getElementById('visibleCount');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      const sortSel = document.getElementById('sortOrder');
+      const chSel = document.getElementById('filterChapterSelect');
+      const visibleCountEl = document.getElementById('visibleCount');
+      const resetAllBtn = document.getElementById('resetAllBtn');
+      const emptyResetBtn = document.getElementById('emptyResetBtn');
+      const emptyStateEl = document.getElementById('emptyState');
+      const cardsContainer = document.getElementById('cardsContainer');
+      const tableContainer = document.getElementById('tableContainer');
       const tbody = document.querySelector('#portfolioTable tbody');
-      const rows = Array.from(tbody.querySelectorAll('tr'));
-      const lightRank = { RED: 0, YELLOW: 1, GREEN: 2 };
+      const viewCardsBtn = document.getElementById('viewCardsBtn');
+      const viewTableBtn = document.getElementById('viewTableBtn');
 
-      function applyFiltersAndSort() {
-        const light = lightSel.value;
-        const org = orgSel.value;
-        const ch = chSel.value;
-        const st = statusSel.value;
-        const q = (searchIn.value || '').trim().toLowerCase();
-        const sortMode = sortSel.value;
+      const kpiBtns = Array.from(document.querySelectorAll('[data-kpi-light]'));
+      const orgChips = Array.from(document.querySelectorAll('[data-org-chip]'));
+      const statusChips = Array.from(document.querySelectorAll('[data-status-chip]'));
+      const chapterPills = Array.from(document.querySelectorAll('[data-chapter-pill]'));
+      const cards = Array.from(cardsContainer.querySelectorAll('.item-record'));
+      const rows = Array.from(tbody.querySelectorAll('.table-record'));
 
-        rows.sort((a, b) => {
-          if (sortMode === 'score_desc') return parseFloat(b.dataset.score) - parseFloat(a.dataset.score);
-          if (sortMode === 'score_asc') return parseFloat(a.dataset.score) - parseFloat(b.dataset.score);
-          if (sortMode === 'light') {
-            const d = lightRank[a.dataset.light] - lightRank[b.dataset.light];
-            return d !== 0 ? d : parseFloat(a.dataset.score) - parseFloat(b.dataset.score);
+      const sevRank = { RED: 0, GRAY: 1, AMBER: 2, GREEN: 3 };
+
+      function loadState() {
+        // Priority 1: Explicit URL query params (clean, no stale storage merge); Priority 2: sessionStorage
+        const params = new URLSearchParams(window.location.search);
+        const hasUrlParams = window.location.search.length > 1;
+        let saved = {};
+        if (!hasUrlParams) {
+          try {
+            saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || '{}') || {};
+          } catch (_) {
+            saved = {};
           }
-          return (parseInt(a.dataset.slug, 10) || 9999) - (parseInt(b.dataset.slug, 10) || 9999);
-        });
-
-        let visible = 0;
-        const frag = document.createDocumentFragment();
-        rows.forEach((tr) => {
-          const ok = (!light || tr.dataset.light === light)
-            && (!org || tr.dataset.org === org)
-            && (!ch || tr.dataset.chapter === ch)
-            && (!st || tr.dataset.status === st)
-            && (!q || tr.dataset.search.includes(q));
-          tr.style.display = ok ? '' : 'none';
-          if (ok) visible += 1;
-          frag.appendChild(tr);
-        });
-        tbody.appendChild(frag);
-        countEl.textContent = `Showing ${visible} of ${rows.length} conjectures`;
+        }
+        state.light = hasUrlParams ? (params.get('light') || '') : (saved.light || '');
+        state.org = hasUrlParams ? (params.get('org') || '') : (saved.org || '');
+        state.chapter = hasUrlParams ? (params.get('chapter') || '') : (saved.chapter || '');
+        state.status = hasUrlParams ? (params.get('status') || '') : (saved.status || '');
+        state.sort = hasUrlParams ? (params.get('sort') || 'catalog_order') : (saved.sort || 'catalog_order');
+        state.q = hasUrlParams ? (params.get('q') || '') : (saved.q || '');
+        state.view = hasUrlParams ? (params.get('view') || 'cards') : (saved.view || 'cards');
       }
 
-      [lightSel, orgSel, chSel, statusSel, sortSel].forEach((el) => el.addEventListener('change', applyFiltersAndSort));
-      searchIn.addEventListener('input', applyFiltersAndSort);
+      function persistState() {
+        try {
+          sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_) {}
+        try {
+          const params = new URLSearchParams();
+          if (state.light) params.set('light', state.light);
+          if (state.org) params.set('org', state.org);
+          if (state.chapter) params.set('chapter', state.chapter);
+          if (state.status) params.set('status', state.status);
+          if (state.sort && state.sort !== 'catalog_order') params.set('sort', state.sort);
+          if (state.q) params.set('q', state.q);
+          if (state.view && state.view !== 'cards') params.set('view', state.view);
+          const qs = params.toString();
+          const newUrl = window.location.pathname + (qs ? '?' + qs : '');
+          window.history.replaceState(null, '', newUrl);
+        } catch (_) {}
+      }
+
+      function syncControlsFromState() {
+        searchIn.value = state.q;
+        clearSearchBtn.classList.toggle('visible', Boolean(state.q));
+        sortSel.value = state.sort;
+        chSel.value = state.chapter;
+
+        kpiBtns.forEach((b) => b.classList.toggle('active', b.dataset.kpiLight === state.light));
+        orgChips.forEach((c) => c.classList.toggle('active', c.dataset.orgChip === state.org));
+        statusChips.forEach((c) => c.classList.toggle('active', c.dataset.statusChip === state.status));
+        chapterPills.forEach((p) => p.classList.toggle('active', p.dataset.chapterPill === state.chapter));
+
+        const isCards = state.view !== 'table';
+        cardsContainer.classList.toggle('view-hidden', !isCards);
+        tableContainer.classList.toggle('view-hidden', isCards);
+        viewCardsBtn.style.background = isCards ? '#0b192c' : '#ffffff';
+        viewCardsBtn.style.color = isCards ? '#ffffff' : '#334155';
+        viewTableBtn.style.background = !isCards ? '#0b192c' : '#ffffff';
+        viewTableBtn.style.color = !isCards ? '#ffffff' : '#334155';
+
+        const hasActiveFilter = Boolean(
+          state.light || state.org || state.chapter || state.status || state.q || state.sort !== 'catalog_order'
+        );
+        resetAllBtn.style.display = hasActiveFilter ? '' : 'none';
+      }
+
+      function matches(el) {
+        if (state.light && el.dataset.light !== state.light) return false;
+        if (state.org === '__HUMANS__' && el.dataset.human !== '1') return false;
+        if (state.org === '__NON_HUMANS__' && el.dataset.human !== '0') return false;
+        if (state.org && state.org !== '__HUMANS__' && state.org !== '__NON_HUMANS__' && el.dataset.org !== state.org) return false;
+        if (state.chapter && el.dataset.chapter !== state.chapter) return false;
+        if (state.status && el.dataset.status !== state.status) return false;
+        if (state.q && !el.dataset.search.includes(state.q.trim().toLowerCase())) return false;
+        return true;
+      }
+
+      function compareElements(a, b) {
+        if (state.sort === 'score_desc') return parseFloat(b.dataset.score) - parseFloat(a.dataset.score);
+        if (state.sort === 'score_asc') return parseFloat(a.dataset.score) - parseFloat(b.dataset.score);
+        if (state.sort === 'slug_asc') return (parseInt(a.dataset.slug, 10) || 9999) - (parseInt(b.dataset.slug, 10) || 9999);
+        if (state.sort === 'severity') {
+          const d = (sevRank[a.dataset.light] ?? 9) - (sevRank[b.dataset.light] ?? 9);
+          return d !== 0 ? d : parseFloat(a.dataset.score) - parseFloat(b.dataset.score);
+        }
+        return (parseInt(a.dataset.order, 10) || 9999) - (parseInt(b.dataset.order, 10) || 9999);
+      }
+
+      function render() {
+        syncControlsFromState();
+        persistState();
+
+        cards.sort(compareElements);
+        rows.sort(compareElements);
+
+        let visible = 0;
+        const cardFrag = document.createDocumentFragment();
+        cards.forEach((el) => {
+          const ok = matches(el);
+          el.style.display = ok ? '' : 'none';
+          if (ok) visible += 1;
+          cardFrag.appendChild(el);
+        });
+        cardsContainer.appendChild(cardFrag);
+
+        const rowFrag = document.createDocumentFragment();
+        rows.forEach((el) => {
+          el.style.display = matches(el) ? '' : 'none';
+          rowFrag.appendChild(el);
+        });
+        tbody.appendChild(rowFrag);
+
+        visibleCountEl.textContent = `Showing ${visible} of ${cards.length} conjectures`;
+        emptyStateEl.classList.toggle('visible', visible === 0);
+      }
+
+      function resetAll() {
+        state.light = '';
+        state.org = '';
+        state.chapter = '';
+        state.status = '';
+        state.q = '';
+        state.sort = 'catalog_order';
+        render();
+      }
+
+      // Event wiring
+      kpiBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.kpiLight;
+          state.light = (state.light === val && val !== '') ? '' : val;
+          render();
+        });
+      });
+
+      orgChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const val = chip.dataset.orgChip;
+          state.org = (state.org === val && val !== '') ? '' : val;
+          render();
+        });
+      });
+
+      statusChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const val = chip.dataset.statusChip;
+          state.status = (state.status === val && val !== '') ? '' : val;
+          render();
+        });
+      });
+
+      chapterPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const val = pill.dataset.chapterPill;
+          state.chapter = (state.chapter === val && val !== '') ? '' : val;
+          render();
+        });
+      });
+
+      chSel.addEventListener('change', () => { state.chapter = chSel.value; render(); });
+      sortSel.addEventListener('change', () => { state.sort = sortSel.value; render(); });
+      searchIn.addEventListener('input', () => { state.q = searchIn.value; render(); });
+      clearSearchBtn.addEventListener('click', () => { state.q = ''; searchIn.focus(); render(); });
+      viewCardsBtn.addEventListener('click', () => { state.view = 'cards'; render(); });
+      viewTableBtn.addEventListener('click', () => { state.view = 'table'; render(); });
+      resetAllBtn.addEventListener('click', resetAll);
+      emptyResetBtn.addEventListener('click', resetAll);
+
+      // Keyboard shortcut `/` focuses search bar
+      document.addEventListener('keydown', (e) => {
+        if (e.key === '/' && document.activeElement !== searchIn && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
+          e.preventDefault();
+          searchIn.focus();
+        }
+      });
+
+      // Export CSV / JSON of currently visible conjectures
+      function getVisibleRecords() {
+        return cards.filter((c) => c.style.display !== 'none').map((c) => ({
+          conjecture_id: c.dataset.id,
+          catalog_order: parseInt(c.dataset.order, 10) || 0,
+          catalog_slug: c.dataset.slug,
+          title: c.dataset.title,
+          organism_group: c.dataset.org,
+          is_human: c.dataset.human === '1',
+          chapter: c.dataset.chapter,
+          anthropic_status: c.dataset.status,
+          score: parseFloat(c.dataset.score),
+          severity: c.dataset.light,
+          flags: c.dataset.flags,
+        }));
+      }
 
       document.getElementById('exportCsvBtn').addEventListener('click', () => {
-        const header = ['conjecture_id', 'catalog_slug', 'title', 'organism_group', 'chapter', 'status', 'score', 'traffic_light'];
+        const recs = getVisibleRecords();
+        const header = ['conjecture_id', 'catalog_order', 'catalog_slug', 'title', 'organism_group', 'is_human', 'chapter', 'anthropic_status', 'score', 'severity', 'flags'];
         const lines = [header.join(',')];
-        rows.filter((tr) => tr.style.display !== 'none').forEach((tr) => {
-          const vals = [
-            tr.dataset.id, tr.dataset.slug, tr.dataset.title, tr.dataset.org,
-            tr.dataset.chapter, tr.dataset.status, tr.dataset.score, tr.dataset.light,
-          ].map((v) => '"' + String(v || '').replace(/"/g, '""') + '"');
-          lines.push(vals.join(','));
+        recs.forEach((r) => {
+          lines.push(header.map((k) => '"' + String(r[k] ?? '').replace(/"/g, '""') + '"').join(','));
         });
         const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
@@ -221,8 +742,29 @@
         a.href = url;
         a.download = 'claude_conjectures_audit_filtered.csv';
         a.click();
-        URL.revokeObjectURL(url);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
       });
+
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(getVisibleRecords(), null, 2)], { type: 'application/json;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'claude_conjectures_audit_filtered.json';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+
+      // CRITICAL FIX: Single initial render + restore cleanly on Back/bfcache (pageshow) & popstate
+      function initAndRestore() {
+        loadState();
+        render();
+      }
+      window.addEventListener('pageshow', (e) => {
+        if (e.persisted) initAndRestore();
+      });
+      window.addEventListener('popstate', initAndRestore);
+      initAndRestore();
     })();
   </script>
 {% endblock %}

@@ -1,4 +1,4 @@
-"""Offline unit tests for Crossref, Europe PMC, UniProtKB, and DiskApiCache."""
+"""Offline unit tests for Crossref, DataCite, OpenAlex, Europe PMC, UniProtKB, and DiskApiCache."""
 
 from __future__ import annotations
 
@@ -9,8 +9,10 @@ import respx
 
 from conjectures_auditor.clients import (
     CrossrefClient,
+    DataCiteClient,
     DiskApiCache,
     EuropePmcClient,
+    OpenAlexClient,
     UniProtClient,
 )
 from conjectures_auditor.config import AuditorSettings
@@ -24,7 +26,7 @@ def test_disk_api_cache_roundtrip(tmp_path: Path) -> None:
 
 
 @respx.mock
-def test_crossref_resolves_and_detects_retraction(tmp_settings: AuditorSettings) -> None:
+def test_crossref_resolves_erratum_retraction_and_404(tmp_settings: AuditorSettings) -> None:
     respx.get("https://api.crossref.org/works/10.1038%2F248152a0").mock(
         return_value=httpx.Response(
             200,
@@ -50,6 +52,18 @@ def test_crossref_resolves_and_detects_retraction(tmp_settings: AuditorSettings)
             },
         )
     )
+    respx.get("https://api.crossref.org/works/10.9999%2Ferratum.1").mock(
+        return_value=httpx.Response(
+            200,
+            json={
+                "message": {
+                    "DOI": "10.9999/erratum.1",
+                    "title": ["Paper with a minor correction"],
+                    "updated-by": [{"type": "correction", "label": "Correction"}],
+                }
+            },
+        )
+    )
     respx.get("https://api.crossref.org/works/10.9999%2Fmissing").mock(
         return_value=httpx.Response(404)
     )
@@ -60,13 +74,73 @@ def test_crossref_resolves_and_detects_retraction(tmp_settings: AuditorSettings)
     assert ok["found"] is True
     assert ok["year"] == 1974
     assert ok["is_retracted"] is False
+    assert ok["has_erratum"] is False
 
     retracted = client.lookup_doi("10.9999/retracted.1")
     assert retracted["found"] is True
     assert retracted["is_retracted"] is True
 
+    erratum = client.lookup_doi("10.9999/erratum.1")
+    assert erratum["found"] is True
+    assert erratum["has_erratum"] is True
+
     missing = client.lookup_doi("10.9999/missing")
     assert missing["found"] is False
+    assert missing["confirmed_not_found"] is True
+    assert missing["technical_error"] is False
+
+
+@respx.mock
+def test_datacite_resolves_eth_thesis_and_openneuro_dois(tmp_settings: AuditorSettings) -> None:
+    respx.get("https://api.datacite.org/dois/10.3929%2Fethz-b-000706553").mock(
+        return_value=httpx.Response(
+            200,
+            json={
+                "data": {
+                    "attributes": {
+                        "doi": "10.3929/ethz-b-000706553",
+                        "titles": [{"title": "The genetic code and evolution"}],
+                        "publisher": "ETH Zurich",
+                        "publicationYear": 2024,
+                        "types": {"resourceTypeGeneral": "Dissertation"},
+                    }
+                }
+            },
+        )
+    )
+    client = DataCiteClient(settings=tmp_settings, cache=DiskApiCache(tmp_settings.cache_db_path))
+    rec = client.lookup_doi("10.3929/ethz-b-000706553")
+    assert rec["found"] is True
+    assert rec["registry"] == "datacite"
+    assert rec["year"] == 2024
+    assert rec["title"] == "The genetic code and evolution"
+
+
+@respx.mock
+def test_openalex_resolves_doi_and_reconstructs_abstract(tmp_settings: AuditorSettings) -> None:
+    respx.get("https://api.openalex.org/works/https://doi.org/10.5061%2Fdryad.6gr08").mock(
+        return_value=httpx.Response(
+            200,
+            json={
+                "id": "https://openalex.org/W12345",
+                "doi": "https://doi.org/10.5061/dryad.6gr08",
+                "title": "Data from: Convergent evolution",
+                "publication_year": 2016,
+                "is_retracted": False,
+                "type": "dataset",
+                "cited_by_count": 12,
+                "abstract_inverted_index": {"Convergent": [0], "evolution": [1], "data": [2]},
+                "primary_location": {"source": {"display_name": "Dryad"}},
+                "authorships": [{"author": {"display_name": "Romiguier J"}}],
+            },
+        )
+    )
+    client = OpenAlexClient(settings=tmp_settings, cache=DiskApiCache(tmp_settings.cache_db_path))
+    rec = client.lookup_doi("10.5061/dryad.6gr08")
+    assert rec["found"] is True
+    assert rec["registry"] == "openalex"
+    assert rec["abstract"] == "Convergent evolution data"
+    assert rec["is_retracted"] is False
 
 
 @respx.mock

@@ -146,6 +146,9 @@ class EuropePmcClient:
             any("retracted" in pt for pt in pub_types)
             or title.lower().startswith("retracted:")
         )
+        has_erratum = any(
+            k in pt for pt in pub_types for k in ("erratum", "corrigendum", "corrected")
+        ) or bool(item.get("hasCorrection"))
 
         if pmid:
             url = f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/"
@@ -177,6 +180,7 @@ class EuropePmcClient:
             "abstract": item.get("abstractText") or "",
             "is_preprint": is_preprint,
             "is_retracted": is_retracted,
+            "has_erratum": has_erratum,
             "cited_by_count": item.get("citedByCount"),
             "url": url,
         }

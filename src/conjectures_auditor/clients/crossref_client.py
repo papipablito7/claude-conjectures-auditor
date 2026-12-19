@@ -1,7 +1,8 @@
-"""Crossref REST API client for DOI verification and retraction detection."""
+"""Crossref REST API client for DOI verification, erratum detection, and retraction checks."""
 
 from __future__ import annotations
 
+import time
 from typing import Any
 from urllib.parse import quote, unquote
 
@@ -12,7 +13,7 @@ from conjectures_auditor.config import AuditorSettings
 
 
 class CrossrefClient:
-    """Resolves DOIs against Crossref and checks update/retraction metadata."""
+    """Resolves DOIs against Crossref and distinguishes 404 vs transient errors, errata, and retractions."""
 
     BASE_URL = "https://api.crossref.org/works"
     HOST_KEY = "api.crossref.org"
@@ -42,53 +43,89 @@ class CrossrefClient:
         return cleaned.strip()
 
     def lookup_doi(self, doi: str) -> dict[str, Any]:
-        """Resolve a DOI via Crossref. Returns structured metadata or found=False."""
+        """Resolve a DOI via Crossref with retries, distinguishing 404 vs technical error."""
         clean_doi = self.normalize_doi(doi)
         cache_params = {"doi": clean_doi}
         if self.cache is not None:
-            cached = self.cache.get("crossref_doi", cache_params)
+            cached = self.cache.get("crossref_doi_v2", cache_params)
             if cached is not None:
                 return cached
 
-        self.rate_limiter.wait(self.HOST_KEY, default_rate=5.0)
         url = f"{self.BASE_URL}/{quote(clean_doi, safe='')}"
-        try:
-            resp = self._client.get(url)
-        except httpx.HTTPError as exc:
-            return {"found": False, "error": str(exc), "doi": clean_doi}
+        last_error: str | None = None
+        last_status: int | None = None
 
-        if resp.status_code == 404:
-            result = {"found": False, "doi": clean_doi, "status_code": 404}
-            if self.cache is not None:
-                self.cache.set("crossref_doi", cache_params, result)
-            return result
+        for attempt in range(3):
+            self.rate_limiter.wait(self.HOST_KEY, default_rate=6.0)
+            try:
+                resp = self._client.get(url)
+                last_status = resp.status_code
+                if resp.status_code == 404:
+                    result = {
+                        "found": False,
+                        "confirmed_not_found": True,
+                        "technical_error": False,
+                        "doi": clean_doi,
+                        "status_code": 404,
+                    }
+                    if self.cache is not None:
+                        self.cache.set("crossref_doi_v2", cache_params, result)
+                    return result
+                if resp.status_code in (429, 500, 502, 503, 504):
+                    last_error = f"HTTP {resp.status_code}"
+                    time.sleep(0.7 * (attempt + 1))
+                    continue
+                if resp.status_code >= 400:
+                    return {
+                        "found": False,
+                        "confirmed_not_found": False,
+                        "technical_error": True,
+                        "error": f"HTTP {resp.status_code}",
+                        "doi": clean_doi,
+                        "status_code": resp.status_code,
+                    }
 
-        if resp.status_code >= 400:
-            return {"found": False, "doi": clean_doi, "status_code": resp.status_code}
+                data = resp.json().get("message", {})
+                titles = data.get("title") or []
+                title = titles[0] if titles else None
+                containers = data.get("container-title") or []
+                journal = containers[0] if containers else None
 
-        data = resp.json().get("message", {})
-        titles = data.get("title") or []
-        title = titles[0] if titles else None
-        containers = data.get("container-title") or []
-        journal = containers[0] if containers else None
+                year = self._extract_year(data)
+                is_retracted = self._detect_retraction(data, title)
+                has_erratum = self._detect_erratum(data)
+                is_preprint = str(data.get("type") or "").lower() == "posted-content"
 
-        year = self._extract_year(data)
-        is_retracted = self._detect_retraction(data, title)
+                result = {
+                    "found": True,
+                    "confirmed_not_found": False,
+                    "technical_error": False,
+                    "registry": "crossref",
+                    "doi": data.get("DOI", clean_doi),
+                    "title": title,
+                    "journal": journal,
+                    "year": year,
+                    "type": data.get("type"),
+                    "is_retracted": is_retracted,
+                    "has_erratum": has_erratum,
+                    "is_preprint": is_preprint,
+                    "abstract": data.get("abstract") or "",
+                    "url": f"https://doi.org/{data.get('DOI', clean_doi)}",
+                }
+                if self.cache is not None:
+                    self.cache.set("crossref_doi_v2", cache_params, result)
+                return result
+            except (httpx.HTTPError, ValueError) as exc:
+                last_error = str(exc)
+                time.sleep(0.7 * (attempt + 1))
 
-        result = {
-            "found": True,
-            "doi": data.get("DOI", clean_doi),
-            "title": title,
-            "journal": journal,
-            "year": year,
-            "type": data.get("type"),
-            "is_retracted": is_retracted,
-            "abstract": data.get("abstract"),
-            "url": f"https://doi.org/{data.get('DOI', clean_doi)}",
+        return {
+            "found": False,
+            "confirmed_not_found": False,
+            "technical_error": True,
+            "error": last_error or f"HTTP {last_status}",
+            "doi": clean_doi,
         }
-        if self.cache is not None:
-            self.cache.set("crossref_doi", cache_params, result)
-        return result
 
     @staticmethod
     def _extract_year(message: dict[str, Any]) -> int | None:
@@ -109,3 +146,12 @@ class CrossrefClient:
                 return True
         relation = message.get("relation") or {}
         return bool(relation.get("is-retracted-by"))
+
+    @staticmethod
+    def _detect_erratum(message: dict[str, Any]) -> bool:
+        for upd in message.get("updated-by") or []:
+            upd_type = str(upd.get("type", "")).lower()
+            label = str(upd.get("label", "")).lower()
+            if any(k in upd_type or k in label for k in ("correction", "erratum", "corrigendum")):
+                return True
+        return False

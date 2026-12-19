@@ -23,6 +23,11 @@ def test_render_portfolio_produces_valid_html_and_direct_links(
     index_html = index_file.read_text(encoding="utf-8")
     assert "CONJ-032-EBG" in index_html
     assert "dossiers/conj-032-ebg.html" in index_html
+    assert "window.addEventListener('pageshow'" in index_html
+    assert "catalog_order" in index_html
+    assert "__HUMANS__" in index_html
+    assert "GRAY" in index_html
+    assert "AMBER" in index_html
 
     dossier_html = dossier_file.read_text(encoding="utf-8")
     assert "https://pubmed.ncbi.nlm.nih.gov/4593691/" in dossier_html

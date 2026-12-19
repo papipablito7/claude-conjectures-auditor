@@ -77,6 +77,17 @@ class ConjectureInput(BaseModel):
     catalog_slug: str = Field(
         ..., description="Official numeric/string slug on conjectures.claude.com (e.g., '32')."
     )
+    catalog_order: int = Field(
+        default=0,
+        ge=0,
+        description="Official 1-based display order within Anthropic's Catalog I (Chapter I -> VIII).",
+    )
+    chapter_number: int = Field(
+        default=0,
+        ge=0,
+        le=20,
+        description="Official numeric chapter order (1-8) in Catalog I.",
+    )
     catalog_chapter: str = Field(..., description="Chapter and conjecture label from Catalog I.")
     catalog_version_date: str | None = Field(
         default=None, description="Version date published on the conjecture page."

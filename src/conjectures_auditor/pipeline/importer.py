@@ -59,6 +59,34 @@ GENERIC_TOPICS = {
     "Immunology",
     "Neuroscience",
     "Animals",
+    # Broad catalog filter tags & habitats excluded from specific prior-art phrases
+    "RNA editing",
+    "RNA processing",
+    "Code and translation",
+    "Gene regulation",
+    "DNA modification",
+    "Genome rearrangement",
+    "Chromosome biology",
+    "RNA-guided systems",
+    "DNA/RNA binding",
+    "Mobile elements",
+    "Horizontal transfer",
+    "Gene evolution",
+    "Immunity and defense",
+    "Organelles and symbiosis",
+    "Enzymes and metabolism",
+    "Protein structure",
+    "Signaling and physiology",
+    "CRISPR",
+    "CRISPR-Cas",
+    "Soil",
+    "Marine",
+    "Freshwater",
+    "Gut",
+    "Ocean",
+    "Enzymes",
+    "Genetic code",
+    "Genetic code and translation",
     *ORGANISM_GROUPS,
 }
 
@@ -79,6 +107,7 @@ NON_GENE_TOKENS = {
     "ALPHAFOLD", "FOLDSEEK", "INFERNAL", "DIAMOND", "HMMER", "PUREXPRESS", "TRIZOL",
     "PRJNA", "PRJEB", "PRJDB", "GCF", "GCA", "MRI", "FMRI", "EEG", "MEG", "EM", "CRYO",
     "CPU", "GPU", "LLM", "AI", "ML", "MS", "LC", "UV", "IR", "PH", "TM",
+    "GIY", "YIG", "NLR", "TALE", "MHC", "CD8", "EGF", "HNH",
 }
 
 CURATED_TARGET_OVERRIDES: dict[str, list[dict[str, Any]]] = {
@@ -211,12 +240,20 @@ def _infer_organism_and_group(
             tax_id = 83333 if species.lower().startswith("escherichia coli") else None
             return species, organism_group, False, tax_id
 
-    # Fallback: check specific non-generic topic strings that look like organism names
+    # Avoid misclassifying generic English topic phrases (e.g., "Repeat proteins", "Mobile genetic elements") as species
+    non_species_words = (
+        "protein", "gene", "genetic", "mobile", "repeat", "splicing", "rna", "dna", "codon",
+        "editing", "element", "fold", "gain", "loss", "repair", "replication", "immune",
+        "transposon", "intron", "exon", "guide", "nuclease", "enzyme", "metabolism",
+    )
     for topic in topics:
         if topic in GENERIC_TOPICS:
             continue
-        if re.match(r"^[A-Z][a-z]+(\s+[a-z]+|\s+phage|\s+virus|\s+K-12)", topic):
-            tax_id = 83333 if topic.lower().startswith("escherichia coli") else None
+        t_low = topic.lower()
+        if any(w in t_low for w in non_species_words):
+            continue
+        if re.match(r"^[A-Z][a-z]+(\s+[a-z]{3,}|\s+phage|\s+virus|\s+K-12)", topic):
+            tax_id = 83333 if t_low.startswith("escherichia coli") else None
             return topic[:100], organism_group, False, tax_id
 
     return organism_group, organism_group, False, None
@@ -316,12 +353,18 @@ def _extract_data_accessions(blocks: list[dict[str, Any]]) -> tuple[list[str], l
     repo_accs = sorted(
         set(
             re.findall(
-                r"\b((?:NC|NM|NP|XM|XP|WP|GCF|GCA)_\d+(?:\.\d+)?|PRJ[A-Z]{2}\d+|GSE\d+|GSM\d+|SRP\d+|SRR\d+|ERP\d+|ERR\d+|DRP\d+|DRR\d+|SAM[A-Z]\d+|PXD\d+|MSV\d+|URS[0-9A-F]{10}|PF\d{5}|IPR\d{6}|[A-Z]{2}\d{6}\.\d+|[A-Z]{3}\d{5,}\.\d+)\b",
+                r"\b((?:NC|NM|NP|XM|XP|WP|GCF|GCA)_\d+(?:\.\d+)?|PRJ[A-Z]{2}\d+|GSE\d+|GSM\d+|SRP\d+|SRR\d+|ERP\d+|ERR\d+|DRP\d+|DRR\d+|SAM[A-Z]\d+|PXD\d+|MSV\d+|URS[0-9A-F]{10}|PF\d{5}|IPR\d{6}|ds\d{6}|PMC\d{6,}|[A-Z]{2}\d{6}\.\d+|[A-Z]{3}\d{5,}\.\d+)\b",
                 text,
             )
         )
     )
-    all_accs = list(dict.fromkeys([*uniprots, *ensembls, *pdbs, *repo_accs]))[:25]
+    data_dois = sorted(
+        set(
+            unquote(d).rstrip(".,;:")
+            for d in re.findall(r"doi:(10\.\d{4,9}/[^\s)\],;]+)", text, re.IGNORECASE)
+        )
+    )
+    all_accs = list(dict.fromkeys([*uniprots, *ensembls, *pdbs, *repo_accs, *data_dois]))[:25]
     return all_accs, uniprots, ensembls, [p.upper() for p in pdbs]
 
 
@@ -397,7 +440,10 @@ def _extract_targets(
 
 
 def _extract_keywords(topics: list[str], card_short: str, title: str) -> tuple[list[str], list[str]]:
-    specific_topics = [t for t in topics if t not in GENERIC_TOPICS and len(t) <= 45]
+    generic_low = {g.lower() for g in GENERIC_TOPICS}
+    specific_topics = [
+        t for t in topics if t.lower() not in generic_low and 5 <= len(t) <= 50
+    ]
     clean_short = _strip_md(card_short)
     keywords: list[str] = []
     if clean_short:
@@ -408,16 +454,25 @@ def _extract_keywords(topics: list[str], card_short: str, title: str) -> tuple[l
     if not keywords:
         keywords.append(_strip_md(title)[:60])
 
-    prior_terms = [t for t in specific_topics[:4] if len(t) >= 4]
+    # High-precision mechanistic terms only (prefer multi-word or highly specific phrases)
+    prior_terms: list[str] = []
+    if clean_short and len(clean_short.split()) >= 2:
+        prior_terms.append(clean_short)
+    for t in specific_topics:
+        if (len(t.split()) >= 2 or len(t) >= 10) and t not in prior_terms:
+            prior_terms.append(t)
+        if len(prior_terms) >= 3:
+            break
     if not prior_terms:
         prior_terms = keywords[:2]
-    return keywords[:6], prior_terms[:4]
+    return keywords[:6], prior_terms[:3]
 
 
 def parse_catalog_page(
     index_entry: dict[str, Any],
     page_json: dict[str, Any],
     section_map: dict[str, tuple[int, str]],
+    catalog_order: int = 0,
 ) -> ConjectureInput:
     """Convert an official Anthropic index entry + page.json into a validated ConjectureInput."""
     slug = str(index_entry["id"])
@@ -502,6 +557,8 @@ def parse_catalog_page(
     return ConjectureInput(
         conjecture_id=conj_id,
         catalog_slug=slug,
+        catalog_order=catalog_order,
+        chapter_number=sec_order,
         catalog_chapter=chapter,
         catalog_version_date=version_date,
         catalog_url=f"{CATALOG_BASE_URL}/genome-gazing/{slug}",
@@ -553,6 +610,18 @@ def fetch_full_catalog(
 
         entries: list[dict[str, Any]] = index_data.get("conjectures") or []
 
+        # Compute official catalog order: sorted by chapter order (1..8) preserving within-chapter index order
+        indexed_entries = list(enumerate(entries))
+        indexed_entries.sort(
+            key=lambda pair: (
+                section_map.get(str(pair[1].get("section") or ""), (99, ""))[0],
+                pair[0],
+            )
+        )
+        order_by_slug = {
+            str(entry["id"]): rank for rank, (_, entry) in enumerate(indexed_entries, start=1)
+        }
+
         if clean_existing:
             for old_file in output_dir.glob("*.json"):
                 old_file.unlink()
@@ -567,7 +636,12 @@ def fetch_full_catalog(
             try:
                 resp = client.get(url)
                 resp.raise_for_status()
-                conj = parse_catalog_page(entry, resp.json(), section_map)
+                conj = parse_catalog_page(
+                    entry,
+                    resp.json(),
+                    section_map,
+                    catalog_order=order_by_slug.get(slug, 0),
+                )
                 return slug, conj, None
             except Exception as exc:
                 return slug, None, str(exc)

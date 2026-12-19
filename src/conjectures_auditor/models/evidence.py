@@ -1,4 +1,4 @@
-"""Pydantic v2 output schemas for verification evidence, scoring, and audit dossiers."""
+"""Pydantic v2 output schemas for verification evidence, 4-tier severity scoring, and audit dossiers."""
 
 from __future__ import annotations
 
@@ -11,13 +11,16 @@ from conjectures_auditor.models.conjecture import ConjectureInput
 
 
 class CitationResolutionStatus(StrEnum):
-    """Outcome of verifying a single citation referenced by Claude."""
+    """Granular outcome of verifying a single citation across primary scientific registries."""
 
     VERIFIED = "verified"
-    VERIFIED_RETRACTED = "verified_retracted"
-    NOT_FOUND = "not_found"
-    UNRESOLVABLE_EXTERNAL = "unresolvable_external"  # e.g., thesis PDF or unindexed technical report
-    ERROR = "error"
+    VERIFIED_ERRATUM = "verified_erratum"  # Amber: published erratum/corrigendum detected
+    VERIFIED_PREPRINT = "verified_preprint"  # Amber/info: preprint version
+    VERIFIED_LOW_OVERLAP = "verified_low_overlap"  # Amber: resolved, low lexical match to claim
+    VERIFIED_RETRACTED = "verified_retracted"  # Red confirmed: retracted publication
+    NOT_FOUND_CONFIRMED = "not_found_confirmed"  # Red confirmed: HTTP 404 across all registries
+    TECHNICAL_ERROR = "technical_error"  # Gray: API timeout / HTTP 429 / 5xx / metadata error
+    UNRESOLVABLE_EXTERNAL = "unresolvable_external"  # Gray/info: non-DOI external source (e.g., thesis PDF)
 
 
 class LiteratureSignal(StrEnum):
@@ -30,11 +33,12 @@ class LiteratureSignal(StrEnum):
 
 
 class TrafficLight(StrEnum):
-    """Regulatory-style traffic light classification."""
+    """4-tier regulatory-style severity classification separating confirmed alerts from technical errors."""
 
-    GREEN = "GREEN"
-    YELLOW = "YELLOW"
-    RED = "RED"
+    GREEN = "GREEN"  # Verified / High Traceability
+    AMBER = "AMBER"  # Manual Review Required (in silico, erratum, preprint, low overlap, caveats)
+    RED = "RED"  # Confirmed Critical Alert (retracted paper, confirmed 404 DOI/PMID, contradiction, solid prior art)
+    GRAY = "GRAY"  # Technical Verification Error (API timeout, HTTP 429/5xx, missing upstream metadata)
 
 
 class CitationAuditRecord(BaseModel):
@@ -47,6 +51,9 @@ class CitationAuditRecord(BaseModel):
     )
     identifier_value: str | None = None
     status: CitationResolutionStatus
+    resolved_registry: str | None = Field(
+        default=None, description="europe_pmc | crossref | datacite | openalex | pubmed"
+    )
     resolved_title: str | None = None
     resolved_year: int | None = None
     resolved_journal: str | None = None
@@ -54,6 +61,8 @@ class CitationAuditRecord(BaseModel):
     resolved_doi: str | None = None
     resolved_url: str | None = None
     is_retracted: bool = False
+    has_erratum: bool = False
+    is_preprint: bool = False
     keyword_overlap_score: float = Field(
         default=0.0,
         ge=0.0,
@@ -66,7 +75,7 @@ class CitationAuditRecord(BaseModel):
 class LiteratureHit(BaseModel):
     """A paper or preprint discovered during independent prior-art / refutation search."""
 
-    source: str = Field(..., description="pubmed | europe_pmc")
+    source: str = Field(..., description="pubmed | europe_pmc | openalex")
     title: str
     journal: str | None = None
     year: int | None = None
@@ -134,21 +143,21 @@ class ClinicalVariantSummary(BaseModel):
 
 
 class HardFlag(BaseModel):
-    """Critical audit trigger capable of forcing a RED or YELLOW regulatory flag."""
+    """Structured audit alert strictly typed by severity: RED (confirmed), AMBER (manual review), GRAY (technical error)."""
 
     code: str
-    severity: str = Field(..., description="RED | YELLOW")
+    severity: str = Field(..., description="RED | AMBER | GRAY")
     title: str
     detail: str
 
 
 class AuditRuleResult(BaseModel):
-    """Transparent pass/warn/fail record for each auditable rule in the scoring rubric."""
+    """Transparent pass/warn/fail/error record for each auditable rule in the scoring rubric."""
 
     rule_id: str
     category: str
     description: str
-    outcome: str = Field(..., description="PASS | WARN | FAIL | NA")
+    outcome: str = Field(..., description="PASS | AMBER | FAIL | GRAY | NA")
     evidence_summary: str
 
 
@@ -165,11 +174,15 @@ class ScoreDimension(BaseModel):
 
 
 class ScoreBreakdown(BaseModel):
-    """Complete deterministic scoring explanation and regulatory traffic light."""
+    """Complete deterministic scoring explanation and 4-tier severity traffic light."""
 
     total_score: float = Field(..., ge=0.0, le=100.0)
     traffic_light: TrafficLight
     traffic_light_label: str
+    audit_confidence: str = Field(
+        default="HIGH",
+        description="HIGH | MODERATE | DEGRADED_TECHNICAL_ERROR",
+    )
     executive_verdict: str
     dimensions: list[ScoreDimension]
     hard_flags: list[HardFlag] = Field(default_factory=list)
@@ -196,7 +209,7 @@ class AuditDossier(BaseModel):
     conjecture_sha256: str
     run_id: int | None = None
     audited_at_utc: datetime = Field(default_factory=lambda: datetime.now(UTC))
-    tool_version: str = "0.1.0"
+    tool_version: str = "0.2.0"
     queries_executed: list[str] = Field(default_factory=list)
     citations_checked: list[CitationAuditRecord] = Field(default_factory=list)
     literature_hits: list[LiteratureHit] = Field(default_factory=list)

@@ -40,6 +40,16 @@ class ReportGenerator:
         dossiers_dir = output_dir / "dossiers"
         dossiers_dir.mkdir(parents=True, exist_ok=True)
 
+        # Sort dossiers by official Anthropic catalog_order (Chapter I -> VIII) by default
+        dossiers = sorted(
+            dossiers,
+            key=lambda d: (
+                d.conjecture.catalog_order if d.conjecture.catalog_order > 0 else 9999,
+                int(d.conjecture.catalog_slug) if d.conjecture.catalog_slug.isdigit() else 9999,
+                d.conjecture.conjecture_id,
+            ),
+        )
+
         written_paths: list[Path] = []
         dossier_entries: list[dict] = []
 
@@ -58,8 +68,11 @@ class ReportGenerator:
         counts = {
             "total": len(dossiers),
             "green": sum(1 for d in dossiers if d.score.traffic_light == TrafficLight.GREEN),
-            "yellow": sum(1 for d in dossiers if d.score.traffic_light == TrafficLight.YELLOW),
+            "amber": sum(1 for d in dossiers if d.score.traffic_light == TrafficLight.AMBER),
             "red": sum(1 for d in dossiers if d.score.traffic_light == TrafficLight.RED),
+            "gray": sum(1 for d in dossiers if d.score.traffic_light == TrafficLight.GRAY),
+            "humans": sum(1 for d in dossiers if d.conjecture.is_human),
+            "non_humans": sum(1 for d in dossiers if not d.conjecture.is_human),
             "wetlab": sum(
                 1
                 for d in dossiers
@@ -70,16 +83,47 @@ class ReportGenerator:
                 for d in dossiers
                 if d.conjecture.anthropic_validation_status.value == "being_tested"
             ),
+            "in_silico": sum(
+                1
+                for d in dossiers
+                if d.conjecture.anthropic_validation_status.value == "computational_only"
+            ),
             "avg_score": round(
                 sum(d.score.total_score for d in dossiers) / len(dossiers), 1
             )
             if dossiers
             else 0.0,
         }
-        organism_groups = sorted({d.conjecture.organism_group for d in dossiers})
-        chapters = sorted({d.conjecture.catalog_chapter for d in dossiers})
 
-        # Clean stale dossier HTML files from previous runs (e.g., MVP filenames)
+        # Organism counts sorted by frequency (Humans pinned first for quick access)
+        org_counter: dict[str, int] = {}
+        for d in dossiers:
+            org_counter[d.conjecture.organism_group] = org_counter.get(d.conjecture.organism_group, 0) + 1
+        organism_groups = sorted(
+            org_counter.items(),
+            key=lambda kv: (0 if kv[0] == "Humans" else 1, -kv[1], kv[0]),
+        )
+
+        # Chapter summaries ordered by official chapter_number (1..8)
+        ch_map: dict[str, dict] = {}
+        for d in dossiers:
+            ch = d.conjecture.catalog_chapter
+            if ch not in ch_map:
+                ch_map[ch] = {
+                    "label": ch,
+                    "short": ch.replace("Catalog I > ", ""),
+                    "number": d.conjecture.chapter_number or 99,
+                    "total": 0,
+                    "green": 0,
+                    "amber": 0,
+                    "red": 0,
+                    "gray": 0,
+                }
+            ch_map[ch]["total"] += 1
+            ch_map[ch][d.score.traffic_light.value.lower()] += 1
+        chapters = sorted(ch_map.values(), key=lambda c: (c["number"], c["label"]))
+
+        # Clean stale dossier HTML files from previous runs
         current_names = {f"{d.conjecture.conjecture_id.lower()}.html" for d in dossiers}
         for existing in dossiers_dir.glob("*.html"):
             if existing.name not in current_names:

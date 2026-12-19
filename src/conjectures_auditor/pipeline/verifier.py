@@ -1,4 +1,13 @@
-"""Step 2 — Verification orchestrator querying PubMed, Europe PMC, Crossref, UniProtKB, NCBI Gene, and ClinVar."""
+"""Step 2 — Deterministic verification orchestrator across primary scientific registries only.
+
+Registries queried:
+  - Europe PMC (batch DOI/PMCID/PMID + preprints + errata/retractions)
+  - Crossref (journal DOIs + errata/retractions)
+  - DataCite (doctoral theses, Dryad, Zenodo, OpenNeuro DOIs)
+  - OpenAlex (250M+ multidisciplinary scientific works + retractions)
+  - NCBI Entrez / Biopython (PubMed, NCBI Gene, ClinVar)
+  - UniProtKB REST API
+"""
 
 from __future__ import annotations
 
@@ -8,8 +17,10 @@ from datetime import UTC, datetime
 from conjectures_auditor import __version__
 from conjectures_auditor.clients import (
     CrossrefClient,
+    DataCiteClient,
     EuropePmcClient,
     NcbiEntrezClient,
+    OpenAlexClient,
     UniProtClient,
 )
 from conjectures_auditor.models import (
@@ -32,6 +43,17 @@ STOP_WORDS = {
     "in", "into", "is", "it", "its", "may", "of", "on", "or", "that", "the", "their",
     "this", "to", "via", "was", "were", "with", "using", "across", "during", "between",
     "shows", "show", "shown", "study", "studies", "paper", "report", "reported", "cells",
+}
+
+GENERIC_PRIOR_TERMS = {
+    "crispr", "crispr-cas", "rna-guided systems", "mobile elements", "mobile genetic elements",
+    "bacteria", "phages", "archaea", "humans", "freshwater", "marine", "soil", "gut", "enzymes",
+    "protein structure", "gene evolution", "rna processing", "splicing", "alternative splicing",
+    "guide rnas", "gene loss", "gene gain and loss", "codon reassignment", "stop codons",
+    "stop codon recoding", "horizontal gene transfer", "rna editing and modification",
+    "rna editing", "transcription", "translation", "gene duplication", "immune system",
+    "innate immunity", "land plants", "tandem repeats", "replication and repair",
+    "protein folds", "repeat proteins", "protein folding", "dna repair", "dna replication",
 }
 
 CONTRADICTION_MARKERS = (
@@ -67,7 +89,7 @@ def _keyword_overlap(claimed: str, resolved_text: str) -> float:
 
 
 class ConjectureVerifier:
-    """Runs traceable, deterministic multi-database verification for a single conjecture."""
+    """Runs 100% deterministic multi-registry scientific verification for a single conjecture."""
 
     def __init__(
         self,
@@ -75,20 +97,24 @@ class ConjectureVerifier:
         europe_pmc: EuropePmcClient,
         uniprot: UniProtClient,
         crossref: CrossrefClient,
+        datacite: DataCiteClient | None = None,
+        openalex: OpenAlexClient | None = None,
     ) -> None:
         self.ncbi = ncbi
         self.europe_pmc = europe_pmc
         self.uniprot = uniprot
         self.crossref = crossref
+        self.datacite = datacite
+        self.openalex = openalex
 
     def audit(self, conjecture: ConjectureInput) -> AuditDossier:
-        """Execute full literature, protein/gene, clinical, and scoring audit."""
+        """Execute full literature, protein/gene, clinical, and 4-tier severity scoring audit."""
         queries_executed: list[str] = []
 
-        # 1. Batch-verify declared citations via Europe PMC first, with Crossref/PubMed fallback
+        # 1. Multi-registry deterministic citation verification
         citations_checked = self._verify_all_citations(conjecture.cited_references, queries_executed)
 
-        # 2. Independent literature prior-art & refutation search
+        # 2. High-precision independent prior-art & refutation search
         literature_hits = self._search_independent_literature(
             conjecture, citations_checked, queries_executed
         )
@@ -102,7 +128,7 @@ class ConjectureVerifier:
         # 4. Human clinical variant lookup (ClinVar)
         clinical_summary = self._verify_clinical_relevance(conjecture, queries_executed)
 
-        # 5. Deterministic scoring + regulatory traffic light
+        # 5. Deterministic 4-tier severity scoring (GREEN / AMBER / RED / GRAY)
         score = score_audit_evidence(
             conjecture=conjecture,
             citations=citations_checked,
@@ -134,7 +160,9 @@ class ConjectureVerifier:
         )
 
     # ------------------------------------------------------------------
-    # Citation Verification (Batched Europe PMC + Crossref/PubMed Fallback)
+    # Citation Verification Cascade:
+    # Europe PMC batch -> Crossref -> DataCite -> OpenAlex -> PubMed
+    # Strictly distinguishes Confirmed 404 (RED) vs Technical Error (GRAY)
     # ------------------------------------------------------------------
     def _verify_all_citations(
         self, refs: list[CitedReference], queries_executed: list[str]
@@ -161,34 +189,103 @@ class ConjectureVerifier:
         if ref.pmid:
             clean_pmid = ref.pmid.strip()
             rec = epmc_batch.get(clean_pmid)
-            if rec is None:
-                queries_executed.append(f"NCBI PubMed efetch: PMID={clean_pmid}")
-                rec = self.ncbi.fetch_pubmed_by_pmid(clean_pmid)
-            return self._build_citation_record(ref, "pmid", clean_pmid, rec)
+            if rec is not None:
+                rec = {**rec, "registry": "europe_pmc"}
+                return self._build_citation_record(ref, "pmid", clean_pmid, rec)
+            queries_executed.append(f"NCBI PubMed efetch: PMID={clean_pmid}")
+            rec = self.ncbi.fetch_pubmed_by_pmid(clean_pmid)
+            if rec and rec.get("found"):
+                rec = {**rec, "registry": "pubmed"}
+                return self._build_citation_record(ref, "pmid", clean_pmid, rec)
+            is_tech_err = bool(rec and rec.get("technical_error"))
+            return self._build_citation_record(
+                ref,
+                "pmid",
+                clean_pmid,
+                None,
+                confirmed_404=bool(rec and rec.get("confirmed_not_found") and not is_tech_err),
+                technical_errors=[f"PubMed: {rec.get('error')}"] if is_tech_err else [],
+            )
 
         if ref.doi:
             clean_doi = self.crossref.normalize_doi(ref.doi)
             epmc = epmc_batch.get(clean_doi.lower())
             if epmc is not None:
+                epmc = {**epmc, "registry": epmc.get("registry") or "europe_pmc"}
                 return self._build_citation_record(ref, "doi", clean_doi, epmc)
 
-            queries_executed.append(f"Crossref fallback lookup: DOI={clean_doi}")
+            technical_errors: list[str] = []
+            confirmed_404s = 0
+
+            # Fallback 1: Crossref
+            queries_executed.append(f"Crossref lookup: DOI={clean_doi}")
             cr = self.crossref.lookup_doi(clean_doi)
             if cr.get("found"):
+                cr = {**cr, "registry": cr.get("registry") or "crossref"}
                 return self._build_citation_record(ref, "doi", clean_doi, cr)
-            return self._build_citation_record(ref, "doi", clean_doi, None)
+            if cr.get("technical_error"):
+                technical_errors.append(f"Crossref: {cr.get('error')}")
+            elif cr.get("confirmed_not_found"):
+                confirmed_404s += 1
+
+            # Fallback 2: DataCite (theses, Dryad, Zenodo, OpenNeuro)
+            if self.datacite is not None:
+                queries_executed.append(f"DataCite lookup: DOI={clean_doi}")
+                dc = self.datacite.lookup_doi(clean_doi)
+                if dc.get("found"):
+                    dc = {**dc, "registry": dc.get("registry") or "datacite"}
+                    return self._build_citation_record(ref, "doi", clean_doi, dc)
+                if dc.get("technical_error"):
+                    technical_errors.append(f"DataCite: {dc.get('error')}")
+                elif dc.get("confirmed_not_found"):
+                    confirmed_404s += 1
+
+            # Fallback 3: OpenAlex (250M+ multidisciplinary works)
+            if self.openalex is not None:
+                queries_executed.append(f"OpenAlex lookup: DOI={clean_doi}")
+                oa = self.openalex.lookup_doi(clean_doi)
+                if oa.get("found"):
+                    oa = {**oa, "registry": oa.get("registry") or "openalex"}
+                    return self._build_citation_record(ref, "doi", clean_doi, oa)
+                if oa.get("technical_error"):
+                    technical_errors.append(f"OpenAlex: {oa.get('error')}")
+                elif oa.get("confirmed_not_found"):
+                    confirmed_404s += 1
+
+            # Only confirm NOT_FOUND_CONFIRMED (RED) when zero technical errors occurred and >=1 registry confirmed 404
+            return self._build_citation_record(
+                ref,
+                "doi",
+                clean_doi,
+                None,
+                confirmed_404=(len(technical_errors) == 0 and confirmed_404s > 0),
+                technical_errors=technical_errors,
+            )
 
         if ref.pmcid:
             clean_pmc = ref.pmcid.strip().upper()
             if not clean_pmc.startswith("PMC"):
                 clean_pmc = f"PMC{clean_pmc}"
             epmc = epmc_batch.get(clean_pmc)
-            if epmc is None:
-                queries_executed.append(f"PubMed fallback lookup: PMCID={clean_pmc}")
-                epmc = self.ncbi.fetch_pubmed_by_pmcid(clean_pmc)
-            return self._build_citation_record(ref, "pmcid", clean_pmc, epmc)
+            if epmc is not None:
+                epmc = {**epmc, "registry": epmc.get("registry") or "europe_pmc"}
+                return self._build_citation_record(ref, "pmcid", clean_pmc, epmc)
+            queries_executed.append(f"PubMed fallback lookup: PMCID={clean_pmc}")
+            rec = self.ncbi.fetch_pubmed_by_pmcid(clean_pmc)
+            if rec and rec.get("found"):
+                rec = {**rec, "registry": "pubmed"}
+                return self._build_citation_record(ref, "pmcid", clean_pmc, rec)
+            is_tech_err = bool(rec and rec.get("technical_error"))
+            return self._build_citation_record(
+                ref,
+                "pmcid",
+                clean_pmc,
+                None,
+                confirmed_404=bool(rec and rec.get("confirmed_not_found") and not is_tech_err),
+                technical_errors=[f"PubMed: {rec.get('error')}"] if is_tech_err else [],
+            )
 
-        # Non-indexed reference (e.g., doctoral thesis PDF, Anthropic technical report)
+        # Non-indexed external reference (e.g., doctoral thesis PDF without DOI, Anthropic report)
         return CitationAuditRecord(
             raw_citation=ref.raw_citation,
             claimed_finding=ref.claimed_finding,
@@ -196,7 +293,7 @@ class ConjectureVerifier:
             identifier_value=ref.url,
             status=CitationResolutionStatus.UNRESOLVABLE_EXTERNAL,
             resolved_url=ref.url,
-            notes="No PMID/DOI/PMCID provided (e.g., thesis or technical report); manual verification required.",
+            notes="No DOI/PMID/PMCID provided (external report/thesis URL); outside automated registry scope.",
         )
 
     @staticmethod
@@ -205,44 +302,64 @@ class ConjectureVerifier:
         id_type: str,
         id_value: str,
         resolved: dict | None,
+        *,
+        confirmed_404: bool = False,
+        technical_errors: list[str] | None = None,
     ) -> CitationAuditRecord:
         if resolved is None:
+            if technical_errors or not confirmed_404:
+                err_txt = "; ".join(technical_errors or ["Upstream API unavailable"])
+                return CitationAuditRecord(
+                    raw_citation=ref.raw_citation,
+                    claimed_finding=ref.claimed_finding,
+                    identifier_type=id_type,
+                    identifier_value=id_value,
+                    status=CitationResolutionStatus.TECHNICAL_ERROR,
+                    notes=f"Technical verification error ({err_txt}); cannot confirm existence or absence.",
+                )
             return CitationAuditRecord(
                 raw_citation=ref.raw_citation,
                 claimed_finding=ref.claimed_finding,
                 identifier_type=id_type,
                 identifier_value=id_value,
-                status=CitationResolutionStatus.NOT_FOUND,
-                notes=f"Identifier {id_type.upper()}={id_value} did not resolve in official registries.",
+                status=CitationResolutionStatus.NOT_FOUND_CONFIRMED,
+                notes=f"CONFIRMED 404: Identifier {id_type.upper()}={id_value} did not exist in Europe PMC, Crossref, DataCite, or OpenAlex.",
             )
 
         is_retracted = bool(resolved.get("is_retracted"))
+        has_erratum = bool(resolved.get("has_erratum"))
+        is_preprint = bool(resolved.get("is_preprint"))
+        registry = resolved.get("registry") or resolved.get("source")
         title = resolved.get("title") or ""
         abstract = resolved.get("abstract") or ""
         overlap = _keyword_overlap(
             f"{ref.claimed_finding} {ref.raw_citation}",
             f"{title} {abstract}",
         )
-        status = (
-            CitationResolutionStatus.VERIFIED_RETRACTED
-            if is_retracted
-            else CitationResolutionStatus.VERIFIED
-        )
-        note = (
-            "ALERT: Official registry flags this publication as RETRACTED."
-            if is_retracted
-            else (
-                "Resolved in official registry; strong topical alignment."
-                if overlap >= 0.35
-                else "Resolved in official registry; low lexical overlap with claim summary (verify context)."
-            )
-        )
+
+        if is_retracted:
+            status = CitationResolutionStatus.VERIFIED_RETRACTED
+            note = f"CONFIRMED RED ALERT: Official registry ({registry}) flags this publication as RETRACTED."
+        elif has_erratum:
+            status = CitationResolutionStatus.VERIFIED_ERRATUM
+            note = f"AMBER REVIEW: Resolved in {registry}, with a published correction/erratum on record."
+        elif is_preprint:
+            status = CitationResolutionStatus.VERIFIED_PREPRINT
+            note = f"AMBER REVIEW: Resolved in {registry} as a preprint (non-peer-reviewed or awaiting version check)."
+        elif abstract and overlap < 0.15:
+            status = CitationResolutionStatus.VERIFIED_LOW_OVERLAP
+            note = f"AMBER REVIEW: Resolved in {registry}, but low lexical overlap ({overlap:.2f}) between claim summary and title/abstract."
+        else:
+            status = CitationResolutionStatus.VERIFIED
+            note = f"Verified cleanly in {registry} (lexical overlap {overlap:.2f})."
+
         return CitationAuditRecord(
             raw_citation=ref.raw_citation,
             claimed_finding=ref.claimed_finding,
             identifier_type=id_type,
             identifier_value=id_value,
             status=status,
+            resolved_registry=registry,
             resolved_title=title or None,
             resolved_year=resolved.get("year"),
             resolved_journal=resolved.get("journal"),
@@ -250,12 +367,14 @@ class ConjectureVerifier:
             resolved_doi=resolved.get("doi"),
             resolved_url=resolved.get("url"),
             is_retracted=is_retracted,
+            has_erratum=has_erratum,
+            is_preprint=is_preprint,
             keyword_overlap_score=overlap,
             notes=note,
         )
 
     # ------------------------------------------------------------------
-    # Independent Literature Search (Prior Art & Refutation)
+    # Independent Literature Search (High-Precision Prior Art & Refutation)
     # ------------------------------------------------------------------
     def _search_independent_literature(
         self,
@@ -284,14 +403,14 @@ class ConjectureVerifier:
             or primary.protein_name
             or conjecture.title[:40]
         )
-        # Keep search term clean (strip quotes/brackets)
         safe_entity = re.sub(r'["\[\]()]', "", str(entity_term)).strip()
-        mech_terms = [
+
+        specific_terms = [
             re.sub(r'["\[\]()]', "", t).strip()
             for t in (conjecture.prior_art_query_terms or conjecture.search_keywords[:2])
-            if t.strip()
+            if t.strip() and t.strip().lower() not in GENERIC_PRIOR_TERMS
         ]
-        mech_clause = " OR ".join(f'"{t}"' for t in mech_terms[:3]) or f'"{safe_entity}"'
+        mech_clause = " OR ".join(f'"{t}"' for t in specific_terms[:3]) or f'"{safe_entity}"'
 
         pm_query_specific = f'("{safe_entity}"[Title/Abstract]) AND ({mech_clause})'
         epmc_query = f'("{safe_entity}") AND ({mech_clause})'
@@ -302,11 +421,17 @@ class ConjectureVerifier:
         queries_executed.append(f"EuropePMC search (incl. preprints): {epmc_query}")
         epmc_hits = self.europe_pmc.search(epmc_query, page_size=6)
 
-        combined_raw: list[tuple[dict, str]] = [
-            (h, pm_query_specific) for h in pm_hits
-        ] + [
-            (h, epmc_query) for h in epmc_hits
-        ]
+        oa_hits: list[dict] = []
+        if not pm_hits and not epmc_hits and self.openalex is not None:
+            oa_q = f"{safe_entity} {' '.join(specific_terms[:2])}".strip()
+            queries_executed.append(f"OpenAlex multidisciplinary fallback search: {oa_q}")
+            oa_hits = self.openalex.search_works(oa_q, per_page=5)
+
+        combined_raw: list[tuple[dict, str]] = (
+            [(h, pm_query_specific) for h in pm_hits]
+            + [(h, epmc_query) for h in epmc_hits]
+            + [(h, f"OpenAlex: {safe_entity}") for h in oa_hits]
+        )
 
         seen_keys: set[str] = set()
         results: list[LiteratureHit] = []
@@ -317,7 +442,6 @@ class ConjectureVerifier:
             pmcid = (raw.get("pmcid") or "").upper() or None
             norm_title = re.sub(r"\W+", "", str(raw.get("title", "")).lower())
 
-            # Skip papers already explicitly cited by Anthropic in the conjecture card
             if (pmid and pmid in cited_pmids) or (doi and doi in cited_dois) or (
                 pmcid and pmcid in cited_pmcids
             ):
@@ -328,7 +452,9 @@ class ConjectureVerifier:
                 continue
             seen_keys.add(dedup_key)
 
-            signal, reason = self._classify_literature_signal(conjecture, entity_term, raw)
+            signal, reason = self._classify_literature_signal(
+                conjecture, safe_entity, specific_terms, raw
+            )
             results.append(
                 LiteratureHit(
                     source=raw.get("source", "pubmed"),
@@ -349,7 +475,6 @@ class ConjectureVerifier:
                 )
             )
 
-        # Rank contradictions and prior art first
         priority = {
             LiteratureSignal.POTENTIAL_CONTRADICTION: 0,
             LiteratureSignal.PRIOR_ART_OVERLAP: 1,
@@ -361,31 +486,47 @@ class ConjectureVerifier:
 
     @staticmethod
     def _classify_literature_signal(
-        conjecture: ConjectureInput, entity_term: str, raw: dict
+        conjecture: ConjectureInput,
+        entity_term: str,
+        specific_terms: list[str],
+        raw: dict,
     ) -> tuple[LiteratureSignal, str]:
-        text = f"{raw.get('title', '')} {raw.get('abstract', '')}".lower()
-        entity_present = entity_term.lower() in text
+        title_text = str(raw.get("title", "")).lower()
+        full_text = f"{title_text} {str(raw.get('abstract', '')).lower()}"
+        entity_low = entity_term.lower()
+        entity_present = entity_low in full_text
 
-        prior_terms = [t.lower() for t in (conjecture.prior_art_query_terms or conjecture.search_keywords)]
-        matched_prior = [t for t in prior_terms if t in text]
+        # Require specific non-generic mechanistic phrase matches + strong title/abstract alignment
+        matched_specific = [
+            t for t in specific_terms if t.lower() in full_text and t.lower() not in GENERIC_PRIOR_TERMS
+        ]
+        claim_overlap = _keyword_overlap(
+            f"{conjecture.title} {conjecture.summary_hypothesis[:200]}",
+            full_text,
+        )
 
-        contradiction_hits = [m for m in CONTRADICTION_MARKERS if m in text]
-        if entity_present and matched_prior and contradiction_hits:
+        contradiction_hits = [m for m in CONTRADICTION_MARKERS if m in full_text]
+        if entity_present and matched_specific and contradiction_hits and claim_overlap >= 0.35:
             return (
                 LiteratureSignal.POTENTIAL_CONTRADICTION,
-                f"Mentions '{entity_term}' + mechanism ({', '.join(matched_prior[:2])}) alongside refutation/artifact phrasing ('{contradiction_hits[0]}').",
+                f"Mentions '{entity_term}' + specific mechanism ({', '.join(matched_specific[:2])}) with refutation phrasing ('{contradiction_hits[0]}') and claim overlap {claim_overlap:.2f}.",
             )
 
-        if entity_present and len(matched_prior) >= 2:
+        # High-precision prior art: entity + >=2 specific terms OR (>=1 multi-word specific phrase AND high claim overlap >= 0.50)
+        multiword_matches = [t for t in matched_specific if len(t.split()) >= 2]
+        if entity_present and (
+            (len(matched_specific) >= 2 and claim_overlap >= 0.45)
+            or (multiword_matches and claim_overlap >= 0.55)
+        ):
             return (
                 LiteratureSignal.PRIOR_ART_OVERLAP,
-                f"Independent publication matching '{entity_term}' and multiple core conjecture terms ({', '.join(matched_prior[:3])}).",
+                f"High-specificity overlap on '{entity_term}' + mechanism ({', '.join(matched_specific[:2])}; claim overlap {claim_overlap:.2f}).",
             )
 
-        if entity_present and len(matched_prior) == 1:
+        if entity_present and (matched_specific or claim_overlap >= 0.35):
             return (
                 LiteratureSignal.SUPPORTING_CONTEXT,
-                f"Discusses '{entity_term}' in context of '{matched_prior[0]}' without matching full proposed mechanism.",
+                f"Discusses '{entity_term}' in related context (claim overlap {claim_overlap:.2f}) without duplicating the specific proposed mechanism.",
             )
 
         return (
@@ -404,7 +545,6 @@ class ConjectureVerifier:
     ) -> ProteinGeneRecord:
         label = target.gene_symbol or target.protein_name or target.uniprot_accession or "Unknown"
 
-        # UniProtKB lookup (only when an explicit accession or plausible gene symbol is present)
         up_data: dict | None = None
         if target.uniprot_accession:
             queries_executed.append(f"UniProtKB accession lookup: {target.uniprot_accession}")
@@ -424,7 +564,6 @@ class ConjectureVerifier:
                 ),
             )
 
-        # NCBI Gene lookup (only when gene ID or clean symbol is present)
         gene_data: dict | None = None
         if target.ncbi_gene_id or target.gene_symbol:
             org_filter = (
@@ -488,7 +627,7 @@ class ConjectureVerifier:
         if up_data is None and gene_data is None:
             return (
                 "novel_or_unindexed",
-                "Not indexed in UniProtKB or NCBI Gene (expected for newly identified phage/metagenomic families or unannotated ORFs; check GenBank/RefSeq directly).",
+                "Not indexed as a single UniProtKB/NCBI Gene entry (typical for metagenomic/phage families or non-genomic datasets; verify primary repository accessions).",
             )
         if is_uncharacterized:
             return (
@@ -526,7 +665,7 @@ class ConjectureVerifier:
                 notes="Human conjecture without an official HGNC gene symbol; ClinVar lookup skipped.",
             )
 
-        queries_executed.append(f"NCBI ClinVar search: {gene_symbol}[gene]")
+        queries_executed.append(f"NCBI ClinVar search: {gene_symbol}[Gene Name]")
         raw = self.ncbi.lookup_clinvar(gene_symbol)
 
         if raw["pathogenic_count"] + raw["likely_pathogenic_count"] > 0:

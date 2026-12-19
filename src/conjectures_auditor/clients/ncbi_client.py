@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from typing import Any
 from urllib.parse import quote_plus
 
@@ -43,36 +44,75 @@ class NcbiEntrezClient:
         clean_pmid = pmid.strip()
         cache_params = {"pmid": clean_pmid}
         if self.cache is not None:
-            cached = self.cache.get("ncbi_pubmed_pmid", cache_params)
+            cached = self.cache.get("ncbi_pubmed_pmid_v2", cache_params)
             if cached is not None:
-                return cached if cached.get("found") else None
+                return cached
 
         self._wait()
         try:
             with Entrez.efetch(db="pubmed", id=clean_pmid, retmode="xml") as handle:
                 records = Entrez.read(handle)
-        except Exception:
-            return None
+        except Exception as exc:
+            return {
+                "found": False,
+                "confirmed_not_found": False,
+                "technical_error": True,
+                "error": str(exc),
+            }
 
         articles = records.get("PubmedArticle") or []
         if not articles:
+            result = {
+                "found": False,
+                "confirmed_not_found": True,
+                "technical_error": False,
+            }
             if self.cache is not None:
-                self.cache.set("ncbi_pubmed_pmid", cache_params, {"found": False})
-            return None
+                self.cache.set("ncbi_pubmed_pmid_v2", cache_params, result)
+            return result
 
         parsed = self._parse_pubmed_article(articles[0])
         parsed["found"] = True
+        parsed["confirmed_not_found"] = False
+        parsed["technical_error"] = False
         if self.cache is not None:
-            self.cache.set("ncbi_pubmed_pmid", cache_params, parsed)
+            self.cache.set("ncbi_pubmed_pmid_v2", cache_params, parsed)
         return parsed
 
     def fetch_pubmed_by_pmcid(self, pmcid: str) -> dict[str, Any] | None:
-        """Resolve a PMCID via PubMed esearch [pmc] + efetch."""
+        """Resolve a PMCID via PubMed esearch [pmc] + efetch distinguishing 404 vs technical error."""
         clean_pmc = pmcid.strip().upper()
         if not clean_pmc.startswith("PMC"):
             clean_pmc = f"PMC{clean_pmc}"
-        hits = self.search_pubmed(f"{clean_pmc}[pmc]", retmax=1)
-        return hits[0] if hits else None
+        cache_params = {"pmcid": clean_pmc}
+        if self.cache is not None:
+            cached = self.cache.get("ncbi_pubmed_pmcid_v2", cache_params)
+            if cached is not None:
+                return cached
+
+        self._wait()
+        try:
+            with Entrez.esearch(db="pubmed", term=f"{clean_pmc}[pmc]", retmax=1) as handle:
+                res = Entrez.read(handle)
+        except Exception as exc:
+            return {
+                "found": False,
+                "confirmed_not_found": False,
+                "technical_error": True,
+                "error": str(exc),
+            }
+
+        ids = list(res.get("IdList") or [])
+        if not ids:
+            result = {"found": False, "confirmed_not_found": True, "technical_error": False}
+            if self.cache is not None:
+                self.cache.set("ncbi_pubmed_pmcid_v2", cache_params, result)
+            return result
+
+        fetched = self.fetch_pubmed_by_pmid(str(ids[0]))
+        if fetched and fetched.get("found") and self.cache is not None:
+            self.cache.set("ncbi_pubmed_pmcid_v2", cache_params, fetched)
+        return fetched
 
     def search_pubmed(self, query: str, retmax: int = 8) -> list[dict[str, Any]]:
         """Search PubMed and return parsed metadata + abstracts for top hits."""
@@ -112,7 +152,8 @@ class NcbiEntrezClient:
         medline = article.get("MedlineCitation") or {}
         pmid = str(medline.get("PMID", ""))
         art = medline.get("Article") or {}
-        title = str(art.get("ArticleTitle") or "Untitled").rstrip(".")
+        raw_title = str(art.get("ArticleTitle") or "Untitled")
+        title = re.sub(r"<[^>]+>", "", raw_title).strip().rstrip(".")
         journal = str((art.get("Journal") or {}).get("Title") or "")
 
         year: int | None = None
