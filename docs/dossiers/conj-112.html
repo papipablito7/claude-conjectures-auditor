@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Dossier: CONJ-112 — Horse gut bacteria may use distinct DNA sequences to encode near-exact fragments of host antibodies</title>
+  <style>
+    :root {
+      --navy: #0b192c;
+      --navy-soft: #1e3a5f;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+
+      /* 4-Tier Severity Palette */
+      --green-bg: #ecfdf5;
+      --green-fg: #065f46;
+      --green-bd: #10b981;
+
+      --amber-bg: #fffbeb;
+      --amber-fg: #92400e;
+      --amber-bd: #f59e0b;
+
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+      --red-bd: #ef4444;
+
+      --gray-bg: #f1f5f9;
+      --gray-fg: #334155;
+      --gray-bd: #64748b;
+
+      --blue-bg: #eff6ff;
+      --blue-fg: #1d4ed8;
+      --blue-bd: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: linear-gradient(135deg, #0b192c 0%, #162e4d 100%);
+      color: #ffffff;
+      padding: 15px 28px;
+      border-bottom: 3px solid #3b82f6;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(11, 25, 44, 0.16);
+    }
+    .topbar-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      font-size: 15.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-tag {
+      background: rgba(59, 130, 246, 0.24);
+      border: 1px solid rgba(147, 197, 253, 0.4);
+      color: #bfdbfe;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .topbar-meta { font-size: 12.5px; color: #cbd5e1; }
+    .topbar a { color: #bfdbfe; font-weight: 600; }
+
+    .container {
+      max-width: 1260px;
+      margin: 22px auto 52px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    h1 { font-size: 24px; margin: 0 0 6px; color: var(--navy); line-height: 1.25; }
+    h2 {
+      font-size: 14.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--navy-soft);
+      border-bottom: 2px solid var(--slate-100);
+      padding-bottom: 8px;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 14.5px; color: var(--slate-900); margin: 14px 0 6px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11.5px;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-GREEN, .badge-PASS { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-AMBER, .badge-YELLOW, .badge-WARN { background: var(--amber-bg); color: var(--amber-fg); border-color: var(--amber-bd); }
+    .badge-RED, .badge-FAIL { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-GRAY { background: var(--gray-bg); color: var(--gray-fg); border-color: var(--gray-bd); }
+    .badge-NA { background: var(--slate-100); color: var(--slate-500); border-color: var(--slate-200); }
+    .badge-info { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); font-weight: 600; }
+
+    .pill-link {
+      display: inline-block;
+      padding: 3px 9px;
+      margin: 2px 4px 2px 0;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+      border: 1px solid var(--blue-bd);
+      transition: background 0.12s ease;
+    }
+    .pill-link:hover { background: #dbeafe; text-decoration: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--navy-soft);
+      font-weight: 700;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tr:hover td { background: #f8fafc; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; background: #2563eb; border-radius: 999px; }
+    .bar-fill-green { background: #10b981; }
+    .bar-fill-amber { background: #f59e0b; }
+    .bar-fill-red { background: #ef4444; }
+    .bar-fill-gray { background: #64748b; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 8px;
+      border-left: 4px solid;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .alert-RED { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
+    .alert-AMBER, .alert-YELLOW { background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber-fg); }
+    .alert-GREEN { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-fg); }
+    .alert-GRAY { background: var(--gray-bg); border-color: var(--gray-bd); color: var(--gray-fg); }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .muted { color: var(--slate-500); }
+    ul { margin: 6px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 5px; }
+
+    footer {
+      max-width: 1260px;
+      margin: 0 auto 40px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      .topbar { position: static; background: #0b192c !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; break-inside: avoid; border: 1px solid #cbd5e1; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        Claude Conjectures Auditor
+        <span class="brand-tag">Deterministic Primary-Registry Audit</span>
+      </div>
+      <div class="topbar-meta">
+  <a id="backToDashboardLink" href="../index.html" class="no-print">&larr; Portfolio Dashboard</a> &nbsp;|&nbsp;
+        <a href="https://github.com/papipablito7/claude-conjectures-auditor" target="_blank" rel="noopener" class="no-print">GitHub Repo &#8599;</a> &nbsp;|&nbsp;
+        Generated 2026-12-19 18:55:41 UTC · v0.2.0
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+  <!-- Executive Header Card -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+      <div style="flex:1; min-width:300px;">
+        <div class="mono muted" style="margin-bottom:4px;">
+          DOSSIER ID: <strong>CONJ-112</strong>
+ · Official Catalog Pos #227          · Catalog I &gt; Chapter VII: Origins of cellular complexity
+ · Version: 2026-12-17        </div>
+        <h1>Horse gut bacteria may use distinct DNA sequences to encode near-exact fragments of host antibodies</h1>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="badge badge-info">Molecular evolution</span>
+          <span class="badge badge-info">other</span>
+            <span class="badge badge-NA">Non-Human Scope</span>
+          <span class="badge badge-NA">Audit Confidence: HIGH</span>
+              <span class="badge badge-NA">Bacteria</span>
+              <span class="badge badge-NA">Vertebrates</span>
+              <span class="badge badge-NA">Horizontal transfer</span>
+              <span class="badge badge-NA">Immunity and defense</span>
+              <span class="badge badge-NA">Organelles and symbiosis</span>
+              <span class="badge badge-NA">Gut</span>
+              <span class="badge badge-NA">Horizontal gene transfer</span>
+              <span class="badge badge-NA">Microproteins</span>
+            <a class="pill-link" href="https://conjectures.claude.com/genome-gazing/112" target="_blank" rel="noopener">Official Anthropic Catalog Entry &#8599;</a>
+        </div>
+      </div>
+
+      <div style="text-align:right; min-width:230px;">
+        <span class="badge badge-AMBER" style="font-size:13.5px; padding:7px 14px;">
+&#9650;
+          AMBER
+        </span>
+        <div style="margin-top:8px;">
+          <span style="font-size:32px; font-weight:800; color:var(--navy);">84.4</span>
+          <span class="muted" style="font-size:15px;">/ 100</span>
+        </div>
+        <div class="muted" style="font-size:12px;">Evidence &amp; Traceability Index</div>
+      </div>
+    </div>
+
+    <div class="alert alert-AMBER" style="margin-top:16px; margin-bottom:0;">
+      <strong>AMBER — Manual Review Required</strong><br>
+      Traceable in primary scientific registries with zero confirmed red alerts, but requires expert review or wet-lab validation (computational-only evidence, erratum/preprint note, low lexical overlap, aggregate data provenance, or internal stress-test caveat).
+    </div>
+
+  </section>
+
+  <!-- Severity-Classified Flags (RED Confirmed / AMBER Manual Review / GRAY Technical Error) -->
+  <section class="card">
+    <h2>Severity-Classified Audit Flags</h2>
+      <div class="alert alert-AMBER">
+        <strong>
+          [MANUAL REVIEW (AMBER) · IN_SILICO_ONLY]
+          Manual review: Computational-only (in silico) hypothesis
+        </strong><br>
+        No wet-lab validation reported yet; awaits experimental confirmation.
+      </div>
+  </section>
+
+  <!-- Section 1: Claim vs Verified Primary Evidence -->
+  <section class="card">
+    <h2>1. Original Claude Conjecture vs. Verified Primary-Registry Evidence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Audit Dimension</th>
+          <th style="width:41%;">Original Claim (Anthropic Catalog)</th>
+          <th style="width:41%;">Independent Verification Findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Hypothesis &amp; Mechanism</strong></td>
+          <td>
+            <p style="margin:0 0 8px;">Microbial mimicry of host proteins is known mainly from pathogens and often involves only a short motif. If the conjecture is correct, resident gut bacteria in horses would make and export longer, near-exact fragments of host proteins, including the gut’s main antibody, immunoglobulin A (IgA), and its transport receptor pIgR. In IgA-rich mucus, the exported fragments could act as decoys or signals. More broadly, antibody sequences in the gut would not always be made by the host.</p>
+            <p style="margin:0;" class="muted"><strong>Proposed mechanism:</strong> Parasites and gut bacteria can encode host-like sequences, from short peptides [1][2] to a secreted ubiquitin homolog [3][4]. Antibody-like bacterial sequences have also been reported, but without a test for contamination [5]. Gut metagenomes of horses and other equids now reveal small, apparently bacterial genes predicted to encode exact or near-exact fragments of horse proteins. These fragments chiefly match antibodies and the polymeric immunoglobulin receptor pIgR, and one fragment is identical to 32 residues of the commonest IgA allele in domestic horses (Fig. 1a). Yet taken together, the tested fragments share only 28% of their codons with the horse, no more than expected by chance, which argues against contamination with horse DNA. Moreover, both assemblies and raw reads show such fragments joined to a bacteriocin-type export signal. Uncultured equid gut bacteria may thus encode and export fragments of secreted horse gut proteins, above all antibodies and pIgR.</p>
+          </td>
+          <td>
+            <p style="margin:0 0 8px;"><strong>Primary literature scan:</strong>
+              0 independent PubMed / Europe PMC / OpenAlex hits evaluated
+              (0 contradiction signals,
+              0 high-specificity prior-art overlaps).
+            </p>
+            <p style="margin:0;"><strong>Anthropic validation disclosure:</strong>
+                Computational / archival reanalysis only (no wet-lab validation reported).
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Target Entities &amp; Data Accessions</strong></td>
+          <td>
+            <ul>
+                <li>
+                  <strong>Antibody fragments in gut bacteria</strong>
+ · GenBank/RefSeq: <span class="mono">GCF_020826845.1</span>                </li>
+            </ul>
+              <div class="muted" style="font-size:12px; margin-top:6px;">
+                <strong>Primary repository accessions cited (25):</strong>
+                <span class="mono">ERR13925487, ERR4083776, ERR4083928, ERR6929699, GCA_002863925.1, GCA_016077325.2, GCA_045600945.1, GCA_045639825.1, GCF_020826845.1, GCF_021613505.1, GCF_037783145.1, GCF_041296265.1, NP_001075415.2, NP_001075972.2&hellip;</span>
+              </div>
+          </td>
+          <td>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed var(--slate-200);">
+                <strong>Antibody fragments in gut bacteria</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">novel_or_unindexed</span><br>
+                  <span class="muted">Not indexed as a single UniProtKB protein entry.</span><br>
+                <span class="muted" style="font-size:12.5px;">Not indexed as a single UniProtKB/NCBI Gene entry (typical for metagenomic/phage families or non-genomic datasets; verify primary repository accessions).</span>
+              </div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Human Clinical Relevance (ClinVar)</strong></td>
+          <td>
+              Non-human organism (Molecular evolution).
+          </td>
+          <td>
+              <span class="badge badge-NA">N/A — Non-Human Organism</span>
+              <div class="muted" style="margin-top:4px; font-size:12.5px;">Not applicable — target organism is non-human (Molecular evolution). Clinical weight redistributed to database &amp; literature dimensions.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Computational Evidence &amp; Limitations Noted by Anthropic</strong></td>
+          <td>
+            <strong>Bioinformatic evidence:</strong>
+            <ul>
+                <li>Equid metagenome assemblies from 14 studies, mostly of gut samples, were searched for genes encoding a double-glycine leader, which directs the export of many bacteriocins and of the plant hormone mimic RaxX [6]. The peptide that follows each leader (the core) was then compared with horse proteins, and 45 of 9,830 cores matched (Fig. 1b). By contrast, reversed cores gave only 1 match and shuffled cores gave 3 (Fig. 2a). After horse DNA was exclud</li>
+                <li>Because an assembly can join unrelated sequences, unassembled reads were searched for the junction between a putative export leader and a horse-matching fragment. In 11 sequencing runs, 75 reads spanned such a junction, showing that both parts are encoded on the same DNA molecule. In principle, this DNA could still be a contaminant, like the human DNA that occurs in many assemblies [7] and has produced spurious bacterial proteins [8]. However, th</li>
+                <li>The fragments were compared with the horse’s genes codon by codon, because contaminating or recently captured horse DNA would retain the same synonymous codons. The comparison covered 40 gene lineages (groups of genes that share DNA sequence) from equid gut contigs. These lineages encoded fragments of IgA, pIgR, or the antibody lambda constant region, and most matched at least 14 horse residues exactly. Yet of 697 matching residues, only 194 (28%</li>
+                <li>Three routes of origin were examined for 35 families of horse-matching genes. Two of these routes would create the fragments de novo, as can occur for other host-like peptides [9]. In the first, a diversity-generating retroelement would hypermutate a gene by reverse transcribing a nearby template, and selection would follow. However, the expected templates and reverse transcriptase genes were not found near the 12 families that could be assessed.</li>
+            </ul>
+          </td>
+          <td>
+            <strong>Limitations disclosed by Anthropic:</strong>
+            <ul>
+                <li>The peptides could be pieces of abundant gut proteins rather than host mimics, because many matched microbial proteins. Matches to horse proteins exceeded matches to other hosts only 1.7- to 3.5-fold, not the expected 10-fold.</li>
+                <li>DNA reads alone do not show that bacteria produce or export these fragments. Horse-matching fragments occurred in at least eight samples recorded as nonequid, mostly from rhinoceroses and elephants, although fewer than two were expected.</li>
+                <li>The fragments could still descend from horse DNA, because old copies would also show chance-level codon identity. Five short fragments did have horse-like codons, and two IgA lineages together exceeded chance (uncorrected P = 0.018).</li>
+                <li>Short contigs and limited search sensitivity could have hidden a de novo origin. Missing horse codons do not exclude capture, because related genes capture bacterial DNA yet rarely keep donor codons (3 of about 175 fragments).</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Score Breakdown & Audit Checklist -->
+  <section class="card">
+    <h2>2. Evidence &amp; Traceability Score Breakdown</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Weighted Scoring Dimensions</h3>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Citation Traceability &amp; Integrity</strong>
+              <span>
+                  <strong>100.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +25.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 100.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">14/14 resolvable citations verified across primary registries (0 confirmed 404, 0 retracted, 0 errata, 0 preprints, 0 API errors; avg lexical overlap 1.00).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Database Grounding &amp; Provenance</strong>
+              <span>
+                  <strong>82.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +24.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 82.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Anchored by 25 persistent public repository accession(s) (RefSeq/GenBank/SRA/OpenNeuro/PMC/PDB/Ensembl/DOI).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Literature Novelty (Prior Art &amp; Refutation)</strong>
+              <span>
+                  <strong>92.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +27.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 92.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Scanned 0 independent primary-literature hits; no direct refutation or duplicate mechanism discovery detected.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Human Clinical Relevance (ClinVar)</strong>
+              <span>
+                  <span class="muted">N/A (redistributed)</span>
+              </span>
+            </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">N/A — Non-human organism (Molecular evolution); clinical weight redistributed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Experimental Maturity (In Silico vs. Wet-Lab)</strong>
+              <span>
+                  <strong>48.0</strong>/100
+                  <span class="muted">(w=15% &rarr; +7.2)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-amber"
+                     style="width: 48.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+          </div>
+      </div>
+
+      <div>
+        <h3>Regulatory Audit Checklist</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Status</th>
+              <th>Verification Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td class="mono"><strong>CIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Declared PMIDs/DOIs/PMCIDs resolve across Europe PMC, Crossref, DataCite &amp; OpenAlex</div>
+                  <div class="muted" style="font-size:12px;">14/14 resolvable citations verified across primary registries (0 confirmed 404, 0 retracted, 0 errata, 0 preprints, 0 API errors; avg lexical overlap 1.00).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>DB-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Target entity or dataset anchored in UniProtKB, NCBI Gene, or persistent primary repository IDs</div>
+                  <div class="muted" style="font-size:12px;">Anchored by 25 persistent public repository accession(s) (RefSeq/GenBank/SRA/OpenNeuro/PMC/PDB/Ensembl/DOI).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>LIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Independent PubMed, Europe PMC &amp; OpenAlex scan shows no refutation or duplicate mechanism</div>
+                  <div class="muted" style="font-size:12px;">Scanned 0 independent primary-literature hits; no direct refutation or duplicate mechanism discovery detected.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>CLIN-01</strong></td>
+                <td><span class="badge badge-NA">NA</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Human gene checked against ClinVar for pathogenic variants and disease associations</div>
+                  <div class="muted" style="font-size:12px;">N/A — Non-human organism (Molecular evolution); clinical weight redistributed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>EXP-01</strong></td>
+                <td><span class="badge badge-AMBER">AMBER</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Distinguishes computational-only predictions from actively tested or wet-lab supported claims</div>
+                  <div class="muted" style="font-size:12px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Citation Verification -->
+  <section class="card">
+    <h2>3. Declared Citation Traceability Audit (14 References)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:15%;">Severity / Status</th>
+          <th style="width:31%;">Cited Reference &amp; Claimed Finding</th>
+          <th style="width:34%;">Resolved Official Registry Metadata</th>
+          <th style="width:20%;">Direct Audit Links</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Ludin et al. 2011, PLoS ONE. “Genome-Wide Identification of Molecular Mimicry Candidates in Parasites.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Parasite 14-mers fully identical to human proteins were found in Brugia malayi (4), Cryptosporidium parvum (1), Plasmodium falciparum (13), and Schistosoma mansoni (15), none from scrambled controls</div>
+            </td>
+            <td>
+                <div><strong>Genome-wide identification of molecular mimicry candidates in parasites</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  PloS one
+ (2011)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/21408160/" target="_blank" rel="noopener">PMID: 21408160</a>
+                <a class="pill-link" href="https://doi.org/10.1371/journal.pone.0017546" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Negi et al. 2017, PLoS ONE. “Gut bacterial peptides with autoimmunity potential as environmental trigger for late onset complex diseases: In–silico study.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A computational search of gut bacterial proteins found many short peptides identical to human ones and predicted to bind HLA class II</div>
+            </td>
+            <td>
+                <div><strong>Gut bacterial peptides with autoimmunity potential as environmental trigger for late onset complex diseases: In-silico study</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  PloS one
+ (2017)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/28678867/" target="_blank" rel="noopener">PMID: 28678867</a>
+                <a class="pill-link" href="https://doi.org/10.1371/journal.pone.0180518" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Patrick et al. 2011, Microbiology. “A unique homologue of the eukaryotic protein-modifier ubiquitin present in the bacterium Bacteroides fragilis, a predominant resident of the human gastrointestinal tract.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Bacteroides fragilis carried ubb, encoding a protein 63% identical to human ubiquitin, closest to an entomopoxvirus gene, suggesting inter-kingdom horizontal transfer</div>
+            </td>
+            <td>
+                <div><strong>A unique homologue of the eukaryotic protein-modifier ubiquitin present in the bacterium Bacteroides fragilis, a predominant resident of the human gastrointestinal tract</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Microbiology (Reading, England)
+ (2011)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/21885481/" target="_blank" rel="noopener">PMID: 21885481</a>
+                <a class="pill-link" href="https://doi.org/10.1099/mic.0.049940-0" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Chatzidaki-Livanis et al. 2017, mBio. “Gut Symbiont Bacteroides fragilis Secretes a Eukaryotic-Like Ubiquitin Protein That Mediates Intraspecies Antagonism.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Bacteroides fragilis secreted a ubiquitin homolog (BfUbb), 84% similar to human ubiquitin with a signal peptide, whose mature 76-residue protein inhibited the growth of susceptible B. fragilis strains</div>
+            </td>
+            <td>
+                <div><strong>Gut Symbiont Bacteroides fragilis Secretes a Eukaryotic-Like Ubiquitin Protein That Mediates Intraspecies Antagonism</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  mBio
+ (2017)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/29184019/" target="_blank" rel="noopener">PMID: 29184019</a>
+                <a class="pill-link" href="https://doi.org/10.1128/mbio.01902-17" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Pachón-Suárez et al. 2025, JMIR Bioinformatics and Biotechnology. “Immunogenicity of Adalimumab in Bacterial Molecular Mimicry: In Silico Analysis.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Bacterial database immunoglobulin-domain proteins matching adalimumab’s light chain (up to 94% identity in Escherichia coli) were interpreted as molecular mimicry, based solely on in silico analyses</div>
+            </td>
+            <td>
+                <div><strong>Immunogenicity of Adalimumab in Bacterial Molecular Mimicry: In Silico Analysis</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  JMIR bioinformatics and biotechnology
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/41359928/" target="_blank" rel="noopener">PMID: 41359928</a>
+                <a class="pill-link" href="https://doi.org/10.2196/83872" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Luu et al. 2019, Proceedings of the National Academy of Sciences. “Biosynthesis and secretion of the microbial sulfated peptide RaxX and binding to the rice XA21 immune receptor.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The Xanthomonas sulfated peptide RaxX was cleaved at a Gly-Gly motif and secreted by RaxB, acting as a host peptide hormone mimic binding rice XA21</div>
+            </td>
+            <td>
+                <div><strong>Biosynthesis and secretion of the microbial sulfated peptide RaxX and binding to the rice XA21 immune receptor</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Proceedings of the National Academy of Sciences of the United States of America
+ (2019)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/30948631/" target="_blank" rel="noopener">PMID: 30948631</a>
+                <a class="pill-link" href="https://doi.org/10.1073/pnas.1818275116" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Kryukov &amp; Imanishi 2016, PLoS ONE. “Human Contamination in Public Genome Assemblies.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Human-derived, primate-specific fragments were found in 154 of 45,735 non-primate assemblies, including Plasmodium gaboni (&gt;2% of assembly), and were interpreted as contamination rather than conservation</div>
+            </td>
+            <td>
+                <div><strong>Human Contamination in Public Genome Assemblies</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  PloS one
+ (2016)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/27611326/" target="_blank" rel="noopener">PMID: 27611326</a>
+                <a class="pill-link" href="https://doi.org/10.1371/journal.pone.0162424" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Breitwieser et al. 2019, Genome Research. “Human contamination in bacterial genomes has created thousands of spurious proteins.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Human sequence contaminated 2250 RefSeq bacterial and archaeal genomes, mostly in small draft contigs, creating 3437 spurious protein entries that propagated across genomes</div>
+            </td>
+            <td>
+                <div><strong>Human contamination in bacterial genomes has created thousands of spurious proteins</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Genome research
+ (2019)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/31064768/" target="_blank" rel="noopener">PMID: 31064768</a>
+                <a class="pill-link" href="https://doi.org/10.1101/gr.245373.118" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Koch et al. 2025, Trends in Biochemical Sciences. “Molecular mimicry: ecology, evolution, and applications of doppelgänger peptides.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Doppelgänger peptides mimicking target hormones arose in venomous animals, parasites, and pathogens, often from hormone precursors via gene duplication or de novo, with imperfect mimicry</div>
+            </td>
+            <td>
+                <div><strong>Molecular mimicry: ecology, evolution, and applications of doppelgänger peptides</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Trends in biochemical sciences
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/40675901/" target="_blank" rel="noopener">PMID: 40675901</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.tibs.2025.06.011" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Ide et al. 2022, Microbiome. “Targeted single-cell genomics reveals novel host adaptation strategies of the symbiotic bacteria Endozoicomonas in Acropora tenuis coral.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Coral-associated Endozoicomonas carried intronless copies of intron-containing host genes (ephrin ligand, survivin), suggesting host-to-bacterium transfer possibly via host mRNA</div>
+            </td>
+            <td>
+                <div><strong>Targeted single-cell genomics reveals novel host adaptation strategies of the symbiotic bacteria Endozoicomonas in Acropora tenuis coral</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Microbiome
+ (2022)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/36503599/" target="_blank" rel="noopener">PMID: 36503599</a>
+                <a class="pill-link" href="https://doi.org/10.1186/s40168-022-01395-9" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Håvarstein et al. 1995, Proceedings of the National Academy of Sciences. “An unmodified heptadecapeptide pheromone induces competence for genetic transformation in Streptococcus pneumoniae.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A 17-residue pheromone induced competence for genetic transformation in Streptococcus pneumoniae, and its precursor contained the double-glycine processing site found in bacteriocins</div>
+            </td>
+            <td>
+                <div><strong>An unmodified heptadecapeptide pheromone induces competence for genetic transformation in Streptococcus pneumoniae</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Proceedings of the National Academy of Sciences of the United States of America
+ (1995)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/7479953/" target="_blank" rel="noopener">PMID: 7479953</a>
+                <a class="pill-link" href="https://doi.org/10.1073/pnas.92.24.11140" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Velarde et al. 2014, Journal of Biological Chemistry. “The Human Antimicrobial Peptide LL-37 Binds Directly to CsrS, a Sensor Histidine Kinase of Group A Streptococcus, to Activate Expression of Virulence Factors.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The human antimicrobial peptide LL-37 bound the sensor kinase CsrS of group A Streptococcus, and a ten-residue fragment of LL-37 retained the ability to signal</div>
+            </td>
+            <td>
+                <div><strong>The human antimicrobial peptide LL-37 binds directly to CsrS, a sensor histidine kinase of group A Streptococcus, to activate expression of virulence factors</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  The Journal of biological chemistry
+ (2014)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/25378408/" target="_blank" rel="noopener">PMID: 25378408</a>
+                <a class="pill-link" href="https://doi.org/10.1074/jbc.m114.605394" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Groot et al. 2013, Clinical and Developmental Immunology. “Tregitope Peptides: The Active Pharmaceutical Ingredient of IVIG?”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Certain peptides from the heavy and light chains of IgG activated regulatory T cells when added to human blood cells ex vivo</div>
+            </td>
+            <td>
+                <div><strong>Tregitope peptides: the active pharmaceutical ingredient of IVIG?</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Clinical &amp; developmental immunology
+ (2013)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/24454476/" target="_blank" rel="noopener">PMID: 24454476</a>
+                <a class="pill-link" href="https://doi.org/10.1155/2013/493138" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Gil-Cruz et al. 2019, Science. “Microbiota-derived peptide mimics drive lethal inflammatory cardiomyopathy.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In a mouse model of myocarditis, helper T cells reactive to cardiac myosin were initially primed by mimic peptides from commensal gut Bacteroides</div>
+            </td>
+            <td>
+                <div><strong>Microbiota-derived peptide mimics drive lethal inflammatory cardiomyopathy</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Science (New York, N.Y.)
+ (2019)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/31727837/" target="_blank" rel="noopener">PMID: 31727837</a>
+                <a class="pill-link" href="https://doi.org/10.1126/science.aav3487" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Independent Literature Scan -->
+  <section class="card">
+    <h2>4. Independent Literature Scan (PubMed, Europe PMC &amp; OpenAlex)</h2>
+    <p class="muted" style="margin-top:0;">
+      Independent publications and preprints retrieved excluding papers already cited in the Anthropic conjecture card.
+    </p>
+      <p class="muted">No additional un-cited publications matched the high-specificity mechanism queries — supporting novelty.</p>
+  </section>
+
+  <!-- Section 5: Protein / Gene Detailed Annotations -->
+  <section class="card">
+    <h2>5. Detailed Protein &amp; Gene Database Profiles (UniProtKB &amp; NCBI Gene)</h2>
+      <div style="border:1px solid var(--slate-200); border-radius:8px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">Antibody fragments in gut bacteria</strong>
+            <span class="muted">(Molecular evolution)</span>
+          </div>
+          <div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <!-- Section 6: Wet-Lab Validation Roadmap -->
+  <section class="card">
+    <h2>6. Conclusion &amp; Required Wet-Lab Validation Plan</h2>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+      <span class="badge badge-info">Recommended Stage: Initial Functional Wet-Lab Validation</span>
+      <span class="badge badge-NA">Estimated Complexity: Moderate to High (Depends on organism tractability)</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Priority Bench Experiments</h3>
+        <ol style="margin:6px 0 8px 20px; padding:0;">
+            <li style="margin-bottom:6px;">Design a direct genetic perturbation (knockout/knockdown with rescue) in the native organism or a tractable heterologous model.</li>
+            <li style="margin-bottom:6px;">Measure the claimed biochemical or molecular phenotype using orthogonal analytical readouts (biochemical assay + sequencing/mass spectrometry).</li>
+            <li style="margin-bottom:6px;">Replicate key findings across at least three independent biological replicates with blinded analysis.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Mandatory Controls</h3>
+        <ul>
+            <li>Catalytic or structural loss-of-function point mutant control.</li>
+            <li>Untreated / mock-perturbed baseline control.</li>
+        </ul>
+        <h3>Falsification Criteria (Go / No-Go)</h3>
+        <ul>
+            <li>Predicted molecular phenotype fails to appear in biological replicates or disappears when controlling for assay artifacts.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Reproducibility & Audit Trail -->
+  <section class="card">
+    <h2>7. Reproducibility &amp; Query Audit Trail</h2>
+    <div class="mono muted" style="font-size:12px; margin-bottom:8px;">
+      Run ID: #94 ·
+      Audited UTC: 2026-12-19 15:37:26 UTC ·
+      Input SHA-256: 82f23effa8fd03f292f4a1a60942f52a104d6eb9ee6691fca8c09bbed127f6e3
+    </div>
+    <details>
+      <summary style="cursor:pointer; font-weight:600; color:var(--navy-soft);">
+        Inspect exact API queries executed (4 calls)
+      </summary>
+      <ul class="mono" style="margin-top:8px; font-size:12px; color:var(--slate-700);">
+          <li>EuropePMC batch citation lookup: 12 DOIs, 2 PMCIDs, 0 PMIDs</li>
+          <li>PubMed search: (&#34;Antibody fragments in gut bacteria&#34;[Title/Abstract]) AND (&#34;Antibody fragments in gut bacteria&#34; OR &#34;Microproteins&#34;)</li>
+          <li>EuropePMC search (incl. preprints): (&#34;Antibody fragments in gut bacteria&#34;) AND (&#34;Antibody fragments in gut bacteria&#34; OR &#34;Microproteins&#34;)</li>
+          <li>OpenAlex multidisciplinary fallback search: Antibody fragments in gut bacteria Antibody fragments in gut bacteria Microproteins</li>
+      </ul>
+    </details>
+  </section>
+
+  <script>
+    (function () {
+      const backLink = document.getElementById('backToDashboardLink');
+      if (!backLink) return;
+      try {
+        const saved = JSON.parse(sessionStorage.getItem('cca_dashboard_state_v2') || '{}') || {};
+        const params = new URLSearchParams();
+        if (saved.light) params.set('light', saved.light);
+        if (saved.org) params.set('org', saved.org);
+        if (saved.chapter) params.set('chapter', saved.chapter);
+        if (saved.status) params.set('status', saved.status);
+        if (saved.sort && saved.sort !== 'catalog_order') params.set('sort', saved.sort);
+        if (saved.q) params.set('q', saved.q);
+        if (saved.view && saved.view !== 'cards') params.set('view', saved.view);
+        const qs = params.toString();
+        if (qs) backLink.href = '../index.html?' + qs;
+      } catch (_) {}
+    })();
+  </script>
+  </main>
+
+  <footer>
+    100% deterministic scientific audit generated by <strong>Claude Conjectures Auditor v0.2.0</strong>.
+    Verified exclusively against primary scientific registries: PubMed, Europe PMC, Crossref, DataCite, OpenAlex, UniProtKB, NCBI Gene, and ClinVar.
+  </footer>
+</body>
+</html>

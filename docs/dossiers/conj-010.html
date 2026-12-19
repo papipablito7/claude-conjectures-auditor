@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Dossier: CONJ-010 — Some soil protists may recode their mitochondrial RNA from U to G at hundreds of sites</title>
+  <style>
+    :root {
+      --navy: #0b192c;
+      --navy-soft: #1e3a5f;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+
+      /* 4-Tier Severity Palette */
+      --green-bg: #ecfdf5;
+      --green-fg: #065f46;
+      --green-bd: #10b981;
+
+      --amber-bg: #fffbeb;
+      --amber-fg: #92400e;
+      --amber-bd: #f59e0b;
+
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+      --red-bd: #ef4444;
+
+      --gray-bg: #f1f5f9;
+      --gray-fg: #334155;
+      --gray-bd: #64748b;
+
+      --blue-bg: #eff6ff;
+      --blue-fg: #1d4ed8;
+      --blue-bd: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: linear-gradient(135deg, #0b192c 0%, #162e4d 100%);
+      color: #ffffff;
+      padding: 15px 28px;
+      border-bottom: 3px solid #3b82f6;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(11, 25, 44, 0.16);
+    }
+    .topbar-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      font-size: 15.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-tag {
+      background: rgba(59, 130, 246, 0.24);
+      border: 1px solid rgba(147, 197, 253, 0.4);
+      color: #bfdbfe;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .topbar-meta { font-size: 12.5px; color: #cbd5e1; }
+    .topbar a { color: #bfdbfe; font-weight: 600; }
+
+    .container {
+      max-width: 1260px;
+      margin: 22px auto 52px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    h1 { font-size: 24px; margin: 0 0 6px; color: var(--navy); line-height: 1.25; }
+    h2 {
+      font-size: 14.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--navy-soft);
+      border-bottom: 2px solid var(--slate-100);
+      padding-bottom: 8px;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 14.5px; color: var(--slate-900); margin: 14px 0 6px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11.5px;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-GREEN, .badge-PASS { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-AMBER, .badge-YELLOW, .badge-WARN { background: var(--amber-bg); color: var(--amber-fg); border-color: var(--amber-bd); }
+    .badge-RED, .badge-FAIL { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-GRAY { background: var(--gray-bg); color: var(--gray-fg); border-color: var(--gray-bd); }
+    .badge-NA { background: var(--slate-100); color: var(--slate-500); border-color: var(--slate-200); }
+    .badge-info { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); font-weight: 600; }
+
+    .pill-link {
+      display: inline-block;
+      padding: 3px 9px;
+      margin: 2px 4px 2px 0;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+      border: 1px solid var(--blue-bd);
+      transition: background 0.12s ease;
+    }
+    .pill-link:hover { background: #dbeafe; text-decoration: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--navy-soft);
+      font-weight: 700;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tr:hover td { background: #f8fafc; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; background: #2563eb; border-radius: 999px; }
+    .bar-fill-green { background: #10b981; }
+    .bar-fill-amber { background: #f59e0b; }
+    .bar-fill-red { background: #ef4444; }
+    .bar-fill-gray { background: #64748b; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 8px;
+      border-left: 4px solid;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .alert-RED { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
+    .alert-AMBER, .alert-YELLOW { background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber-fg); }
+    .alert-GREEN { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-fg); }
+    .alert-GRAY { background: var(--gray-bg); border-color: var(--gray-bd); color: var(--gray-fg); }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .muted { color: var(--slate-500); }
+    ul { margin: 6px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 5px; }
+
+    footer {
+      max-width: 1260px;
+      margin: 0 auto 40px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      .topbar { position: static; background: #0b192c !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; break-inside: avoid; border: 1px solid #cbd5e1; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        Claude Conjectures Auditor
+        <span class="brand-tag">Deterministic Primary-Registry Audit</span>
+      </div>
+      <div class="topbar-meta">
+  <a id="backToDashboardLink" href="../index.html" class="no-print">&larr; Portfolio Dashboard</a> &nbsp;|&nbsp;
+        <a href="https://github.com/papipablito7/claude-conjectures-auditor" target="_blank" rel="noopener" class="no-print">GitHub Repo &#8599;</a> &nbsp;|&nbsp;
+        Generated 2026-12-19 18:55:41 UTC · v0.2.0
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+  <!-- Executive Header Card -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+      <div style="flex:1; min-width:300px;">
+        <div class="mono muted" style="margin-bottom:4px;">
+          DOSSIER ID: <strong>CONJ-010</strong>
+ · Official Catalog Pos #110          · Catalog I &gt; Chapter III: Novelties and oddities in splicing
+ · Version: 2026-12-17        </div>
+        <h1>Some soil protists may recode their mitochondrial RNA from U to G at hundreds of sites</h1>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="badge badge-info">Modified bases</span>
+          <span class="badge badge-info">rna_splicing</span>
+            <span class="badge badge-NA">Non-Human Scope</span>
+          <span class="badge badge-NA">Audit Confidence: HIGH</span>
+              <span class="badge badge-NA">Protists and algae</span>
+              <span class="badge badge-NA">RNA editing</span>
+              <span class="badge badge-NA">DNA modification</span>
+              <span class="badge badge-NA">Organelles and symbiosis</span>
+              <span class="badge badge-NA">Soil</span>
+              <span class="badge badge-NA">RNA editing and modification</span>
+              <span class="badge badge-NA">Mitochondria</span>
+            <a class="pill-link" href="https://conjectures.claude.com/genome-gazing/10" target="_blank" rel="noopener">Official Anthropic Catalog Entry &#8599;</a>
+        </div>
+      </div>
+
+      <div style="text-align:right; min-width:230px;">
+        <span class="badge badge-AMBER" style="font-size:13.5px; padding:7px 14px;">
+&#9650;
+          AMBER
+        </span>
+        <div style="margin-top:8px;">
+          <span style="font-size:32px; font-weight:800; color:var(--navy);">84.4</span>
+          <span class="muted" style="font-size:15px;">/ 100</span>
+        </div>
+        <div class="muted" style="font-size:12px;">Evidence &amp; Traceability Index</div>
+      </div>
+    </div>
+
+    <div class="alert alert-AMBER" style="margin-top:16px; margin-bottom:0;">
+      <strong>AMBER — Manual Review Required</strong><br>
+      Traceable in primary scientific registries with zero confirmed red alerts, but requires expert review or wet-lab validation (computational-only evidence, erratum/preprint note, low lexical overlap, aggregate data provenance, or internal stress-test caveat).
+    </div>
+
+  </section>
+
+  <!-- Severity-Classified Flags (RED Confirmed / AMBER Manual Review / GRAY Technical Error) -->
+  <section class="card">
+    <h2>Severity-Classified Audit Flags</h2>
+      <div class="alert alert-AMBER">
+        <strong>
+          [MANUAL REVIEW (AMBER) · IN_SILICO_ONLY]
+          Manual review: Computational-only (in silico) hypothesis
+        </strong><br>
+        No wet-lab validation reported yet; awaits experimental confirmation.
+      </div>
+  </section>
+
+  <!-- Section 1: Claim vs Verified Primary Evidence -->
+  <section class="card">
+    <h2>1. Original Claude Conjecture vs. Verified Primary-Registry Evidence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Audit Dimension</th>
+          <th style="width:41%;">Original Claim (Anthropic Catalog)</th>
+          <th style="width:41%;">Independent Verification Findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Hypothesis &amp; Mechanism</strong></td>
+          <td>
+            <p style="margin:0 0 8px;">RNA editing can recode an mRNA by converting one base into another. Most known conversions add or remove amino groups, reactions that cannot turn U into G. If the conjecture is correct, U-to-G substitutions would predominate in the mitochondria of some soil and peat-bog protists, with the G made by a new kind of editing enzyme or specified by a nonstandard DNA base. Either way, cells would have a previously unknown means of changing what a gene encodes.</p>
+            <p style="margin:0;" class="muted"><strong>Proposed mechanism:</strong> Some protists edit their mitochondrial RNA heavily by converting A to inosine and C to U [1]. U-to-G conversion is much rarer, occurring at the 5′ ends of Acanthamoeba mitochondrial tRNAs [2], at one Physarum site [3], and occasionally in dinoflagellates [4][5]. However, a new analysis of public soil and peat sequences reveals uncultured protists whose mitochondrial RNA shows G instead of U at hundreds of sites where the DNA has T (Fig. 1a). In one soil sample, 386 of 387 RNA–DNA differences were of this type. The DNA also appears unusual at many such sites in nanopore sequencing, which is sensitive to nonstandard bases. In one run of Danish soil DNA, the template base opposite the T was miscalled in 73 of 170 readings, but the T itself was only rarely miscalled (Fig. 1c). These protists may thus recode their RNA from U to G, through an unidentified editing enzyme or a template base that is nonstandard at many sites.</p>
+          </td>
+          <td>
+            <p style="margin:0 0 8px;"><strong>Primary literature scan:</strong>
+              0 independent PubMed / Europe PMC / OpenAlex hits evaluated
+              (0 contradiction signals,
+              0 high-specificity prior-art overlaps).
+            </p>
+            <p style="margin:0;"><strong>Anthropic validation disclosure:</strong>
+                Computational / archival reanalysis only (no wet-lab validation reported).
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Target Entities &amp; Data Accessions</strong></td>
+          <td>
+            <ul>
+                <li>
+                  <strong>U-to-G recoding in protist mitochondria</strong>
+                </li>
+            </ul>
+              <div class="muted" style="font-size:12px; margin-top:6px;">
+                <strong>Primary repository accessions cited (25):</strong>
+                <span class="mono">ERR11523675, ERR11630394, ERR17627314, ERR17627315, ERR17627334, ERR17627339, ERR17627371, ERR17627391, ERR17627398, PRJEB114667, PRJEB58634, PRJEB72149, PRJNA928310, SRR23214421&hellip;</span>
+              </div>
+          </td>
+          <td>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed var(--slate-200);">
+                <strong>U-to-G recoding in protist mitochondria</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">novel_or_unindexed</span><br>
+                  <span class="muted">Not indexed as a single UniProtKB protein entry.</span><br>
+                <span class="muted" style="font-size:12.5px;">Not indexed as a single UniProtKB/NCBI Gene entry (typical for metagenomic/phage families or non-genomic datasets; verify primary repository accessions).</span>
+              </div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Human Clinical Relevance (ClinVar)</strong></td>
+          <td>
+              Non-human organism (Modified bases).
+          </td>
+          <td>
+              <span class="badge badge-NA">N/A — Non-Human Organism</span>
+              <div class="muted" style="margin-top:4px; font-size:12.5px;">Not applicable — target organism is non-human (Modified bases). Clinical weight redistributed to database &amp; literature dimensions.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Computational Evidence &amp; Limitations Noted by Anthropic</strong></td>
+          <td>
+            <strong>Bioinformatic evidence:</strong>
+            <ul>
+                <li>When RNA contigs from peat were aligned to the mitochondrial DNA of one uncultured protist lineage, 432 of the 449 mismatches in contigs with at least 95% identity were T-to-G. Because different samples can contain different strains, raw RNA and DNA reads were then compared within one soil sample from Harvard Forest, and again nearly all differences (386 of 387) were T-to-G (Fig. 1b). At these sites, G appeared in at least 98% of both forward and</li>
+                <li>In existing nanopore reads of native DNA, base calls at T-to-G sites were compared between the two strands, because a nonstandard base can cause miscalls on the strand that carries it. In one run of Danish soil DNA, 73 of 170 calls on the template strand (ten molecules) differed from the expected A. On the coding strand, only 2 of 436 calls differed from the expected T (Fig. 2). This asymmetry recurred in other Danish soils and in mine-drainage D</li>
+                <li>Short reads were sorted by strand of origin, because the polymerases used in library preparation could stall or make errors at a nonstandard base. In one library, the template strand was largely lost where T-to-G sites were dense, supplying only 2% of reads there but 47% far from the sites (Fig. 3a). In a library from Harvard Forest soil, this strand was instead miscopied, with errors in 59 of 2,187 base calls at the sites, compared with 5 of 2,4</li>
+                <li>Sequences of the amoeba Kraken, which has T-to-G sites, contain an expanded family of about 80 genes for predicted mitochondrial proteins. These proteins combine HMG boxes with a fold weakly resembling that of the iron-dependent AlkB enzymes, which act on nucleic acid bases. Profile searches detected the family in samples of eight lineages that have T-to-G sites (one case is uncertain) but not in a control set of relatives, drawn from three gener</li>
+            </ul>
+          </td>
+          <td>
+            <strong>Limitations disclosed by Anthropic:</strong>
+            <ul>
+                <li>A sister strain or unsampled gene copy could encode the G, because the soil RNA and DNA were extracted separately. The T-to-G share of RNA–DNA differences dropped to 43–49% in Swedish peat when related strains were included.</li>
+                <li>The miscalls could reflect DNA damage during or after extraction. In one Danish run, though not in further soils, 5 of 20 template molecules appeared nearly normal at sites almost always recoded in other samples.</li>
+                <li>RNA editing without any altered DNA base remains the leading single explanation. Direct insertion of G by RNA polymerase lacks support, because library polymerases inserted T at the sites 97% of the time.</li>
+                <li>Co-occurrence, mostly in mixed samples, does not show that these proteins act on T-to-G sites. The family also appeared in one relative without the sites and two soil samples that seemingly lack them.</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Score Breakdown & Audit Checklist -->
+  <section class="card">
+    <h2>2. Evidence &amp; Traceability Score Breakdown</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Weighted Scoring Dimensions</h3>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Citation Traceability &amp; Integrity</strong>
+              <span>
+                  <strong>100.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +25.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 100.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">14/14 resolvable citations verified across primary registries (0 confirmed 404, 0 retracted, 0 errata, 0 preprints, 0 API errors; avg lexical overlap 1.00).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Database Grounding &amp; Provenance</strong>
+              <span>
+                  <strong>82.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +24.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 82.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Anchored by 25 persistent public repository accession(s) (RefSeq/GenBank/SRA/OpenNeuro/PMC/PDB/Ensembl/DOI).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Literature Novelty (Prior Art &amp; Refutation)</strong>
+              <span>
+                  <strong>92.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +27.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 92.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Scanned 0 independent primary-literature hits; no direct refutation or duplicate mechanism discovery detected.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Human Clinical Relevance (ClinVar)</strong>
+              <span>
+                  <span class="muted">N/A (redistributed)</span>
+              </span>
+            </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">N/A — Non-human organism (Modified bases); clinical weight redistributed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Experimental Maturity (In Silico vs. Wet-Lab)</strong>
+              <span>
+                  <strong>48.0</strong>/100
+                  <span class="muted">(w=15% &rarr; +7.2)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-amber"
+                     style="width: 48.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+          </div>
+      </div>
+
+      <div>
+        <h3>Regulatory Audit Checklist</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Status</th>
+              <th>Verification Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td class="mono"><strong>CIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Declared PMIDs/DOIs/PMCIDs resolve across Europe PMC, Crossref, DataCite &amp; OpenAlex</div>
+                  <div class="muted" style="font-size:12px;">14/14 resolvable citations verified across primary registries (0 confirmed 404, 0 retracted, 0 errata, 0 preprints, 0 API errors; avg lexical overlap 1.00).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>DB-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Target entity or dataset anchored in UniProtKB, NCBI Gene, or persistent primary repository IDs</div>
+                  <div class="muted" style="font-size:12px;">Anchored by 25 persistent public repository accession(s) (RefSeq/GenBank/SRA/OpenNeuro/PMC/PDB/Ensembl/DOI).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>LIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Independent PubMed, Europe PMC &amp; OpenAlex scan shows no refutation or duplicate mechanism</div>
+                  <div class="muted" style="font-size:12px;">Scanned 0 independent primary-literature hits; no direct refutation or duplicate mechanism discovery detected.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>CLIN-01</strong></td>
+                <td><span class="badge badge-NA">NA</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Human gene checked against ClinVar for pathogenic variants and disease associations</div>
+                  <div class="muted" style="font-size:12px;">N/A — Non-human organism (Modified bases); clinical weight redistributed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>EXP-01</strong></td>
+                <td><span class="badge badge-AMBER">AMBER</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Distinguishes computational-only predictions from actively tested or wet-lab supported claims</div>
+                  <div class="muted" style="font-size:12px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Citation Verification -->
+  <section class="card">
+    <h2>3. Declared Citation Traceability Audit (14 References)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:15%;">Severity / Status</th>
+          <th style="width:31%;">Cited Reference &amp; Claimed Finding</th>
+          <th style="width:34%;">Resolved Official Registry Metadata</th>
+          <th style="width:20%;">Direct Audit Links</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Yabuki et al. 2025, Microbes and Environments. “Massive RNA Editing in Ascetosporean Mitochondria.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Mitochondrial transcripts of two cultured paradinid ascetosporeans underwent extensive A-to-I and C-to-U editing of genes interrupted by in-frame stops, with no other substitution types observed</div>
+            </td>
+            <td>
+                <div><strong>Massive RNA Editing in Ascetosporean Mitochondria</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Microbes and environments
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/40090735/" target="_blank" rel="noopener">PMID: 40090735</a>
+                <a class="pill-link" href="https://doi.org/10.1264/jsme2.me24070" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Lonergan &amp; Gray 1993, Science. “Editing of Transfer RNAs in Acanthamoeba castellanii Mitochondria.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Mitochondrial tRNAs of Acanthamoeba castellanii carried posttranscriptional U-to-A, U-to-G, and A-to-G conversions in the acceptor stem that corrected mismatched base pairs</div>
+            </td>
+            <td>
+                <div><strong>Editing of transfer RNAs in Acanthamoeba castellanii mitochondria</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Science (New York, N.Y.)
+ (1993)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/8430334/" target="_blank" rel="noopener">PMID: 8430334</a>
+                <a class="pill-link" href="https://doi.org/10.1126/science.8430334" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Bundschuh et al. 2011, Nucleic Acids Research. “Complete characterization of the edited transcriptome of the mitochondrion of Physarum polycephalum using deep sequencing of RNA.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Among 1,333 editing events in Physarum polycephalum mitochondrial RNA, one was a U-to-G conversion</div>
+            </td>
+            <td>
+                <div><strong>Complete characterization of the edited transcriptome of the mitochondrion of Physarum polycephalum using deep sequencing of RNA</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nucleic acids research
+ (2011)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/21478163/" target="_blank" rel="noopener">PMID: 21478163</a>
+                <a class="pill-link" href="https://doi.org/10.1093/nar/gkr180" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Mungpakdee et al. 2014, Genome Biology and Evolution. “Massive Gene Transfer and Extensive RNA Editing of a Symbiotic Dinoflagellate Plastid Genome.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Among at least 471 RNA edits in Symbiodinium minutum plastid minicircle transcripts, A-to-G dominated (55%), while U/G, G/U, and A/U transversions were very rare</div>
+            </td>
+            <td>
+                <div><strong>Massive gene transfer and extensive RNA editing of a symbiotic dinoflagellate plastid genome</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Genome biology and evolution
+ (2014)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/24881086/" target="_blank" rel="noopener">PMID: 24881086</a>
+                <a class="pill-link" href="https://doi.org/10.1093/gbe/evu109" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Liew et al. 2017, PLoS Genetics. “Condition-specific RNA editing in the coral symbiont Symbiodinium microadriaticum.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Mapping nuclear RNA editing in Symbiodinium microadriaticum found all 12 substitution types, with T-to-G the rarest, about 20-fold less common than C-to-T</div>
+            </td>
+            <td>
+                <div><strong>Condition-specific RNA editing in the coral symbiont Symbiodinium microadriaticum</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  PLoS genetics
+ (2017)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/28245292/" target="_blank" rel="noopener">PMID: 28245292</a>
+                <a class="pill-link" href="https://doi.org/10.1371/journal.pgen.1006619" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Macher et al. 2023, mBio. “Single-Cell Genomics Reveals the Divergent Mitochondrial Genomes of Retaria (Foraminifera and Radiolaria).”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Alignments of radiolarian mitochondrial proteins indicated in-frame TGA and TAG encode tryptophan and tyrosine, while TAA occasionally encodes tyrosine but mainly terminates translation</div>
+            </td>
+            <td>
+                <div><strong>Single-Cell Genomics Reveals the Divergent Mitochondrial Genomes of Retaria (Foraminifera and Radiolaria)</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  mBio
+ (2023)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/36939357/" target="_blank" rel="noopener">PMID: 36939357</a>
+                <a class="pill-link" href="https://doi.org/10.1128/mbio.00302-23" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Chen et al. 2012, PLoS Computational Biology. “Comparison of Insertional RNA Editing in Myxomycetes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Comparing Physarum and Didymium editing sites found no conserved flanking motif and proposed that distant information places a DNA marker near sites directing co-transcriptional editing</div>
+            </td>
+            <td>
+                <div><strong>Comparison of insertional RNA editing in Myxomycetes</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  PLoS computational biology
+ (2012)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/22383871/" target="_blank" rel="noopener">PMID: 22383871</a>
+                <a class="pill-link" href="https://doi.org/10.1371/journal.pcbi.1002400" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Byrne &amp; Gott 2002, RNA. “Cotranscriptional editing of Physarum mitochondrial RNA requires local features of the native template.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Chimeric Physarum mitochondrial templates stayed edited at natural sites while deproteinized exogenous DNA did not, implicating unidentified template-associated factors and small local cis regions</div>
+            </td>
+            <td>
+                <div><strong>Cotranscriptional editing of Physarum mitochondrial RNA requires local features of the native template</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  RNA (New York, N.Y.)
+ (2002)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/12358436/" target="_blank" rel="noopener">PMID: 12358436</a>
+                <a class="pill-link" href="https://doi.org/10.1017/s1355838202024081" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Servius et al. 2022, Journal of Biological Chemistry. “Rapid excision of oxidized adenine by human thymine DNA glycosylase.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Human thymine DNA glycosylase excised 8-oxoadenine far faster from G·oxoA than T·oxoA pairs, noting that polymerases insert dGTP or dCTP opposite oxoA and that oxoA halts RNA polymerase II</div>
+            </td>
+            <td>
+                <div><strong>Rapid excision of oxidized adenine by human thymine DNA glycosylase</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  The Journal of biological chemistry
+ (2023)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/36460098/" target="_blank" rel="noopener">PMID: 36460098</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.jbc.2022.102756" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Gray 2012, Biochemistry. “Evolutionary Origin of RNA Editing.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A review described a neutral model in which editing machinery exists before it is needed and then lets mutations persist that selection would otherwise purge</div>
+            </td>
+            <td>
+                <div><strong>Evolutionary origin of RNA editing</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Biochemistry
+ (2012)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/22708551/" target="_blank" rel="noopener">PMID: 22708551</a>
+                <a class="pill-link" href="https://doi.org/10.1021/bi300419r" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Ohno et al. 2014, Scientific Reports. “8-oxoguanine causes spontaneous de novo germline mutations in mice.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Mice lacking MTH1, OGG1, and MUTYH accumulated 8-oxoguanine in the nuclear DNA of gonadal cells, and 99% of the germline mutations observed were G-to-T</div>
+            </td>
+            <td>
+                <div><strong>8-oxoguanine causes spontaneous de novo germline mutations in mice</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Scientific reports
+ (2014)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/24732879/" target="_blank" rel="noopener">PMID: 24732879</a>
+                <a class="pill-link" href="https://doi.org/10.1038/srep04689" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Jansson et al. 2010, Genome Integrity. “Evolutionary loss of 8-oxo-G repair components among eukaryotes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A survey of eukaryotes found that Caenorhabditis nematodes lacked homologs of all three 8-oxoguanine repair enzymes examined, and that fungi showed many patterns of retention and loss</div>
+            </td>
+            <td>
+                <div><strong>Evolutionary loss of 8-oxo-G repair components among eukaryotes</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Genome integrity
+ (2010)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/20809962/" target="_blank" rel="noopener">PMID: 20809962</a>
+                <a class="pill-link" href="https://doi.org/10.1186/2041-9414-1-12" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Burgess et al. 2022, The Plant Cell. “Ovule siRNAs methylate protein-coding genes in trans.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Small RNAs, known to maintain asymmetric DNA methylation at plant transposons, also triggered methylation of protein-coding genes in female tissue of Brassica rapa</div>
+            </td>
+            <td>
+                <div><strong>Ovule siRNAs methylate protein-coding genes in trans</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  The Plant cell
+ (2022)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/35781738/" target="_blank" rel="noopener">PMID: 35781738</a>
+                <a class="pill-link" href="https://doi.org/10.1093/plcell/koac197" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Zheng et al. 2017, Nucleic Acids Research. “DNA editing in DNA/RNA hybrids by adenosine deaminases that act on RNA.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Human ADAR enzymes deaminated DNA adenines in DNA–RNA hybrids, aided by A–C mismatches and an enzyme mutation, and guide RNAs directed editing to six sites in phage DNA</div>
+            </td>
+            <td>
+                <div><strong>DNA editing in DNA/RNA hybrids by adenosine deaminases that act on RNA</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nucleic acids research
+ (2017)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/28132026/" target="_blank" rel="noopener">PMID: 28132026</a>
+                <a class="pill-link" href="https://doi.org/10.1093/nar/gkx050" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Independent Literature Scan -->
+  <section class="card">
+    <h2>4. Independent Literature Scan (PubMed, Europe PMC &amp; OpenAlex)</h2>
+    <p class="muted" style="margin-top:0;">
+      Independent publications and preprints retrieved excluding papers already cited in the Anthropic conjecture card.
+    </p>
+      <p class="muted">No additional un-cited publications matched the high-specificity mechanism queries — supporting novelty.</p>
+  </section>
+
+  <!-- Section 5: Protein / Gene Detailed Annotations -->
+  <section class="card">
+    <h2>5. Detailed Protein &amp; Gene Database Profiles (UniProtKB &amp; NCBI Gene)</h2>
+      <div style="border:1px solid var(--slate-200); border-radius:8px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">U-to-G recoding in protist mitochondria</strong>
+            <span class="muted">(Modified bases)</span>
+          </div>
+          <div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <!-- Section 6: Wet-Lab Validation Roadmap -->
+  <section class="card">
+    <h2>6. Conclusion &amp; Required Wet-Lab Validation Plan</h2>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+      <span class="badge badge-info">Recommended Stage: Initial Functional Wet-Lab Validation</span>
+      <span class="badge badge-NA">Estimated Complexity: High (RNA biology, direct RNA sequencing, immunopeptidomics, 6–12 months)</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Priority Bench Experiments</h3>
+        <ol style="margin:6px 0 8px 20px; padding:0;">
+            <li style="margin-bottom:6px;">Prove intracellular religation (ruling out post-lysis ligation and RT template switching) using spike-in synthetic pre-cleaved RNA reporters added immediately at lysis + RNase-free direct ligation controls.</li>
+            <li style="margin-bottom:6px;">Perform orthogonal RT-independent detection (Northern blot, splint-ligation probe assay, or targeted Nanopore direct RNA sequencing with synthetic positive/negative spike-ins) in poly(I:C) / 2-5A stimulated WT vs. RNASEL-KO and RTCB-KO cells.</li>
+            <li style="margin-bottom:6px;">Test whether religated junction transcripts yield detectable non-genomic peptides via targeted immunopeptidomics (HLA-I elution + PRM-MS) and ribosome profiling with harringtonine/lactimidomycin initiation trapping.</li>
+            <li style="margin-bottom:6px;">Validate disease specificity in matched purified neutrophil cohorts (interferon-high lupus vs. viral infection vs. healthy controls) with rigorous DNase/RNase-inhibitor processing.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Mandatory Controls</h3>
+        <ul>
+            <li>In vitro RNase A / RNase L cleaved naked RNA spiked into lysis buffer as a post-lysis chimera &amp; RT template-switching control.</li>
+            <li>RNASEL catalytically dead mutant (H672N) and double RTCB/RNA ligase depletion.</li>
+            <li>Synthetic RNA molecules containing exact UU/UA deletion junctions to calibrate sequencing/MS sensitivity.</li>
+        </ul>
+        <h3>Falsification Criteria (Go / No-Go)</h3>
+        <ul>
+            <li>Spike-in cleaved RNA generates equivalent UU/UA junction rates during extraction/library preparation, demonstrating a technical artifact.</li>
+            <li>Targeted HLA immunopeptidomics and reporter assays find zero translation across deletion junctions in living cells.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Reproducibility & Audit Trail -->
+  <section class="card">
+    <h2>7. Reproducibility &amp; Query Audit Trail</h2>
+    <div class="mono muted" style="font-size:12px; margin-bottom:8px;">
+      Run ID: #11 ·
+      Audited UTC: 2026-12-19 15:37:13 UTC ·
+      Input SHA-256: 49e49b63663e1d048931726b950249dd233f87e315be25d4ed47f508530cba8d
+    </div>
+    <details>
+      <summary style="cursor:pointer; font-weight:600; color:var(--navy-soft);">
+        Inspect exact API queries executed (4 calls)
+      </summary>
+      <ul class="mono" style="margin-top:8px; font-size:12px; color:var(--slate-700);">
+          <li>EuropePMC batch citation lookup: 13 DOIs, 1 PMCIDs, 0 PMIDs</li>
+          <li>PubMed search: (&#34;U-to-G recoding in protist mitochondria&#34;[Title/Abstract]) AND (&#34;U-to-G recoding in protist mitochondria&#34; OR &#34;Mitochondria&#34;)</li>
+          <li>EuropePMC search (incl. preprints): (&#34;U-to-G recoding in protist mitochondria&#34;) AND (&#34;U-to-G recoding in protist mitochondria&#34; OR &#34;Mitochondria&#34;)</li>
+          <li>OpenAlex multidisciplinary fallback search: U-to-G recoding in protist mitochondria U-to-G recoding in protist mitochondria Mitochondria</li>
+      </ul>
+    </details>
+  </section>
+
+  <script>
+    (function () {
+      const backLink = document.getElementById('backToDashboardLink');
+      if (!backLink) return;
+      try {
+        const saved = JSON.parse(sessionStorage.getItem('cca_dashboard_state_v2') || '{}') || {};
+        const params = new URLSearchParams();
+        if (saved.light) params.set('light', saved.light);
+        if (saved.org) params.set('org', saved.org);
+        if (saved.chapter) params.set('chapter', saved.chapter);
+        if (saved.status) params.set('status', saved.status);
+        if (saved.sort && saved.sort !== 'catalog_order') params.set('sort', saved.sort);
+        if (saved.q) params.set('q', saved.q);
+        if (saved.view && saved.view !== 'cards') params.set('view', saved.view);
+        const qs = params.toString();
+        if (qs) backLink.href = '../index.html?' + qs;
+      } catch (_) {}
+    })();
+  </script>
+  </main>
+
+  <footer>
+    100% deterministic scientific audit generated by <strong>Claude Conjectures Auditor v0.2.0</strong>.
+    Verified exclusively against primary scientific registries: PubMed, Europe PMC, Crossref, DataCite, OpenAlex, UniProtKB, NCBI Gene, and ClinVar.
+  </footer>
+</body>
+</html>

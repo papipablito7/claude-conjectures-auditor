@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Dossier: CONJ-082 — Some phage and bacterial TIGR-Tas guides may recognize overlapping half-sites, and others may target protein-coding DNA</title>
+  <style>
+    :root {
+      --navy: #0b192c;
+      --navy-soft: #1e3a5f;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+
+      /* 4-Tier Severity Palette */
+      --green-bg: #ecfdf5;
+      --green-fg: #065f46;
+      --green-bd: #10b981;
+
+      --amber-bg: #fffbeb;
+      --amber-fg: #92400e;
+      --amber-bd: #f59e0b;
+
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+      --red-bd: #ef4444;
+
+      --gray-bg: #f1f5f9;
+      --gray-fg: #334155;
+      --gray-bd: #64748b;
+
+      --blue-bg: #eff6ff;
+      --blue-fg: #1d4ed8;
+      --blue-bd: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: linear-gradient(135deg, #0b192c 0%, #162e4d 100%);
+      color: #ffffff;
+      padding: 15px 28px;
+      border-bottom: 3px solid #3b82f6;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(11, 25, 44, 0.16);
+    }
+    .topbar-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      font-size: 15.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-tag {
+      background: rgba(59, 130, 246, 0.24);
+      border: 1px solid rgba(147, 197, 253, 0.4);
+      color: #bfdbfe;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .topbar-meta { font-size: 12.5px; color: #cbd5e1; }
+    .topbar a { color: #bfdbfe; font-weight: 600; }
+
+    .container {
+      max-width: 1260px;
+      margin: 22px auto 52px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    h1 { font-size: 24px; margin: 0 0 6px; color: var(--navy); line-height: 1.25; }
+    h2 {
+      font-size: 14.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--navy-soft);
+      border-bottom: 2px solid var(--slate-100);
+      padding-bottom: 8px;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 14.5px; color: var(--slate-900); margin: 14px 0 6px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11.5px;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-GREEN, .badge-PASS { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-AMBER, .badge-YELLOW, .badge-WARN { background: var(--amber-bg); color: var(--amber-fg); border-color: var(--amber-bd); }
+    .badge-RED, .badge-FAIL { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-GRAY { background: var(--gray-bg); color: var(--gray-fg); border-color: var(--gray-bd); }
+    .badge-NA { background: var(--slate-100); color: var(--slate-500); border-color: var(--slate-200); }
+    .badge-info { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); font-weight: 600; }
+
+    .pill-link {
+      display: inline-block;
+      padding: 3px 9px;
+      margin: 2px 4px 2px 0;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+      border: 1px solid var(--blue-bd);
+      transition: background 0.12s ease;
+    }
+    .pill-link:hover { background: #dbeafe; text-decoration: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--navy-soft);
+      font-weight: 700;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tr:hover td { background: #f8fafc; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; background: #2563eb; border-radius: 999px; }
+    .bar-fill-green { background: #10b981; }
+    .bar-fill-amber { background: #f59e0b; }
+    .bar-fill-red { background: #ef4444; }
+    .bar-fill-gray { background: #64748b; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 8px;
+      border-left: 4px solid;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .alert-RED { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
+    .alert-AMBER, .alert-YELLOW { background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber-fg); }
+    .alert-GREEN { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-fg); }
+    .alert-GRAY { background: var(--gray-bg); border-color: var(--gray-bd); color: var(--gray-fg); }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .muted { color: var(--slate-500); }
+    ul { margin: 6px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 5px; }
+
+    footer {
+      max-width: 1260px;
+      margin: 0 auto 40px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      .topbar { position: static; background: #0b192c !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; break-inside: avoid; border: 1px solid #cbd5e1; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        Claude Conjectures Auditor
+        <span class="brand-tag">Deterministic Primary-Registry Audit</span>
+      </div>
+      <div class="topbar-meta">
+  <a id="backToDashboardLink" href="../index.html" class="no-print">&larr; Portfolio Dashboard</a> &nbsp;|&nbsp;
+        <a href="https://github.com/papipablito7/claude-conjectures-auditor" target="_blank" rel="noopener" class="no-print">GitHub Repo &#8599;</a> &nbsp;|&nbsp;
+        Generated 2026-12-19 18:55:41 UTC · v0.2.0
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+  <!-- Executive Header Card -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+      <div style="flex:1; min-width:300px;">
+        <div class="mono muted" style="margin-bottom:4px;">
+          DOSSIER ID: <strong>CONJ-082</strong>
+ · Official Catalog Pos #58          · Catalog I &gt; Chapter II: Nature&#39;s gene editors
+ · Version: 2026-12-17        </div>
+        <h1>Some phage and bacterial TIGR-Tas guides may recognize overlapping half-sites, and others may target protein-coding DNA</h1>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="badge badge-info">Phages and archaeal viruses</span>
+          <span class="badge badge-info">rna_guided_nuclease</span>
+            <span class="badge badge-NA">Non-Human Scope</span>
+          <span class="badge badge-NA">Audit Confidence: HIGH</span>
+              <span class="badge badge-NA">Phages</span>
+              <span class="badge badge-NA">Bacteria</span>
+              <span class="badge badge-NA">RNA-guided systems</span>
+              <span class="badge badge-NA">CRISPR</span>
+              <span class="badge badge-NA">Microbial genomics</span>
+              <span class="badge badge-NA">RNA biology</span>
+              <span class="badge badge-NA">TIGR-Tas</span>
+            <a class="pill-link" href="https://conjectures.claude.com/genome-gazing/82" target="_blank" rel="noopener">Official Anthropic Catalog Entry &#8599;</a>
+        </div>
+      </div>
+
+      <div style="text-align:right; min-width:230px;">
+        <span class="badge badge-AMBER" style="font-size:13.5px; padding:7px 14px;">
+&#9650;
+          AMBER
+        </span>
+        <div style="margin-top:8px;">
+          <span style="font-size:32px; font-weight:800; color:var(--navy);">84.4</span>
+          <span class="muted" style="font-size:15px;">/ 100</span>
+        </div>
+        <div class="muted" style="font-size:12px;">Evidence &amp; Traceability Index</div>
+      </div>
+    </div>
+
+    <div class="alert alert-AMBER" style="margin-top:16px; margin-bottom:0;">
+      <strong>AMBER — Manual Review Required</strong><br>
+      Traceable in primary scientific registries with zero confirmed red alerts, but requires expert review or wet-lab validation (computational-only evidence, erratum/preprint note, low lexical overlap, aggregate data provenance, or internal stress-test caveat).
+    </div>
+
+  </section>
+
+  <!-- Severity-Classified Flags (RED Confirmed / AMBER Manual Review / GRAY Technical Error) -->
+  <section class="card">
+    <h2>Severity-Classified Audit Flags</h2>
+      <div class="alert alert-AMBER">
+        <strong>
+          [MANUAL REVIEW (AMBER) · IN_SILICO_ONLY]
+          Manual review: Computational-only (in silico) hypothesis
+        </strong><br>
+        No wet-lab validation reported yet; awaits experimental confirmation.
+      </div>
+  </section>
+
+  <!-- Section 1: Claim vs Verified Primary Evidence -->
+  <section class="card">
+    <h2>1. Original Claude Conjecture vs. Verified Primary-Registry Evidence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Audit Dimension</th>
+          <th style="width:41%;">Original Claim (Anthropic Catalog)</th>
+          <th style="width:41%;">Independent Verification Findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Hypothesis &amp; Mechanism</strong></td>
+          <td>
+            <p style="margin:0 0 8px;">Like CRISPR-Cas, the TIGR-Tas systems of phages and bacteria use guide RNAs to target DNA. Each TIGR guide has two spacers, which are thought to pair with adjacent half-sites on opposite strands. The natural targets are largely unknown. If the conjecture is correct, some guides would tend to bind within protein-coding genes. Others would bind overlapping half-sites, as do the guides of related recombinases. Reading the same base pair from both strands would thus be a recurring way to recognize DNA.</p>
+            <p style="margin:0;" class="muted"><strong>Proposed mechanism:</strong> TIGR guides are encoded in arrays built from dual repeats or stem-loops. A guide’s two spacers, each pairing over eight or nine bases [1], are thought to meet at the center of a 16- or 18-bp site and have not shown obvious covariation [2] (Fig. 1a). Public sequence assemblies now reveal two kinds of covariation. In dual-repeat arrays where the last (ninth) spacer base varies, the two ninth bases are complementary in 46% of 1,193 guides, compared with 29% of spacer pairs shuffled within arrays (Fig. 1b). This excess is expected if both bases recognize the same base pair, shortening the site from 18 to 17 bp. Stem-loop guides show a similar excess and best match natural DNA at this shorter length. In dual-repeat arrays where the ninth base is fixed, the two spacers instead have a modest tendency to share one reading frame. These patterns may mean that some guides with a variable ninth base recognize 17-bp sites with overlapping halves, and that some with a fixed ninth base target protein</p>
+          </td>
+          <td>
+            <p style="margin:0 0 8px;"><strong>Primary literature scan:</strong>
+              8 independent PubMed / Europe PMC / OpenAlex hits evaluated
+              (0 contradiction signals,
+              0 high-specificity prior-art overlaps).
+            </p>
+            <p style="margin:0;"><strong>Anthropic validation disclosure:</strong>
+                Computational / archival reanalysis only (no wet-lab validation reported).
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Target Entities &amp; Data Accessions</strong></td>
+          <td>
+            <ul>
+                <li>
+                  <strong>TIGR</strong>
+ (TIGR-Tas guide RNAs)                </li>
+            </ul>
+              <div class="muted" style="font-size:12px; margin-top:6px;">
+                <strong>Primary repository accessions cited (4):</strong>
+                <span class="mono">21KL, 9MTY, 9W03, 9W04</span>
+              </div>
+          </td>
+          <td>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed var(--slate-200);">
+                <strong>TIGR</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">novel_or_unindexed</span><br>
+                  <span class="muted">Not indexed as a single UniProtKB protein entry.</span><br>
+                <span class="muted" style="font-size:12.5px;">Not indexed as a single UniProtKB/NCBI Gene entry (typical for metagenomic/phage families or non-genomic datasets; verify primary repository accessions).</span>
+              </div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Human Clinical Relevance (ClinVar)</strong></td>
+          <td>
+              Non-human organism (Phages and archaeal viruses).
+          </td>
+          <td>
+              <span class="badge badge-NA">N/A — Non-Human Organism</span>
+              <div class="muted" style="margin-top:4px; font-size:12.5px;">Not applicable — target organism is non-human (Phages and archaeal viruses). Clinical weight redistributed to database &amp; literature dimensions.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Computational Evidence &amp; Limitations Noted by Anthropic</strong></td>
+          <td>
+            <strong>Bioinformatic evidence:</strong>
+            <ul>
+                <li>Because a guide’s two spacers (A and B) pair with opposite DNA strands, they should be complementary to each other wherever their half-sites overlap. In arrays where the last (ninth) spacer base varies, the two ninth bases were complementary in 543 of 1,193 guides (46%), compared with 29% of shuffled spacer pairs from the same arrays (z = 12.4; Fig. 2). When guides were grouped by Tas protein, this excess recurred in 30 of 34 groups with at least</li>
+                <li>To test whether the complementarity is confined to dual-repeat arrays, the ninth bases of the two spacers were compared in stem-loop arrays, in which each guide is bounded by a base-paired stem. Of 2,290 stem-loop guides with nine-base spacers, 43% had complementary ninth bases, compared with 25% of shuffled spacer pairs (z = 13.7, counting related arrays once; Fig. 1b). As in dual-repeat arrays, the excess was specific to the ninth bases (z ≤ 3.</li>
+                <li>For stem-loop guides with nine-base spacers, natural DNA was searched with the first eight bases of each spacer. If a guide’s two ninth bases recognize the same base pair, these eight-base segments should match on either side of it, spanning 17 bp rather than 18. In viral DNA, such 17-bp matches were indeed 6.6% more frequent for one set of guides than for shuffled spacer pairs (z = 5.0). This enrichment reached 12% for a second set, from the IMG</li>
+                <li>To predict each guide’s target, spacer A was joined to the reverse complement of spacer B, as in the published model [2] (Fig. 1a). The resulting 16-mer, which omits the fixed ninth bases, was scored for its fit to one continuous coding sequence. Across 3,177 guides, this codon-frame score averaged 0.048 log-likelihood units above that of shuffled spacer pairs (z = 6.3; Figs. 1c, 3). Although this pooled signal was weaker than that of 16-mers fro</li>
+            </ul>
+          </td>
+          <td>
+            <strong>Limitations disclosed by Anthropic:</strong>
+            <ul>
+                <li>Complementarity could reflect pairing within the guide RNA rather than overlap, although structures argue against this. The central target bases lie apart in the TasR structure, so overlap would require the shared base pair to open.</li>
+                <li>The complementarity could reflect capture of both spacers from one DNA fragment rather than overlapping half-sites. Capture itself remains unproven: complementarity was expected to fade along arrays as guides age, but it did not.</li>
+                <li>Sequence matches do not identify targets, because spacer pairs could simply resemble natural DNA. A stem-loop protein’s cryo-EM structure showed an 18-bp rather than 17-bp site, although its guide has 10-base spacers [4].</li>
+                <li>Gene targeting remains an inference, because a low-power search found no natural targets beyond chance. Guides with a variable ninth base showed only a weak shared reading frame that did not support overlapping half-sites.</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Score Breakdown & Audit Checklist -->
+  <section class="card">
+    <h2>2. Evidence &amp; Traceability Score Breakdown</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Weighted Scoring Dimensions</h3>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Citation Traceability &amp; Integrity</strong>
+              <span>
+                  <strong>100.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +25.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 100.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">6/6 resolvable citations verified across primary registries (0 confirmed 404, 0 retracted, 0 errata, 2 preprints, 0 API errors; avg lexical overlap 1.00).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Database Grounding &amp; Provenance</strong>
+              <span>
+                  <strong>82.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +24.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 82.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Anchored by 4 persistent public repository accession(s) (RefSeq/GenBank/SRA/OpenNeuro/PMC/PDB/Ensembl/DOI).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Literature Novelty (Prior Art &amp; Refutation)</strong>
+              <span>
+                  <strong>92.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +27.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 92.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Scanned 8 independent primary-literature hits; no direct refutation or duplicate mechanism discovery detected.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Human Clinical Relevance (ClinVar)</strong>
+              <span>
+                  <span class="muted">N/A (redistributed)</span>
+              </span>
+            </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">N/A — Non-human organism (Phages and archaeal viruses); clinical weight redistributed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Experimental Maturity (In Silico vs. Wet-Lab)</strong>
+              <span>
+                  <strong>48.0</strong>/100
+                  <span class="muted">(w=15% &rarr; +7.2)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-amber"
+                     style="width: 48.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+          </div>
+      </div>
+
+      <div>
+        <h3>Regulatory Audit Checklist</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Status</th>
+              <th>Verification Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td class="mono"><strong>CIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Declared PMIDs/DOIs/PMCIDs resolve across Europe PMC, Crossref, DataCite &amp; OpenAlex</div>
+                  <div class="muted" style="font-size:12px;">6/6 resolvable citations verified across primary registries (0 confirmed 404, 0 retracted, 0 errata, 2 preprints, 0 API errors; avg lexical overlap 1.00).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>DB-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Target entity or dataset anchored in UniProtKB, NCBI Gene, or persistent primary repository IDs</div>
+                  <div class="muted" style="font-size:12px;">Anchored by 4 persistent public repository accession(s) (RefSeq/GenBank/SRA/OpenNeuro/PMC/PDB/Ensembl/DOI).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>LIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Independent PubMed, Europe PMC &amp; OpenAlex scan shows no refutation or duplicate mechanism</div>
+                  <div class="muted" style="font-size:12px;">Scanned 8 independent primary-literature hits; no direct refutation or duplicate mechanism discovery detected.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>CLIN-01</strong></td>
+                <td><span class="badge badge-NA">NA</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Human gene checked against ClinVar for pathogenic variants and disease associations</div>
+                  <div class="muted" style="font-size:12px;">N/A — Non-human organism (Phages and archaeal viruses); clinical weight redistributed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>EXP-01</strong></td>
+                <td><span class="badge badge-AMBER">AMBER</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Distinguishes computational-only predictions from actively tested or wet-lab supported claims</div>
+                  <div class="muted" style="font-size:12px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Citation Verification -->
+  <section class="card">
+    <h2>3. Declared Citation Traceability Audit (6 References)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:15%;">Severity / Status</th>
+          <th style="width:31%;">Cited Reference &amp; Claimed Finding</th>
+          <th style="width:34%;">Resolved Official Registry Metadata</th>
+          <th style="width:20%;">Direct Audit Links</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td>
+                <span class="badge badge-AMBER">AMBER · PREPRINT</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Guan et al. 2026, bioRxiv. “Asymmetric DNA targeting by RNA-guided TIGR-Tas systems.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Structural and biochemical work on Peromyscus leucopus TasA and Salicola phage TasH found asymmetric, stepwise formation of two RNA-DNA heteroduplexes preceding coordinated cleavage</div>
+            </td>
+            <td>
+                <div><strong>Asymmetric DNA targeting by RNA-guided TIGR-Tas systems</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  bioRxiv / Preprint
+ (2026)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">AMBER REVIEW: Resolved in europe_pmc as a preprint (non-peer-reviewed or awaiting version check).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://doi.org/10.64898/2026.08.11.744272" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Faure et al. 2025, Science. “TIGR-Tas: A family of modular RNA-guided DNA-targeting systems in prokaryotes and their viruses.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> TIGR tigRNA spacers A and B paired opposite target strands without obvious covariation; TasR tolerated 1–2-bp gaps, SpTIGR spacers totaled 16 nt, and no adaptation proteins were found</div>
+            </td>
+            <td>
+                <div><strong>TIGR-Tas: A family of modular RNA-guided DNA-targeting systems in prokaryotes and their viruses</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Science (New York, N.Y.)
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/40014690/" target="_blank" rel="noopener">PMID: 40014690</a>
+                <a class="pill-link" href="https://doi.org/10.1126/science.adv9789" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Durrant et al. 2024, Nature. “Bridge RNAs direct programmable recombination of target and donor DNA.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Covariation analysis and IS621 experiments showed bridge RNA left and right guides each base-pair with the CT core dinucleotide, so top- and bottom-strand pairings overlap at the core</div>
+            </td>
+            <td>
+                <div><strong>Bridge RNAs direct programmable recombination of target and donor DNA</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature
+ (2024)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/38926615/" target="_blank" rel="noopener">PMID: 38926615</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41586-024-07552-4" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-AMBER">AMBER · PREPRINT</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Xu et al. 2026, bioRxiv. “RNA-guided transcriptional repression by TIGR-Tas systems.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> This study annotated 6,685 TIGR arrays, solved TasR ribonucleoprotein structures, and showed that catalytically dead TasR and nuclease-lacking TasA repressed transcription in an RNA-guided manner</div>
+            </td>
+            <td>
+                <div><strong>RNA-guided transcriptional repression by TIGR-Tas systems</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  bioRxiv / Preprint
+ (2026)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">AMBER REVIEW: Resolved in europe_pmc as a preprint (non-peer-reviewed or awaiting version check).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://doi.org/10.64898/2026.09.09.750476" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Sternberg et al. 2014, Nature. “DNA interrogation by the CRISPR RNA-guided endonuclease Cas9.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Bacterial Cas9 ignored fully complementary DNA that lacked a short adjacent motif, and competition experiments indicated that strand separation began at this motif and proceeded directionally</div>
+            </td>
+            <td>
+                <div><strong>DNA interrogation by the CRISPR RNA-guided endonuclease Cas9</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature
+ (2014)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/24476820/" target="_blank" rel="noopener">PMID: 24476820</a>
+                <a class="pill-link" href="https://doi.org/10.1038/nature13011" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Ruden 2025, Genes. “TIGR-Tas and the Expanding Universe of RNA-Guided Genome Editing Systems: A New Era Beyond CRISPR-Cas.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A review described Tas proteins as using a dual-spacer guide RNA to recognize both strands of target DNA without requiring an adjacent motif</div>
+            </td>
+            <td>
+                <div><strong>TIGR-Tas and the Expanding Universe of RNA-Guided Genome Editing Systems: A New Era Beyond CRISPR-Cas</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Genes
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/40869944/" target="_blank" rel="noopener">PMID: 40869944</a>
+                <a class="pill-link" href="https://doi.org/10.3390/genes16080896" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Independent Literature Scan -->
+  <section class="card">
+    <h2>4. Independent Literature Scan (PubMed, Europe PMC &amp; OpenAlex)</h2>
+    <p class="muted" style="margin-top:0;">
+      Independent publications and preprints retrieved excluding papers already cited in the Anthropic conjecture card.
+    </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:16%;">Signal</th>
+            <th style="width:46%;">Publication / Preprint</th>
+            <th style="width:20%;">Audit Rationale</th>
+            <th style="width:18%;">Links</th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr>
+              <td>
+                  <span class="badge badge-PASS">CONTEXT</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>Molecular basis of single-mismatch-induced nuclease-to-nickase conversion in TIGR-TasH</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Zhou R, Zhan Y, Sun Y, Wang R et al. · Nucleic acids research
+ (2026)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Discusses &#39;TIGR&#39; in related context (claim overlap 1.00) without duplicating the specific proposed mechanism.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/42531075/" target="_blank" rel="noopener">PMID: 42531075</a>
+                  <a class="pill-link" href="https://doi.org/10.1093/nar/gkag743" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-PASS">CONTEXT</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>Engineered TasR genome editors enhance target-motif-independent editing in plants</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Terrace CI, Oltrogge LM, Georgieva V, Ayala NM et al. · bioRxiv : the preprint server for biology
+ (2026)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Discusses &#39;TIGR&#39; in related context (claim overlap 1.00) without duplicating the specific proposed mechanism.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/43134436/" target="_blank" rel="noopener">PMID: 43134436</a>
+                  <a class="pill-link" href="https://doi.org/10.64898/2026.11.23.768706" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 1062 cites                </div>
+              </td>
+              <td>
+                <strong>RefSeq: expanding the Prokaryotic Genome Annotation Pipeline reach with protein family model curation</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Li W, O&#39;Neill KR, Haft DH, DiCuccio M, Chetvernin V, Badretdin A, Coulouris G, Chitsaz F, Derbyshire MK, Durkin AS, Gonzales NR, Gwadz M, Lanczycki CJ, Song JS, Thanki N, Wang J, Yamashita RA, Yang M, Zheng C, Marchler-Bauer A, Thibaud-Nissen F. · Nucleic acids research
+ (2021)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/33270901/" target="_blank" rel="noopener">PMID: 33270901</a>
+                  <a class="pill-link" href="https://doi.org/10.1093/nar/gkaa1105" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 524 cites                </div>
+              </td>
+              <td>
+                <strong>Complete genome sequence of DSM 30083(T), the type strain (U5/41(T)) of Escherichia coli, and a proposal for delineating subspecies in microbial taxonomy</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Meier-Kolthoff JP, Hahnke RL, Petersen J, Scheuner C, Michael V, Fiebig A, Rohde C, Rohde M, Fartmann B, Goodwin LA, Chertkov O, Reddy T, Pati A, Ivanova NN, Markowitz V, Kyrpides NC, Woyke T, Göker M, Klenk HP. · Standards in genomic sciences
+ (2014)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/25780495/" target="_blank" rel="noopener">PMID: 25780495</a>
+                  <a class="pill-link" href="https://doi.org/10.1186/1944-3277-9-2" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 982 cites                </div>
+              </td>
+              <td>
+                <strong>IMG: the Integrated Microbial Genomes database and comparative analysis system</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Markowitz VM, Chen IM, Palaniappan K, Chu K, Szeto E, Grechkin Y, Ratner A, Jacob B, Huang J, Williams P, Huntemann M, Anderson I, Mavromatis K, Ivanova NN, Kyrpides NC. · Nucleic acids research
+ (2012)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/22194640/" target="_blank" rel="noopener">PMID: 22194640</a>
+                  <a class="pill-link" href="https://doi.org/10.1093/nar/gkr1044" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 966 cites                </div>
+              </td>
+              <td>
+                <strong>The minimum information about a genome sequence (MIGS) specification</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Field D, Garrity G, Gray T, Morrison N, Selengut J, Sterk P, Tatusova T, Thomson N, Allen MJ, Angiuoli SV, Ashburner M, Axelrod N, Baldauf S, Ballard S, Boore J, Cochrane G, Cole J, Dawyndt P, De Vos P, DePamphilis C, Edwards R, Faruque N, Feldman R, Gilbert J, Gilna P, Glöckner FO, Goldstein P, Guralnick R, Haft D, Hancock D, Hermjakob H, Hertz-Fowler C, Hugenholtz P, Joint I, Kagan L, Kane M, Kennedy J, Kowalchuk G, Kottmann R, Kolker E, Kravitz S, Kyrpides N, Leebens-Mack J, Lewis SE, Li K, Lister AL, Lord P, Maltsev N, Markowitz V, Martiny J, Methe B, Mizrachi I, Moxon R, Nelson K, Parkhill J, Proctor L, White O, Sansone SA, Spiers A, Stevens R, Swift P, Taylor C, Tateno Y, Tett A, Turner S, Ussery D, Vaughan B, Ward N, Whetzel T, San Gil I, Wilson G, Wipat A. · Nature biotechnology
+ (2008)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/18464787/" target="_blank" rel="noopener">PMID: 18464787</a>
+                  <a class="pill-link" href="https://doi.org/10.1038/nbt1360" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 249 cites                </div>
+              </td>
+              <td>
+                <strong>Skewed genomic variability in strains of the toxigenic bacterial pathogen, Clostridium perfringens</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Myers GS, Rasko DA, Cheung JK, Ravel J, Seshadri R, DeBoy RT, Ren Q, Varga J, Awad MM, Brinkac LM, Daugherty SC, Haft DH, Dodson RJ, Madupu R, Nelson WC, Rosovitz MJ, Sullivan SA, Khouri H, Dimitrov GI, Watkins KL, Mulligan S, Benton J, Radune D, Fisher DJ, Atkins HS, Hiscox T, Jost BH, Billington SJ, Songer JG, McClane BA, Titball RW, Rood JI, Melville SB, Paulsen IT. · Genome research
+ (2006)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/16825665/" target="_blank" rel="noopener">PMID: 16825665</a>
+                  <a class="pill-link" href="https://doi.org/10.1101/gr.5238106" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 788 cites                </div>
+              </td>
+              <td>
+                <strong>Insights on evolution of virulence and resistance from the complete genome analysis of an early methicillin-resistant Staphylococcus aureus strain and a biofilm-producing methicillin-resistant Staphylococcus epidermidis strain</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Gill SR, Fouts DE, Archer GL, Mongodin EF, Deboy RT, Ravel J, Paulsen IT, Kolonay JF, Brinkac L, Beanan M, Dodson RJ, Daugherty SC, Madupu R, Angiuoli SV, Durkin AS, Haft DH, Vamathevan J, Khouri H, Utterback T, Lee C, Dimitrov G, Jiang L, Qin H, Weidman J, Tran K, Kang K, Hance IR, Nelson KE, Fraser CM. · Journal of bacteriology
+ (2005)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/15774886/" target="_blank" rel="noopener">PMID: 15774886</a>
+                  <a class="pill-link" href="https://doi.org/10.1128/jb.187.7.2426-2438.2005" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+        </tbody>
+      </table>
+  </section>
+
+  <!-- Section 5: Protein / Gene Detailed Annotations -->
+  <section class="card">
+    <h2>5. Detailed Protein &amp; Gene Database Profiles (UniProtKB &amp; NCBI Gene)</h2>
+      <div style="border:1px solid var(--slate-200); border-radius:8px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">TIGR</strong>
+            <span class="muted">(Phages and archaeal viruses)</span>
+          </div>
+          <div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <!-- Section 6: Wet-Lab Validation Roadmap -->
+  <section class="card">
+    <h2>6. Conclusion &amp; Required Wet-Lab Validation Plan</h2>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+      <span class="badge badge-info">Recommended Stage: Initial Functional Wet-Lab Validation</span>
+      <span class="badge badge-NA">Estimated Complexity: High (RNP biochemistry, NGS cleavage profiling, structural biology, 4–9 months)</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Priority Bench Experiments</h3>
+        <ol style="margin:6px 0 8px 20px; padding:0;">
+            <li style="margin-bottom:6px;">Purify recombinant nuclease + synthetic dual-guide RNA complexes (beyond PURExpress) and quantify cleavage kinetics, divalent metal ion dependence (Mg2+/Mn2+), and overhang geometry by Sanger/NGS runoff sequencing.</li>
+            <li style="margin-bottom:6px;">Reprogram the 5-nt dual-guide regions systematically against a randomized target library (PAM/core depletion assay) to prove programmable retargeting vs. fixed native specificity.</li>
+            <li style="margin-bottom:6px;">Assess genome-wide cleavage specificity and off-target profile (SITE-seq / Digenome-seq) in bacterial and eukaryotic cellular contexts.</li>
+            <li style="margin-bottom:6px;">Solve high-resolution Cryo-EM structure of the ternary nuclease–RNA–dsDNA complex to verify the predicted dual-strand loop pairing and 1–3 bp overlapping core.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Mandatory Controls</h3>
+        <ul>
+            <li>RuvC catalytic triad Asp-to-Ala mutants expressed and purified at matched molar concentrations (with SDS-PAGE/SEC yield quantification).</li>
+            <li>Scrambled guide RNA and mismatched target DNA duplexes at core and flanking positions.</li>
+            <li>Positive benchmark RNA-guided nuclease (e.g., Cas9 or TIGR-Tas homolog).</li>
+        </ul>
+        <h3>Falsification Criteria (Go / No-Go)</h3>
+        <ul>
+            <li>Guide sequence reprogramming fails to redirect dsDNA cleavage predictably across arbitrary 7–9 bp target sequences.</li>
+            <li>Observed cleavage in cell-free extracts disappears upon purification to homogeneity or is independent of the predicted RNA stem-loop.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Reproducibility & Audit Trail -->
+  <section class="card">
+    <h2>7. Reproducibility &amp; Query Audit Trail</h2>
+    <div class="mono muted" style="font-size:12px; margin-bottom:8px;">
+      Run ID: #69 ·
+      Audited UTC: 2026-12-19 15:37:23 UTC ·
+      Input SHA-256: 74f9658df3cb12fb516231b9366e29918d345e96aff027cdb1e7f084599185f5
+    </div>
+    <details>
+      <summary style="cursor:pointer; font-weight:600; color:var(--navy-soft);">
+        Inspect exact API queries executed (5 calls)
+      </summary>
+      <ul class="mono" style="margin-top:8px; font-size:12px; color:var(--slate-700);">
+          <li>EuropePMC batch citation lookup: 6 DOIs, 0 PMCIDs, 0 PMIDs</li>
+          <li>PubMed search: (&#34;TIGR&#34;[Title/Abstract]) AND (&#34;TIGR-Tas guide RNAs&#34; OR &#34;Phages and archaeal viruses&#34; OR &#34;Microbial genomics&#34;)</li>
+          <li>EuropePMC search (incl. preprints): (&#34;TIGR&#34;) AND (&#34;TIGR-Tas guide RNAs&#34; OR &#34;Phages and archaeal viruses&#34; OR &#34;Microbial genomics&#34;)</li>
+          <li>UniProtKB search: gene=TIGR org=Phages and archaeal viruses</li>
+          <li>NCBI Gene lookup: symbol=TIGR id=None org=Phages and archaeal viruses</li>
+      </ul>
+    </details>
+  </section>
+
+  <script>
+    (function () {
+      const backLink = document.getElementById('backToDashboardLink');
+      if (!backLink) return;
+      try {
+        const saved = JSON.parse(sessionStorage.getItem('cca_dashboard_state_v2') || '{}') || {};
+        const params = new URLSearchParams();
+        if (saved.light) params.set('light', saved.light);
+        if (saved.org) params.set('org', saved.org);
+        if (saved.chapter) params.set('chapter', saved.chapter);
+        if (saved.status) params.set('status', saved.status);
+        if (saved.sort && saved.sort !== 'catalog_order') params.set('sort', saved.sort);
+        if (saved.q) params.set('q', saved.q);
+        if (saved.view && saved.view !== 'cards') params.set('view', saved.view);
+        const qs = params.toString();
+        if (qs) backLink.href = '../index.html?' + qs;
+      } catch (_) {}
+    })();
+  </script>
+  </main>
+
+  <footer>
+    100% deterministic scientific audit generated by <strong>Claude Conjectures Auditor v0.2.0</strong>.
+    Verified exclusively against primary scientific registries: PubMed, Europe PMC, Crossref, DataCite, OpenAlex, UniProtKB, NCBI Gene, and ClinVar.
+  </footer>
+</body>
+</html>

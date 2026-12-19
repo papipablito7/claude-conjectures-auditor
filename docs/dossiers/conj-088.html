@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Dossier: CONJ-088 — A caddisfly may trans-splice noncoding RNAs onto mRNAs from many Z-linked genes, almost exclusively in males</title>
+  <style>
+    :root {
+      --navy: #0b192c;
+      --navy-soft: #1e3a5f;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+
+      /* 4-Tier Severity Palette */
+      --green-bg: #ecfdf5;
+      --green-fg: #065f46;
+      --green-bd: #10b981;
+
+      --amber-bg: #fffbeb;
+      --amber-fg: #92400e;
+      --amber-bd: #f59e0b;
+
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+      --red-bd: #ef4444;
+
+      --gray-bg: #f1f5f9;
+      --gray-fg: #334155;
+      --gray-bd: #64748b;
+
+      --blue-bg: #eff6ff;
+      --blue-fg: #1d4ed8;
+      --blue-bd: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: linear-gradient(135deg, #0b192c 0%, #162e4d 100%);
+      color: #ffffff;
+      padding: 15px 28px;
+      border-bottom: 3px solid #3b82f6;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(11, 25, 44, 0.16);
+    }
+    .topbar-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      font-size: 15.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-tag {
+      background: rgba(59, 130, 246, 0.24);
+      border: 1px solid rgba(147, 197, 253, 0.4);
+      color: #bfdbfe;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .topbar-meta { font-size: 12.5px; color: #cbd5e1; }
+    .topbar a { color: #bfdbfe; font-weight: 600; }
+
+    .container {
+      max-width: 1260px;
+      margin: 22px auto 52px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    h1 { font-size: 24px; margin: 0 0 6px; color: var(--navy); line-height: 1.25; }
+    h2 {
+      font-size: 14.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--navy-soft);
+      border-bottom: 2px solid var(--slate-100);
+      padding-bottom: 8px;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 14.5px; color: var(--slate-900); margin: 14px 0 6px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11.5px;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-GREEN, .badge-PASS { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-AMBER, .badge-YELLOW, .badge-WARN { background: var(--amber-bg); color: var(--amber-fg); border-color: var(--amber-bd); }
+    .badge-RED, .badge-FAIL { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-GRAY { background: var(--gray-bg); color: var(--gray-fg); border-color: var(--gray-bd); }
+    .badge-NA { background: var(--slate-100); color: var(--slate-500); border-color: var(--slate-200); }
+    .badge-info { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); font-weight: 600; }
+
+    .pill-link {
+      display: inline-block;
+      padding: 3px 9px;
+      margin: 2px 4px 2px 0;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+      border: 1px solid var(--blue-bd);
+      transition: background 0.12s ease;
+    }
+    .pill-link:hover { background: #dbeafe; text-decoration: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--navy-soft);
+      font-weight: 700;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tr:hover td { background: #f8fafc; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; background: #2563eb; border-radius: 999px; }
+    .bar-fill-green { background: #10b981; }
+    .bar-fill-amber { background: #f59e0b; }
+    .bar-fill-red { background: #ef4444; }
+    .bar-fill-gray { background: #64748b; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 8px;
+      border-left: 4px solid;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .alert-RED { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
+    .alert-AMBER, .alert-YELLOW { background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber-fg); }
+    .alert-GREEN { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-fg); }
+    .alert-GRAY { background: var(--gray-bg); border-color: var(--gray-bd); color: var(--gray-fg); }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .muted { color: var(--slate-500); }
+    ul { margin: 6px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 5px; }
+
+    footer {
+      max-width: 1260px;
+      margin: 0 auto 40px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      .topbar { position: static; background: #0b192c !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; break-inside: avoid; border: 1px solid #cbd5e1; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        Claude Conjectures Auditor
+        <span class="brand-tag">Deterministic Primary-Registry Audit</span>
+      </div>
+      <div class="topbar-meta">
+  <a id="backToDashboardLink" href="../index.html" class="no-print">&larr; Portfolio Dashboard</a> &nbsp;|&nbsp;
+        <a href="https://github.com/papipablito7/claude-conjectures-auditor" target="_blank" rel="noopener" class="no-print">GitHub Repo &#8599;</a> &nbsp;|&nbsp;
+        Generated 2026-12-19 18:55:41 UTC · v0.2.0
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+  <!-- Executive Header Card -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+      <div style="flex:1; min-width:300px;">
+        <div class="mono muted" style="margin-bottom:4px;">
+          DOSSIER ID: <strong>CONJ-088</strong>
+ · Official Catalog Pos #115          · Catalog I &gt; Chapter III: Novelties and oddities in splicing
+ · Version: 2026-12-17        </div>
+        <h1>A caddisfly may trans-splice noncoding RNAs onto mRNAs from many Z-linked genes, almost exclusively in males</h1>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="badge badge-info">Sex chromosome evolution</span>
+          <span class="badge badge-info">rna_splicing</span>
+            <span class="badge badge-NA">Non-Human Scope</span>
+          <span class="badge badge-NA">Audit Confidence: HIGH</span>
+              <span class="badge badge-NA">Invertebrates</span>
+              <span class="badge badge-NA">RNA processing</span>
+              <span class="badge badge-NA">Gene regulation</span>
+              <span class="badge badge-NA">Freshwater</span>
+              <span class="badge badge-NA">Splicing and RNA processing</span>
+              <span class="badge badge-NA">Trans-splicing</span>
+              <span class="badge badge-NA">Noncoding RNA</span>
+              <span class="badge badge-NA">Chromosomes</span>
+            <a class="pill-link" href="https://conjectures.claude.com/genome-gazing/88" target="_blank" rel="noopener">Official Anthropic Catalog Entry &#8599;</a>
+        </div>
+      </div>
+
+      <div style="text-align:right; min-width:230px;">
+        <span class="badge badge-AMBER" style="font-size:13.5px; padding:7px 14px;">
+&#9650;
+          AMBER
+        </span>
+        <div style="margin-top:8px;">
+          <span style="font-size:32px; font-weight:800; color:var(--navy);">84.4</span>
+          <span class="muted" style="font-size:15px;">/ 100</span>
+        </div>
+        <div class="muted" style="font-size:12px;">Evidence &amp; Traceability Index</div>
+      </div>
+    </div>
+
+    <div class="alert alert-AMBER" style="margin-top:16px; margin-bottom:0;">
+      <strong>AMBER — Manual Review Required</strong><br>
+      Traceable in primary scientific registries with zero confirmed red alerts, but requires expert review or wet-lab validation (computational-only evidence, erratum/preprint note, low lexical overlap, aggregate data provenance, or internal stress-test caveat).
+    </div>
+
+  </section>
+
+  <!-- Severity-Classified Flags (RED Confirmed / AMBER Manual Review / GRAY Technical Error) -->
+  <section class="card">
+    <h2>Severity-Classified Audit Flags</h2>
+      <div class="alert alert-AMBER">
+        <strong>
+          [MANUAL REVIEW (AMBER) · IN_SILICO_ONLY]
+          Manual review: Computational-only (in silico) hypothesis
+        </strong><br>
+        No wet-lab validation reported yet; awaits experimental confirmation.
+      </div>
+  </section>
+
+  <!-- Section 1: Claim vs Verified Primary Evidence -->
+  <section class="card">
+    <h2>1. Original Claude Conjecture vs. Verified Primary-Registry Evidence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Audit Dimension</th>
+          <th style="width:41%;">Original Claim (Anthropic Catalog)</th>
+          <th style="width:41%;">Independent Verification Findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Hypothesis &amp; Mechanism</strong></td>
+          <td>
+            <p style="margin:0 0 8px;">Insects normally assemble each mRNA from a single transcript and only rarely join separate transcripts by trans-splicing. If the conjecture is correct, one caddisfly species would trans-splice noncoding RNAs onto the mRNAs of many genes on the Z sex chromosome, almost exclusively in males. Because males have two Z chromosomes and females have one, any resulting drop in Z-linked expression could offer a route to dosage compensation. More fundamentally, sex would influence whether an mRNA comes from one gene or two.</p>
+            <p style="margin:0;" class="muted"><strong>Proposed mechanism:</strong> Trans-splicing has been confirmed in the silkworm [1], but a survey of eight insect species found intergenic trans-splicing in fewer than 2% of genes [2]. Public RNA-seq data from 20 Plectrocnemia conspersa caddisflies, sexed by genotype, now show that the mRNAs of many Z-linked genes can begin with exons from a different gene (Fig. 1a). Most of these foreign exons come from two long noncoding RNAs, A and B, which are expressed in both sexes but joined to Z-linked mRNAs almost exclusively in males. Such joins occur in 168 of every 1,000 RNA A reads sampled from males, compared with 0.03 per 1,000 from females. Because RNA A is transcribed from an autosome, these joins link sequences from different chromosomes, yet the joins were not detected in genomic DNA from one male. Males may therefore form the joins at the RNA level, by trans-splicing the two noncoding RNAs onto Z-linked transcripts.</p>
+          </td>
+          <td>
+            <p style="margin:0 0 8px;"><strong>Primary literature scan:</strong>
+              5 independent PubMed / Europe PMC / OpenAlex hits evaluated
+              (0 contradiction signals,
+              0 high-specificity prior-art overlaps).
+            </p>
+            <p style="margin:0;"><strong>Anthropic validation disclosure:</strong>
+                Computational / archival reanalysis only (no wet-lab validation reported).
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Target Entities &amp; Data Accessions</strong></td>
+          <td>
+            <ul>
+                <li>
+                  <strong>Caddisfly trans-splicing</strong>
+ · GenBank/RefSeq: <span class="mono">GCF_051622035.1</span>                </li>
+            </ul>
+              <div class="muted" style="font-size:12px; margin-top:6px;">
+                <strong>Primary repository accessions cited (25):</strong>
+                <span class="mono">ERR9638240, GCA_051122295.1, GCA_051622035.2, GCF_051622035.1, GCF_057557595.1, GCF_059751285.1, GCF_059751315.1, PRJEB57954, PRJEB60933, PRJEB61461, PRJEB66419, PRJNA1000489, PRJNA1075661, PRJNA1265781&hellip;</span>
+              </div>
+          </td>
+          <td>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed var(--slate-200);">
+                <strong>Caddisfly trans-splicing</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">novel_or_unindexed</span><br>
+                  <span class="muted">Not indexed as a single UniProtKB protein entry.</span><br>
+                <span class="muted" style="font-size:12.5px;">Not indexed as a single UniProtKB/NCBI Gene entry (typical for metagenomic/phage families or non-genomic datasets; verify primary repository accessions).</span>
+              </div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Human Clinical Relevance (ClinVar)</strong></td>
+          <td>
+              Non-human organism (Sex chromosome evolution).
+          </td>
+          <td>
+              <span class="badge badge-NA">N/A — Non-Human Organism</span>
+              <div class="muted" style="margin-top:4px; font-size:12.5px;">Not applicable — target organism is non-human (Sex chromosome evolution). Clinical weight redistributed to database &amp; literature dimensions.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Computational Evidence &amp; Limitations Noted by Anthropic</strong></td>
+          <td>
+            <strong>Bioinformatic evidence:</strong>
+            <ul>
+                <li>Reads from 8 males and 12 females, sexed by genotype, were searched for joins between one RNA (the donor) and a splice acceptor in another gene. The main donors were two long noncoding RNAs, A (autosomal) and B (Z-linked), and every animal expressed both. In a subsample of each run, however, 3,432 of 20,451 RNA A reads from males were joined to a Z-linked gene, compared with only 1 of 31,916 from females (Figs. 1b, 2). RNA B showed the same bias,</li>
+                <li>If the joined RNAs were transcribed from fused genes, the same joins would be present in DNA. This prediction was tested in one P. conspersa individual, which was inferred to be male because read depth on its Z matched that on its autosomes. Genomic contigs from this animal (about 90× Illumina coverage) were searched for 628 distinct joins that RNA A or B formed in males. The search recovered 93–99% of control sequences, which span the same splic</li>
+                <li>The joins were also sought with a second sequencing method, in 14 P. conspersa Iso-Seq runs that included at least four inferred females. In the run from one male, 776 of 1,681 RNA A reads were joined to a Z-linked gene, mostly within its coding sequence, compared with only 2 of about 22,700 in the other runs. Joining was also male-biased in public reads from some other caddisflies, including Hesperophylax, Rhyacophila, and Arctopsyche grandis. I</li>
+                <li>Joined and unjoined Z-linked genes were compared in two tissues from seven males and five females. If the joins offset the second Z of males, male-to-female mRNA ratios should be closer to 1 in joined than in unjoined genes, not only at the intron that receives the joins but also upstream of it and across the whole gene (Fig. 3b). At the intron itself, normally spliced mRNA, which keeps the gene’s own 5′ exons, was about equally abundant in males</li>
+            </ul>
+          </td>
+          <td>
+            <strong>Limitations disclosed by Anthropic:</strong>
+            <ul>
+                <li>Joins seen only in RNA-seq cannot fully exclude library artifacts. Other Z-linked donors formed equally male-specific joins at the same introns, so RNAs A and B may passively capture splice acceptors left free in males.</li>
+                <li>Evidence against fusions does not establish trans-splicing, because some joins could be long-range cis splices. Assembly could have lost rearrangements confined to a few cells, since even male RNA contigs retained only 128 of 628 joins.</li>
+                <li>Long-range cis splicing could explain the A. grandis joins, whose mapped donors are Z-linked. The P. conspersa long-read result rests on one male from the short-read project, and one analysis identified females only by unblinded genotyping.</li>
+                <li>The joins may merely exchange 5′ exons without lowering a gene’s total output, so male-to-female ratios near 1 are not independent evidence of compensation. Dosage-sensitive genes were not joined more often than other genes.</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Score Breakdown & Audit Checklist -->
+  <section class="card">
+    <h2>2. Evidence &amp; Traceability Score Breakdown</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Weighted Scoring Dimensions</h3>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Citation Traceability &amp; Integrity</strong>
+              <span>
+                  <strong>100.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +25.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 100.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">11/11 resolvable citations verified across primary registries (0 confirmed 404, 0 retracted, 0 errata, 0 preprints, 0 API errors; avg lexical overlap 1.00).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Database Grounding &amp; Provenance</strong>
+              <span>
+                  <strong>82.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +24.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 82.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Anchored by 25 persistent public repository accession(s) (RefSeq/GenBank/SRA/OpenNeuro/PMC/PDB/Ensembl/DOI).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Literature Novelty (Prior Art &amp; Refutation)</strong>
+              <span>
+                  <strong>92.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +27.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 92.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Scanned 5 independent primary-literature hits; no direct refutation or duplicate mechanism discovery detected.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Human Clinical Relevance (ClinVar)</strong>
+              <span>
+                  <span class="muted">N/A (redistributed)</span>
+              </span>
+            </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">N/A — Non-human organism (Sex chromosome evolution); clinical weight redistributed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Experimental Maturity (In Silico vs. Wet-Lab)</strong>
+              <span>
+                  <strong>48.0</strong>/100
+                  <span class="muted">(w=15% &rarr; +7.2)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-amber"
+                     style="width: 48.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+          </div>
+      </div>
+
+      <div>
+        <h3>Regulatory Audit Checklist</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Status</th>
+              <th>Verification Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td class="mono"><strong>CIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Declared PMIDs/DOIs/PMCIDs resolve across Europe PMC, Crossref, DataCite &amp; OpenAlex</div>
+                  <div class="muted" style="font-size:12px;">11/11 resolvable citations verified across primary registries (0 confirmed 404, 0 retracted, 0 errata, 0 preprints, 0 API errors; avg lexical overlap 1.00).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>DB-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Target entity or dataset anchored in UniProtKB, NCBI Gene, or persistent primary repository IDs</div>
+                  <div class="muted" style="font-size:12px;">Anchored by 25 persistent public repository accession(s) (RefSeq/GenBank/SRA/OpenNeuro/PMC/PDB/Ensembl/DOI).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>LIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Independent PubMed, Europe PMC &amp; OpenAlex scan shows no refutation or duplicate mechanism</div>
+                  <div class="muted" style="font-size:12px;">Scanned 5 independent primary-literature hits; no direct refutation or duplicate mechanism discovery detected.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>CLIN-01</strong></td>
+                <td><span class="badge badge-NA">NA</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Human gene checked against ClinVar for pathogenic variants and disease associations</div>
+                  <div class="muted" style="font-size:12px;">N/A — Non-human organism (Sex chromosome evolution); clinical weight redistributed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>EXP-01</strong></td>
+                <td><span class="badge badge-AMBER">AMBER</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Distinguishes computational-only predictions from actively tested or wet-lab supported claims</div>
+                  <div class="muted" style="font-size:12px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Citation Verification -->
+  <section class="card">
+    <h2>3. Declared Citation Traceability Audit (11 References)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:15%;">Severity / Status</th>
+          <th style="width:31%;">Cited Reference &amp; Claimed Finding</th>
+          <th style="width:34%;">Resolved Official Registry Metadata</th>
+          <th style="width:20%;">Direct Audit Links</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Shao et al. 2012, RNA. “Alternative splicing and trans-splicing events revealed by analysis of the Bombyx mori transcriptome.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Silkworm RNA-seq identified 58 trans-splicing events, confirmed mod(mdg4) trans-splicing and validated others, suggesting trans-splicing was more widespread in insects than thought</div>
+            </td>
+            <td>
+                <div><strong>Alternative splicing and trans-splicing events revealed by analysis of the Bombyx mori transcriptome</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  RNA (New York, N.Y.)
+ (2012)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/22627775/" target="_blank" rel="noopener">PMID: 22627775</a>
+                <a class="pill-link" href="https://doi.org/10.1261/rna.029751.111" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Kong et al. 2015, Nature Communications. “The evolutionary landscape of intergenic trans-splicing events in insects.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Across eight insect species, intergenic trans-splicing involved only about 1.58% of genes, indicating low activity, with only mod(mdg4)-like events conserved across species</div>
+            </td>
+            <td>
+                <div><strong>The evolutionary landscape of intergenic trans-splicing events in insects</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature communications
+ (2015)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/26521696/" target="_blank" rel="noopener">PMID: 26521696</a>
+                <a class="pill-link" href="https://doi.org/10.1038/ncomms9734" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Farboud et al. 2020, eLife. “Dose-dependent action of the RNA binding protein FOX-1 to relay X-chromosome number and determine C. elegans sex.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Excess FOX-1 caused xol-1 exon 6 to trans-splice onto acceptors of unrelated genes, proposed to reflect an unavailable, perhaps blocked, exon 7 acceptor</div>
+            </td>
+            <td>
+                <div><strong>Dose-dependent action of the RNA binding protein FOX-1 to relay X-chromosome number and determine &amp;lt;i&amp;gt;C. elegans&amp;lt;/i&amp;gt; sex</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  eLife
+ (2020)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/33372658/" target="_blank" rel="noopener">PMID: 33372658</a>
+                <a class="pill-link" href="https://doi.org/10.7554/elife.62963" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Fraïsse et al. 2017, Nature Communications. “The deep conservation of the Lepidoptera Z chromosome suggests a non-canonical origin of the W.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Female genomic coverage in the caddisfly Limnephilus lunatus showed reduced coverage for Bombyx Z orthologs, supporting a Z shared by Lepidoptera and Trichoptera for about 210 Myr</div>
+            </td>
+            <td>
+                <div><strong>The deep conservation of the Lepidoptera Z chromosome suggests a non-canonical origin of the W</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature communications
+ (2017)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/29133797/" target="_blank" rel="noopener">PMID: 29133797</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41467-017-01663-5" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Huylmans et al. 2017, Molecular Biology and Evolution. “Global Dosage Compensation Is Ubiquitous in Lepidoptera, but Counteracted by the Masculinization of the Z Chromosome.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Z-wide dosage compensation occurred in four lepidopterans once sex-biased genes were excluded; female heterogamety was proposed to predate the Lepidoptera–Trichoptera split</div>
+            </td>
+            <td>
+                <div><strong>Global Dosage Compensation Is Ubiquitous in Lepidoptera, but Counteracted by the Masculinization of the Z Chromosome</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Molecular biology and evolution
+ (2017)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/28957502/" target="_blank" rel="noopener">PMID: 28957502</a>
+                <a class="pill-link" href="https://doi.org/10.1093/molbev/msx190" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Kiuchi et al. 2014, Nature. “A single female-specific piRNA is the primary determiner of sex in the silkworm.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In silkworm, Fem piRNA silencing of Masc enabled female Bmdsx splicing, while Masc protein controlled dosage compensation and masculinization in male embryos</div>
+            </td>
+            <td>
+                <div><strong>A single female-specific piRNA is the primary determiner of sex in the silkworm</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature
+ (2014)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/24828047/" target="_blank" rel="noopener">PMID: 24828047</a>
+                <a class="pill-link" href="https://doi.org/10.1038/nature13315" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Katsuma et al. 2019, FEBS Open Bio. “Masc‐induced dosage compensation in silkworm cultured cells.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Transfecting Masc cDNA into Bombyx mori cultured cells selectively lowered Z-linked gene expression, requiring Cys-301; Ostrinia and Trilocha Masc did likewise, without dose titration</div>
+            </td>
+            <td>
+                <div><strong>Masc-induced dosage compensation in silkworm cultured cells</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  FEBS open bio
+ (2019)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/31294930/" target="_blank" rel="noopener">PMID: 31294930</a>
+                <a class="pill-link" href="https://doi.org/10.1002/2211-5463.12698" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Cheng et al. 2018, Cell. “Pervasive, Coordinated Protein-Level Changes Driven by Transcript Isoform Switching during Meiosis.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> During budding yeast meiosis, at least 380 genes were regulated by switching between a translatable transcript and a 5′-extended isoform that was not efficiently translated</div>
+            </td>
+            <td>
+                <div><strong>Pervasive, Coordinated Protein-Level Changes Driven by Transcript Isoform Switching during Meiosis</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Cell
+ (2018)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/29474919/" target="_blank" rel="noopener">PMID: 29474919</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.cell.2018.01.035" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Rettig et al. 2011, Nucleic Acids Research. “Dual targeting of isoleucyl-tRNA synthetase in Trypanosoma brucei is mediated through alternative trans-splicing.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In Trypanosoma brucei, alternative trans-splicing produced a long mRNA encoding mitochondrial isoleucyl-tRNA synthetase and a shorter one encoding a cytosolic form without the amino-terminal presequence</div>
+            </td>
+            <td>
+                <div><strong>Dual targeting of isoleucyl-tRNA synthetase in Trypanosoma brucei is mediated through alternative trans-splicing</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nucleic acids research
+ (2012)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/21976735/" target="_blank" rel="noopener">PMID: 21976735</a>
+                <a class="pill-link" href="https://doi.org/10.1093/nar/gkr794" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Blumenthal 2005, WormBook. “Trans-splicing and operons.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A review described how, in Caenorhabditis elegans operons, cleavage and polyadenylation of the growing transcript at one gene’s end were closely coupled to trans-splicing about 100 nucleotides downstream</div>
+            </td>
+            <td>
+                <div><strong>Trans-splicing and operons</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  WormBook : the online review of C. elegans biology
+ (2005)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/18050426/" target="_blank" rel="noopener">PMID: 18050426</a>
+                <a class="pill-link" href="https://doi.org/10.1895/wormbook.1.5.1" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Tomihara et al. 2022, Biology Letters. “Masculinizer-induced dosage compensation is achieved by transcriptional downregulation of both copies of Z-linked genes in the silkworm, Bombyx mori.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In silkworm males, genes on both the maternal and the paternal Z chromosome were transcriptionally upregulated when Masc was knocked down</div>
+            </td>
+            <td>
+                <div><strong>Masculinizer-induced dosage compensation is achieved by transcriptional downregulation of both copies of Z-linked genes in the silkworm, Bombyx mori</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Biology letters
+ (2022)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/36069069/" target="_blank" rel="noopener">PMID: 36069069</a>
+                <a class="pill-link" href="https://doi.org/10.1098/rsbl.2022.0116" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Independent Literature Scan -->
+  <section class="card">
+    <h2>4. Independent Literature Scan (PubMed, Europe PMC &amp; OpenAlex)</h2>
+    <p class="muted" style="margin-top:0;">
+      Independent publications and preprints retrieved excluding papers already cited in the Anthropic conjecture card.
+    </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:16%;">Signal</th>
+            <th style="width:46%;">Publication / Preprint</th>
+            <th style="width:20%;">Audit Rationale</th>
+            <th style="width:18%;">Links</th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  OPENALEX · 10 cites                </div>
+              </td>
+              <td>
+                <strong>Comprehensive analysis of silk proteins and gland compartments in Limnephilus lunatus, a case-making trichopteran</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Lenka Rouhová, Martina Žurovcová, Miluše Hradilová, Michal Sery et al. · BMC Genomics
+ (2024)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/38745159/" target="_blank" rel="noopener">PMID: 38745159</a>
+                  <a class="pill-link" href="https://doi.org/10.1186/s12864-024-10381-4" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  OPENALEX · 11 cites                </div>
+              </td>
+              <td>
+                <strong>Multiple stressor effects of insecticide exposure and increased fine sediment deposition on the gene expression profiles of two freshwater invertebrate species</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Marie V. Brasseur, Dominik Buchner, Leoni Mack, Verena C. Schreiner et al. · Environmental Sciences Europe
+ (2023)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://doi.org/10.1186/s12302-023-00785-6" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  OPENALEX · 63 cites                </div>
+              </td>
+              <td>
+                <strong>Genome size evolution in the diverse insect order Trichoptera</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Jacqueline Heckenhauer, Paul B. Frandsen, John S. Sproul, Zheng Li et al. · GigaScience
+ (2022)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/35217860/" target="_blank" rel="noopener">PMID: 35217860</a>
+                  <a class="pill-link" href="https://doi.org/10.1093/gigascience/giac011" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  OPENALEX · 5 cites                </div>
+              </td>
+              <td>
+                <strong>Mild temperatures differentiate while extreme temperatures unify gene expression profiles among populations of Dicosmoecus gilvipes in California</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Emily E. King, Jonathon H. Stillman · Frontiers in Physiology
+ (2022)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/36277198/" target="_blank" rel="noopener">PMID: 36277198</a>
+                  <a class="pill-link" href="https://doi.org/10.3389/fphys.2022.990390" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  OPENALEX · 42 cites                </div>
+              </td>
+              <td>
+                <strong>The genome of an underwater architect, the caddisfly Stenopsyche tienmushanensis Hwang (Insecta: Trichoptera)</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Shiqi Luo, Min Tang, Paul B. Frandsen, Russell J. Stewart et al. · GigaScience
+ (2018)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/30476205/" target="_blank" rel="noopener">PMID: 30476205</a>
+                  <a class="pill-link" href="https://doi.org/10.1093/gigascience/giy143" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+        </tbody>
+      </table>
+  </section>
+
+  <!-- Section 5: Protein / Gene Detailed Annotations -->
+  <section class="card">
+    <h2>5. Detailed Protein &amp; Gene Database Profiles (UniProtKB &amp; NCBI Gene)</h2>
+      <div style="border:1px solid var(--slate-200); border-radius:8px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">Caddisfly trans-splicing</strong>
+            <span class="muted">(Sex chromosome evolution)</span>
+          </div>
+          <div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <!-- Section 6: Wet-Lab Validation Roadmap -->
+  <section class="card">
+    <h2>6. Conclusion &amp; Required Wet-Lab Validation Plan</h2>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+      <span class="badge badge-info">Recommended Stage: Initial Functional Wet-Lab Validation</span>
+      <span class="badge badge-NA">Estimated Complexity: High (RNA biology, direct RNA sequencing, immunopeptidomics, 6–12 months)</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Priority Bench Experiments</h3>
+        <ol style="margin:6px 0 8px 20px; padding:0;">
+            <li style="margin-bottom:6px;">Prove intracellular religation (ruling out post-lysis ligation and RT template switching) using spike-in synthetic pre-cleaved RNA reporters added immediately at lysis + RNase-free direct ligation controls.</li>
+            <li style="margin-bottom:6px;">Perform orthogonal RT-independent detection (Northern blot, splint-ligation probe assay, or targeted Nanopore direct RNA sequencing with synthetic positive/negative spike-ins) in poly(I:C) / 2-5A stimulated WT vs. RNASEL-KO and RTCB-KO cells.</li>
+            <li style="margin-bottom:6px;">Test whether religated junction transcripts yield detectable non-genomic peptides via targeted immunopeptidomics (HLA-I elution + PRM-MS) and ribosome profiling with harringtonine/lactimidomycin initiation trapping.</li>
+            <li style="margin-bottom:6px;">Validate disease specificity in matched purified neutrophil cohorts (interferon-high lupus vs. viral infection vs. healthy controls) with rigorous DNase/RNase-inhibitor processing.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Mandatory Controls</h3>
+        <ul>
+            <li>In vitro RNase A / RNase L cleaved naked RNA spiked into lysis buffer as a post-lysis chimera &amp; RT template-switching control.</li>
+            <li>RNASEL catalytically dead mutant (H672N) and double RTCB/RNA ligase depletion.</li>
+            <li>Synthetic RNA molecules containing exact UU/UA deletion junctions to calibrate sequencing/MS sensitivity.</li>
+        </ul>
+        <h3>Falsification Criteria (Go / No-Go)</h3>
+        <ul>
+            <li>Spike-in cleaved RNA generates equivalent UU/UA junction rates during extraction/library preparation, demonstrating a technical artifact.</li>
+            <li>Targeted HLA immunopeptidomics and reporter assays find zero translation across deletion junctions in living cells.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Reproducibility & Audit Trail -->
+  <section class="card">
+    <h2>7. Reproducibility &amp; Query Audit Trail</h2>
+    <div class="mono muted" style="font-size:12px; margin-bottom:8px;">
+      Run ID: #75 ·
+      Audited UTC: 2026-12-19 15:37:24 UTC ·
+      Input SHA-256: cd3983510526f5ae761eb7b43cd71e9d3c339a8d67eff0a3e13217c00456a2da
+    </div>
+    <details>
+      <summary style="cursor:pointer; font-weight:600; color:var(--navy-soft);">
+        Inspect exact API queries executed (4 calls)
+      </summary>
+      <ul class="mono" style="margin-top:8px; font-size:12px; color:var(--slate-700);">
+          <li>EuropePMC batch citation lookup: 11 DOIs, 0 PMCIDs, 0 PMIDs</li>
+          <li>PubMed search: (&#34;Caddisfly trans-splicing&#34;[Title/Abstract]) AND (&#34;Caddisfly trans-splicing&#34; OR &#34;Splicing and RNA processing&#34; OR &#34;Trans-splicing&#34;)</li>
+          <li>EuropePMC search (incl. preprints): (&#34;Caddisfly trans-splicing&#34;) AND (&#34;Caddisfly trans-splicing&#34; OR &#34;Splicing and RNA processing&#34; OR &#34;Trans-splicing&#34;)</li>
+          <li>OpenAlex multidisciplinary fallback search: Caddisfly trans-splicing Caddisfly trans-splicing Splicing and RNA processing</li>
+      </ul>
+    </details>
+  </section>
+
+  <script>
+    (function () {
+      const backLink = document.getElementById('backToDashboardLink');
+      if (!backLink) return;
+      try {
+        const saved = JSON.parse(sessionStorage.getItem('cca_dashboard_state_v2') || '{}') || {};
+        const params = new URLSearchParams();
+        if (saved.light) params.set('light', saved.light);
+        if (saved.org) params.set('org', saved.org);
+        if (saved.chapter) params.set('chapter', saved.chapter);
+        if (saved.status) params.set('status', saved.status);
+        if (saved.sort && saved.sort !== 'catalog_order') params.set('sort', saved.sort);
+        if (saved.q) params.set('q', saved.q);
+        if (saved.view && saved.view !== 'cards') params.set('view', saved.view);
+        const qs = params.toString();
+        if (qs) backLink.href = '../index.html?' + qs;
+      } catch (_) {}
+    })();
+  </script>
+  </main>
+
+  <footer>
+    100% deterministic scientific audit generated by <strong>Claude Conjectures Auditor v0.2.0</strong>.
+    Verified exclusively against primary scientific registries: PubMed, Europe PMC, Crossref, DataCite, OpenAlex, UniProtKB, NCBI Gene, and ClinVar.
+  </footer>
+</body>
+</html>

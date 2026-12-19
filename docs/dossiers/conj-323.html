@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Dossier: CONJ-323 — Some mobile elements of Desulfobulbales bacteria may be inserted by CRISPR-guided tyrosine recombinases</title>
+  <style>
+    :root {
+      --navy: #0b192c;
+      --navy-soft: #1e3a5f;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+
+      /* 4-Tier Severity Palette */
+      --green-bg: #ecfdf5;
+      --green-fg: #065f46;
+      --green-bd: #10b981;
+
+      --amber-bg: #fffbeb;
+      --amber-fg: #92400e;
+      --amber-bd: #f59e0b;
+
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+      --red-bd: #ef4444;
+
+      --gray-bg: #f1f5f9;
+      --gray-fg: #334155;
+      --gray-bd: #64748b;
+
+      --blue-bg: #eff6ff;
+      --blue-fg: #1d4ed8;
+      --blue-bd: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: linear-gradient(135deg, #0b192c 0%, #162e4d 100%);
+      color: #ffffff;
+      padding: 15px 28px;
+      border-bottom: 3px solid #3b82f6;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(11, 25, 44, 0.16);
+    }
+    .topbar-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      font-size: 15.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-tag {
+      background: rgba(59, 130, 246, 0.24);
+      border: 1px solid rgba(147, 197, 253, 0.4);
+      color: #bfdbfe;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .topbar-meta { font-size: 12.5px; color: #cbd5e1; }
+    .topbar a { color: #bfdbfe; font-weight: 600; }
+
+    .container {
+      max-width: 1260px;
+      margin: 22px auto 52px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    h1 { font-size: 24px; margin: 0 0 6px; color: var(--navy); line-height: 1.25; }
+    h2 {
+      font-size: 14.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--navy-soft);
+      border-bottom: 2px solid var(--slate-100);
+      padding-bottom: 8px;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 14.5px; color: var(--slate-900); margin: 14px 0 6px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11.5px;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-GREEN, .badge-PASS { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-AMBER, .badge-YELLOW, .badge-WARN { background: var(--amber-bg); color: var(--amber-fg); border-color: var(--amber-bd); }
+    .badge-RED, .badge-FAIL { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-GRAY { background: var(--gray-bg); color: var(--gray-fg); border-color: var(--gray-bd); }
+    .badge-NA { background: var(--slate-100); color: var(--slate-500); border-color: var(--slate-200); }
+    .badge-info { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); font-weight: 600; }
+
+    .pill-link {
+      display: inline-block;
+      padding: 3px 9px;
+      margin: 2px 4px 2px 0;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+      border: 1px solid var(--blue-bd);
+      transition: background 0.12s ease;
+    }
+    .pill-link:hover { background: #dbeafe; text-decoration: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--navy-soft);
+      font-weight: 700;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tr:hover td { background: #f8fafc; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; background: #2563eb; border-radius: 999px; }
+    .bar-fill-green { background: #10b981; }
+    .bar-fill-amber { background: #f59e0b; }
+    .bar-fill-red { background: #ef4444; }
+    .bar-fill-gray { background: #64748b; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 8px;
+      border-left: 4px solid;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .alert-RED { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
+    .alert-AMBER, .alert-YELLOW { background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber-fg); }
+    .alert-GREEN { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-fg); }
+    .alert-GRAY { background: var(--gray-bg); border-color: var(--gray-bd); color: var(--gray-fg); }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .muted { color: var(--slate-500); }
+    ul { margin: 6px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 5px; }
+
+    footer {
+      max-width: 1260px;
+      margin: 0 auto 40px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      .topbar { position: static; background: #0b192c !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; break-inside: avoid; border: 1px solid #cbd5e1; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        Claude Conjectures Auditor
+        <span class="brand-tag">Deterministic Primary-Registry Audit</span>
+      </div>
+      <div class="topbar-meta">
+  <a id="backToDashboardLink" href="../index.html" class="no-print">&larr; Portfolio Dashboard</a> &nbsp;|&nbsp;
+        <a href="https://github.com/papipablito7/claude-conjectures-auditor" target="_blank" rel="noopener" class="no-print">GitHub Repo &#8599;</a> &nbsp;|&nbsp;
+        Generated 2026-12-19 18:55:41 UTC · v0.2.0
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+  <!-- Executive Header Card -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+      <div style="flex:1; min-width:300px;">
+        <div class="mono muted" style="margin-bottom:4px;">
+          DOSSIER ID: <strong>CONJ-323</strong>
+ · Official Catalog Pos #104          · Catalog I &gt; Chapter II: Nature&#39;s gene editors
+ · Version: 2026-12-17        </div>
+        <h1>Some mobile elements of Desulfobulbales bacteria may be inserted by CRISPR-guided tyrosine recombinases</h1>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="badge badge-info">Tyrosine recombinases</span>
+          <span class="badge badge-info">rna_guided_nuclease</span>
+            <span class="badge badge-NA">Non-Human Scope</span>
+          <span class="badge badge-NA">Audit Confidence: HIGH</span>
+              <span class="badge badge-NA">Bacteria</span>
+              <span class="badge badge-NA">Mobile elements</span>
+              <span class="badge badge-NA">RNA-guided systems</span>
+              <span class="badge badge-NA">CRISPR</span>
+              <span class="badge badge-NA">Mobile genetic elements</span>
+              <span class="badge badge-NA">Guide RNAs</span>
+              <span class="badge badge-NA">Transposons</span>
+              <span class="badge badge-NA">Recombination</span>
+            <a class="pill-link" href="https://conjectures.claude.com/genome-gazing/323" target="_blank" rel="noopener">Official Anthropic Catalog Entry &#8599;</a>
+        </div>
+      </div>
+
+      <div style="text-align:right; min-width:230px;">
+        <span class="badge badge-AMBER" style="font-size:13.5px; padding:7px 14px;">
+&#9650;
+          AMBER
+        </span>
+        <div style="margin-top:8px;">
+          <span style="font-size:32px; font-weight:800; color:var(--navy);">84.4</span>
+          <span class="muted" style="font-size:15px;">/ 100</span>
+        </div>
+        <div class="muted" style="font-size:12px;">Evidence &amp; Traceability Index</div>
+      </div>
+    </div>
+
+    <div class="alert alert-AMBER" style="margin-top:16px; margin-bottom:0;">
+      <strong>AMBER — Manual Review Required</strong><br>
+      Traceable in primary scientific registries with zero confirmed red alerts, but requires expert review or wet-lab validation (computational-only evidence, erratum/preprint note, low lexical overlap, aggregate data provenance, or internal stress-test caveat).
+    </div>
+
+  </section>
+
+  <!-- Severity-Classified Flags (RED Confirmed / AMBER Manual Review / GRAY Technical Error) -->
+  <section class="card">
+    <h2>Severity-Classified Audit Flags</h2>
+      <div class="alert alert-AMBER">
+        <strong>
+          [MANUAL REVIEW (AMBER) · IN_SILICO_ONLY]
+          Manual review: Computational-only (in silico) hypothesis
+        </strong><br>
+        No wet-lab validation reported yet; awaits experimental confirmation.
+      </div>
+  </section>
+
+  <!-- Section 1: Claim vs Verified Primary Evidence -->
+  <section class="card">
+    <h2>1. Original Claude Conjecture vs. Verified Primary-Registry Evidence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Audit Dimension</th>
+          <th style="width:41%;">Original Claim (Anthropic Catalog)</th>
+          <th style="width:41%;">Independent Verification Findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Hypothesis &amp; Mechanism</strong></td>
+          <td>
+            <p style="margin:0 0 8px;">Some transposons use a CRISPR guide RNA to direct their transposase to an insertion site. Tyrosine recombinases, which include Cre and lambda integrase, can also insert mobile elements, but they select their sites through protein–DNA contacts. If the conjecture is correct, some tyrosine recombinases in Desulfobulbales bacteria would instead be positioned by a guide RNA, so a new guide would send an element to a new site. Natural CRISPR-guided insertion would thus extend beyond transposases to an unrelated enzyme family.</p>
+            <p style="margin:0;" class="muted"><strong>Proposed mechanism:</strong> Some Tn7-like transposons encode Cascade, a CRISPR complex that uses a spacer (guide sequence) to bind target DNA without cleaving it [1][2]. These transposons insert beside this target, and in one subtype a spacer, usually the last in their CRISPR array, matches the flanking host DNA [3] (Fig. 1a). Some Mu transposons encode an inactive Cas12 or a Cas3-less type I-A Cascade, and one with Cas12 has a putative homing spacer matching DNA 68 bp past its right end [4]. Guided non-Tn7 elements that encode a type I-E Cascade but lack the Cas3 nuclease have also been proposed [5]. Metagenome contigs now reveal spacer matches beside Desulfobulbales mobile elements with a Cas3-less type I-E Cascade. In the discovery dataset, the last spacer partially matched the flanking DNA on 27 of 29 contigs, whereas only 3 of 223 control spacers from canonical I-E systems did (Fig. 1b). Spacer matches recurred, although less often, at other insertion sites. Unlike the Tn7-like transposons, however, the elem</p>
+          </td>
+          <td>
+            <p style="margin:0 0 8px;"><strong>Primary literature scan:</strong>
+              0 independent PubMed / Europe PMC / OpenAlex hits evaluated
+              (0 contradiction signals,
+              0 high-specificity prior-art overlaps).
+            </p>
+            <p style="margin:0;"><strong>Anthropic validation disclosure:</strong>
+                Computational / archival reanalysis only (no wet-lab validation reported).
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Target Entities &amp; Data Accessions</strong></td>
+          <td>
+            <ul>
+                <li>
+                  <strong>Possible CRISPR-guided recombinases</strong>
+ · GenBank/RefSeq: <span class="mono">GCF_005116575.1</span>                </li>
+            </ul>
+              <div class="muted" style="font-size:12px; margin-top:6px;">
+                <strong>Primary repository accessions cited (25):</strong>
+                <span class="mono">GCA_003249645.1, GCA_027018775.1, GCA_028684915.1, GCA_047619065.1, GCF_005116575.1, PF00589, PF01867, PF08798, PF09299, PF09344, PF09481, PF09485, PF09704, SRR14510437&hellip;</span>
+              </div>
+          </td>
+          <td>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed var(--slate-200);">
+                <strong>Possible CRISPR-guided recombinases</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">novel_or_unindexed</span><br>
+                  <span class="muted">Not indexed as a single UniProtKB protein entry.</span><br>
+                <span class="muted" style="font-size:12.5px;">Not indexed as a single UniProtKB/NCBI Gene entry (typical for metagenomic/phage families or non-genomic datasets; verify primary repository accessions).</span>
+              </div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Human Clinical Relevance (ClinVar)</strong></td>
+          <td>
+              Non-human organism (Tyrosine recombinases).
+          </td>
+          <td>
+              <span class="badge badge-NA">N/A — Non-Human Organism</span>
+              <div class="muted" style="margin-top:4px; font-size:12.5px;">Not applicable — target organism is non-human (Tyrosine recombinases). Clinical weight redistributed to database &amp; literature dimensions.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Computational Evidence &amp; Limitations Noted by Anthropic</strong></td>
+          <td>
+            <strong>Bioinformatic evidence:</strong>
+            <ul>
+                <li>To look for signs of guided insertion, each element’s spacers were compared with the host DNA past its right end (the end nearest the CRISPR array). The first comparison used 29 contigs on which this end could be located (the discovery contigs). On 27 of these contigs, the last spacer in the array partially matched the host DNA, whereas only 3 of 223 control spacers from canonical I-E systems had such a match (Fig. 2). In a second control, 2 of 1</li>
+                <li>To identify the enzyme that inserts the I-E elements, the DNA upstream of their Cascade genes (toward the left end) was searched for mobility genes. Although other Cascades are associated with Tn7-like [1] or telomeric transposons [7][8], the annotated DNA between Cascade and the recombinases, or upstream on contigs without the recombinases, did not encode the Tn7 transposase or any other intact DDE transposase. Instead, tyrosine recombinase gene</li>
+                <li>Features of the Desulfobulbales elements recur in a divergent clade of type I-C systems (the I-C family), whose identified hosts are Lachnospiraceae. Like a separate I-C system described in an earlier survey [4], this family appears to lack Cas3; that survey also listed a Y1 tyrosine recombinase among putative CRISPR auxiliary genes [4]. Although Tn7-like transposons carry other I-C systems [5], searches of the family’s available sequence did not</li>
+                <li>To measure how often spacers match beyond the discovery contigs, additional insertion sites (held-out sites) were sought in raw reads that span an element end. A site was counted as matching if any known spacer of a related element matched host DNA at about the same distance from the end as on the discovery contigs. In the I-C family, 37 of 83 held-out sites matched (45%), whereas only about 1–4% would do so by chance. The rate also exceeded that</li>
+            </ul>
+          </td>
+          <td>
+            <strong>Limitations disclosed by Anthropic:</strong>
+            <ul>
+                <li>Spacer matches alone do not establish guided insertion, because Cascade could instead bind afterward to block the element’s reentry. A related element with a different Cascade inserts without any matching spacer.</li>
+                <li>Proximity does not establish that the recombinases belong to the elements, and Cascade could be merely a GMT island’s cargo or neighbor. One complete 7-kb element has a matching spacer but lacks the recombinases.</li>
+                <li>Cascade could be merely cargo, with proteins rather than a guide choosing insertion sites, as in GInt genomic islands [10]. Three of four examined elements also encode serine recombinases, so the inserting enzyme is unknown.</li>
+                <li>Spacer matches alone do not establish CRISPR guidance, because spacers could have been acquired at or after insertion. Most predicted insertions near known spacer targets, and most spacers predicted from known insertion sites, were not found.</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Score Breakdown & Audit Checklist -->
+  <section class="card">
+    <h2>2. Evidence &amp; Traceability Score Breakdown</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Weighted Scoring Dimensions</h3>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Citation Traceability &amp; Integrity</strong>
+              <span>
+                  <strong>100.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +25.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 100.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">14/14 resolvable citations verified across primary registries (0 confirmed 404, 0 retracted, 0 errata, 0 preprints, 0 API errors; avg lexical overlap 1.00).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Database Grounding &amp; Provenance</strong>
+              <span>
+                  <strong>82.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +24.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 82.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Anchored by 25 persistent public repository accession(s) (RefSeq/GenBank/SRA/OpenNeuro/PMC/PDB/Ensembl/DOI).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Literature Novelty (Prior Art &amp; Refutation)</strong>
+              <span>
+                  <strong>92.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +27.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 92.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Scanned 0 independent primary-literature hits; no direct refutation or duplicate mechanism discovery detected.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Human Clinical Relevance (ClinVar)</strong>
+              <span>
+                  <span class="muted">N/A (redistributed)</span>
+              </span>
+            </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">N/A — Non-human organism (Tyrosine recombinases); clinical weight redistributed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Experimental Maturity (In Silico vs. Wet-Lab)</strong>
+              <span>
+                  <strong>48.0</strong>/100
+                  <span class="muted">(w=15% &rarr; +7.2)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-amber"
+                     style="width: 48.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+          </div>
+      </div>
+
+      <div>
+        <h3>Regulatory Audit Checklist</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Status</th>
+              <th>Verification Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td class="mono"><strong>CIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Declared PMIDs/DOIs/PMCIDs resolve across Europe PMC, Crossref, DataCite &amp; OpenAlex</div>
+                  <div class="muted" style="font-size:12px;">14/14 resolvable citations verified across primary registries (0 confirmed 404, 0 retracted, 0 errata, 0 preprints, 0 API errors; avg lexical overlap 1.00).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>DB-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Target entity or dataset anchored in UniProtKB, NCBI Gene, or persistent primary repository IDs</div>
+                  <div class="muted" style="font-size:12px;">Anchored by 25 persistent public repository accession(s) (RefSeq/GenBank/SRA/OpenNeuro/PMC/PDB/Ensembl/DOI).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>LIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Independent PubMed, Europe PMC &amp; OpenAlex scan shows no refutation or duplicate mechanism</div>
+                  <div class="muted" style="font-size:12px;">Scanned 0 independent primary-literature hits; no direct refutation or duplicate mechanism discovery detected.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>CLIN-01</strong></td>
+                <td><span class="badge badge-NA">NA</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Human gene checked against ClinVar for pathogenic variants and disease associations</div>
+                  <div class="muted" style="font-size:12px;">N/A — Non-human organism (Tyrosine recombinases); clinical weight redistributed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>EXP-01</strong></td>
+                <td><span class="badge badge-AMBER">AMBER</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Distinguishes computational-only predictions from actively tested or wet-lab supported claims</div>
+                  <div class="muted" style="font-size:12px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Citation Verification -->
+  <section class="card">
+    <h2>3. Declared Citation Traceability Audit (14 References)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:15%;">Severity / Status</th>
+          <th style="width:31%;">Cited Reference &amp; Claimed Finding</th>
+          <th style="width:34%;">Resolved Official Registry Metadata</th>
+          <th style="width:20%;">Direct Audit Links</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Faure et al. 2019, Nature Reviews Microbiology. “CRISPR–Cas in mobile genetic elements: counter-defence and beyond.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Surveyed CRISPR-Cas components in mobile elements, finding three Tn7-like transposon groups encoding minimal type I systems capable of target recognition but not cleavage, possibly guiding transposon integration</div>
+            </td>
+            <td>
+                <div><strong>CRISPR-Cas in mobile genetic elements: counter-defence and beyond</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature reviews. Microbiology
+ (2019)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/31165781/" target="_blank" rel="noopener">PMID: 31165781</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41579-019-0204-7" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Peters et al. 2017, Proceedings of the National Academy of Sciences. “Recruitment of CRISPR-Cas systems by Tn7-like transposons.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Many Tn7-like transposons carry minimal type I-F or I-B CRISPR-Cas systems, inferred from their genes to bind but not cleave targets, and proposed to direct transposition to the sites that their spacers match</div>
+            </td>
+            <td>
+                <div><strong>Recruitment of CRISPR-Cas systems by Tn7-like transposons</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Proceedings of the National Academy of Sciences of the United States of America
+ (2017)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/28811374/" target="_blank" rel="noopener">PMID: 28811374</a>
+                <a class="pill-link" href="https://doi.org/10.1073/pnas.1709035114" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Petassi et al. 2020, Cell. “Guide RNA Categorization Enables Target Site Choice in Tn7-CRISPR-Cas Transposons.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Across type I-F3 Tn7-like CRISPR-Cas transposons, a spacer matching host DNA about 48 bp beyond the element’s right end was found, usually the last spacer in the array</div>
+            </td>
+            <td>
+                <div><strong>Guide RNA Categorization Enables Target Site Choice in Tn7-CRISPR-Cas Transposons</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Cell
+ (2020)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/33271061/" target="_blank" rel="noopener">PMID: 33271061</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.cell.2020.11.005" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Altae-Tran et al. 2023, Science. “Uncovering the functional diversity of rare CRISPR-Cas systems with deep terascale clustering.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Terascale clustering found Mu transposons with Cas3-less type I-A or inactive Cas12, one with a homing spacer 68 bp past the right end, plus an apparently Cas3-less I-C</div>
+            </td>
+            <td>
+                <div><strong>Uncovering the functional diversity of rare CRISPR-Cas systems with deep terascale clustering</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Science (New York, N.Y.)
+ (2023)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/37995242/" target="_blank" rel="noopener">PMID: 37995242</a>
+                <a class="pill-link" href="https://doi.org/10.1126/science.adi1910" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Rybarski et al. 2021, Proceedings of the National Academy of Sciences. “Metagenomic discovery of CRISPR-associated transposons.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A metagenomic search expanded CRISPR-associated transposon diversity, adding Type I-C and Type IV families and identifying putative non-Tn7 candidates with a nuclease-dead Cas12a or a Cas3-less type I-E Cascade</div>
+            </td>
+            <td>
+                <div><strong>Metagenomic discovery of CRISPR-associated transposons</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Proceedings of the National Academy of Sciences of the United States of America
+ (2021)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/34845024/" target="_blank" rel="noopener">PMID: 34845024</a>
+                <a class="pill-link" href="https://doi.org/10.1073/pnas.2112279118" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Benler et al. 2021, mBio. “Cargo Genes of Tn7-Like Transposons Comprise an Enormous Diversity of Defense Systems, Mobile Genetic Elements, and Antibiotic Resistance Genes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Computational delineation of Tn7-like transposon ends showed nearly all predicted CRISPR-associated transposon insertion sites lay 50–60 bp from the protospacer-containing target site</div>
+            </td>
+            <td>
+                <div><strong>Cargo Genes of Tn7-Like Transposons Comprise an Enormous Diversity of Defense Systems, Mobile Genetic Elements, and Antibiotic Resistance Genes</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  mBio
+ (2021)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/34872347/" target="_blank" rel="noopener">PMID: 34872347</a>
+                <a class="pill-link" href="https://doi.org/10.1128/mbio.02938-21" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Hsieh et al. 2025, Science. “Telomeric transposons are pervasive in linear bacterial genomes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Identified several independently evolved telomeric transposon families in cyanobacteria and Streptomyces, some replacing native telomeres</div>
+            </td>
+            <td>
+                <div><strong>Telomeric transposons are pervasive in linear bacterial genomes</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Science (New York, N.Y.)
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/40048552/" target="_blank" rel="noopener">PMID: 40048552</a>
+                <a class="pill-link" href="https://doi.org/10.1126/science.adp1973" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Makarova et al. 2025, Nature Microbiology. “An updated evolutionary classification of CRISPR–Cas systems including rare variants.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> This updated classification described CAST varieties derived from subtypes I-D, I-C, and IV-A, and a TniQ-lacking I-E5 variant associated with telomeric transposons</div>
+            </td>
+            <td>
+                <div><strong>An updated evolutionary classification of CRISPR-Cas systems including rare variants</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature microbiology
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/41198952/" target="_blank" rel="noopener">PMID: 41198952</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41564-025-02180-8" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Mahata et al. 2024, Nature Microbiology. “Gamma-Mobile-Trio systems are mobile elements rich in bacterial defensive and offensive tools.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Comparative genomics and Vibrio parahaemolyticus experiments showed GMT islands are active mobile elements carrying anti-phage defense systems, T6SS effectors, and antibiotic-resistance genes</div>
+            </td>
+            <td>
+                <div><strong>Gamma-Mobile-Trio systems are mobile elements rich in bacterial defensive and offensive tools</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature microbiology
+ (2024)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/39443754/" target="_blank" rel="noopener">PMID: 39443754</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41564-024-01840-5" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Bardaji et al. 2017, Scientific Reports 7, 46254. “Four genes essential for recombination define GInts, a new type of mobile genomic island widespread in bacteria.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Mutagenesis and a synthetic minimal element showed that the four ginABCD genes were each essential for site-specific integration and excision of GInt islands in Pseudomonas</div>
+            </td>
+            <td>
+                <div><strong>Four genes essential for recombination define GInts, a new type of mobile genomic island widespread in bacteria</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Scientific reports
+ (2017)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/28393892/" target="_blank" rel="noopener">PMID: 28393892</a>
+                <a class="pill-link" href="https://doi.org/10.1038/srep46254" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Rajeev et al. 2009, Microbiology and Molecular Biology Reviews. “Challenging a Paradigm: the Role of DNA Homology in Tyrosine Recombinase Reactions.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A review contrasted lambda integrase, Cre, and Flp, for which a short identical core sequence was important, with tyrosine recombinases that recombined differing cores</div>
+            </td>
+            <td>
+                <div><strong>Challenging a paradigm: the role of DNA homology in tyrosine recombinase reactions</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Microbiology and molecular biology reviews : MMBR
+ (2009)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/19487729/" target="_blank" rel="noopener">PMID: 19487729</a>
+                <a class="pill-link" href="https://doi.org/10.1128/mmbr.00038-08" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Rubio-Cosials et al. 2018, Cell. “Transposase-DNA Complex Structures Reveal Mechanisms for Conjugative Transposition of Antibiotic Resistance.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Structures of the Tn1549 tyrosine transposase explained how DNA distortion and cleavage enabled strand exchange with minimal homology, which appeared to let such transposons insert at diverse sites</div>
+            </td>
+            <td>
+                <div><strong>Transposase-DNA Complex Structures Reveal Mechanisms for Conjugative Transposition of Antibiotic Resistance</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Cell
+ (2018)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/29551265/" target="_blank" rel="noopener">PMID: 29551265</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.cell.2018.02.032" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Kwun et al. 2025, Molecular Biology and Evolution. “Chromosomal Curing Drives an Arms Race Between Bacterial Transformation and Prophage.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In naturally competent pneumococci, recombination with imported DNA deleted each of three prophages about as efficiently as it transferred base substitutions</div>
+            </td>
+            <td>
+                <div><strong>Chromosomal Curing Drives an Arms Race Between Bacterial Transformation and Prophage</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Molecular biology and evolution
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/41269752/" target="_blank" rel="noopener">PMID: 41269752</a>
+                <a class="pill-link" href="https://doi.org/10.1093/molbev/msaf259" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Godeux et al. 2020, Antimicrobial Agents and Chemotherapy. “Scarless Removal of Large Resistance Island AbaR Results in Antibiotic Susceptibility and Increased Natural Transformability in Acinetobacter baumannii.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In two Acinetobacter baumannii strains, removing AbaR islands restored high natural transformability, and the data indicated that island insertion inactivated the transformation gene comM</div>
+            </td>
+            <td>
+                <div><strong>Scarless Removal of Large Resistance Island AbaR Results in Antibiotic Susceptibility and Increased Natural Transformability in Acinetobacter baumannii</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Antimicrobial agents and chemotherapy
+ (2020)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/32778544/" target="_blank" rel="noopener">PMID: 32778544</a>
+                <a class="pill-link" href="https://doi.org/10.1128/aac.00951-20" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Independent Literature Scan -->
+  <section class="card">
+    <h2>4. Independent Literature Scan (PubMed, Europe PMC &amp; OpenAlex)</h2>
+    <p class="muted" style="margin-top:0;">
+      Independent publications and preprints retrieved excluding papers already cited in the Anthropic conjecture card.
+    </p>
+      <p class="muted">No additional un-cited publications matched the high-specificity mechanism queries — supporting novelty.</p>
+  </section>
+
+  <!-- Section 5: Protein / Gene Detailed Annotations -->
+  <section class="card">
+    <h2>5. Detailed Protein &amp; Gene Database Profiles (UniProtKB &amp; NCBI Gene)</h2>
+      <div style="border:1px solid var(--slate-200); border-radius:8px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">Possible CRISPR-guided recombinases</strong>
+            <span class="muted">(Tyrosine recombinases)</span>
+          </div>
+          <div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <!-- Section 6: Wet-Lab Validation Roadmap -->
+  <section class="card">
+    <h2>6. Conclusion &amp; Required Wet-Lab Validation Plan</h2>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+      <span class="badge badge-info">Recommended Stage: Initial Functional Wet-Lab Validation</span>
+      <span class="badge badge-NA">Estimated Complexity: High (RNP biochemistry, NGS cleavage profiling, structural biology, 4–9 months)</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Priority Bench Experiments</h3>
+        <ol style="margin:6px 0 8px 20px; padding:0;">
+            <li style="margin-bottom:6px;">Purify recombinant nuclease + synthetic dual-guide RNA complexes (beyond PURExpress) and quantify cleavage kinetics, divalent metal ion dependence (Mg2+/Mn2+), and overhang geometry by Sanger/NGS runoff sequencing.</li>
+            <li style="margin-bottom:6px;">Reprogram the 5-nt dual-guide regions systematically against a randomized target library (PAM/core depletion assay) to prove programmable retargeting vs. fixed native specificity.</li>
+            <li style="margin-bottom:6px;">Assess genome-wide cleavage specificity and off-target profile (SITE-seq / Digenome-seq) in bacterial and eukaryotic cellular contexts.</li>
+            <li style="margin-bottom:6px;">Solve high-resolution Cryo-EM structure of the ternary nuclease–RNA–dsDNA complex to verify the predicted dual-strand loop pairing and 1–3 bp overlapping core.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Mandatory Controls</h3>
+        <ul>
+            <li>RuvC catalytic triad Asp-to-Ala mutants expressed and purified at matched molar concentrations (with SDS-PAGE/SEC yield quantification).</li>
+            <li>Scrambled guide RNA and mismatched target DNA duplexes at core and flanking positions.</li>
+            <li>Positive benchmark RNA-guided nuclease (e.g., Cas9 or TIGR-Tas homolog).</li>
+        </ul>
+        <h3>Falsification Criteria (Go / No-Go)</h3>
+        <ul>
+            <li>Guide sequence reprogramming fails to redirect dsDNA cleavage predictably across arbitrary 7–9 bp target sequences.</li>
+            <li>Observed cleavage in cell-free extracts disappears upon purification to homogeneity or is independent of the predicted RNA stem-loop.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Reproducibility & Audit Trail -->
+  <section class="card">
+    <h2>7. Reproducibility &amp; Query Audit Trail</h2>
+    <div class="mono muted" style="font-size:12px; margin-bottom:8px;">
+      Run ID: #265 ·
+      Audited UTC: 2026-12-19 15:38:00 UTC ·
+      Input SHA-256: b98177d9fa02e97e34b8f93dc68844c25b379b3854d598e386c2669a3fc2d79d
+    </div>
+    <details>
+      <summary style="cursor:pointer; font-weight:600; color:var(--navy-soft);">
+        Inspect exact API queries executed (4 calls)
+      </summary>
+      <ul class="mono" style="margin-top:8px; font-size:12px; color:var(--slate-700);">
+          <li>EuropePMC batch citation lookup: 14 DOIs, 0 PMCIDs, 0 PMIDs</li>
+          <li>PubMed search: (&#34;Possible CRISPR-guided recombinases&#34;[Title/Abstract]) AND (&#34;Possible CRISPR-guided recombinases&#34;)</li>
+          <li>EuropePMC search (incl. preprints): (&#34;Possible CRISPR-guided recombinases&#34;) AND (&#34;Possible CRISPR-guided recombinases&#34;)</li>
+          <li>OpenAlex multidisciplinary fallback search: Possible CRISPR-guided recombinases Possible CRISPR-guided recombinases</li>
+      </ul>
+    </details>
+  </section>
+
+  <script>
+    (function () {
+      const backLink = document.getElementById('backToDashboardLink');
+      if (!backLink) return;
+      try {
+        const saved = JSON.parse(sessionStorage.getItem('cca_dashboard_state_v2') || '{}') || {};
+        const params = new URLSearchParams();
+        if (saved.light) params.set('light', saved.light);
+        if (saved.org) params.set('org', saved.org);
+        if (saved.chapter) params.set('chapter', saved.chapter);
+        if (saved.status) params.set('status', saved.status);
+        if (saved.sort && saved.sort !== 'catalog_order') params.set('sort', saved.sort);
+        if (saved.q) params.set('q', saved.q);
+        if (saved.view && saved.view !== 'cards') params.set('view', saved.view);
+        const qs = params.toString();
+        if (qs) backLink.href = '../index.html?' + qs;
+      } catch (_) {}
+    })();
+  </script>
+  </main>
+
+  <footer>
+    100% deterministic scientific audit generated by <strong>Claude Conjectures Auditor v0.2.0</strong>.
+    Verified exclusively against primary scientific registries: PubMed, Europe PMC, Crossref, DataCite, OpenAlex, UniProtKB, NCBI Gene, and ClinVar.
+  </footer>
+</body>
+</html>

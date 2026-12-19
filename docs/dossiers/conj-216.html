@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Dossier: CONJ-216 — Two lineages of sediment RNA viruses may infect Asgard archaea, previously linked only to DNA viruses</title>
+  <style>
+    :root {
+      --navy: #0b192c;
+      --navy-soft: #1e3a5f;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+
+      /* 4-Tier Severity Palette */
+      --green-bg: #ecfdf5;
+      --green-fg: #065f46;
+      --green-bd: #10b981;
+
+      --amber-bg: #fffbeb;
+      --amber-fg: #92400e;
+      --amber-bd: #f59e0b;
+
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+      --red-bd: #ef4444;
+
+      --gray-bg: #f1f5f9;
+      --gray-fg: #334155;
+      --gray-bd: #64748b;
+
+      --blue-bg: #eff6ff;
+      --blue-fg: #1d4ed8;
+      --blue-bd: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: linear-gradient(135deg, #0b192c 0%, #162e4d 100%);
+      color: #ffffff;
+      padding: 15px 28px;
+      border-bottom: 3px solid #3b82f6;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(11, 25, 44, 0.16);
+    }
+    .topbar-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      font-size: 15.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-tag {
+      background: rgba(59, 130, 246, 0.24);
+      border: 1px solid rgba(147, 197, 253, 0.4);
+      color: #bfdbfe;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .topbar-meta { font-size: 12.5px; color: #cbd5e1; }
+    .topbar a { color: #bfdbfe; font-weight: 600; }
+
+    .container {
+      max-width: 1260px;
+      margin: 22px auto 52px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    h1 { font-size: 24px; margin: 0 0 6px; color: var(--navy); line-height: 1.25; }
+    h2 {
+      font-size: 14.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--navy-soft);
+      border-bottom: 2px solid var(--slate-100);
+      padding-bottom: 8px;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 14.5px; color: var(--slate-900); margin: 14px 0 6px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11.5px;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-GREEN, .badge-PASS { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-AMBER, .badge-YELLOW, .badge-WARN { background: var(--amber-bg); color: var(--amber-fg); border-color: var(--amber-bd); }
+    .badge-RED, .badge-FAIL { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-GRAY { background: var(--gray-bg); color: var(--gray-fg); border-color: var(--gray-bd); }
+    .badge-NA { background: var(--slate-100); color: var(--slate-500); border-color: var(--slate-200); }
+    .badge-info { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); font-weight: 600; }
+
+    .pill-link {
+      display: inline-block;
+      padding: 3px 9px;
+      margin: 2px 4px 2px 0;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+      border: 1px solid var(--blue-bd);
+      transition: background 0.12s ease;
+    }
+    .pill-link:hover { background: #dbeafe; text-decoration: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--navy-soft);
+      font-weight: 700;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tr:hover td { background: #f8fafc; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; background: #2563eb; border-radius: 999px; }
+    .bar-fill-green { background: #10b981; }
+    .bar-fill-amber { background: #f59e0b; }
+    .bar-fill-red { background: #ef4444; }
+    .bar-fill-gray { background: #64748b; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 8px;
+      border-left: 4px solid;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .alert-RED { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
+    .alert-AMBER, .alert-YELLOW { background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber-fg); }
+    .alert-GREEN { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-fg); }
+    .alert-GRAY { background: var(--gray-bg); border-color: var(--gray-bd); color: var(--gray-fg); }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .muted { color: var(--slate-500); }
+    ul { margin: 6px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 5px; }
+
+    footer {
+      max-width: 1260px;
+      margin: 0 auto 40px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      .topbar { position: static; background: #0b192c !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; break-inside: avoid; border: 1px solid #cbd5e1; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        Claude Conjectures Auditor
+        <span class="brand-tag">Deterministic Primary-Registry Audit</span>
+      </div>
+      <div class="topbar-meta">
+  <a id="backToDashboardLink" href="../index.html" class="no-print">&larr; Portfolio Dashboard</a> &nbsp;|&nbsp;
+        <a href="https://github.com/papipablito7/claude-conjectures-auditor" target="_blank" rel="noopener" class="no-print">GitHub Repo &#8599;</a> &nbsp;|&nbsp;
+        Generated 2026-12-19 18:55:41 UTC · v0.2.0
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+  <!-- Executive Header Card -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+      <div style="flex:1; min-width:300px;">
+        <div class="mono muted" style="margin-bottom:4px;">
+          DOSSIER ID: <strong>CONJ-216</strong>
+ · Official Catalog Pos #199          · Catalog I &gt; Chapter VI: Mobile DNA and gene transfer
+ · Version: 2026-12-17        </div>
+        <h1>Two lineages of sediment RNA viruses may infect Asgard archaea, previously linked only to DNA viruses</h1>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="badge badge-info">Phages and archaeal viruses</span>
+          <span class="badge badge-info">rna_guided_nuclease</span>
+            <span class="badge badge-NA">Non-Human Scope</span>
+          <span class="badge badge-NA">Audit Confidence: HIGH</span>
+              <span class="badge badge-NA">Archaea</span>
+              <span class="badge badge-NA">Phages</span>
+              <span class="badge badge-NA">RNA-guided systems</span>
+              <span class="badge badge-NA">Immunity and defense</span>
+              <span class="badge badge-NA">Marine</span>
+              <span class="badge badge-NA">CRISPR</span>
+              <span class="badge badge-NA">Eukaryote origins</span>
+            <a class="pill-link" href="https://conjectures.claude.com/genome-gazing/216" target="_blank" rel="noopener">Official Anthropic Catalog Entry &#8599;</a>
+        </div>
+      </div>
+
+      <div style="text-align:right; min-width:230px;">
+        <span class="badge badge-AMBER" style="font-size:13.5px; padding:7px 14px;">
+&#9650;
+          AMBER
+        </span>
+        <div style="margin-top:8px;">
+          <span style="font-size:32px; font-weight:800; color:var(--navy);">84.4</span>
+          <span class="muted" style="font-size:15px;">/ 100</span>
+        </div>
+        <div class="muted" style="font-size:12px;">Evidence &amp; Traceability Index</div>
+      </div>
+    </div>
+
+    <div class="alert alert-AMBER" style="margin-top:16px; margin-bottom:0;">
+      <strong>AMBER — Manual Review Required</strong><br>
+      Traceable in primary scientific registries with zero confirmed red alerts, but requires expert review or wet-lab validation (computational-only evidence, erratum/preprint note, low lexical overlap, aggregate data provenance, or internal stress-test caveat).
+    </div>
+
+  </section>
+
+  <!-- Severity-Classified Flags (RED Confirmed / AMBER Manual Review / GRAY Technical Error) -->
+  <section class="card">
+    <h2>Severity-Classified Audit Flags</h2>
+      <div class="alert alert-AMBER">
+        <strong>
+          [MANUAL REVIEW (AMBER) · IN_SILICO_ONLY]
+          Manual review: Computational-only (in silico) hypothesis
+        </strong><br>
+        No wet-lab validation reported yet; awaits experimental confirmation.
+      </div>
+  </section>
+
+  <!-- Section 1: Claim vs Verified Primary Evidence -->
+  <section class="card">
+    <h2>1. Original Claude Conjecture vs. Verified Primary-Registry Evidence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Audit Dimension</th>
+          <th style="width:41%;">Original Claim (Anthropic Catalog)</th>
+          <th style="width:41%;">Independent Verification Findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Hypothesis &amp; Mechanism</strong></td>
+          <td>
+            <p style="margin:0 0 8px;">RNA viruses infect bacteria and eukaryotes, but none has been isolated from an archaeon. Even in Asgard archaea, which are among the closest living relatives of eukaryotes, every virus described so far has a DNA genome. If the conjecture is correct, the first exceptions would be RNA viruses hosted by SOKP01, an uncultured Asgard family (class Lokiarchaeia) from marine and marsh sediments. The earliest eukaryotes could then have inherited RNA viruses from their archaeal ancestor.</p>
+            <p style="margin:0;" class="muted"><strong>Proposed mechanism:</strong> Sequence data have tentatively linked RNA viruses to various archaeal hosts [1][2][3][4][5], but none of these hosts is an Asgard archaeon. Moreover, one reconstruction traces the viruses of the last eukaryotic common ancestor to bacterial rather than archaeal viruses [6]. However, sediment metagenomes now point to a candidate Asgard host, the uncultured family SOKP01 of the class Lokiarchaeia. Twenty-five CRISPR spacers, mostly from this family, match two lineages of RNA viruses (Fig. 1a). To test whether other microbes record these viruses, a blind search compared 1.2 million prokaryotic spacers with target sequences chosen on the basis of earlier matches to Asgard spacers. Lokiarchaeia supplied only 16% of the spacers searched but all 22 stringent matches to the viruses’ polymerase-encoding genome segments (Fig. 1b). The viruses also share a habitat with SOKP01, and their ribosome-binding motifs are more typical of archaea than of bacteria. SOKP01 may thus host both virus lineages (</p>
+          </td>
+          <td>
+            <p style="margin:0 0 8px;"><strong>Primary literature scan:</strong>
+              0 independent PubMed / Europe PMC / OpenAlex hits evaluated
+              (0 contradiction signals,
+              0 high-specificity prior-art overlaps).
+            </p>
+            <p style="margin:0;"><strong>Anthropic validation disclosure:</strong>
+                Computational / archival reanalysis only (no wet-lab validation reported).
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Target Entities &amp; Data Accessions</strong></td>
+          <td>
+            <ul>
+                <li>
+                  <strong>Candidate RNA viruses of Lokiarchaeia</strong>
+                </li>
+            </ul>
+              <div class="muted" style="font-size:12px; margin-top:6px;">
+                <strong>Primary repository accessions cited (25):</strong>
+                <span class="mono">DRR851383, ERR14949582, ERR14949589, GCA_004196275.1, GCA_019057865.1, PRJNA1021937, SRR10482247, SRR11828459, SRR11829101, SRR11829260, SRR12659085, SRR14039795, SRR25689500, SRR26215675&hellip;</span>
+              </div>
+          </td>
+          <td>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed var(--slate-200);">
+                <strong>Candidate RNA viruses of Lokiarchaeia</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">novel_or_unindexed</span><br>
+                  <span class="muted">Not indexed as a single UniProtKB protein entry.</span><br>
+                <span class="muted" style="font-size:12.5px;">Not indexed as a single UniProtKB/NCBI Gene entry (typical for metagenomic/phage families or non-genomic datasets; verify primary repository accessions).</span>
+              </div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Human Clinical Relevance (ClinVar)</strong></td>
+          <td>
+              Non-human organism (Phages and archaeal viruses).
+          </td>
+          <td>
+              <span class="badge badge-NA">N/A — Non-Human Organism</span>
+              <div class="muted" style="margin-top:4px; font-size:12.5px;">Not applicable — target organism is non-human (Phages and archaeal viruses). Clinical weight redistributed to database &amp; literature dimensions.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Computational Evidence &amp; Limitations Noted by Anthropic</strong></td>
+          <td>
+            <strong>Bioinformatic evidence:</strong>
+            <ul>
+                <li>A search of RNA contigs, mainly from sediment, found targets for 32 spacers from putative SOKP01 arrays. Most mismatches between the spacers and their targets (67 of 80) fell at third codon positions (Fig. 2b), a bias that argues against chance similarity and is expected if the spacers came from close relatives of the sampled viruses. Seven of the 32 spacers were set aside because their targets could not be assigned to a lineage, were duplicated,</li>
+                <li>A blind search of 1.2 million prokaryotic spacers, with source taxa concealed, tested whether other microbes record the same viruses. Lokiarchaeia supplied only 16% of the spacers searched but all 22 stringent matches to the viruses’ polymerase-encoding segments (Fig. 1b), and decoy sequences did not yield any stringent match. The targets of this search had been chosen on the basis of earlier matches to Asgard spacers, but Lokiarchaeia also predo</li>
+                <li>A virus should occur where its host does, so the viruses and SOKP01 were sought in 3,670 RNA-seq libraries from a collection enriched for Asgard archaea. SOKP01 was present (above 0.01% of rRNA) in 165 of the 168 virus-positive libraries but in only 42% of all libraries (Fig. 4). However, it was also present in 85% of virus-negative libraries from the same studies, and the association largely disappeared after libraries were matched by study. Mor</li>
+                <li>As expected for double-stranded RNA, the minus strand supplied 40–59% of the reads from each viral segment in one strand-specific RNA-seq library, compared with 0.3% for 16S rRNA (Fig. 5a). Moreover, searches of 49 DNA assemblies from sediment did not find a copy of either lineage. The viral RNA appears to be translated in a prokaryote, because Shine–Dalgarno-type ribosome-binding motifs preceded over one-third of viral gene starts (48 of 129), c</li>
+            </ul>
+          </td>
+          <td>
+            <strong>Limitations disclosed by Anthropic:</strong>
+            <ul>
+                <li>Spacers can reflect exposure without infection [9], so SOKP01 could be recording its neighbors’ viruses. Array assignment to SOKP01 is uncertain, few spacers meet a strict host cutoff, and spacer acquisition from RNA is unshown in SOKP01.</li>
+                <li>Lokiarchaeia could dominate the spacer matches merely by being oversampled. Bacterial hosts remain possible, because even the largest search failed its positive control, and a looser, protein-level search matched some bacterial spacers to these viruses.</li>
+                <li>The viruses may have different hosts, because other microbes sometimes tracked viral abundance more closely than SOKP01 did. One spacer-matched lineage 1 virus occurred in oxidized soil that contained almost no Asgard DNA.</li>
+                <li>The hosts could still be bacteria, which can use both ribosome-binding motifs. The proposed host, SOKP01, fell short of the expected top 5% when families were ranked by fit to the viral motifs.</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Score Breakdown & Audit Checklist -->
+  <section class="card">
+    <h2>2. Evidence &amp; Traceability Score Breakdown</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Weighted Scoring Dimensions</h3>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Citation Traceability &amp; Integrity</strong>
+              <span>
+                  <strong>100.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +25.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 100.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">14/14 resolvable citations verified across primary registries (0 confirmed 404, 0 retracted, 0 errata, 0 preprints, 0 API errors; avg lexical overlap 0.98).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Database Grounding &amp; Provenance</strong>
+              <span>
+                  <strong>82.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +24.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 82.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Anchored by 25 persistent public repository accession(s) (RefSeq/GenBank/SRA/OpenNeuro/PMC/PDB/Ensembl/DOI).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Literature Novelty (Prior Art &amp; Refutation)</strong>
+              <span>
+                  <strong>92.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +27.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 92.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Scanned 0 independent primary-literature hits; no direct refutation or duplicate mechanism discovery detected.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Human Clinical Relevance (ClinVar)</strong>
+              <span>
+                  <span class="muted">N/A (redistributed)</span>
+              </span>
+            </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">N/A — Non-human organism (Phages and archaeal viruses); clinical weight redistributed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Experimental Maturity (In Silico vs. Wet-Lab)</strong>
+              <span>
+                  <strong>48.0</strong>/100
+                  <span class="muted">(w=15% &rarr; +7.2)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-amber"
+                     style="width: 48.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+          </div>
+      </div>
+
+      <div>
+        <h3>Regulatory Audit Checklist</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Status</th>
+              <th>Verification Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td class="mono"><strong>CIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Declared PMIDs/DOIs/PMCIDs resolve across Europe PMC, Crossref, DataCite &amp; OpenAlex</div>
+                  <div class="muted" style="font-size:12px;">14/14 resolvable citations verified across primary registries (0 confirmed 404, 0 retracted, 0 errata, 0 preprints, 0 API errors; avg lexical overlap 0.98).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>DB-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Target entity or dataset anchored in UniProtKB, NCBI Gene, or persistent primary repository IDs</div>
+                  <div class="muted" style="font-size:12px;">Anchored by 25 persistent public repository accession(s) (RefSeq/GenBank/SRA/OpenNeuro/PMC/PDB/Ensembl/DOI).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>LIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Independent PubMed, Europe PMC &amp; OpenAlex scan shows no refutation or duplicate mechanism</div>
+                  <div class="muted" style="font-size:12px;">Scanned 0 independent primary-literature hits; no direct refutation or duplicate mechanism discovery detected.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>CLIN-01</strong></td>
+                <td><span class="badge badge-NA">NA</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Human gene checked against ClinVar for pathogenic variants and disease associations</div>
+                  <div class="muted" style="font-size:12px;">N/A — Non-human organism (Phages and archaeal viruses); clinical weight redistributed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>EXP-01</strong></td>
+                <td><span class="badge badge-AMBER">AMBER</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Distinguishes computational-only predictions from actively tested or wet-lab supported claims</div>
+                  <div class="muted" style="font-size:12px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Citation Verification -->
+  <section class="card">
+    <h2>3. Declared Citation Traceability Audit (14 References)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:15%;">Severity / Status</th>
+          <th style="width:31%;">Cited Reference &amp; Claimed Finding</th>
+          <th style="width:34%;">Resolved Official Registry Metadata</th>
+          <th style="width:20%;">Direct Audit Links</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Bolduc et al. 2012, Journal of Virology. “Identification of Novel Positive-Strand RNA Viruses by Metagenomic Analysis of Archaea-Dominated Yellowstone Hot Springs.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Metagenomic sequencing of archaea-dominated acidic Yellowstone hot springs recovered divergent RNA-dependent RNA polymerase contigs, suggesting that hyperthermophilic archaea are the likely hosts of previously unknown viruses with positive-strand RNA genomes; 46 CRISPR spacers, 44 with Sulfolobus-like repeats, matched the RNA metagenome exactly, though not its contigs resembling eukaryotic RNA viruses, and residual viral DNA, thought unlikely, could not be fully excluded</div>
+            </td>
+            <td>
+                <div><strong>Identification of novel positive-strand RNA viruses by metagenomic analysis of archaea-dominated Yellowstone hot springs</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Journal of virology
+ (2012)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/22379100/" target="_blank" rel="noopener">PMID: 22379100</a>
+                <a class="pill-link" href="https://doi.org/10.1128/jvi.07196-11" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Wang et al. 2015, SpringerPlus. “Diversity of putative archaeal RNA viruses in metagenomic datasets of a yellowstone acidic hot spring.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Nine contigs of putative archaeal RNA viruses assembled from a Yellowstone acidic hot spring lacked the Sulfolobales-associated CRISPR direct repeats, leaving whether Sulfolobus is the host undetermined</div>
+            </td>
+            <td>
+                <div><strong>Diversity of putative archaeal RNA viruses in metagenomic datasets of a yellowstone acidic hot spring</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  SpringerPlus
+ (2015)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/25918685/" target="_blank" rel="noopener">PMID: 25918685</a>
+                <a class="pill-link" href="https://doi.org/10.1186/s40064-015-0973-z" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Zhang et al. 2026, Environmental Science &amp; Technology. “Insights Gained by High-throughput Chromosome Conformation Capture (Hi-C) into the Viral Modulation of Methane Production in Anaerobic Digestion.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Hi-C in thermophilic anaerobic digesters linked four RNA viral OTUs to Methanoculleus thermophilus, claimed as first omics evidence of RNA phages infecting methanogens, though unvalidated experimentally</div>
+            </td>
+            <td>
+                <div><strong>Insights Gained by High-throughput Chromosome Conformation Capture (Hi-C) into the Viral Modulation of Methane Production in Anaerobic Digestion</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Environmental science &amp; technology
+ (2026)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/42422958/" target="_blank" rel="noopener">PMID: 42422958</a>
+                <a class="pill-link" href="https://doi.org/10.1021/acs.est.6c03952" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Gao et al. 2026, Nature Communications. “Diversity and distinctive characteristics of the global RNA virome in urban and peri-urban environments.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Urban RNA virome survey with CRISPR spacer matches to 423 bacterial and 28 archaeal hosts</div>
+            </td>
+            <td>
+                <div><strong>Diversity and distinctive characteristics of the global RNA virome in urban and peri-urban environments</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature communications
+ (2026)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/42463489/" target="_blank" rel="noopener">PMID: 42463489</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41467-026-73605-z" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=0.88</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Liu et al. 2025, National Science Review. “Diverse novel RNA viruses in the cryosphere of the Tibetan Plateau.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> RNA viruses of the Tibetan Plateau cryosphere, with one contig linked to a Halobellus genome</div>
+            </td>
+            <td>
+                <div><strong>Diverse novel RNA viruses in the cryosphere of the Tibetan Plateau</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  National science review
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 0.88).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/41190010/" target="_blank" rel="noopener">PMID: 41190010</a>
+                <a class="pill-link" href="https://doi.org/10.1093/nsr/nwaf361" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=0.88</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Krupovic et al. 2023, Nature Microbiology. “The virome of the last eukaryotic common ancestor and eukaryogenesis.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The study reconstructed the virome of the last eukaryotic common ancestor and considered its bearing on eukaryogenesis</div>
+            </td>
+            <td>
+                <div><strong>The virome of the last eukaryotic common ancestor and eukaryogenesis</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature microbiology
+ (2023)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 0.88).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/37127702/" target="_blank" rel="noopener">PMID: 37127702</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41564-023-01378-y" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Silas et al. 2016, Science. “Direct CRISPR spacer acquisition from RNA by a natural reverse transcriptase–Cas1 fusion protein.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In Marinomonas mediterranea, a natural reverse transcriptase–Cas1 fusion acquired RNA spacers in vivo in an RT-dependent manner, ligating RNA into CRISPR arrays in vitro before reverse transcription</div>
+            </td>
+            <td>
+                <div><strong>Direct CRISPR spacer acquisition from RNA by a natural reverse transcriptase-Cas1 fusion protein</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Science (New York, N.Y.)
+ (2016)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/26917774/" target="_blank" rel="noopener">PMID: 26917774</a>
+                <a class="pill-link" href="https://doi.org/10.1126/science.aad4234" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Gu et al. 2026, Microbiome. “Expansion of the Asgard archaeal virome and defensome provides insights into virus-host interactions.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Spacer matching predicted 23 viruses of Asgard archaea, with new groups in two realms of DNA viruses</div>
+            </td>
+            <td>
+                <div><strong>Expansion of the Asgard archaeal virome and defensome provides insights into virus-host interactions</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Microbiome
+ (2026)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/42934712/" target="_blank" rel="noopener">PMID: 42934712</a>
+                <a class="pill-link" href="https://doi.org/10.1186/s40168-026-02481-y" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Hwang et al. 2023, Nature Microbiology. “Viruses interact with hosts that span distantly related microbial domains in dense hydrothermal mats.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Hydrothermal mat metagenomes showed bacteria and archaea, including syntrophic ANME-1 and sulfate reducers, carrying CRISPR spacers against the same viruses, suggesting spacers can reflect exposure without infection</div>
+            </td>
+            <td>
+                <div><strong>Viruses interact with hosts that span distantly related microbial domains in dense hydrothermal mats</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature microbiology
+ (2023)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/37024618/" target="_blank" rel="noopener">PMID: 37024618</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41564-023-01347-5" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Bastiaanssen et al. 2024, Nature Communications. “RNA-guided RNA silencing by an Asgard archaeal Argonaute.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The lokiarchaeal Argonaute HrAgo1 shared an origin with eukaryotic PIWI proteins and mediated RNA-guided RNA cleavage, whereas known prokaryotic Argonautes used DNA as guide, target, or both</div>
+            </td>
+            <td>
+                <div><strong>RNA-guided RNA silencing by an Asgard archaeal Argonaute</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature communications
+ (2024)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/38951509/" target="_blank" rel="noopener">PMID: 38951509</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41467-024-49452-1" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Campo et al. 2016, PLoS Pathogens. “Small RNA-Based Antiviral Defense in the Phytopathogenic Fungus Colletotrichum higginsianum.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In Colletotrichum higginsianum, the Argonaute AGO1 was loaded with small RNAs from a double-stranded RNA virus related to partitiviruses, and deleting ago1 derepressed the virus</div>
+            </td>
+            <td>
+                <div><strong>Small RNA-Based Antiviral Defense in the Phytopathogenic Fungus Colletotrichum higginsianum</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  PLoS pathogens
+ (2016)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/27253323/" target="_blank" rel="noopener">PMID: 27253323</a>
+                <a class="pill-link" href="https://doi.org/10.1371/journal.ppat.1005640" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Luque et al. 2018, Viruses. “Capsid Structure of dsRNA Fungal Viruses.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Most double-stranded RNA viruses of fungi were described as lacking an extracellular stage and spreading by cytoplasmic interchange, with capsids that stayed intact throughout the viral cycle</div>
+            </td>
+            <td>
+                <div><strong>Capsid Structure of dsRNA Fungal Viruses</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Viruses
+ (2018)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/30205532/" target="_blank" rel="noopener">PMID: 30205532</a>
+                <a class="pill-link" href="https://doi.org/10.3390/v10090481" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Sivabalasarma et al. 2021, Frontiers in Microbiology. “Analysis of Cell–Cell Bridges in Haloferax volcanii Using Electron Cryo-Tomography Reveal a Continuous Cytoplasm and S-Layer.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In the archaeon Haloferax volcanii, bridges connected mating cells through a continuous cytoplasm that contained ribosomes</div>
+            </td>
+            <td>
+                <div><strong>Analysis of Cell-Cell Bridges in Haloferax volcanii Using Electron Cryo-Tomography Reveal a Continuous Cytoplasm and S-Layer</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Frontiers in microbiology
+ (2020)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/33519769/" target="_blank" rel="noopener">PMID: 33519769</a>
+                <a class="pill-link" href="https://doi.org/10.3389/fmicb.2020.612239" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Rodrigues-Oliveira et al. 2022, Nature. “Actin cytoskeleton and complex cell architecture in an Asgard archaeon.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In an enrichment culture, the Asgard archaeon Candidatus Lokiarchaeum ossiferum divided every 7–14 days and had a single membrane and a network of branched protrusions</div>
+            </td>
+            <td>
+                <div><strong>Actin cytoskeleton and complex cell architecture in an Asgard archaeon</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature
+ (2023)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/36544020/" target="_blank" rel="noopener">PMID: 36544020</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41586-022-05550-y" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Independent Literature Scan -->
+  <section class="card">
+    <h2>4. Independent Literature Scan (PubMed, Europe PMC &amp; OpenAlex)</h2>
+    <p class="muted" style="margin-top:0;">
+      Independent publications and preprints retrieved excluding papers already cited in the Anthropic conjecture card.
+    </p>
+      <p class="muted">No additional un-cited publications matched the high-specificity mechanism queries — supporting novelty.</p>
+  </section>
+
+  <!-- Section 5: Protein / Gene Detailed Annotations -->
+  <section class="card">
+    <h2>5. Detailed Protein &amp; Gene Database Profiles (UniProtKB &amp; NCBI Gene)</h2>
+      <div style="border:1px solid var(--slate-200); border-radius:8px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">Candidate RNA viruses of Lokiarchaeia</strong>
+            <span class="muted">(Phages and archaeal viruses)</span>
+          </div>
+          <div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <!-- Section 6: Wet-Lab Validation Roadmap -->
+  <section class="card">
+    <h2>6. Conclusion &amp; Required Wet-Lab Validation Plan</h2>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+      <span class="badge badge-info">Recommended Stage: Initial Functional Wet-Lab Validation</span>
+      <span class="badge badge-NA">Estimated Complexity: High (RNP biochemistry, NGS cleavage profiling, structural biology, 4–9 months)</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Priority Bench Experiments</h3>
+        <ol style="margin:6px 0 8px 20px; padding:0;">
+            <li style="margin-bottom:6px;">Purify recombinant nuclease + synthetic dual-guide RNA complexes (beyond PURExpress) and quantify cleavage kinetics, divalent metal ion dependence (Mg2+/Mn2+), and overhang geometry by Sanger/NGS runoff sequencing.</li>
+            <li style="margin-bottom:6px;">Reprogram the 5-nt dual-guide regions systematically against a randomized target library (PAM/core depletion assay) to prove programmable retargeting vs. fixed native specificity.</li>
+            <li style="margin-bottom:6px;">Assess genome-wide cleavage specificity and off-target profile (SITE-seq / Digenome-seq) in bacterial and eukaryotic cellular contexts.</li>
+            <li style="margin-bottom:6px;">Solve high-resolution Cryo-EM structure of the ternary nuclease–RNA–dsDNA complex to verify the predicted dual-strand loop pairing and 1–3 bp overlapping core.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Mandatory Controls</h3>
+        <ul>
+            <li>RuvC catalytic triad Asp-to-Ala mutants expressed and purified at matched molar concentrations (with SDS-PAGE/SEC yield quantification).</li>
+            <li>Scrambled guide RNA and mismatched target DNA duplexes at core and flanking positions.</li>
+            <li>Positive benchmark RNA-guided nuclease (e.g., Cas9 or TIGR-Tas homolog).</li>
+        </ul>
+        <h3>Falsification Criteria (Go / No-Go)</h3>
+        <ul>
+            <li>Guide sequence reprogramming fails to redirect dsDNA cleavage predictably across arbitrary 7–9 bp target sequences.</li>
+            <li>Observed cleavage in cell-free extracts disappears upon purification to homogeneity or is independent of the predicted RNA stem-loop.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Reproducibility & Audit Trail -->
+  <section class="card">
+    <h2>7. Reproducibility &amp; Query Audit Trail</h2>
+    <div class="mono muted" style="font-size:12px; margin-bottom:8px;">
+      Run ID: #175 ·
+      Audited UTC: 2026-12-19 15:37:38 UTC ·
+      Input SHA-256: d76db73b2b1aec88b04818d80d986a899e0830f3a689de52d48e5f6d9f5f060e
+    </div>
+    <details>
+      <summary style="cursor:pointer; font-weight:600; color:var(--navy-soft);">
+        Inspect exact API queries executed (4 calls)
+      </summary>
+      <ul class="mono" style="margin-top:8px; font-size:12px; color:var(--slate-700);">
+          <li>EuropePMC batch citation lookup: 13 DOIs, 1 PMCIDs, 0 PMIDs</li>
+          <li>PubMed search: (&#34;Candidate RNA viruses of Lokiarchaeia&#34;[Title/Abstract]) AND (&#34;Candidate RNA viruses of Lokiarchaeia&#34; OR &#34;Phages and archaeal viruses&#34; OR &#34;Eukaryote origins&#34;)</li>
+          <li>EuropePMC search (incl. preprints): (&#34;Candidate RNA viruses of Lokiarchaeia&#34;) AND (&#34;Candidate RNA viruses of Lokiarchaeia&#34; OR &#34;Phages and archaeal viruses&#34; OR &#34;Eukaryote origins&#34;)</li>
+          <li>OpenAlex multidisciplinary fallback search: Candidate RNA viruses of Lokiarchaeia Candidate RNA viruses of Lokiarchaeia Phages and archaeal viruses</li>
+      </ul>
+    </details>
+  </section>
+
+  <script>
+    (function () {
+      const backLink = document.getElementById('backToDashboardLink');
+      if (!backLink) return;
+      try {
+        const saved = JSON.parse(sessionStorage.getItem('cca_dashboard_state_v2') || '{}') || {};
+        const params = new URLSearchParams();
+        if (saved.light) params.set('light', saved.light);
+        if (saved.org) params.set('org', saved.org);
+        if (saved.chapter) params.set('chapter', saved.chapter);
+        if (saved.status) params.set('status', saved.status);
+        if (saved.sort && saved.sort !== 'catalog_order') params.set('sort', saved.sort);
+        if (saved.q) params.set('q', saved.q);
+        if (saved.view && saved.view !== 'cards') params.set('view', saved.view);
+        const qs = params.toString();
+        if (qs) backLink.href = '../index.html?' + qs;
+      } catch (_) {}
+    })();
+  </script>
+  </main>
+
+  <footer>
+    100% deterministic scientific audit generated by <strong>Claude Conjectures Auditor v0.2.0</strong>.
+    Verified exclusively against primary scientific registries: PubMed, Europe PMC, Crossref, DataCite, OpenAlex, UniProtKB, NCBI Gene, and ClinVar.
+  </footer>
+</body>
+</html>

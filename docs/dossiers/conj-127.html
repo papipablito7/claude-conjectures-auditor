@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Dossier: CONJ-127 — The lysine codons AAA and AAG may specify different forms of lysine in some soil bacteria</title>
+  <style>
+    :root {
+      --navy: #0b192c;
+      --navy-soft: #1e3a5f;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+
+      /* 4-Tier Severity Palette */
+      --green-bg: #ecfdf5;
+      --green-fg: #065f46;
+      --green-bd: #10b981;
+
+      --amber-bg: #fffbeb;
+      --amber-fg: #92400e;
+      --amber-bd: #f59e0b;
+
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+      --red-bd: #ef4444;
+
+      --gray-bg: #f1f5f9;
+      --gray-fg: #334155;
+      --gray-bd: #64748b;
+
+      --blue-bg: #eff6ff;
+      --blue-fg: #1d4ed8;
+      --blue-bd: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: linear-gradient(135deg, #0b192c 0%, #162e4d 100%);
+      color: #ffffff;
+      padding: 15px 28px;
+      border-bottom: 3px solid #3b82f6;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(11, 25, 44, 0.16);
+    }
+    .topbar-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      font-size: 15.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-tag {
+      background: rgba(59, 130, 246, 0.24);
+      border: 1px solid rgba(147, 197, 253, 0.4);
+      color: #bfdbfe;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .topbar-meta { font-size: 12.5px; color: #cbd5e1; }
+    .topbar a { color: #bfdbfe; font-weight: 600; }
+
+    .container {
+      max-width: 1260px;
+      margin: 22px auto 52px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    h1 { font-size: 24px; margin: 0 0 6px; color: var(--navy); line-height: 1.25; }
+    h2 {
+      font-size: 14.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--navy-soft);
+      border-bottom: 2px solid var(--slate-100);
+      padding-bottom: 8px;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 14.5px; color: var(--slate-900); margin: 14px 0 6px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11.5px;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-GREEN, .badge-PASS { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-AMBER, .badge-YELLOW, .badge-WARN { background: var(--amber-bg); color: var(--amber-fg); border-color: var(--amber-bd); }
+    .badge-RED, .badge-FAIL { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-GRAY { background: var(--gray-bg); color: var(--gray-fg); border-color: var(--gray-bd); }
+    .badge-NA { background: var(--slate-100); color: var(--slate-500); border-color: var(--slate-200); }
+    .badge-info { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); font-weight: 600; }
+
+    .pill-link {
+      display: inline-block;
+      padding: 3px 9px;
+      margin: 2px 4px 2px 0;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+      border: 1px solid var(--blue-bd);
+      transition: background 0.12s ease;
+    }
+    .pill-link:hover { background: #dbeafe; text-decoration: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--navy-soft);
+      font-weight: 700;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tr:hover td { background: #f8fafc; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; background: #2563eb; border-radius: 999px; }
+    .bar-fill-green { background: #10b981; }
+    .bar-fill-amber { background: #f59e0b; }
+    .bar-fill-red { background: #ef4444; }
+    .bar-fill-gray { background: #64748b; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 8px;
+      border-left: 4px solid;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .alert-RED { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
+    .alert-AMBER, .alert-YELLOW { background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber-fg); }
+    .alert-GREEN { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-fg); }
+    .alert-GRAY { background: var(--gray-bg); border-color: var(--gray-bd); color: var(--gray-fg); }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .muted { color: var(--slate-500); }
+    ul { margin: 6px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 5px; }
+
+    footer {
+      max-width: 1260px;
+      margin: 0 auto 40px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      .topbar { position: static; background: #0b192c !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; break-inside: avoid; border: 1px solid #cbd5e1; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        Claude Conjectures Auditor
+        <span class="brand-tag">Deterministic Primary-Registry Audit</span>
+      </div>
+      <div class="topbar-meta">
+  <a id="backToDashboardLink" href="../index.html" class="no-print">&larr; Portfolio Dashboard</a> &nbsp;|&nbsp;
+        <a href="https://github.com/papipablito7/claude-conjectures-auditor" target="_blank" rel="noopener" class="no-print">GitHub Repo &#8599;</a> &nbsp;|&nbsp;
+        Generated 2026-12-19 18:55:41 UTC · v0.2.0
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+  <!-- Executive Header Card -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+      <div style="flex:1; min-width:300px;">
+        <div class="mono muted" style="margin-bottom:4px;">
+          DOSSIER ID: <strong>CONJ-127</strong>
+ · Official Catalog Pos #25          · Catalog I &gt; Chapter I: New nucleotides and genetic codes
+ · Version: 2026-12-17        </div>
+        <h1>The lysine codons AAA and AAG may specify different forms of lysine in some soil bacteria</h1>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="badge badge-info">Rare amino acids</span>
+          <span class="badge badge-info">genetic_code</span>
+            <span class="badge badge-NA">Non-Human Scope</span>
+          <span class="badge badge-NA">Audit Confidence: HIGH</span>
+              <span class="badge badge-NA">Bacteria</span>
+              <span class="badge badge-NA">Code and translation</span>
+              <span class="badge badge-NA">Soil</span>
+              <span class="badge badge-NA">Genetic code and translation</span>
+              <span class="badge badge-NA">Codon reassignment</span>
+              <span class="badge badge-NA">tRNA</span>
+              <span class="badge badge-NA">Genetic code</span>
+            <a class="pill-link" href="https://conjectures.claude.com/genome-gazing/127" target="_blank" rel="noopener">Official Anthropic Catalog Entry &#8599;</a>
+        </div>
+      </div>
+
+      <div style="text-align:right; min-width:230px;">
+        <span class="badge badge-AMBER" style="font-size:13.5px; padding:7px 14px;">
+&#9650;
+          AMBER
+        </span>
+        <div style="margin-top:8px;">
+          <span style="font-size:32px; font-weight:800; color:var(--navy);">84.4</span>
+          <span class="muted" style="font-size:15px;">/ 100</span>
+        </div>
+        <div class="muted" style="font-size:12px;">Evidence &amp; Traceability Index</div>
+      </div>
+    </div>
+
+    <div class="alert alert-AMBER" style="margin-top:16px; margin-bottom:0;">
+      <strong>AMBER — Manual Review Required</strong><br>
+      Traceable in primary scientific registries with zero confirmed red alerts, but requires expert review or wet-lab validation (computational-only evidence, erratum/preprint note, low lexical overlap, aggregate data provenance, or internal stress-test caveat).
+    </div>
+
+  </section>
+
+  <!-- Severity-Classified Flags (RED Confirmed / AMBER Manual Review / GRAY Technical Error) -->
+  <section class="card">
+    <h2>Severity-Classified Audit Flags</h2>
+      <div class="alert alert-AMBER">
+        <strong>
+          [MANUAL REVIEW (AMBER) · IN_SILICO_ONLY]
+          Manual review: Computational-only (in silico) hypothesis
+        </strong><br>
+        No wet-lab validation reported yet; awaits experimental confirmation.
+      </div>
+  </section>
+
+  <!-- Section 1: Claim vs Verified Primary Evidence -->
+  <section class="card">
+    <h2>1. Original Claude Conjecture vs. Verified Primary-Registry Evidence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Audit Dimension</th>
+          <th style="width:41%;">Original Claim (Anthropic Catalog)</th>
+          <th style="width:41%;">Independent Verification Findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Hypothesis &amp; Mechanism</strong></td>
+          <td>
+            <p style="margin:0 0 8px;">In the standard genetic code, AAA and AAG both specify lysine. Altered forms of lysine usually arise after translation, when enzymes modify the finished protein regardless of codon. If the conjecture is correct, some bacteria of peat and soil would instead translate most AAA codons directly as an altered lysine and reserve AAG for ordinary lysine. The codon itself would then determine which lysines are altered. As a result, some mutations now considered synonymous would change the protein.</p>
+            <p style="margin:0;" class="muted"><strong>Proposed mechanism:</strong> Some mitochondria read AAA as asparagine [1], and other sense codons have changed meaning in certain bacteria [2][3]. Genome screens predict such changes [4][5] but can miss those involving noncanonical amino acids [4]. Reanalyzed mass spectra from peat and one farm soil now point to unusual lysines at AAA in two genera of Solirubrobacterales. In proteins of the peat genus Palsa-744, trypsin makes its usual cut after lysine less often than expected when the codon is AAA. This codon accounted for at most 2 of 65 cuts after lysine in one sample, compared with about 19 expected if the codon made no difference. In the soil genus, a few peptides carry an extra 30 Da on lysine, mainly at AAA. Genomes of both genera rarely use AAA where lysine is essential for ATP binding or catalysis, and most encode a second lysyl-tRNA synthetase. This enzyme may therefore supply an altered lysine for most AAA codons, leaving AAG to specify ordinary lysine (Fig. 1a).</p>
+          </td>
+          <td>
+            <p style="margin:0 0 8px;"><strong>Primary literature scan:</strong>
+              7 independent PubMed / Europe PMC / OpenAlex hits evaluated
+              (0 contradiction signals,
+              0 high-specificity prior-art overlaps).
+            </p>
+            <p style="margin:0;"><strong>Anthropic validation disclosure:</strong>
+                Computational / archival reanalysis only (no wet-lab validation reported).
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Target Entities &amp; Data Accessions</strong></td>
+          <td>
+            <ul>
+                <li>
+                  <strong>AAA</strong>
+ (A possible second meaning for AAA)                </li>
+                <li>
+                  <strong>AAG</strong>
+ (AAG)                </li>
+            </ul>
+              <div class="muted" style="font-size:12px; margin-top:6px;">
+                <strong>Primary repository accessions cited (18):</strong>
+                <span class="mono">GCA_035473555.1, GCA_035764245.1, GCA_963699225.1, GCA_965200635.1, PRJNA488251, PXD004965, PXD009096, PXD010526, PXD011737, PXD011738, PXD011739, PXD011891, PXD011892, PXD019912&hellip;</span>
+              </div>
+          </td>
+          <td>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed var(--slate-200);">
+                <strong>AAA</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">novel_or_unindexed</span><br>
+                  <span class="muted">Not indexed as a single UniProtKB protein entry.</span><br>
+                <span class="muted" style="font-size:12.5px;">Not indexed as a single UniProtKB/NCBI Gene entry (typical for metagenomic/phage families or non-genomic datasets; verify primary repository accessions).</span>
+              </div>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed var(--slate-200);">
+                <strong>AAG</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">novel_or_unindexed</span><br>
+                  <span class="muted">Not indexed as a single UniProtKB protein entry.</span><br>
+                <span class="muted" style="font-size:12.5px;">Not indexed as a single UniProtKB/NCBI Gene entry (typical for metagenomic/phage families or non-genomic datasets; verify primary repository accessions).</span>
+              </div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Human Clinical Relevance (ClinVar)</strong></td>
+          <td>
+              Non-human organism (Rare amino acids).
+          </td>
+          <td>
+              <span class="badge badge-NA">N/A — Non-Human Organism</span>
+              <div class="muted" style="margin-top:4px; font-size:12.5px;">Not applicable — target organism is non-human (Rare amino acids). Clinical weight redistributed to database &amp; literature dimensions.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Computational Evidence &amp; Limitations Noted by Anthropic</strong></td>
+          <td>
+            <strong>Bioinformatic evidence:</strong>
+            <ul>
+                <li>Trypsin cleaves after lysine whichever codon encodes it, so a deficit of cuts at AAA would point to an altered residue, as uncut peptides showed for CGG read as tryptophan in Anaerococcus [3]. Cuts were therefore counted in published spectra of one protein digest from a palsa, a permafrost peat mound [6]. In Palsa-744 proteins, only 1 of 64 cuts after lysine fell at AAA (2 of 65 with a second cut that the counting rule excluded), compared with ab</li>
+                <li>A tRNA could deliver an altered lysine to AAA alone, whereas an enzyme that modifies finished proteins should treat AAA and AAG sites alike (Fig. 3a). Lysine masses were therefore compared between the two codons in the bacterial family 70-9, a soil lineage related to Palsa-744. Some strains of this lineage showed signs of an extra 14 Da, as in methyl-lysine, but stronger evidence came from strains of one genus, in which some lysines instead carri</li>
+                <li>Two features make the second synthetase a candidate for loading an altered lysine onto tRNA: its lysine-binding pocket differs from that of the housekeeping enzyme, and it has an anticodon-binding domain. Adding such a domain enables a protein-modifying paralog, PoxA [8][9], to load β-lysine onto tRNA [10]. The gene beside that of the second synthetase suggests that the peat and soil lineages could make different altered lysines. In Palsa-744, th</li>
+            </ul>
+          </td>
+          <td>
+            <strong>Limitations disclosed by Anthropic:</strong>
+            <ul>
+                <li>AAA may encode ordinary lysine that escapes trypsin because of nearby residues. The fragment ions predicted for the lysine isomer were not detected at the uncut AAA sites examined.</li>
+                <li>Posttranslational modification remains the default explanation for the extra mass on lysine. The original study’s peptide tables listed enough unmodified lysines at AAA to meet the threshold for rejecting the conjecture in this soil.</li>
+                <li>Avoidance of AAA could reflect poor decoding rather than an altered lysine. Palsa-744 genomes rarely exchanged AAA and AAG even without a detected second synthetase, whereas synthetase carriers lacking both the aminomutase and its replacement aminotransferase exchanged them almost freely.</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Score Breakdown & Audit Checklist -->
+  <section class="card">
+    <h2>2. Evidence &amp; Traceability Score Breakdown</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Weighted Scoring Dimensions</h3>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Citation Traceability &amp; Integrity</strong>
+              <span>
+                  <strong>100.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +25.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 100.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">15/15 resolvable citations verified across primary registries (0 confirmed 404, 0 retracted, 0 errata, 3 preprints, 0 API errors; avg lexical overlap 1.00).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Database Grounding &amp; Provenance</strong>
+              <span>
+                  <strong>82.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +24.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 82.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Anchored by 18 persistent public repository accession(s) (RefSeq/GenBank/SRA/OpenNeuro/PMC/PDB/Ensembl/DOI).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Literature Novelty (Prior Art &amp; Refutation)</strong>
+              <span>
+                  <strong>92.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +27.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 92.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Scanned 7 independent primary-literature hits; no direct refutation or duplicate mechanism discovery detected.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Human Clinical Relevance (ClinVar)</strong>
+              <span>
+                  <span class="muted">N/A (redistributed)</span>
+              </span>
+            </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">N/A — Non-human organism (Rare amino acids); clinical weight redistributed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Experimental Maturity (In Silico vs. Wet-Lab)</strong>
+              <span>
+                  <strong>48.0</strong>/100
+                  <span class="muted">(w=15% &rarr; +7.2)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-amber"
+                     style="width: 48.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+          </div>
+      </div>
+
+      <div>
+        <h3>Regulatory Audit Checklist</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Status</th>
+              <th>Verification Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td class="mono"><strong>CIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Declared PMIDs/DOIs/PMCIDs resolve across Europe PMC, Crossref, DataCite &amp; OpenAlex</div>
+                  <div class="muted" style="font-size:12px;">15/15 resolvable citations verified across primary registries (0 confirmed 404, 0 retracted, 0 errata, 3 preprints, 0 API errors; avg lexical overlap 1.00).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>DB-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Target entity or dataset anchored in UniProtKB, NCBI Gene, or persistent primary repository IDs</div>
+                  <div class="muted" style="font-size:12px;">Anchored by 18 persistent public repository accession(s) (RefSeq/GenBank/SRA/OpenNeuro/PMC/PDB/Ensembl/DOI).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>LIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Independent PubMed, Europe PMC &amp; OpenAlex scan shows no refutation or duplicate mechanism</div>
+                  <div class="muted" style="font-size:12px;">Scanned 7 independent primary-literature hits; no direct refutation or duplicate mechanism discovery detected.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>CLIN-01</strong></td>
+                <td><span class="badge badge-NA">NA</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Human gene checked against ClinVar for pathogenic variants and disease associations</div>
+                  <div class="muted" style="font-size:12px;">N/A — Non-human organism (Rare amino acids); clinical weight redistributed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>EXP-01</strong></td>
+                <td><span class="badge badge-AMBER">AMBER</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Distinguishes computational-only predictions from actively tested or wet-lab supported claims</div>
+                  <div class="muted" style="font-size:12px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Citation Verification -->
+  <section class="card">
+    <h2>3. Declared Citation Traceability Audit (15 References)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:15%;">Severity / Status</th>
+          <th style="width:31%;">Cited Reference &amp; Claimed Finding</th>
+          <th style="width:34%;">Resolved Official Registry Metadata</th>
+          <th style="width:20%;">Direct Audit Links</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Bezerra et al. 2015, Life. “Non-Standard Genetic Codes Define New Concepts for Protein Engineering.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> This review reported mitochondrial AAA-Lys decoded as asparagine in echinoderms and flatworms via altered tRNAs, while bacterial reassignments appeared restricted to UGA</div>
+            </td>
+            <td>
+                <div><strong>Non-Standard Genetic Codes Define New Concepts for Protein Engineering</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Life (Basel, Switzerland)
+ (2015)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/26569314/" target="_blank" rel="noopener">PMID: 26569314</a>
+                <a class="pill-link" href="https://doi.org/10.3390/life5041610" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Mukai et al. 2016, Angewandte Chemie International Edition. “Facile Recoding of Selenocysteine in Nature.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Survey of tRNA(Sec) genes found variants reading stop and sense codons, and Sec insertion at Cys codon UGU was confirmed in Aeromonas salmonicida</div>
+            </td>
+            <td>
+                <div><strong>Facile Recoding of Selenocysteine in Nature</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Angewandte Chemie (International ed. in English)
+ (2016)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/26991476/" target="_blank" rel="noopener">PMID: 26991476</a>
+                <a class="pill-link" href="https://doi.org/10.1002/anie.201511657" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-AMBER">AMBER · PREPRINT</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Kim et al. 2026, bioRxiv. “Sense-to-sense changes in bacterial genetic codes: Experimental validation by cell-free translation and native-host proteomics.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Natural bacterial tRNAs read CGG as tryptophan in cell-free translation, and Anaerococcus prevotii proteomics found uncut tryptophan peptides at native CGG codons and no arginine</div>
+            </td>
+            <td>
+                <div><strong>Sense-to-sense changes in bacterial genetic codes: Experimental validation by cell-free translation and native-host proteomics</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  bioRxiv / Preprint
+ (2026)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">AMBER REVIEW: Resolved in europe_pmc as a preprint (non-peer-reviewed or awaiting version check).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://doi.org/10.64898/2026.11.10.764470" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Shulgina &amp; Eddy 2021, eLife. “A computational screen for alternative genetic codes in over 250,000 genomes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A Codetta screen of over 250,000 bacterial and archaeal genomes found five arginine codon reassignments, but the method cannot detect reassignment to noncanonical amino acids</div>
+            </td>
+            <td>
+                <div><strong>A computational screen for alternative genetic codes in over 250,000 genomes</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  eLife
+ (2021)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/34751130/" target="_blank" rel="noopener">PMID: 34751130</a>
+                <a class="pill-link" href="https://doi.org/10.7554/elife.71402" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Melnykov 2026, Proceedings of the National Academy of Sciences. “Alternative genetic codes in bacteria and archaea identified with a fast k-mer–based algorithm.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A screen of 2.7 million genome assemblies identified a candidate reassignment of ACA from threonine to aspartate in over 30 bacterial assemblies</div>
+            </td>
+            <td>
+                <div><strong>Alternative genetic codes in bacteria and archaea identified with a fast k-mer-based algorithm</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Proceedings of the National Academy of Sciences of the United States of America
+ (2026)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/42709807/" target="_blank" rel="noopener">PMID: 42709807</a>
+                <a class="pill-link" href="https://doi.org/10.1073/pnas.2610659123" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Woodcroft et al. 2018, Nature. “Genome-centric view of carbon processing in thawing permafrost.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The study took a genome-centric view of microbial carbon processing in thawing permafrost</div>
+            </td>
+            <td>
+                <div><strong>Genome-centric view of carbon processing in thawing permafrost</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature
+ (2018)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/30013118/" target="_blank" rel="noopener">PMID: 30013118</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41586-018-0338-1" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Wilson et al. 2021, Proceedings of the National Academy of Sciences. “Soil metabolome response to whole-ecosystem warming at the Spruce and Peatland Responses under Changing Environments experiment.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Metabolites, metagenomes, and metaproteomes (PRIDE PXD019912) of a Minnesota bog in the SPRUCE whole-ecosystem warming experiment</div>
+            </td>
+            <td>
+                <div><strong>Soil metabolome response to whole-ecosystem warming at the Spruce and Peatland Responses under Changing Environments experiment</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Proceedings of the National Academy of Sciences of the United States of America
+ (2021)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/34161254/" target="_blank" rel="noopener">PMID: 34161254</a>
+                <a class="pill-link" href="https://doi.org/10.1073/pnas.2004192118" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Navarre et al. 2010, Molecular Cell. “PoxA, YjeK, and Elongation Factor P Coordinately Modulate Virulence and Drug Resistance in Salmonella enterica.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In Salmonella enterica, the lysyl-tRNA synthetase paralog PoxA posttranslationally modified elongation factor P, and poxA or yjeK loss attenuated virulence and increased drug susceptibility</div>
+            </td>
+            <td>
+                <div><strong>PoxA, yjeK, and elongation factor P coordinately modulate virulence and drug resistance in Salmonella enterica</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Molecular cell
+ (2010)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/20670890/" target="_blank" rel="noopener">PMID: 20670890</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.molcel.2010.06.021" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-AMBER">AMBER · PREPRINT</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Tomasiunaite et al. 2023, bioRxiv. “Decrypting the functional design of unmodified translation elongation factor P.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In Escherichia coli, elongation factor P is modified by EpmA (PoxA) with a lysine 2,3-aminomutase and a hydroxylase</div>
+            </td>
+            <td>
+                <div><strong>Decrypting the functional design of unmodified translation elongation factor P</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  bioRxiv / Preprint
+ (2023)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">AMBER REVIEW: Resolved in europe_pmc as a preprint (non-peer-reviewed or awaiting version check).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://doi.org/10.1101/2023.09.18.558224" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-AMBER">AMBER · PREPRINT</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Gallo et al. 2026, bioRxiv. “Reprogramming a Protein Ligase for Genetic Code Expansion.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Grafting the anticodon-binding domain of lysyl-tRNA synthetase onto Escherichia coli EpmA (PoxA) gave an enzyme that charges tRNA with (R)-β-lysine</div>
+            </td>
+            <td>
+                <div><strong>Reprogramming a Protein Ligase for Genetic Code Expansion</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  bioRxiv / Preprint
+ (2026)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">AMBER REVIEW: Resolved in europe_pmc as a preprint (non-peer-reviewed or awaiting version check).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://doi.org/10.64898/2026.07.07.736966" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Rozov et al. 2016, Nature Communications. “Novel base-pairing interactions at the tRNA wobble position crucial for accurate reading of the genetic code.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Ribosome structures showed that the modified wobble uridine of Escherichia coli lysine tRNA, whose cognate codons are AAA and AAG, formed an unusual pair with guanosine</div>
+            </td>
+            <td>
+                <div><strong>Novel base-pairing interactions at the tRNA wobble position crucial for accurate reading of the genetic code</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature communications
+ (2016)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/26791911/" target="_blank" rel="noopener">PMID: 26791911</a>
+                <a class="pill-link" href="https://doi.org/10.1038/ncomms10457" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Kirino et al. 2004, Proceedings of the National Academy of Sciences. “Codon-specific translational defect caused by a wobble modification deficiency in mutant tRNA from a human mitochondrial disease.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A human mitochondrial leucine tRNA lacking its taurine-containing wobble modification showed severely reduced UUG translation but no decrease in UUA translation</div>
+            </td>
+            <td>
+                <div><strong>Codon-specific translational defect caused by a wobble modification deficiency in mutant tRNA from a human mitochondrial disease</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Proceedings of the National Academy of Sciences of the United States of America
+ (2004)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/15477592/" target="_blank" rel="noopener">PMID: 15477592</a>
+                <a class="pill-link" href="https://doi.org/10.1073/pnas.0405173101" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Nilsson et al. 2017, PLoS ONE. “An unmodified wobble uridine in tRNAs specific for Glutamine, Lysine, and Glutamic acid from Salmonella enterica Serovar Typhimurium results in nonviability—Due to increased missense errors?”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Salmonella enterica mutants lacking either of two wobble modifications found in lysine, glutamate, and glutamine tRNAs grew poorly, especially in the cold, and one lacking both was nonviable</div>
+            </td>
+            <td>
+                <div><strong>An unmodified wobble uridine in tRNAs specific for Glutamine, Lysine, and Glutamic acid from Salmonella enterica Serovar Typhimurium results in nonviability-Due to increased missense errors?</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  PloS one
+ (2017)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/28430781/" target="_blank" rel="noopener">PMID: 28430781</a>
+                <a class="pill-link" href="https://doi.org/10.1371/journal.pone.0175092" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Gaston et al. 2011, Nature. “The complete biosynthesis of the genetically encoded amino acid pyrrolysine from lysine.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Pyrrolysine pathway enzymes from methanogenic archaea converted lysine and externally supplied D-ornithine into desmethylpyrrolysine, another amino acid encoded by UAG</div>
+            </td>
+            <td>
+                <div><strong>The complete biosynthesis of the genetically encoded amino acid pyrrolysine from lysine</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature
+ (2011)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/21455182/" target="_blank" rel="noopener">PMID: 21455182</a>
+                <a class="pill-link" href="https://doi.org/10.1038/nature09918" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Mukai et al. 2015, Nucleic Acids Research. “Reassignment of a rare sense codon to a non-canonical amino acid in Escherichia coli.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> After all AGG codons were removed from essential genes, translating AGG as either of two arginine analogs rescued Escherichia coli restricted in reading it as arginine</div>
+            </td>
+            <td>
+                <div><strong>Reassignment of a rare sense codon to a non-canonical amino acid in Escherichia coli</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nucleic acids research
+ (2015)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/26240376/" target="_blank" rel="noopener">PMID: 26240376</a>
+                <a class="pill-link" href="https://doi.org/10.1093/nar/gkv787" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Independent Literature Scan -->
+  <section class="card">
+    <h2>4. Independent Literature Scan (PubMed, Europe PMC &amp; OpenAlex)</h2>
+    <p class="muted" style="margin-top:0;">
+      Independent publications and preprints retrieved excluding papers already cited in the Anthropic conjecture card.
+    </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:16%;">Signal</th>
+            <th style="width:46%;">Publication / Preprint</th>
+            <th style="width:20%;">Audit Rationale</th>
+            <th style="width:18%;">Links</th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr>
+              <td>
+                  <span class="badge badge-PASS">CONTEXT</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>Dopaminergic modulation of human bronchial tone</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Cabezas GA, Lezama Y, Velasco M · Archives of medical research
+ (2001)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Discusses &#39;AAA&#39; in related context (claim overlap 0.75) without duplicating the specific proposed mechanism.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/11343812/" target="_blank" rel="noopener">PMID: 11343812</a>
+                  <a class="pill-link" href="https://doi.org/10.1016/s0188-4409(00)00271-x" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 17 cites                </div>
+              </td>
+              <td>
+                <strong>C-terminal sequence stability profiling in Saccharomyces cerevisiae reveals protective protein quality control pathways</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Hasenjäger S, Bologna A, Essen LO, Spadaccini R, Taxis C. · The Journal of biological chemistry
+ (2023)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/37595870/" target="_blank" rel="noopener">PMID: 37595870</a>
+                  <a class="pill-link" href="https://doi.org/10.1016/j.jbc.2023.105166" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 25 cites                </div>
+              </td>
+              <td>
+                <strong>DeeplyEssential: a deep neural network for predicting essential genes in microbes</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Hasan MA, Lonardi S. · BMC bioinformatics
+ (2020)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/32998698/" target="_blank" rel="noopener">PMID: 32998698</a>
+                  <a class="pill-link" href="https://doi.org/10.1186/s12859-020-03688-y" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 17 cites                </div>
+              </td>
+              <td>
+                <strong>Quantitative amino acid analysis by liquid chromatography-tandem mass spectrometry using low cost derivatization and an automated liquid handler</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Phipps WS, Crossley E, Boriack R, Jones PM, Patel K. · JIMD reports
+ (2020)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/32071840/" target="_blank" rel="noopener">PMID: 32071840</a>
+                  <a class="pill-link" href="https://doi.org/10.1002/jmd2.12080" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 78 cites                </div>
+              </td>
+              <td>
+                <strong>Evolution of the genetic code: partial optimization of a random code for robustness to translation error in a rugged fitness landscape</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Novozhilov AS, Wolf YI, Koonin EV. · Biology direct
+ (2007)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/17956616/" target="_blank" rel="noopener">PMID: 17956616</a>
+                  <a class="pill-link" href="https://doi.org/10.1186/1745-6150-2-24" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 34 cites                </div>
+              </td>
+              <td>
+                <strong>Recombinant production of bacterial toxins and their derivatives in the methylotrophic yeast Pichia pastoris</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Gurkan C, Ellar DJ. · Microbial cell factories
+ (2005)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/16336647/" target="_blank" rel="noopener">PMID: 16336647</a>
+                  <a class="pill-link" href="https://doi.org/10.1186/1475-2859-4-33" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 19 cites                </div>
+              </td>
+              <td>
+                <strong>Complementary DNA sequence of human amyloidogenic immunoglobulin light-chain precursors</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Aucouturier P, Khamlichi AA, Preud&#39;homme JL, Bauwens M, Touchard G, Cogné M. · The Biochemical journal
+ (1992)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/1379039/" target="_blank" rel="noopener">PMID: 1379039</a>
+                  <a class="pill-link" href="https://doi.org/10.1042/bj2850149" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+        </tbody>
+      </table>
+  </section>
+
+  <!-- Section 5: Protein / Gene Detailed Annotations -->
+  <section class="card">
+    <h2>5. Detailed Protein &amp; Gene Database Profiles (UniProtKB &amp; NCBI Gene)</h2>
+      <div style="border:1px solid var(--slate-200); border-radius:8px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">AAA</strong>
+            <span class="muted">(Rare amino acids)</span>
+          </div>
+          <div>
+          </div>
+        </div>
+      </div>
+      <div style="border:1px solid var(--slate-200); border-radius:8px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">AAG</strong>
+            <span class="muted">(Rare amino acids)</span>
+          </div>
+          <div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <!-- Section 6: Wet-Lab Validation Roadmap -->
+  <section class="card">
+    <h2>6. Conclusion &amp; Required Wet-Lab Validation Plan</h2>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+      <span class="badge badge-info">Recommended Stage: Initial Functional Wet-Lab Validation</span>
+      <span class="badge badge-NA">Estimated Complexity: High (tRNA biochemistry, synthetic biology, high-res proteomics, 6–12 months)</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Priority Bench Experiments</h3>
+        <ol style="margin:6px 0 8px 20px; padding:0;">
+            <li style="margin-bottom:6px;">Express a defined reporter protein bearing the candidate reassigned codon alongside cognate tRNA/synthetase components in a tractable host or cell-free system, and verify exact residue incorporation by high-resolution LC-MS/MS against synthetic standards.</li>
+            <li style="margin-bottom:6px;">Perform in vitro aminoacylation (tRNA charging) assays and acid-urea Northern blots to confirm specific charging of the candidate tRNA with the proposed amino acid or modified base.</li>
+            <li style="margin-bottom:6px;">Use targeted ribosome profiling or dual-luciferase readthrough/reassignment reporters to quantify decoding efficiency vs. canonical synonymous codons.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Mandatory Controls</h3>
+        <ul>
+            <li>Synonymous canonical codon control reporter expressed in parallel under identical growth/extraction conditions.</li>
+            <li>tRNA anticodon or synthetase active-site point mutant negative control.</li>
+            <li>Synthetic heavy-isotope peptide standard confirming mass shift is genetic incorporation rather than post-translational modification.</li>
+        </ul>
+        <h3>Falsification Criteria (Go / No-Go)</h3>
+        <ul>
+            <li>High-resolution MS/MS shows the observed mass shift stems from chemical/post-translational modification or sample-prep artifact rather than co-translational codon decoding.</li>
+            <li>Candidate tRNA fails to charge or decode the reassigned codon above background misincorporation rates.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Reproducibility & Audit Trail -->
+  <section class="card">
+    <h2>7. Reproducibility &amp; Query Audit Trail</h2>
+    <div class="mono muted" style="font-size:12px; margin-bottom:8px;">
+      Run ID: #110 ·
+      Audited UTC: 2026-12-19 15:37:28 UTC ·
+      Input SHA-256: 158c777663bc7c87feeee6be9cc62c9ffb21b7e228519fc47c66d5c3e6ded5a1
+    </div>
+    <details>
+      <summary style="cursor:pointer; font-weight:600; color:var(--navy-soft);">
+        Inspect exact API queries executed (7 calls)
+      </summary>
+      <ul class="mono" style="margin-top:8px; font-size:12px; color:var(--slate-700);">
+          <li>EuropePMC batch citation lookup: 15 DOIs, 0 PMCIDs, 0 PMIDs</li>
+          <li>PubMed search: (&#34;AAA&#34;[Title/Abstract]) AND (&#34;A possible second meaning for AAA&#34; OR &#34;Rare amino acids&#34;)</li>
+          <li>EuropePMC search (incl. preprints): (&#34;AAA&#34;) AND (&#34;A possible second meaning for AAA&#34; OR &#34;Rare amino acids&#34;)</li>
+          <li>UniProtKB search: gene=AAA org=Rare amino acids</li>
+          <li>NCBI Gene lookup: symbol=AAA id=None org=Rare amino acids</li>
+          <li>UniProtKB search: gene=AAG org=Rare amino acids</li>
+          <li>NCBI Gene lookup: symbol=AAG id=None org=Rare amino acids</li>
+      </ul>
+    </details>
+  </section>
+
+  <script>
+    (function () {
+      const backLink = document.getElementById('backToDashboardLink');
+      if (!backLink) return;
+      try {
+        const saved = JSON.parse(sessionStorage.getItem('cca_dashboard_state_v2') || '{}') || {};
+        const params = new URLSearchParams();
+        if (saved.light) params.set('light', saved.light);
+        if (saved.org) params.set('org', saved.org);
+        if (saved.chapter) params.set('chapter', saved.chapter);
+        if (saved.status) params.set('status', saved.status);
+        if (saved.sort && saved.sort !== 'catalog_order') params.set('sort', saved.sort);
+        if (saved.q) params.set('q', saved.q);
+        if (saved.view && saved.view !== 'cards') params.set('view', saved.view);
+        const qs = params.toString();
+        if (qs) backLink.href = '../index.html?' + qs;
+      } catch (_) {}
+    })();
+  </script>
+  </main>
+
+  <footer>
+    100% deterministic scientific audit generated by <strong>Claude Conjectures Auditor v0.2.0</strong>.
+    Verified exclusively against primary scientific registries: PubMed, Europe PMC, Crossref, DataCite, OpenAlex, UniProtKB, NCBI Gene, and ClinVar.
+  </footer>
+</body>
+</html>

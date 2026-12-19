@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Dossier: CONJ-104 — Sea anemones may somatically assemble and diversify a split SRCR receptor gene using silent exon copies</title>
+  <style>
+    :root {
+      --navy: #0b192c;
+      --navy-soft: #1e3a5f;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+
+      /* 4-Tier Severity Palette */
+      --green-bg: #ecfdf5;
+      --green-fg: #065f46;
+      --green-bd: #10b981;
+
+      --amber-bg: #fffbeb;
+      --amber-fg: #92400e;
+      --amber-bd: #f59e0b;
+
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+      --red-bd: #ef4444;
+
+      --gray-bg: #f1f5f9;
+      --gray-fg: #334155;
+      --gray-bd: #64748b;
+
+      --blue-bg: #eff6ff;
+      --blue-fg: #1d4ed8;
+      --blue-bd: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: linear-gradient(135deg, #0b192c 0%, #162e4d 100%);
+      color: #ffffff;
+      padding: 15px 28px;
+      border-bottom: 3px solid #3b82f6;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(11, 25, 44, 0.16);
+    }
+    .topbar-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      font-size: 15.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-tag {
+      background: rgba(59, 130, 246, 0.24);
+      border: 1px solid rgba(147, 197, 253, 0.4);
+      color: #bfdbfe;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .topbar-meta { font-size: 12.5px; color: #cbd5e1; }
+    .topbar a { color: #bfdbfe; font-weight: 600; }
+
+    .container {
+      max-width: 1260px;
+      margin: 22px auto 52px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    h1 { font-size: 24px; margin: 0 0 6px; color: var(--navy); line-height: 1.25; }
+    h2 {
+      font-size: 14.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--navy-soft);
+      border-bottom: 2px solid var(--slate-100);
+      padding-bottom: 8px;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 14.5px; color: var(--slate-900); margin: 14px 0 6px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11.5px;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-GREEN, .badge-PASS { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-AMBER, .badge-YELLOW, .badge-WARN { background: var(--amber-bg); color: var(--amber-fg); border-color: var(--amber-bd); }
+    .badge-RED, .badge-FAIL { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-GRAY { background: var(--gray-bg); color: var(--gray-fg); border-color: var(--gray-bd); }
+    .badge-NA { background: var(--slate-100); color: var(--slate-500); border-color: var(--slate-200); }
+    .badge-info { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); font-weight: 600; }
+
+    .pill-link {
+      display: inline-block;
+      padding: 3px 9px;
+      margin: 2px 4px 2px 0;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+      border: 1px solid var(--blue-bd);
+      transition: background 0.12s ease;
+    }
+    .pill-link:hover { background: #dbeafe; text-decoration: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--navy-soft);
+      font-weight: 700;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tr:hover td { background: #f8fafc; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; background: #2563eb; border-radius: 999px; }
+    .bar-fill-green { background: #10b981; }
+    .bar-fill-amber { background: #f59e0b; }
+    .bar-fill-red { background: #ef4444; }
+    .bar-fill-gray { background: #64748b; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 8px;
+      border-left: 4px solid;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .alert-RED { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
+    .alert-AMBER, .alert-YELLOW { background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber-fg); }
+    .alert-GREEN { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-fg); }
+    .alert-GRAY { background: var(--gray-bg); border-color: var(--gray-bd); color: var(--gray-fg); }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .muted { color: var(--slate-500); }
+    ul { margin: 6px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 5px; }
+
+    footer {
+      max-width: 1260px;
+      margin: 0 auto 40px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      .topbar { position: static; background: #0b192c !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; break-inside: avoid; border: 1px solid #cbd5e1; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        Claude Conjectures Auditor
+        <span class="brand-tag">Deterministic Primary-Registry Audit</span>
+      </div>
+      <div class="topbar-meta">
+  <a id="backToDashboardLink" href="../index.html" class="no-print">&larr; Portfolio Dashboard</a> &nbsp;|&nbsp;
+        <a href="https://github.com/papipablito7/claude-conjectures-auditor" target="_blank" rel="noopener" class="no-print">GitHub Repo &#8599;</a> &nbsp;|&nbsp;
+        Generated 2026-12-19 18:55:41 UTC · v0.2.0
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+  <!-- Executive Header Card -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+      <div style="flex:1; min-width:300px;">
+        <div class="mono muted" style="margin-bottom:4px;">
+          DOSSIER ID: <strong>CONJ-104</strong>
+ · Official Catalog Pos #168          · Catalog I &gt; Chapter V: Genome rearrangement and chromosome biology
+ · Version: 2026-12-17        </div>
+        <h1>Sea anemones may somatically assemble and diversify a split SRCR receptor gene using silent exon copies</h1>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="badge badge-info">Comparative immunology</span>
+          <span class="badge badge-info">other</span>
+            <span class="badge badge-NA">Non-Human Scope</span>
+          <span class="badge badge-NA">Audit Confidence: HIGH</span>
+              <span class="badge badge-NA">Invertebrates</span>
+              <span class="badge badge-NA">Genome rearrangement</span>
+              <span class="badge badge-NA">Immunity and defense</span>
+              <span class="badge badge-NA">Marine</span>
+              <span class="badge badge-NA">Genome biology</span>
+              <span class="badge badge-NA">Somatic DNA rearrangement</span>
+              <span class="badge badge-NA">SRCR receptors</span>
+            <a class="pill-link" href="https://conjectures.claude.com/genome-gazing/104" target="_blank" rel="noopener">Official Anthropic Catalog Entry &#8599;</a>
+        </div>
+      </div>
+
+      <div style="text-align:right; min-width:230px;">
+        <span class="badge badge-GREEN" style="font-size:13.5px; padding:7px 14px;">
+&#9679;
+          GREEN
+        </span>
+        <div style="margin-top:8px;">
+          <span style="font-size:32px; font-weight:800; color:var(--navy);">88.0</span>
+          <span class="muted" style="font-size:15px;">/ 100</span>
+        </div>
+        <div class="muted" style="font-size:12px;">Evidence &amp; Traceability Index</div>
+      </div>
+    </div>
+
+    <div class="alert alert-GREEN" style="margin-top:16px; margin-bottom:0;">
+      <strong>GREEN — High Traceability &amp; Strong Novelty Signal</strong><br>
+      High deterministic auditability across primary scientific registries. All resolvable citations verified with zero retractions, persistent database anchors confirmed, and experimental validation is underway or preliminarily supported.
+    </div>
+
+  </section>
+
+  <!-- Severity-Classified Flags (RED Confirmed / AMBER Manual Review / GRAY Technical Error) -->
+
+  <!-- Section 1: Claim vs Verified Primary Evidence -->
+  <section class="card">
+    <h2>1. Original Claude Conjecture vs. Verified Primary-Registry Evidence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Audit Dimension</th>
+          <th style="width:41%;">Original Claim (Anthropic Catalog)</th>
+          <th style="width:41%;">Independent Verification Findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Hypothesis &amp; Mechanism</strong></td>
+          <td>
+            <p style="margin:0 0 8px;">Vertebrates inherit their antigen receptor genes as separate segments, which lymphocytes assemble in many different combinations. If the conjecture is correct, somatic cells in some sea anemones would likewise assemble another kind of receptor gene, by deleting the DNA between its two halves. These cells would also copy nearby sequence into the gene, creating receptor variants that the animal did not inherit. Building a receptor repertoire by gene assembly would therefore not be unique to vertebrates.</p>
+            <p style="margin:0;" class="muted"><strong>Proposed mechanism:</strong> Lampreys generate diverse antigen receptors by copying donor segments into an incomplete gene [1][2]. Among invertebrates, sea urchins and snails also appear to diversify immune genes somatically [3][4] but are not known to assemble them from parts. Genomes of actinioidean sea anemones now reveal a scavenger receptor cysteine-rich (SRCR) gene that is split into two distant halves. In a small fraction of long DNA reads from several genera, however, a deletion has joined the halves, and dozens of substitutions have rewritten the variable-domain exons (Fig. 1a). Across nine sequencing runs, rewriting appears in all 28 joined reads (from perhaps a dozen joining events) but in none of about 1,007 unjoined gene copies. In one animal, every rewritten molecule is different, and the new sequence mostly matches silent (unexpressed) exon copies on the same chromosome. Some actinioideans may thus assemble and diversify this receptor gene in somatic cells, using nearby silent copies as donors.</p>
+          </td>
+          <td>
+            <p style="margin:0 0 8px;"><strong>Primary literature scan:</strong>
+              7 independent PubMed / Europe PMC / OpenAlex hits evaluated
+              (0 contradiction signals,
+              0 high-specificity prior-art overlaps).
+            </p>
+            <p style="margin:0;"><strong>Anthropic validation disclosure:</strong>
+                Being tested by Anthropic
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Target Entities &amp; Data Accessions</strong></td>
+          <td>
+            <ul>
+                <li>
+                  <strong>SRCR</strong>
+ (Split receptor gene in sea anemones)                </li>
+            </ul>
+              <div class="muted" style="font-size:12px; margin-top:6px;">
+                <strong>Primary repository accessions cited (25):</strong>
+                <span class="mono">ERR12736881, ERR12737276, ERR12804367, ERR13381619, ERR13474163, ERR13485699, ERR14209126, ERR14224611, ERR14709306, ERR14709307, ERR15001886, ERR15006949, ERR15170327, GCA_011057435.1&hellip;</span>
+              </div>
+          </td>
+          <td>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed var(--slate-200);">
+                <strong>SRCR</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">novel_or_unindexed</span><br>
+                  <span class="muted">Not indexed as a single UniProtKB protein entry.</span><br>
+                <span class="muted" style="font-size:12.5px;">Not indexed as a single UniProtKB/NCBI Gene entry (typical for metagenomic/phage families or non-genomic datasets; verify primary repository accessions).</span>
+              </div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Human Clinical Relevance (ClinVar)</strong></td>
+          <td>
+              Non-human organism (Comparative immunology).
+          </td>
+          <td>
+              <span class="badge badge-NA">N/A — Non-Human Organism</span>
+              <div class="muted" style="margin-top:4px; font-size:12.5px;">Not applicable — target organism is non-human (Comparative immunology). Clinical weight redistributed to database &amp; literature dimensions.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Computational Evidence &amp; Limitations Noted by Anthropic</strong></td>
+          <td>
+            <strong>Bioinformatic evidence:</strong>
+            <ul>
+                <li>The front half of the gene contains two variable exons, which encode the variable domains of a predicted membrane receptor, and the back half encodes its constant domains. Genome assemblies place the halves tens to hundreds of kilobases apart, yet a few long reads ran directly from the front half into the back half. In a PCR-free library from one Anthopleura xanthogrammica, a 143-kb deletion had joined the halves in 7 of the 63 reads that crossed</li>
+                <li>To test for a general artifact of library preparation or sequencing, the front half of the SRCR gene was compared with control sites, which included other repeated genes and silent copies of the variable exons. At every site, a read counted as joined and rewritten only if it had both a large deletion and a heavily substituted exon. In 22 sequencing runs from actinioideans, 32 of the 2,879 reads at the front half (1.1%) met both criteria. At contr</li>
+                <li>Two libraries from this animal were compared to test whether joining of the SRCR gene is reproducible. In the long-read library, 3 of the 21 reads that crossed one copy of the gene’s front half were joined by a 180-kb deletion and rewritten in both variable exons. The join reappeared in the amplified Hi-C library, in 6 of about 29 molecules that spanned the same site. If template switching during amplification had made these joins, it should have</li>
+                <li>In this animal’s PCR-free library, the 11 rewritten molecules from the two haplotypes all differed from one another, which argues against an inherited allele. Their tracts of new sequence could instead come from the hundreds of silent exon copies around the SRCR gene, so each tract was compared with these potential donors. In molecules from one haplotype, 80 tracts matched copies on that same haplotype, and only 1 matched copies on the other (Fig</li>
+            </ul>
+          </td>
+          <td>
+            <strong>Limitations disclosed by Anthropic:</strong>
+            <ul>
+                <li>Chance repair of one DNA break, rather than a dedicated cellular program, could produce both joining and rewriting. Other deletions at this repeat-rich locus were about as common as those joining the gene’s halves.</li>
+                <li>Template switching during amplification [5] could still mimic joining and rewriting, because the gene’s halves join at similar sequences. A blinded recheck of 23 joined, rewritten reads confirmed 7 and left 16 doubtful.</li>
+                <li>The Hi-C joins could be artifacts of amplification or ligation. The replication remains inconclusive because the primary analysis found a fourfold excess of rewriting at variable exons over silent copies, not the expected tenfold.</li>
+                <li>The haplotype bias could reflect sequence similarity to the gene rather than chromosomal position. Silent exon copies could be reconstructed as mosaics of other copies about as easily as rewritten exons could, weakening support for copying.</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Score Breakdown & Audit Checklist -->
+  <section class="card">
+    <h2>2. Evidence &amp; Traceability Score Breakdown</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Weighted Scoring Dimensions</h3>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Citation Traceability &amp; Integrity</strong>
+              <span>
+                  <strong>100.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +25.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 100.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">10/10 resolvable citations verified across primary registries (0 confirmed 404, 0 retracted, 0 errata, 0 preprints, 0 API errors; avg lexical overlap 1.00).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Database Grounding &amp; Provenance</strong>
+              <span>
+                  <strong>82.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +24.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 82.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Anchored by 25 persistent public repository accession(s) (RefSeq/GenBank/SRA/OpenNeuro/PMC/PDB/Ensembl/DOI).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Literature Novelty (Prior Art &amp; Refutation)</strong>
+              <span>
+                  <strong>92.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +27.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 92.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Scanned 7 independent primary-literature hits; no direct refutation or duplicate mechanism discovery detected.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Human Clinical Relevance (ClinVar)</strong>
+              <span>
+                  <span class="muted">N/A (redistributed)</span>
+              </span>
+            </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">N/A — Non-human organism (Comparative immunology); clinical weight redistributed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Experimental Maturity (In Silico vs. Wet-Lab)</strong>
+              <span>
+                  <strong>72.0</strong>/100
+                  <span class="muted">(w=15% &rarr; +10.8)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-amber"
+                     style="width: 72.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Actively undergoing experimental testing; independent verification pending.</div>
+          </div>
+      </div>
+
+      <div>
+        <h3>Regulatory Audit Checklist</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Status</th>
+              <th>Verification Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td class="mono"><strong>CIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Declared PMIDs/DOIs/PMCIDs resolve across Europe PMC, Crossref, DataCite &amp; OpenAlex</div>
+                  <div class="muted" style="font-size:12px;">10/10 resolvable citations verified across primary registries (0 confirmed 404, 0 retracted, 0 errata, 0 preprints, 0 API errors; avg lexical overlap 1.00).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>DB-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Target entity or dataset anchored in UniProtKB, NCBI Gene, or persistent primary repository IDs</div>
+                  <div class="muted" style="font-size:12px;">Anchored by 25 persistent public repository accession(s) (RefSeq/GenBank/SRA/OpenNeuro/PMC/PDB/Ensembl/DOI).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>LIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Independent PubMed, Europe PMC &amp; OpenAlex scan shows no refutation or duplicate mechanism</div>
+                  <div class="muted" style="font-size:12px;">Scanned 7 independent primary-literature hits; no direct refutation or duplicate mechanism discovery detected.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>CLIN-01</strong></td>
+                <td><span class="badge badge-NA">NA</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Human gene checked against ClinVar for pathogenic variants and disease associations</div>
+                  <div class="muted" style="font-size:12px;">N/A — Non-human organism (Comparative immunology); clinical weight redistributed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>EXP-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Distinguishes computational-only predictions from actively tested or wet-lab supported claims</div>
+                  <div class="muted" style="font-size:12px;">Actively undergoing experimental testing; independent verification pending.</div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Citation Verification -->
+  <section class="card">
+    <h2>3. Declared Citation Traceability Audit (10 References)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:15%;">Severity / Status</th>
+          <th style="width:31%;">Cited Reference &amp; Claimed Finding</th>
+          <th style="width:34%;">Resolved Official Registry Metadata</th>
+          <th style="width:20%;">Direct Audit Links</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Pancer et al. 2004, Nature. “Somatic diversification of variable lymphocyte receptors in the agnathan sea lamprey.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The study examined somatic diversification of variable lymphocyte receptors in the agnathan sea lamprey</div>
+            </td>
+            <td>
+                <div><strong>Somatic diversification of variable lymphocyte receptors in the agnathan sea lamprey</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature
+ (2004)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/15241406/" target="_blank" rel="noopener">PMID: 15241406</a>
+                <a class="pill-link" href="https://doi.org/10.1038/nature02740" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Nagawa et al. 2006, Nature Immunology. “Antigen-receptor genes of the agnathan lamprey are assembled by a process involving copy choice.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Lamprey (Lethenteron japonicum) VLR genes were assembled by copy choice, with short homologies priming the copying of donor LRR-encoding germline segments into the recipient gene</div>
+            </td>
+            <td>
+                <div><strong>Antigen-receptor genes of the agnathan lamprey are assembled by a process involving copy choice</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature immunology
+ (2007)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/17187071/" target="_blank" rel="noopener">PMID: 17187071</a>
+                <a class="pill-link" href="https://doi.org/10.1038/ni1419" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Oren et al. 2019, Frontiers in Immunology. “Individual Sea Urchin Coelomocytes Undergo Somatic Immune Gene Diversification.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Single-cell genome amplification of purple sea urchin coelomocytes versus sperm showed somatic SpTrf gene deletions, duplications and SNPs, creating new combinations of complete, in-frame genes</div>
+            </td>
+            <td>
+                <div><strong>Individual Sea Urchin Coelomocytes Undergo Somatic Immune Gene Diversification</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Frontiers in immunology
+ (2019)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/31244844/" target="_blank" rel="noopener">PMID: 31244844</a>
+                <a class="pill-link" href="https://doi.org/10.3389/fimmu.2019.01298" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Hanington et al. 2012, PLoS Neglected Tropical Diseases. “A Somatically Diversified Defense Factor, FREP3, Is a Determinant of Snail Resistance to Schistosome Infection.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Knocking down the somatically diversified FREP3, diversified by gene conversion and point mutation per earlier work, let Schistosoma mansoni infect 21% of resistant Biomphalaria glabrata</div>
+            </td>
+            <td>
+                <div><strong>A somatically diversified defense factor, FREP3, is a determinant of snail resistance to schistosome infection</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  PLoS neglected tropical diseases
+ (2012)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/22479663/" target="_blank" rel="noopener">PMID: 22479663</a>
+                <a class="pill-link" href="https://doi.org/10.1371/journal.pntd.0001591" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Hanlon et al. 2026, PLoS ONE. “Diversity at the HYP1 locus in potato cyst nematodes does not result from developmentally-programmed somatic mutations.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Re-sequencing HYP1 in potato cyst nematodes showed apparent rare alleles were nanopore read errors, PCR template switching, and inherited germline alleles, not somatic editing</div>
+            </td>
+            <td>
+                <div><strong>Diversity at the HYP1 locus in potato cyst nematodes does not result from developmentally-programmed somatic mutations</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  PloS one
+ (2026)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/42743225/" target="_blank" rel="noopener">PMID: 42743225</a>
+                <a class="pill-link" href="https://doi.org/10.1371/journal.pone.0358232" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Kurosawa &amp; Ohta 2011, Genes. “Genetic Diversification by Somatic Gene Conversion.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> This review described chicken B-cell immunoglobulin diversification, in which short DNA stretches from upstream pseudo-V segments are copied unidirectionally into the rearranged functional V region</div>
+            </td>
+            <td>
+                <div><strong>Genetic diversification by somatic gene conversion</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Genes
+ (2011)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/24710138/" target="_blank" rel="noopener">PMID: 24710138</a>
+                <a class="pill-link" href="https://doi.org/10.3390/genes2010048" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Arakawa et al. 2002, Science. “Requirement of the Activation-Induced Deaminase (AID) Gene for Immunoglobulin Gene Conversion.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Disrupting AID, already shown to be needed for switch recombination and somatic hypermutation, completely blocked immunoglobulin gene conversion in a chicken B cell line</div>
+            </td>
+            <td>
+                <div><strong>Requirement of the activation-induced deaminase (AID) gene for immunoglobulin gene conversion</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Science (New York, N.Y.)
+ (2002)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/11847344/" target="_blank" rel="noopener">PMID: 11847344</a>
+                <a class="pill-link" href="https://doi.org/10.1126/science.1067308" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Krishnan et al. 2018, Proceedings of the National Academy of Sciences. “Diversification of AID/APOBEC-like deaminases in metazoa: multiplicity of clades and widespread roles in immunity.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Sequence analysis uncovered AID/APOBEC-like deaminases in cnidarians and other invertebrates, prompting the proposal that animals besides vertebrates might have independently recruited these deaminases to mutate their own DNA</div>
+            </td>
+            <td>
+                <div><strong>Diversification of AID/APOBEC-like deaminases in metazoa: multiplicity of clades and widespread roles in immunity</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Proceedings of the National Academy of Sciences of the United States of America
+ (2018)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/29555751/" target="_blank" rel="noopener">PMID: 29555751</a>
+                <a class="pill-link" href="https://doi.org/10.1073/pnas.1720897115" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Guo et al. 2009, Nature. “Dual nature of the adaptive immune system in lampreys.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Two sea lamprey lymphocyte populations, each assembling one allele of a different receptor gene, both proliferated in response to antigenic stimulation</div>
+            </td>
+            <td>
+                <div><strong>Dual nature of the adaptive immune system in lampreys</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature
+ (2009)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/19474790/" target="_blank" rel="noopener">PMID: 19474790</a>
+                <a class="pill-link" href="https://doi.org/10.1038/nature08068" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Hsu et al. 2015, The Journal of Immunology. “WC1 Is a Hybrid γδ TCR Coreceptor and Pattern Recognition Receptor for Pathogenic Bacteria.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Some cattle WC1 receptors were required for the γδ T cell response to Leptospira, and binding of WC1 SRCR domains to these bacteria correlated with that response</div>
+            </td>
+            <td>
+                <div><strong>WC1 is a hybrid γδ TCR coreceptor and pattern recognition receptor for pathogenic bacteria</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Journal of immunology (Baltimore, Md. : 1950)
+ (2015)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/25632007/" target="_blank" rel="noopener">PMID: 25632007</a>
+                <a class="pill-link" href="https://doi.org/10.4049/jimmunol.1402021" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Independent Literature Scan -->
+  <section class="card">
+    <h2>4. Independent Literature Scan (PubMed, Europe PMC &amp; OpenAlex)</h2>
+    <p class="muted" style="margin-top:0;">
+      Independent publications and preprints retrieved excluding papers already cited in the Anthropic conjecture card.
+    </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:16%;">Signal</th>
+            <th style="width:46%;">Publication / Preprint</th>
+            <th style="width:20%;">Audit Rationale</th>
+            <th style="width:18%;">Links</th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr>
+              <td>
+                  <span class="badge badge-PASS">CONTEXT</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>Balancing selection at the human salivary agglutinin gene (&lt;i&gt;DMBT1&lt;/i&gt;) driven by host-microbe interactions</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Alharbi AF, Sheng N, Nicol K, Strömberg N et al. · iScience
+ (2022)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Discusses &#39;SRCR&#39; in related context (claim overlap 0.38) without duplicating the specific proposed mechanism.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/35494225/" target="_blank" rel="noopener">PMID: 35494225</a>
+                  <a class="pill-link" href="https://doi.org/10.1016/j.isci.2022.104189" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-PASS">CONTEXT</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 68 cites                </div>
+              </td>
+              <td>
+                <strong>Diversity of animal immune receptors and the origins of recognition complexity in the deuterostomes</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Buckley KM, Rast JP. · Developmental and comparative immunology
+ (2015)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Discusses &#39;SRCR&#39; in related context (claim overlap 0.50) without duplicating the specific proposed mechanism.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/25450907/" target="_blank" rel="noopener">PMID: 25450907</a>
+                  <a class="pill-link" href="https://doi.org/10.1016/j.dci.2014.10.013" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-PASS">CONTEXT</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 43 cites                </div>
+              </td>
+              <td>
+                <strong>A novel scavenger receptor-cysteine-rich (SRCR) domain containing scavenger receptor identified from mollusk mediated PAMP recognition and binding</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Liu L, Yang J, Qiu L, Wang L, Zhang H, Wang M, Vinu SS, Song L. · Developmental and comparative immunology
+ (2011)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Discusses &#39;SRCR&#39; in related context (claim overlap 0.38) without duplicating the specific proposed mechanism.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/20888856/" target="_blank" rel="noopener">PMID: 20888856</a>
+                  <a class="pill-link" href="https://doi.org/10.1016/j.dci.2010.09.010" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 40 cites                </div>
+              </td>
+              <td>
+                <strong>Receptors Mediating Host-Microbiota Communication in the Metaorganism: The Invertebrate Perspective</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Dierking K, Pita L. · Frontiers in immunology
+ (2020)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/32612612/" target="_blank" rel="noopener">PMID: 32612612</a>
+                  <a class="pill-link" href="https://doi.org/10.3389/fimmu.2020.01251" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 57 cites                </div>
+              </td>
+              <td>
+                <strong>Highly Efficient Generation of Pigs Harboring a Partial Deletion of the CD163 SRCR5 Domain, Which Are Fully Resistant to Porcine Reproductive and Respiratory Syndrome Virus 2 Infection</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Guo C, Wang M, Zhu Z, He S, Liu H, Liu X, Shi X, Tang T, Yu P, Zeng J, Yang L, Cao Y, Chen Y, Liu X, He Z. · Frontiers in immunology
+ (2019)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/31440241/" target="_blank" rel="noopener">PMID: 31440241</a>
+                  <a class="pill-link" href="https://doi.org/10.3389/fimmu.2019.01846" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 34 cites                </div>
+              </td>
+              <td>
+                <strong>The Axial Organ and the Pharynx Are Sites of Hematopoiesis in the Sea Urchin</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Golconda P, Buckley KM, Reynolds CR, Romanello JP, Smith LC. · Frontiers in immunology
+ (2019)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/31105697/" target="_blank" rel="noopener">PMID: 31105697</a>
+                  <a class="pill-link" href="https://doi.org/10.3389/fimmu.2019.00870" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 50 cites                </div>
+              </td>
+              <td>
+                <strong>The transcriptome of an amphioxus, Asymmetron lucayanum, from the Bahamas: a window into chordate evolution</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Yue JX, Yu JK, Putnam NH, Holland LZ. · Genome biology and evolution
+ (2014)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/25240057/" target="_blank" rel="noopener">PMID: 25240057</a>
+                  <a class="pill-link" href="https://doi.org/10.1093/gbe/evu212" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+        </tbody>
+      </table>
+  </section>
+
+  <!-- Section 5: Protein / Gene Detailed Annotations -->
+  <section class="card">
+    <h2>5. Detailed Protein &amp; Gene Database Profiles (UniProtKB &amp; NCBI Gene)</h2>
+      <div style="border:1px solid var(--slate-200); border-radius:8px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">SRCR</strong>
+            <span class="muted">(Comparative immunology)</span>
+          </div>
+          <div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <!-- Section 6: Wet-Lab Validation Roadmap -->
+  <section class="card">
+    <h2>6. Conclusion &amp; Required Wet-Lab Validation Plan</h2>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+      <span class="badge badge-info">Recommended Stage: Initial Functional Wet-Lab Validation</span>
+      <span class="badge badge-NA">Estimated Complexity: Moderate to High (Depends on organism tractability)</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Priority Bench Experiments</h3>
+        <ol style="margin:6px 0 8px 20px; padding:0;">
+            <li style="margin-bottom:6px;">Design a direct genetic perturbation (knockout/knockdown with rescue) in the native organism or a tractable heterologous model.</li>
+            <li style="margin-bottom:6px;">Measure the claimed biochemical or molecular phenotype using orthogonal analytical readouts (biochemical assay + sequencing/mass spectrometry).</li>
+            <li style="margin-bottom:6px;">Replicate key findings across at least three independent biological replicates with blinded analysis.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Mandatory Controls</h3>
+        <ul>
+            <li>Catalytic or structural loss-of-function point mutant control.</li>
+            <li>Untreated / mock-perturbed baseline control.</li>
+        </ul>
+        <h3>Falsification Criteria (Go / No-Go)</h3>
+        <ul>
+            <li>Predicted molecular phenotype fails to appear in biological replicates or disappears when controlling for assay artifacts.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Reproducibility & Audit Trail -->
+  <section class="card">
+    <h2>7. Reproducibility &amp; Query Audit Trail</h2>
+    <div class="mono muted" style="font-size:12px; margin-bottom:8px;">
+      Run ID: #88 ·
+      Audited UTC: 2026-12-19 15:37:25 UTC ·
+      Input SHA-256: f9c8be370588610e6c092b86c9f7f4e5cfe01a8abf87b8b04f0bdbbdd8faf9b6
+    </div>
+    <details>
+      <summary style="cursor:pointer; font-weight:600; color:var(--navy-soft);">
+        Inspect exact API queries executed (5 calls)
+      </summary>
+      <ul class="mono" style="margin-top:8px; font-size:12px; color:var(--slate-700);">
+          <li>EuropePMC batch citation lookup: 9 DOIs, 1 PMCIDs, 0 PMIDs</li>
+          <li>PubMed search: (&#34;SRCR&#34;[Title/Abstract]) AND (&#34;Split receptor gene in sea anemones&#34; OR &#34;Comparative immunology&#34; OR &#34;Genome biology&#34;)</li>
+          <li>EuropePMC search (incl. preprints): (&#34;SRCR&#34;) AND (&#34;Split receptor gene in sea anemones&#34; OR &#34;Comparative immunology&#34; OR &#34;Genome biology&#34;)</li>
+          <li>UniProtKB search: gene=SRCR org=Comparative immunology</li>
+          <li>NCBI Gene lookup: symbol=SRCR id=None org=Comparative immunology</li>
+      </ul>
+    </details>
+  </section>
+
+  <script>
+    (function () {
+      const backLink = document.getElementById('backToDashboardLink');
+      if (!backLink) return;
+      try {
+        const saved = JSON.parse(sessionStorage.getItem('cca_dashboard_state_v2') || '{}') || {};
+        const params = new URLSearchParams();
+        if (saved.light) params.set('light', saved.light);
+        if (saved.org) params.set('org', saved.org);
+        if (saved.chapter) params.set('chapter', saved.chapter);
+        if (saved.status) params.set('status', saved.status);
+        if (saved.sort && saved.sort !== 'catalog_order') params.set('sort', saved.sort);
+        if (saved.q) params.set('q', saved.q);
+        if (saved.view && saved.view !== 'cards') params.set('view', saved.view);
+        const qs = params.toString();
+        if (qs) backLink.href = '../index.html?' + qs;
+      } catch (_) {}
+    })();
+  </script>
+  </main>
+
+  <footer>
+    100% deterministic scientific audit generated by <strong>Claude Conjectures Auditor v0.2.0</strong>.
+    Verified exclusively against primary scientific registries: PubMed, Europe PMC, Crossref, DataCite, OpenAlex, UniProtKB, NCBI Gene, and ClinVar.
+  </footer>
+</body>
+</html>

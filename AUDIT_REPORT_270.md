@@ -54,6 +54,7 @@ Our uncalibrated v0.1 run initially flagged **5 RED alerts** and **13 unresolved
 ---
 
 ### Interactive Deliverables
-- **Web Portfolio Dashboard (270 Conjectures):** [`reports/index.html`](reports/index.html)
+- **Live Interactive Dashboard (GitHub Pages):** [https://papipablito7.github.io/claude-conjectures-auditor/](https://papipablito7.github.io/claude-conjectures-auditor/)
+- **Local / Pages Build (`docs/`):** [`docs/index.html`](docs/index.html) | [`reports/index.html`](reports/index.html)
 - **Full SQLite Audit Store:** [`data/audit.db`](data/audit.db)
 - **Documentation & Calibration:** [`README.md`](README.md) | [`README.es.md`](README.es.md)

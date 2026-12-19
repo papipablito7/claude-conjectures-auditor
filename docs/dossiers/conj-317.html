@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Dossier: CONJ-317 — Some Thoeris antiphage systems may cleave NAD+ with a homolog of the fungal cell-death domain HET</title>
+  <style>
+    :root {
+      --navy: #0b192c;
+      --navy-soft: #1e3a5f;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+
+      /* 4-Tier Severity Palette */
+      --green-bg: #ecfdf5;
+      --green-fg: #065f46;
+      --green-bd: #10b981;
+
+      --amber-bg: #fffbeb;
+      --amber-fg: #92400e;
+      --amber-bd: #f59e0b;
+
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+      --red-bd: #ef4444;
+
+      --gray-bg: #f1f5f9;
+      --gray-fg: #334155;
+      --gray-bd: #64748b;
+
+      --blue-bg: #eff6ff;
+      --blue-fg: #1d4ed8;
+      --blue-bd: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: linear-gradient(135deg, #0b192c 0%, #162e4d 100%);
+      color: #ffffff;
+      padding: 15px 28px;
+      border-bottom: 3px solid #3b82f6;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(11, 25, 44, 0.16);
+    }
+    .topbar-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      font-size: 15.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-tag {
+      background: rgba(59, 130, 246, 0.24);
+      border: 1px solid rgba(147, 197, 253, 0.4);
+      color: #bfdbfe;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .topbar-meta { font-size: 12.5px; color: #cbd5e1; }
+    .topbar a { color: #bfdbfe; font-weight: 600; }
+
+    .container {
+      max-width: 1260px;
+      margin: 22px auto 52px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    h1 { font-size: 24px; margin: 0 0 6px; color: var(--navy); line-height: 1.25; }
+    h2 {
+      font-size: 14.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--navy-soft);
+      border-bottom: 2px solid var(--slate-100);
+      padding-bottom: 8px;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 14.5px; color: var(--slate-900); margin: 14px 0 6px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11.5px;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-GREEN, .badge-PASS { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-AMBER, .badge-YELLOW, .badge-WARN { background: var(--amber-bg); color: var(--amber-fg); border-color: var(--amber-bd); }
+    .badge-RED, .badge-FAIL { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-GRAY { background: var(--gray-bg); color: var(--gray-fg); border-color: var(--gray-bd); }
+    .badge-NA { background: var(--slate-100); color: var(--slate-500); border-color: var(--slate-200); }
+    .badge-info { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); font-weight: 600; }
+
+    .pill-link {
+      display: inline-block;
+      padding: 3px 9px;
+      margin: 2px 4px 2px 0;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+      border: 1px solid var(--blue-bd);
+      transition: background 0.12s ease;
+    }
+    .pill-link:hover { background: #dbeafe; text-decoration: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--navy-soft);
+      font-weight: 700;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tr:hover td { background: #f8fafc; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; background: #2563eb; border-radius: 999px; }
+    .bar-fill-green { background: #10b981; }
+    .bar-fill-amber { background: #f59e0b; }
+    .bar-fill-red { background: #ef4444; }
+    .bar-fill-gray { background: #64748b; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 8px;
+      border-left: 4px solid;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .alert-RED { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
+    .alert-AMBER, .alert-YELLOW { background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber-fg); }
+    .alert-GREEN { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-fg); }
+    .alert-GRAY { background: var(--gray-bg); border-color: var(--gray-bd); color: var(--gray-fg); }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .muted { color: var(--slate-500); }
+    ul { margin: 6px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 5px; }
+
+    footer {
+      max-width: 1260px;
+      margin: 0 auto 40px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      .topbar { position: static; background: #0b192c !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; break-inside: avoid; border: 1px solid #cbd5e1; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        Claude Conjectures Auditor
+        <span class="brand-tag">Deterministic Primary-Registry Audit</span>
+      </div>
+      <div class="topbar-meta">
+  <a id="backToDashboardLink" href="../index.html" class="no-print">&larr; Portfolio Dashboard</a> &nbsp;|&nbsp;
+        <a href="https://github.com/papipablito7/claude-conjectures-auditor" target="_blank" rel="noopener" class="no-print">GitHub Repo &#8599;</a> &nbsp;|&nbsp;
+        Generated 2026-12-19 18:55:41 UTC · v0.2.0
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+  <!-- Executive Header Card -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+      <div style="flex:1; min-width:300px;">
+        <div class="mono muted" style="margin-bottom:4px;">
+          DOSSIER ID: <strong>CONJ-317</strong>
+ · Official Catalog Pos #249          · Catalog I &gt; Chapter VII: Origins of cellular complexity
+ · Version: 2026-12-17        </div>
+        <h1>Some Thoeris antiphage systems may cleave NAD+ with a homolog of the fungal cell-death domain HET</h1>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="badge badge-info">Antiviral defense</span>
+          <span class="badge badge-info">enzyme_substrate</span>
+            <span class="badge badge-NA">Non-Human Scope</span>
+          <span class="badge badge-NA">Audit Confidence: HIGH</span>
+              <span class="badge badge-NA">Bacteria</span>
+              <span class="badge badge-NA">Immunity and defense</span>
+              <span class="badge badge-NA">Enzymes and metabolism</span>
+              <span class="badge badge-NA">Protein structure</span>
+              <span class="badge badge-NA">Immunity</span>
+              <span class="badge badge-NA">Eukaryote origins</span>
+              <span class="badge badge-NA">Microbiology</span>
+            <a class="pill-link" href="https://conjectures.claude.com/genome-gazing/317" target="_blank" rel="noopener">Official Anthropic Catalog Entry &#8599;</a>
+        </div>
+      </div>
+
+      <div style="text-align:right; min-width:230px;">
+        <span class="badge badge-AMBER" style="font-size:13.5px; padding:7px 14px;">
+&#9650;
+          AMBER
+        </span>
+        <div style="margin-top:8px;">
+          <span style="font-size:32px; font-weight:800; color:var(--navy);">88.3</span>
+          <span class="muted" style="font-size:15px;">/ 100</span>
+        </div>
+        <div class="muted" style="font-size:12px;">Evidence &amp; Traceability Index</div>
+      </div>
+    </div>
+
+    <div class="alert alert-AMBER" style="margin-top:16px; margin-bottom:0;">
+      <strong>AMBER — Manual Review Required</strong><br>
+      Traceable in primary scientific registries with zero confirmed red alerts, but requires expert review or wet-lab validation (computational-only evidence, erratum/preprint note, low lexical overlap, aggregate data provenance, or internal stress-test caveat).
+    </div>
+
+  </section>
+
+  <!-- Severity-Classified Flags (RED Confirmed / AMBER Manual Review / GRAY Technical Error) -->
+  <section class="card">
+    <h2>Severity-Classified Audit Flags</h2>
+      <div class="alert alert-AMBER">
+        <strong>
+          [MANUAL REVIEW (AMBER) · IN_SILICO_ONLY]
+          Manual review: Computational-only (in silico) hypothesis
+        </strong><br>
+        No wet-lab validation reported yet; awaits experimental confirmation.
+      </div>
+  </section>
+
+  <!-- Section 1: Claim vs Verified Primary Evidence -->
+  <section class="card">
+    <h2>1. Original Claude Conjecture vs. Verified Primary-Registry Evidence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Audit Dimension</th>
+          <th style="width:41%;">Original Claim (Anthropic Catalog)</th>
+          <th style="width:41%;">Independent Verification Findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Hypothesis &amp; Mechanism</strong></td>
+          <td>
+            <p style="margin:0 0 8px;">When incompatible fungal strains fuse, proteins with a heterokaryon incompatibility (HET) domain can kill the fused cell. This domain also occurs in bacteria, where its activity is unknown. If the conjecture is correct, HET in some of these bacteria would act as an enzyme that cleaves NAD+ to assist Thoeris, a defense system against phages. This bacterial enzyme could in turn help reveal how HET kills fungal cells. More broadly, HET would join gasdermins among domains shared by fungal self-recognition and bacterial immunity.</p>
+            <p style="margin:0;" class="muted"><strong>Proposed mechanism:</strong> The HET domain of fungi such as Podospora anserina [1] is thought to be a distant relative of the Toll/interleukin-1 receptor (TIR) domain [2][3]. TIR enzymes act in type I Thoeris, where phage infection triggers them to cleave NAD+ and make a signal [4][5]. This signal binds the SLOG domain of an effector protein, which then depletes NAD+ and aborts the infection [4][6] (Fig. 1a). Bacterial genomes and metagenomes now reveal a HET family in which one large clade is often encoded near Thoeris or other SLOG-domain effectors. Such effectors occurred at 71 of 97 HET loci in this clade and its close relatives, compared with 11 of 68 elsewhere in the family (Fig. 1b). Over half of these effectors belong to type III rather than type I Thoeris. Moreover, nearly all HET domains at these loci retain the catalytic glutamate of TIR enzymes, and predicted structures place it in a TIR-like active site. HET proteins of the large clade may therefore aid Thoeris defense by cleaving NAD+, either to mak</p>
+          </td>
+          <td>
+            <p style="margin:0 0 8px;"><strong>Primary literature scan:</strong>
+              11 independent PubMed / Europe PMC / OpenAlex hits evaluated
+              (0 contradiction signals,
+              0 high-specificity prior-art overlaps).
+            </p>
+            <p style="margin:0;"><strong>Anthropic validation disclosure:</strong>
+                Computational / archival reanalysis only (no wet-lab validation reported).
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Target Entities &amp; Data Accessions</strong></td>
+          <td>
+            <ul>
+                <li>
+                  <strong>HET</strong>
+ (HET domains in bacteria) · UniProt: <span class="mono">A0ABV7GLV8</span> · GenBank/RefSeq: <span class="mono">GCF_003318235.1</span>                </li>
+            </ul>
+              <div class="muted" style="font-size:12px; margin-top:6px;">
+                <strong>Primary repository accessions cited (11):</strong>
+                <span class="mono">A0ABV7GLV8, 7NAK, GCA_016177875.1, GCA_943373145.1, GCF_003318235.1, GCF_018861145.1, GCF_032922545.1, GCF_042647705.1, GCF_044772865.1, PF06985, SRR31386517</span>
+              </div>
+          </td>
+          <td>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed var(--slate-200);">
+                <strong>HET</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">uncharacterized_gap</span><br>
+                  UniProt: <a class="pill-link" href="https://www.uniprot.org/uniprotkb/A0ABV7GLV8" target="_blank" rel="noopener">A0ABV7GLV8</a>
+                  (TrEMBL Unreviewed,
+                  Score: 1/5)
+                    <a class="pill-link" href="https://alphafold.ebi.ac.uk/entry/A0ABV7GLV8" target="_blank" rel="noopener">AlphaFoldDB</a>
+<br>
+                  <span class="muted">HET domain-containing protein</span><br>
+                <span class="muted" style="font-size:12.5px;">Official database entry exists but lacks settled functional annotation (or is annotated as non-coding/uncharacterized), supporting genuine novelty.</span>
+              </div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Human Clinical Relevance (ClinVar)</strong></td>
+          <td>
+              Non-human organism (Antiviral defense).
+          </td>
+          <td>
+              <span class="badge badge-NA">N/A — Non-Human Organism</span>
+              <div class="muted" style="margin-top:4px; font-size:12.5px;">Not applicable — target organism is non-human (Antiviral defense). Clinical weight redistributed to database &amp; literature dimensions.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Computational Evidence &amp; Limitations Noted by Anthropic</strong></td>
+          <td>
+            <strong>Bioinformatic evidence:</strong>
+            <ul>
+                <li>A genome survey found one HET family in at least five phyla, adding to earlier reports of bacterial HET genes [3][7][8]. At about half of 165 loci from this family, a permissive Pfam search detected a SLOG-domain effector within four genes of HET. At 46 of these 82 loci the effector was ThcA of type III Thoeris, whose signal remained uncharacterized in a 2025 survey [9], and in most of the rest it was ThsA of type I. Pairings with an effector wer</li>
+                <li>The history of the HET–Thoeris pairing was traced in type III Thoeris, whose two core genes encode the SLOG-domain protein ThcA and the large TIR protein ThcB4 [10]. On a tree of these core genes from 132 loci, HET was patchily distributed, requiring at least 12 gains or losses by parsimony. Such patchiness could arise from one ancestral pairing followed by vertical descent and losses, in which case similar HET genes should still lie beside simil</li>
+                <li>Bacterial HET was aligned with TIR or TIR-like domains known to cleave NAD+, including those of the animal proteins TEP1 [11][12] and SARM1. Like fungal HET [13], the bacterial family conserves a glutamate (Glu186), which corresponds to the catalytic residue of SARM1. This glutamate is present in nearly every sequence, in the large Thoeris-associated clade and its close relatives (96 of 97) as well as elsewhere in the family (66 of 68). In all, s</li>
+                <li>To test for a TIR-like active site, the predicted structure of HET from the marine bacterium Psychromarinibacter halotolerans was superposed on the solved structure of the SARM1 TIR domain, which cleaves NAD+. Of the six conserved HET residues that align with the active site of TIR enzymes, five coincided with identical SARM1 residues, with Glu186 overlapping the catalytic Glu642 of SARM1 (Fig. 1c). By contrast, eight non-TIR α/β proteins each ma</li>
+            </ul>
+          </td>
+          <td>
+            <strong>Limitations disclosed by Anthropic:</strong>
+            <ul>
+                <li>Proximity does not establish a role in Thoeris, because HET could be a passenger or kill cells independently. Effectors accompanied HET in only five of 17 lineages, short of the six required for support.</li>
+                <li>Repeated pairing does not establish that HET and Thoeris share a function. All HET-containing loci came from targeted searches, whereas none of 93 type III Thoeris loci from a genome survey had intact HET.</li>
+                <li>HET could be a sensor or adaptor rather than an enzyme, because many TIR-like domains are noncatalytic. The 18 alignment positions compared here did not predict the measured activity of eukaryotic TIR domains [14].</li>
+                <li>A predicted active site alone does not show that bacterial HET cleaves NAD+. Structure predictions showed no docking of HET with Thoeris proteins from the same locus (0 of 33 pairs), although this test was weak.</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Score Breakdown & Audit Checklist -->
+  <section class="card">
+    <h2>2. Evidence &amp; Traceability Score Breakdown</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Weighted Scoring Dimensions</h3>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Citation Traceability &amp; Integrity</strong>
+              <span>
+                  <strong>100.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +25.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 100.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">17/17 resolvable citations verified across primary registries (0 confirmed 404, 0 retracted, 0 errata, 3 preprints, 0 API errors; avg lexical overlap 1.00).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Database Grounding &amp; Provenance</strong>
+              <span>
+                  <strong>95.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +28.5)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 95.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Primary target exists in UniProtKB/NCBI Gene with uncharacterized or non-coding annotation — high novelty gap confirmed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Literature Novelty (Prior Art &amp; Refutation)</strong>
+              <span>
+                  <strong>92.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +27.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 92.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Scanned 11 independent primary-literature hits; no direct refutation or duplicate mechanism discovery detected.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Human Clinical Relevance (ClinVar)</strong>
+              <span>
+                  <span class="muted">N/A (redistributed)</span>
+              </span>
+            </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">N/A — Non-human organism (Antiviral defense); clinical weight redistributed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Experimental Maturity (In Silico vs. Wet-Lab)</strong>
+              <span>
+                  <strong>48.0</strong>/100
+                  <span class="muted">(w=15% &rarr; +7.2)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-amber"
+                     style="width: 48.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+          </div>
+      </div>
+
+      <div>
+        <h3>Regulatory Audit Checklist</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Status</th>
+              <th>Verification Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td class="mono"><strong>CIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Declared PMIDs/DOIs/PMCIDs resolve across Europe PMC, Crossref, DataCite &amp; OpenAlex</div>
+                  <div class="muted" style="font-size:12px;">17/17 resolvable citations verified across primary registries (0 confirmed 404, 0 retracted, 0 errata, 3 preprints, 0 API errors; avg lexical overlap 1.00).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>DB-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Target entity or dataset anchored in UniProtKB, NCBI Gene, or persistent primary repository IDs</div>
+                  <div class="muted" style="font-size:12px;">Primary target exists in UniProtKB/NCBI Gene with uncharacterized or non-coding annotation — high novelty gap confirmed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>LIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Independent PubMed, Europe PMC &amp; OpenAlex scan shows no refutation or duplicate mechanism</div>
+                  <div class="muted" style="font-size:12px;">Scanned 11 independent primary-literature hits; no direct refutation or duplicate mechanism discovery detected.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>CLIN-01</strong></td>
+                <td><span class="badge badge-NA">NA</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Human gene checked against ClinVar for pathogenic variants and disease associations</div>
+                  <div class="muted" style="font-size:12px;">N/A — Non-human organism (Antiviral defense); clinical weight redistributed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>EXP-01</strong></td>
+                <td><span class="badge badge-AMBER">AMBER</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Distinguishes computational-only predictions from actively tested or wet-lab supported claims</div>
+                  <div class="muted" style="font-size:12px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Citation Verification -->
+  <section class="card">
+    <h2>3. Declared Citation Traceability Audit (18 References)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:15%;">Severity / Status</th>
+          <th style="width:31%;">Cited Reference &amp; Claimed Finding</th>
+          <th style="width:34%;">Resolved Official Registry Metadata</th>
+          <th style="width:20%;">Direct Audit Links</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Clavé et al. 2024, PLoS Genetics. “het-B allorecognition in Podospora anserina is determined by pseudo-allelic interaction of genes encoding a HET and lectin fold domain protein and a PII-like protein.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Characterized the het-B locus of Podospora anserina and named a predicted β-sheet-rich domain behind HET (HAD), found only in filamentous fungi. It suggested that HET and TIR might share a mode of action</div>
+            </td>
+            <td>
+                <div><strong>het-B allorecognition in Podospora anserina is determined by pseudo-allelic interaction of genes encoding a HET and lectin fold domain protein and a PII-like protein</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  PLoS genetics
+ (2024)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/38346076/" target="_blank" rel="noopener">PMID: 38346076</a>
+                <a class="pill-link" href="https://doi.org/10.1371/journal.pgen.1011114" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Uehling et al. 2017, PLoS Pathogens. “Do fungi have an innate immune response? An NLR-based comparison to plant and animal immune systems.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Reviewing fungal NLRs, it reported homology between the fungal HET domain and TIR, and framed NLR-controlled vegetative incompatibility as part of a putative fungal innate immune system</div>
+            </td>
+            <td>
+                <div><strong>Do fungi have an innate immune response? An NLR-based comparison to plant and animal immune systems</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  PLoS pathogens
+ (2017)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/29073287/" target="_blank" rel="noopener">PMID: 29073287</a>
+                <a class="pill-link" href="https://doi.org/10.1371/journal.ppat.1006578" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Dyrka et al. 2014, Genome Biology and Evolution. “Diversity and Variability of NOD-Like Receptors in Fungi.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Surveying 198 fungal genomes for NLRs, remote-homology searches linked the HET domain of Podospora HET-e1 to bacterial and animal TIR domains across roughly 100 residues</div>
+            </td>
+            <td>
+                <div><strong>Diversity and variability of NOD-like receptors in fungi</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Genome biology and evolution
+ (2014)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/25398782/" target="_blank" rel="noopener">PMID: 25398782</a>
+                <a class="pill-link" href="https://doi.org/10.1093/gbe/evu251" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Ofir et al. 2021, Nature. “Antiviral activity of bacterial TIR domains via immune signalling molecules.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Phage infection triggered Thoeris TIR-domain proteins to produce a cyclic ADP-ribose isomer that activated ThsA, which depleted NAD and caused abortive infection</div>
+            </td>
+            <td>
+                <div><strong>Antiviral activity of bacterial TIR domains via immune signalling molecules</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature
+ (2021)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/34853457/" target="_blank" rel="noopener">PMID: 34853457</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41586-021-04098-7" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Manik et al. 2022, Science. “Cyclic ADP ribose isomers: Production, chemical structures, and immune signaling.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Determined that TIR-domain NAD+ hydrolysis yields O-glycosidically cyclized cADPR isomers, with 3′cADPR a potent activator of Thoeris ThsA antiphage effector proteins</div>
+            </td>
+            <td>
+                <div><strong>Cyclic ADP ribose isomers: Production, chemical structures, and immune signaling</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Science (New York, N.Y.)
+ (2022)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/36048923/" target="_blank" rel="noopener">PMID: 36048923</a>
+                <a class="pill-link" href="https://doi.org/10.1126/science.adc8969" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Ka et al. 2020, Nature Communications. “Structural and functional evidence of bacterial antiphage protection by Thoeris defense system via NAD+ degradation.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Purified Bacillus cereus ThsB, a monomeric TIR-domain protein, did not cleave NAD+ or ribonucleotides in vitro, whereas ThsA rapidly hydrolyzed NAD+ to nicotinamide and ADPR</div>
+            </td>
+            <td>
+                <div><strong>Structural and functional evidence of bacterial antiphage protection by Thoeris defense system via NAD+ degradation</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature communications
+ (2020)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/32499527/" target="_blank" rel="noopener">PMID: 32499527</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41467-020-16703-w" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Naito et al. 2015, PNAS. “Minimal genomes of mycoplasma-related endobacteria are plastic and contain host-derived genes for sustained life within Glomeromycota.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Found four HET-domain genes in endobacteria of an arbuscular mycorrhizal fungus</div>
+            </td>
+            <td>
+                <div><strong>Minimal genomes of mycoplasma-related endobacteria are plastic and contain host-derived genes for sustained life within Glomeromycota</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Proceedings of the National Academy of Sciences of the United States of America
+ (2015)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/25964324/" target="_blank" rel="noopener">PMID: 25964324</a>
+                <a class="pill-link" href="https://doi.org/10.1073/pnas.1501676112" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Torres-Cortés et al. 2015, PNAS. “Mosaic genome of endobacteria in arbuscular mycorrhizal fungi: Transkingdom gene transfer in an ancient mycoplasma-fungus association.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Found a HET-domain gene in endobacteria of an arbuscular mycorrhizal fungus</div>
+            </td>
+            <td>
+                <div><strong>Mosaic genome of endobacteria in arbuscular mycorrhizal fungi: Transkingdom gene transfer in an ancient mycoplasma-fungus association</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Proceedings of the National Academy of Sciences of the United States of America
+ (2015)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/25964335/" target="_blank" rel="noopener">PMID: 25964335</a>
+                <a class="pill-link" href="https://doi.org/10.1073/pnas.1501540112" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-AMBER">AMBER · PREPRINT</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Yirmiya et al. 2025, bioRxiv (since published in Cell, 2026, doi 10.1016/j.cell.2026.11.001). “Systematic discovery of TIR-based immune signaling systems in bacteria.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Scanning bacterial defense islands identified TIR-based antiphage systems with about 30 predicted effectors, verified 15 new systems, and found Thoeris types producing 2′cADPR or cADPR</div>
+            </td>
+            <td>
+                <div><strong>Systematic discovery of TIR-based immune signaling systems in bacteria</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  bioRxiv / Preprint
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">AMBER REVIEW: Resolved in europe_pmc as a preprint (non-peer-reviewed or awaiting version check).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://doi.org/10.64898/2025.12.03.692087" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">van den Berg et al. 2024, Cell Host &amp; Microbe. “Bacterial homologs of innate eukaryotic antiviral defenses with anti-phage activity highlight shared evolutionary roots of viral defenses.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Described type III Thoeris in Pseudomonas aeruginosa, with core proteins ThcA and ThcB4, a putative nuclease effector domain in ThcB4, and no change in NAD+ during infection</div>
+            </td>
+            <td>
+                <div><strong>Bacterial homologs of innate eukaryotic antiviral defenses with anti-phage activity highlight shared evolutionary roots of viral defenses</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Cell host &amp; microbe
+ (2024)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/39094584/" target="_blank" rel="noopener">PMID: 39094584</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.chom.2024.07.007" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-AMBER">AMBER · PREPRINT</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Osinski et al. 2026, bioRxiv. “TIR-like NADases act in bacterial immunity and the RNA vault.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Showed that the TIR-like DUF4062 domain cleaves NAD+ in a bacterial antiphage system and in human TEP1</div>
+            </td>
+            <td>
+                <div><strong>TIR-like NADases act in bacterial immunity and the RNA vault</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  bioRxiv / Preprint
+ (2026)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">AMBER REVIEW: Resolved in europe_pmc as a preprint (non-peer-reviewed or awaiting version check).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://doi.org/10.64898/2026.05.01.722283" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-NA">EXTERNAL</span>
+            </td>
+            <td>
+              <div style="font-weight:600;">Oelerich 2024, doctoral thesis abstract, University of Cologne. “Cross-kingdom comparison of HeLo domains and characterisation of novel TIR-like NAD+ hydrolysing enzymes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Reported earlier that a TIR-like domain of human TEP1 hydrolyzes NAD+, which required a catalytic glutamate</div>
+            </td>
+            <td>
+              <div class="muted" style="font-size:12px; margin-top:3px;">No DOI/PMID/PMCID provided (external report/thesis URL); outside automated registry scope.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://kups.ub.uni-koeln.de/73159/" target="_blank" rel="noopener">Source &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Wojciechowski et al. 2022, PLoS Computational Biology. “Exploring a diverse world of effector domains and amyloid signaling motifs in fungal NLR proteins.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Surveying fungal NLR N-terminal effector domains, the study described the HET domain as cell-death inducing with remote TIR homology and a conserved functional glutamate</div>
+            </td>
+            <td>
+                <div><strong>Exploring a diverse world of effector domains and amyloid signaling motifs in fungal NLR proteins</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  PLoS computational biology
+ (2022)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/36542665/" target="_blank" rel="noopener">PMID: 36542665</a>
+                <a class="pill-link" href="https://doi.org/10.1371/journal.pcbi.1010787" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-AMBER">AMBER · PREPRINT</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Hurieva et al. 2026, bioRxiv. “Conserved catalytic activity of immune TIR domains in animals.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Expressed 154 eukaryotic TIR domains in Escherichia coli and measured cyclic ADP-ribose isomers in lysates by LC-MS</div>
+            </td>
+            <td>
+                <div><strong>Conserved catalytic activity of animal TIR domains functions in TLR4 signaling</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  bioRxiv / Preprint
+ (2026)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">AMBER REVIEW: Resolved in europe_pmc as a preprint (non-peer-reviewed or awaiting version check).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://doi.org/10.64898/2026.04.20.719644" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Huang et al. 2022, Science. “Identification and receptor mechanism of TIR-catalyzed small molecules in plant immunity.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Plant TIR proteins made two nucleotides, likely second messengers, whose receptor was a complex of PAD4 with EDS1, a protein required for signaling by TIR immune sensors</div>
+            </td>
+            <td>
+                <div><strong>Identification and receptor mechanism of TIR-catalyzed small molecules in plant immunity</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Science (New York, N.Y.)
+ (2022)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/35857645/" target="_blank" rel="noopener">PMID: 35857645</a>
+                <a class="pill-link" href="https://doi.org/10.1126/science.abq3297" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Paoletti and Clavé 2007, Eukaryotic Cell. “The Fungus-Specific HET Domain Mediates Programmed Cell Death in Podospora anserina.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Overexpressing the isolated HET domain of het-E killed Podospora anserina cells, and mutations that suppressed incompatibility suppressed this death, whereas inactivating the partner gene het-C did not suppress it</div>
+            </td>
+            <td>
+                <div><strong>The fungus-specific HET domain mediates programmed cell death in Podospora anserina</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Eukaryotic cell
+ (2007)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/17873080/" target="_blank" rel="noopener">PMID: 17873080</a>
+                <a class="pill-link" href="https://doi.org/10.1128/ec.00129-07" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Leavitt et al. 2022, Nature. “Viruses inhibit TIR gcADPR signalling to overcome bacterial defence.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Phage Tad1 proteins bound and sequestered the signaling molecule made by TIR proteins, leaving bacterial Thoeris defense inactive</div>
+            </td>
+            <td>
+                <div><strong>Viruses inhibit TIR gcADPR signalling to overcome bacterial defence</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature
+ (2022)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/36174646/" target="_blank" rel="noopener">PMID: 36174646</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41586-022-05375-9" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Loyo and Grossman 2025, PLoS Genetics. “A phage-encoded counter-defense inhibits an NAD-degrading anti-phage defense system.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The Nip protein of phage Φ3T bound the TIR domain of Bacillus subtilis SpbK, inhibited its NAD+ cleavage, and blocked SpbK-mediated antiphage defense</div>
+            </td>
+            <td>
+                <div><strong>A phage-encoded counter-defense inhibits an NAD-degrading anti-phage defense system</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  PLoS genetics
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/40173202/" target="_blank" rel="noopener">PMID: 40173202</a>
+                <a class="pill-link" href="https://doi.org/10.1371/journal.pgen.1011551" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Independent Literature Scan -->
+  <section class="card">
+    <h2>4. Independent Literature Scan (PubMed, Europe PMC &amp; OpenAlex)</h2>
+    <p class="muted" style="margin-top:0;">
+      Independent publications and preprints retrieved excluding papers already cited in the Anthropic conjecture card.
+    </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:16%;">Signal</th>
+            <th style="width:46%;">Publication / Preprint</th>
+            <th style="width:20%;">Audit Rationale</th>
+            <th style="width:18%;">Links</th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr>
+              <td>
+                  <span class="badge badge-PASS">CONTEXT</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>Genetic and Epigenetic Regulation of the Innate Immune Response to Gout</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  de Lima JD, de Paula AGP, Yuasa BS, de Souza Smanioto CC et al. · Immunological investigations
+ (2023)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Discusses &#39;HET&#39; in related context (claim overlap 0.88) without duplicating the specific proposed mechanism.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/36745138/" target="_blank" rel="noopener">PMID: 36745138</a>
+                  <a class="pill-link" href="https://doi.org/10.1080/08820139.2023.2168554" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-PASS">CONTEXT</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>Contact-dependent growth inhibition systems in Acinetobacter</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  De Gregorio E, Zarrilli R, Di Nocera PP · Scientific reports
+ (2019)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Discusses &#39;HET&#39; in related context (claim overlap 0.75) without duplicating the specific proposed mechanism.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/30655547/" target="_blank" rel="noopener">PMID: 30655547</a>
+                  <a class="pill-link" href="https://doi.org/10.1038/s41598-018-36427-8" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-PASS">CONTEXT</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>RPW8/HR repeats control NLR activation in Arabidopsis thaliana</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Barragan CA, Wu R, Kim ST, Xi W et al. · PLoS genetics
+ (2019)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Discusses &#39;HET&#39; in related context (claim overlap 0.75) without duplicating the specific proposed mechanism.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/31344025/" target="_blank" rel="noopener">PMID: 31344025</a>
+                  <a class="pill-link" href="https://doi.org/10.1371/journal.pgen.1008313" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-PASS">CONTEXT</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>Evolution and comparative genomics of the most common Trichoderma species</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Kubicek CP, Steindorff AS, Chenthamara K, Manganiello G et al. · BMC genomics
+ (2019)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Discusses &#39;HET&#39; in related context (claim overlap 0.88) without duplicating the specific proposed mechanism.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/31189469/" target="_blank" rel="noopener">PMID: 31189469</a>
+                  <a class="pill-link" href="https://doi.org/10.1186/s12864-019-5680-7" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-PASS">CONTEXT</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 473 cites                </div>
+              </td>
+              <td>
+                <strong>Polymorphic toxin systems: Comprehensive characterization of trafficking modes, processing, mechanisms of action, immunity and ecology using comparative genomics</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Zhang D, de Souza RF, Anantharaman V, Iyer LM, Aravind L. · Biology direct
+ (2012)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Discusses &#39;HET&#39; in related context (claim overlap 0.88) without duplicating the specific proposed mechanism.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/22731697/" target="_blank" rel="noopener">PMID: 22731697</a>
+                  <a class="pill-link" href="https://doi.org/10.1186/1745-6150-7-18" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 1080 cites                </div>
+              </td>
+              <td>
+                <strong>Shared and Distinct Functions of Type I and Type III Interferons</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Lazear HM, Schoggins JW, Diamond MS. · Immunity
+ (2019)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/30995506/" target="_blank" rel="noopener">PMID: 30995506</a>
+                  <a class="pill-link" href="https://doi.org/10.1016/j.immuni.2019.03.025" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 268 cites                </div>
+              </td>
+              <td>
+                <strong>Host-transposon interactions: conflict, cooperation, and cooption</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Cosby RL, Chang NC, Feschotte C. · Genes &amp; development
+ (2019)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/31481535/" target="_blank" rel="noopener">PMID: 31481535</a>
+                  <a class="pill-link" href="https://doi.org/10.1101/gad.327312.119" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 353 cites                </div>
+              </td>
+              <td>
+                <strong>NOD-Like Receptors in Infection, Immunity, and Diseases</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Kim YK, Shin JS, Nahm MH. · Yonsei medical journal
+ (2016)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/26632377/" target="_blank" rel="noopener">PMID: 26632377</a>
+                  <a class="pill-link" href="https://doi.org/10.3349/ymj.2016.57.1.5" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>Gut-liver axis: role of inflammasomes</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Bawa M, Saraswat VA · Journal of clinical and experimental hepatology
+ (2013)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/25755488/" target="_blank" rel="noopener">PMID: 25755488</a>
+                  <a class="pill-link" href="https://doi.org/10.1016/j.jceh.2013.03.225" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 494 cites                </div>
+              </td>
+              <td>
+                <strong>Sensing of RNA viruses: a review of innate immune receptors involved in recognizing RNA virus invasion</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Jensen S, Thomsen AR. · Journal of virology
+ (2012)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/22258243/" target="_blank" rel="noopener">PMID: 22258243</a>
+                  <a class="pill-link" href="https://doi.org/10.1128/jvi.05738-11" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 616 cites                </div>
+              </td>
+              <td>
+                <strong>Mutations involved in Aicardi-Goutières syndrome implicate SAMHD1 as regulator of the innate immune response</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Rice GI, Bond J, Asipu A, Brunette RL, Manfield IW, Carr IM, Fuller JC, Jackson RM, Lamb T, Briggs TA, Ali M, Gornall H, Couthard LR, Aeby A, Attard-Montalto SP, Bertini E, Bodemer C, Brockmann K, Brueton LA, Corry PC, Desguerre I, Fazzi E, Cazorla AG, Gener B, Hamel BC, Heiberg A, Hunter M, Hunter M, van der Knaap MS, Kumar R, Lagae L, Landrieu PG, Lourenco CM, Marom D, McDermott MF, van der Merwe W, Orcesi S, Prendiville JS, Rasmussen M, Shalev SA, Soler DM, Shinawi M, Spiegel R, Tan TY, Vanderver A, Wakeling EL, Wassmer E, Whittaker E, Lebon P, Stetson DB, Bonthron DT, Crow YJ. · Nature genetics
+ (2009)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/19525956/" target="_blank" rel="noopener">PMID: 19525956</a>
+                  <a class="pill-link" href="https://doi.org/10.1038/ng.373" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+        </tbody>
+      </table>
+  </section>
+
+  <!-- Section 5: Protein / Gene Detailed Annotations -->
+  <section class="card">
+    <h2>5. Detailed Protein &amp; Gene Database Profiles (UniProtKB &amp; NCBI Gene)</h2>
+      <div style="border:1px solid var(--slate-200); border-radius:8px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">HET</strong>
+            <span class="muted">(Antiviral defense)</span>
+          </div>
+          <div>
+<a class="pill-link" href="https://www.uniprot.org/uniprotkb/A0ABV7GLV8" target="_blank" rel="noopener">UniProt: A0ABV7GLV8</a><a class="pill-link" href="https://alphafold.ebi.ac.uk/entry/A0ABV7GLV8" target="_blank" rel="noopener">AlphaFoldDB</a>          </div>
+        </div>
+          <p style="margin:6px 0 4px; font-size:12.5px;"><strong>InterPro Domains:</strong> IPR010730: HET · IPR052895: HetReg/Transcr_Mod</p>
+      </div>
+  </section>
+
+  <!-- Section 6: Wet-Lab Validation Roadmap -->
+  <section class="card">
+    <h2>6. Conclusion &amp; Required Wet-Lab Validation Plan</h2>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+      <span class="badge badge-info">Recommended Stage: Initial Functional Wet-Lab Validation</span>
+      <span class="badge badge-NA">Estimated Complexity: Moderate (Recombinant protein biochemistry + bacterial genetics, 2–4 months)</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Priority Bench Experiments</h3>
+        <ol style="margin:6px 0 8px 20px; padding:0;">
+            <li style="margin-bottom:6px;">Perform replicated Michaelis-Menten steady-state kinetics (Km, kcat, kcat/Km) of purified enzyme complex against the candidate physiological substrate across physiological concentrations (uM range, not only 10 mM).</li>
+            <li style="margin-bottom:6px;">Confirm reaction products unambiguously via LC-MS/MS and/or NMR rather than TLC co-migration alone, including time-zero (t=0) and time-course sampling.</li>
+            <li style="margin-bottom:6px;">Test physiological pathway genetics in vivo using single and double knockouts of the enzyme, candidate permease, and upstream glycosidase under growth on collagen-derived glycopeptides.</li>
+            <li style="margin-bottom:6px;">Co-crystallize or solve Cryo-EM structure of the catalytically dead mutant bound to the proposed substrate to confirm active-site electrostatic complementarity.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Mandatory Controls</h3>
+        <ul>
+            <li>Catalytic nucleophile active-site knockout mutant (e.g., EbgA E512Q + EbgC).</li>
+            <li>Time-zero (t=0) quenched reaction and no-enzyme buffer-only negative controls.</li>
+            <li>Head-to-head catalytic efficiency benchmark against canonical paralog (LacZ) on both lactose and Gal-Hyl.</li>
+        </ul>
+        <h3>Falsification Criteria (Go / No-Go)</h3>
+        <ul>
+            <li>Catalytic efficiency (kcat/Km) on Gal-Hyl is lower than background promiscuous hydrolysis or fails to support bacterial utilization at physiologically relevant intestinal concentrations.</li>
+            <li>LC-MS/MS reveals cleavage products other than galactose + hydroxylysine or no reproducible cleavage across independent replicates.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Reproducibility & Audit Trail -->
+  <section class="card">
+    <h2>7. Reproducibility &amp; Query Audit Trail</h2>
+    <div class="mono muted" style="font-size:12px; margin-bottom:8px;">
+      Run ID: #258 ·
+      Audited UTC: 2026-12-19 15:37:58 UTC ·
+      Input SHA-256: 551e0a1bbc12c128b089d7b8deaee79f17e22f9344028bb7702adad630c712ab
+    </div>
+    <details>
+      <summary style="cursor:pointer; font-weight:600; color:var(--navy-soft);">
+        Inspect exact API queries executed (5 calls)
+      </summary>
+      <ul class="mono" style="margin-top:8px; font-size:12px; color:var(--slate-700);">
+          <li>EuropePMC batch citation lookup: 17 DOIs, 0 PMCIDs, 0 PMIDs</li>
+          <li>PubMed search: (&#34;HET&#34;[Title/Abstract]) AND (&#34;HET domains in bacteria&#34; OR &#34;Antiviral defense&#34; OR &#34;Eukaryote origins&#34;)</li>
+          <li>EuropePMC search (incl. preprints): (&#34;HET&#34;) AND (&#34;HET domains in bacteria&#34; OR &#34;Antiviral defense&#34; OR &#34;Eukaryote origins&#34;)</li>
+          <li>UniProtKB accession lookup: A0ABV7GLV8</li>
+          <li>NCBI Gene lookup: symbol=HET id=None org=Antiviral defense</li>
+      </ul>
+    </details>
+  </section>
+
+  <script>
+    (function () {
+      const backLink = document.getElementById('backToDashboardLink');
+      if (!backLink) return;
+      try {
+        const saved = JSON.parse(sessionStorage.getItem('cca_dashboard_state_v2') || '{}') || {};
+        const params = new URLSearchParams();
+        if (saved.light) params.set('light', saved.light);
+        if (saved.org) params.set('org', saved.org);
+        if (saved.chapter) params.set('chapter', saved.chapter);
+        if (saved.status) params.set('status', saved.status);
+        if (saved.sort && saved.sort !== 'catalog_order') params.set('sort', saved.sort);
+        if (saved.q) params.set('q', saved.q);
+        if (saved.view && saved.view !== 'cards') params.set('view', saved.view);
+        const qs = params.toString();
+        if (qs) backLink.href = '../index.html?' + qs;
+      } catch (_) {}
+    })();
+  </script>
+  </main>
+
+  <footer>
+    100% deterministic scientific audit generated by <strong>Claude Conjectures Auditor v0.2.0</strong>.
+    Verified exclusively against primary scientific registries: PubMed, Europe PMC, Crossref, DataCite, OpenAlex, UniProtKB, NCBI Gene, and ClinVar.
+  </footer>
+</body>
+</html>

@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Dossier: CONJ-020 — Ribosomes in amphipod testes may insert glutamine at several stop codons along certain mRNAs</title>
+  <style>
+    :root {
+      --navy: #0b192c;
+      --navy-soft: #1e3a5f;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+
+      /* 4-Tier Severity Palette */
+      --green-bg: #ecfdf5;
+      --green-fg: #065f46;
+      --green-bd: #10b981;
+
+      --amber-bg: #fffbeb;
+      --amber-fg: #92400e;
+      --amber-bd: #f59e0b;
+
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+      --red-bd: #ef4444;
+
+      --gray-bg: #f1f5f9;
+      --gray-fg: #334155;
+      --gray-bd: #64748b;
+
+      --blue-bg: #eff6ff;
+      --blue-fg: #1d4ed8;
+      --blue-bd: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: linear-gradient(135deg, #0b192c 0%, #162e4d 100%);
+      color: #ffffff;
+      padding: 15px 28px;
+      border-bottom: 3px solid #3b82f6;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(11, 25, 44, 0.16);
+    }
+    .topbar-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      font-size: 15.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-tag {
+      background: rgba(59, 130, 246, 0.24);
+      border: 1px solid rgba(147, 197, 253, 0.4);
+      color: #bfdbfe;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .topbar-meta { font-size: 12.5px; color: #cbd5e1; }
+    .topbar a { color: #bfdbfe; font-weight: 600; }
+
+    .container {
+      max-width: 1260px;
+      margin: 22px auto 52px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    h1 { font-size: 24px; margin: 0 0 6px; color: var(--navy); line-height: 1.25; }
+    h2 {
+      font-size: 14.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--navy-soft);
+      border-bottom: 2px solid var(--slate-100);
+      padding-bottom: 8px;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 14.5px; color: var(--slate-900); margin: 14px 0 6px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11.5px;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-GREEN, .badge-PASS { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-AMBER, .badge-YELLOW, .badge-WARN { background: var(--amber-bg); color: var(--amber-fg); border-color: var(--amber-bd); }
+    .badge-RED, .badge-FAIL { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-GRAY { background: var(--gray-bg); color: var(--gray-fg); border-color: var(--gray-bd); }
+    .badge-NA { background: var(--slate-100); color: var(--slate-500); border-color: var(--slate-200); }
+    .badge-info { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); font-weight: 600; }
+
+    .pill-link {
+      display: inline-block;
+      padding: 3px 9px;
+      margin: 2px 4px 2px 0;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+      border: 1px solid var(--blue-bd);
+      transition: background 0.12s ease;
+    }
+    .pill-link:hover { background: #dbeafe; text-decoration: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--navy-soft);
+      font-weight: 700;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tr:hover td { background: #f8fafc; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; background: #2563eb; border-radius: 999px; }
+    .bar-fill-green { background: #10b981; }
+    .bar-fill-amber { background: #f59e0b; }
+    .bar-fill-red { background: #ef4444; }
+    .bar-fill-gray { background: #64748b; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 8px;
+      border-left: 4px solid;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .alert-RED { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
+    .alert-AMBER, .alert-YELLOW { background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber-fg); }
+    .alert-GREEN { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-fg); }
+    .alert-GRAY { background: var(--gray-bg); border-color: var(--gray-bd); color: var(--gray-fg); }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .muted { color: var(--slate-500); }
+    ul { margin: 6px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 5px; }
+
+    footer {
+      max-width: 1260px;
+      margin: 0 auto 40px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      .topbar { position: static; background: #0b192c !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; break-inside: avoid; border: 1px solid #cbd5e1; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        Claude Conjectures Auditor
+        <span class="brand-tag">Deterministic Primary-Registry Audit</span>
+      </div>
+      <div class="topbar-meta">
+  <a id="backToDashboardLink" href="../index.html" class="no-print">&larr; Portfolio Dashboard</a> &nbsp;|&nbsp;
+        <a href="https://github.com/papipablito7/claude-conjectures-auditor" target="_blank" rel="noopener" class="no-print">GitHub Repo &#8599;</a> &nbsp;|&nbsp;
+        Generated 2026-12-19 18:55:41 UTC · v0.2.0
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+  <!-- Executive Header Card -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+      <div style="flex:1; min-width:300px;">
+        <div class="mono muted" style="margin-bottom:4px;">
+          DOSSIER ID: <strong>CONJ-020</strong>
+ · Official Catalog Pos #9          · Catalog I &gt; Chapter I: New nucleotides and genetic codes
+ · Version: 2026-12-17        </div>
+        <h1>Ribosomes in amphipod testes may insert glutamine at several stop codons along certain mRNAs</h1>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="badge badge-info">Gammarus fossarum</span>
+          <span class="badge badge-info">genetic_code</span>
+            <span class="badge badge-NA">Non-Human Scope</span>
+          <span class="badge badge-NA">Audit Confidence: HIGH</span>
+              <span class="badge badge-NA">Invertebrates</span>
+              <span class="badge badge-NA">Code and translation</span>
+              <span class="badge badge-NA">Freshwater</span>
+              <span class="badge badge-NA">Genetic code and translation</span>
+              <span class="badge badge-NA">Stop codons</span>
+              <span class="badge badge-NA">Codon reassignment</span>
+              <span class="badge badge-NA">Germline</span>
+              <span class="badge badge-NA">Genetic code</span>
+            <a class="pill-link" href="https://conjectures.claude.com/genome-gazing/20" target="_blank" rel="noopener">Official Anthropic Catalog Entry &#8599;</a>
+        </div>
+      </div>
+
+      <div style="text-align:right; min-width:230px;">
+        <span class="badge badge-AMBER" style="font-size:13.5px; padding:7px 14px;">
+&#9650;
+          AMBER
+        </span>
+        <div style="margin-top:8px;">
+          <span style="font-size:32px; font-weight:800; color:var(--navy);">84.4</span>
+          <span class="muted" style="font-size:15px;">/ 100</span>
+        </div>
+        <div class="muted" style="font-size:12px;">Evidence &amp; Traceability Index</div>
+      </div>
+    </div>
+
+    <div class="alert alert-AMBER" style="margin-top:16px; margin-bottom:0;">
+      <strong>AMBER — Manual Review Required</strong><br>
+      Traceable in primary scientific registries with zero confirmed red alerts, but requires expert review or wet-lab validation (computational-only evidence, erratum/preprint note, low lexical overlap, aggregate data provenance, or internal stress-test caveat).
+    </div>
+
+  </section>
+
+  <!-- Severity-Classified Flags (RED Confirmed / AMBER Manual Review / GRAY Technical Error) -->
+  <section class="card">
+    <h2>Severity-Classified Audit Flags</h2>
+      <div class="alert alert-AMBER">
+        <strong>
+          [MANUAL REVIEW (AMBER) · IN_SILICO_ONLY]
+          Manual review: Computational-only (in silico) hypothesis
+        </strong><br>
+        No wet-lab validation reported yet; awaits experimental confirmation.
+      </div>
+  </section>
+
+  <!-- Section 1: Claim vs Verified Primary Evidence -->
+  <section class="card">
+    <h2>1. Original Claude Conjecture vs. Verified Primary-Registry Evidence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Audit Dimension</th>
+          <th style="width:41%;">Original Claim (Anthropic Catalog)</th>
+          <th style="width:41%;">Independent Verification Findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Hypothesis &amp; Mechanism</strong></td>
+          <td>
+            <p style="margin:0 0 8px;">The stop codons TAA and TAG normally end translation, although some ciliates read them as glutamine in all their genes. Animal ribosomes can also read through stop codons, but mostly at a single site per mRNA. If the conjecture is correct, the same two codons that end ordinary proteins would be read as glutamine at several sites along certain mRNAs in the testis of an amphipod crustacean. Some animal genes that appear broken by stop codons would thus make proteins longer than the standard genetic code predicts.</p>
+            <p style="margin:0;" class="muted"><strong>Proposed mechanism:</strong> In flies, readthrough of a single stop can be tissue-specific [1] and can insert glutamine [2]. Readthrough of several stops has been predicted in insects [3], shown (as selenocysteine at TGA) for an oyster selenoprotein [4], and reported (with glutamine insertion) for one sponge gene [5]. The transcriptome of the amphipod Gammarus fossarum also includes genes with multiple in-frame TAA or TAG codons (stop-rich genes). A thesis using an earlier G. fossarum transcriptome noted that peptides at frame changes or predicted stop codons could not be interpreted [6]. Testis mass spectra from 20 males now reveal peptides that cross these codons, with a residue of glutamine’s mass in place of the stop (Fig. 1a). Such peptides were found for 18 of 119 stop-rich genes, sometimes at more than one stop per gene, but not for any of 1,390 ordinary proteins (Fig. 1b). Testis ribosomes of this species may thus insert glutamine at several successive TAA and TAG stops along one stop-rich mRNA (Fig. 1a).</p>
+          </td>
+          <td>
+            <p style="margin:0 0 8px;"><strong>Primary literature scan:</strong>
+              6 independent PubMed / Europe PMC / OpenAlex hits evaluated
+              (0 contradiction signals,
+              0 high-specificity prior-art overlaps).
+            </p>
+            <p style="margin:0;"><strong>Anthropic validation disclosure:</strong>
+                Computational / archival reanalysis only (no wet-lab validation reported).
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Target Entities &amp; Data Accessions</strong></td>
+          <td>
+            <ul>
+                <li>
+                  <strong>Glutamine at stop codons</strong>
+                </li>
+            </ul>
+              <div class="muted" style="font-size:12px; margin-top:6px;">
+                <strong>Primary repository accessions cited (23):</strong>
+                <span class="mono">ERR15133388, ERR15492831, ERR17889310, ERR386132, GCA_980912865.2, PRJEB108694, PRJEB108695, PRJEB121234, PRJEB5098, PRJEB56296, PRJNA1163041, PRJNA497972, PRJNA556212, PXD000576&hellip;</span>
+              </div>
+          </td>
+          <td>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed var(--slate-200);">
+                <strong>Glutamine at stop codons</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">novel_or_unindexed</span><br>
+                  <span class="muted">Not indexed as a single UniProtKB protein entry.</span><br>
+                <span class="muted" style="font-size:12.5px;">Not indexed as a single UniProtKB/NCBI Gene entry (typical for metagenomic/phage families or non-genomic datasets; verify primary repository accessions).</span>
+              </div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Human Clinical Relevance (ClinVar)</strong></td>
+          <td>
+              Non-human organism (Gammarus fossarum).
+          </td>
+          <td>
+              <span class="badge badge-NA">N/A — Non-Human Organism</span>
+              <div class="muted" style="margin-top:4px; font-size:12.5px;">Not applicable — target organism is non-human (Gammarus fossarum). Clinical weight redistributed to database &amp; literature dimensions.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Computational Evidence &amp; Limitations Noted by Anthropic</strong></td>
+          <td>
+            <strong>Bioinformatic evidence:</strong>
+            <ul>
+                <li>A search of public spectra from the whole testes of 20 males identified 47 peptides that cross an in-frame stop. These peptides covered 41 stops in 18 of the 119 stop-rich genes examined (Fig. 2a). By contrast, the search did not detect readthrough in 1,390 ordinary proteins from the same samples. Accepted peptides had to outscore every reversed decoy, as 89 candidates did. Stop-crossing peptides were found in all but two of the males, and those </li>
+                <li>Stop-crossing peptides could arise without readthrough if allelic variation or U-to-C editing replaced the stop in the mRNA with a glutamine codon (CAA or CAG). To test this possibility, the codons at the crossed positions were counted in pooled RNA of animals from the same river as the 20 males that gave the testis spectra. In this pool, glutamine codons were rare at each of the 21 stops whose peptides recurred among males of one lineage, exceed</li>
+                <li>DNA reads from 227 animals covered 948 stop positions in the stop-rich genes. As in the RNA, most of these positions (92.8%) were TAA or TAG, and only 1.9% were glutamine codons. These genes could nonetheless belong to a resident protist, as did stop-rich transcripts sequenced from an insect [8]. Ciliates are candidates, because some read TAA and TAG as glutamine, and a ciliate is known from the hemolymph around the G. fossarum testis [9]. The am</li>
+                <li>Stop-rich genes also occur in woodlice, members of another crustacean order (the isopods). To test whether their stops are crossed as in the amphipod, three P. laevis mass spectrometry runs from a different laboratory were searched against 242 such genes. The first run yielded a set of candidate stop-crossing peptides, of which four (from three genes) were accepted, including one that crossed two consecutive stops. Of all the candidates from this</li>
+            </ul>
+          </td>
+          <td>
+            <strong>Limitations disclosed by Anthropic:</strong>
+            <ul>
+                <li>Some peptides could come from glutamine codons in paralogs or a cryptic lineage, because the sampled males were not sequenced. Fewer genes than predicted gave peptides across or beyond a stop (26 rather than 36).</li>
+                <li>RNA from other animals may miss glutamine alleles in the males that gave the peptides. The presumed stop with the best-scoring peptide match is a glutamine codon in DNA from 10 of 11 animals.</li>
+                <li>The stop-rich genes could still belong to a symbiont spread evenly among animals. These genes were scarcer in DNA than expected, at 0.5–0.75 times the dosage of ordinary genes with similar base composition.</li>
+                <li>The peptides come from ungenotyped animals, so glutamine-encoding alleles are not excluded. The first run’s result was marginal: one peptide barely passed a threshold set by a flawed control, and the later runs added little independent support.</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Score Breakdown & Audit Checklist -->
+  <section class="card">
+    <h2>2. Evidence &amp; Traceability Score Breakdown</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Weighted Scoring Dimensions</h3>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Citation Traceability &amp; Integrity</strong>
+              <span>
+                  <strong>100.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +25.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 100.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">13/13 resolvable citations verified across primary registries (0 confirmed 404, 0 retracted, 0 errata, 1 preprints, 0 API errors; avg lexical overlap 1.00).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Database Grounding &amp; Provenance</strong>
+              <span>
+                  <strong>82.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +24.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 82.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Anchored by 23 persistent public repository accession(s) (RefSeq/GenBank/SRA/OpenNeuro/PMC/PDB/Ensembl/DOI).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Literature Novelty (Prior Art &amp; Refutation)</strong>
+              <span>
+                  <strong>92.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +27.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 92.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Scanned 6 independent primary-literature hits; no direct refutation or duplicate mechanism discovery detected.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Human Clinical Relevance (ClinVar)</strong>
+              <span>
+                  <span class="muted">N/A (redistributed)</span>
+              </span>
+            </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">N/A — Non-human organism (Gammarus fossarum); clinical weight redistributed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Experimental Maturity (In Silico vs. Wet-Lab)</strong>
+              <span>
+                  <strong>48.0</strong>/100
+                  <span class="muted">(w=15% &rarr; +7.2)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-amber"
+                     style="width: 48.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+          </div>
+      </div>
+
+      <div>
+        <h3>Regulatory Audit Checklist</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Status</th>
+              <th>Verification Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td class="mono"><strong>CIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Declared PMIDs/DOIs/PMCIDs resolve across Europe PMC, Crossref, DataCite &amp; OpenAlex</div>
+                  <div class="muted" style="font-size:12px;">13/13 resolvable citations verified across primary registries (0 confirmed 404, 0 retracted, 0 errata, 1 preprints, 0 API errors; avg lexical overlap 1.00).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>DB-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Target entity or dataset anchored in UniProtKB, NCBI Gene, or persistent primary repository IDs</div>
+                  <div class="muted" style="font-size:12px;">Anchored by 23 persistent public repository accession(s) (RefSeq/GenBank/SRA/OpenNeuro/PMC/PDB/Ensembl/DOI).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>LIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Independent PubMed, Europe PMC &amp; OpenAlex scan shows no refutation or duplicate mechanism</div>
+                  <div class="muted" style="font-size:12px;">Scanned 6 independent primary-literature hits; no direct refutation or duplicate mechanism discovery detected.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>CLIN-01</strong></td>
+                <td><span class="badge badge-NA">NA</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Human gene checked against ClinVar for pathogenic variants and disease associations</div>
+                  <div class="muted" style="font-size:12px;">N/A — Non-human organism (Gammarus fossarum); clinical weight redistributed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>EXP-01</strong></td>
+                <td><span class="badge badge-AMBER">AMBER</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Distinguishes computational-only predictions from actively tested or wet-lab supported claims</div>
+                  <div class="muted" style="font-size:12px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Citation Verification -->
+  <section class="card">
+    <h2>3. Declared Citation Traceability Audit (14 References)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:15%;">Severity / Status</th>
+          <th style="width:31%;">Cited Reference &amp; Claimed Finding</th>
+          <th style="width:34%;">Resolved Official Registry Metadata</th>
+          <th style="width:20%;">Direct Audit Links</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Hudson et al. 2021, Proceedings of the National Academy of Sciences. “Tissue-specific dynamic codon redefinition in Drosophila.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Readthrough of the kelch ORF1 UGA stop codon in Drosophila was developmentally regulated and most efficient in central nervous system neurons, stimulated by a nearby short sequence</div>
+            </td>
+            <td>
+                <div><strong>Tissue-specific dynamic codon redefinition in Drosophila</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Proceedings of the National Academy of Sciences of the United States of America
+ (2021)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/33500350/" target="_blank" rel="noopener">PMID: 33500350</a>
+                <a class="pill-link" href="https://doi.org/10.1073/pnas.2012793118" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Zhao et al. 2021, BMC Biology. “Stop codon readthrough alters the activity of a POU/Oct transcription factor during Drosophila development.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Mass spectrometry of a Myc-tagged readthrough product expressed in S2 cells detected only glutamine decoded at the first UAG stop of Drosophila dfr/vvl</div>
+            </td>
+            <td>
+                <div><strong>Stop codon readthrough alters the activity of a POU/Oct transcription factor during Drosophila development</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  BMC biology
+ (2021)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/34479564/" target="_blank" rel="noopener">PMID: 34479564</a>
+                <a class="pill-link" href="https://doi.org/10.1186/s12915-021-01106-0" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Jungreis et al. 2016, Molecular Biology and Evolution. “Evolutionary Dynamics of Abundant Stop Codon Readthrough.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Comparing Anopheles and Drosophila genomes found double, triple, and double-stop readthrough candidates, abundant readthrough in Daphnia pulex, and readthrough more often lost at TAA/TAG than TGA</div>
+            </td>
+            <td>
+                <div><strong>Evolutionary Dynamics of Abundant Stop Codon Readthrough</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Molecular biology and evolution
+ (2016)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/27604222/" target="_blank" rel="noopener">PMID: 27604222</a>
+                <a class="pill-link" href="https://doi.org/10.1093/molbev/msw189" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Baclaocos et al. 2019, Journal of Molecular Biology. “Processive Recoding and Metazoan Evolution of Selenoprotein P: Up to 132 UGAs in Molluscs.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Oyster Magallana gigas selenoprotein P mRNA with 46 UGAs was translated full-length; selenocysteine insertion efficiency rose from about 5% at UGA1 to near 100% distally</div>
+            </td>
+            <td>
+                <div><strong>Processive Recoding and Metazoan Evolution of Selenoprotein P: Up to 132 UGAs in Molluscs</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Journal of molecular biology
+ (2019)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/31442478/" target="_blank" rel="noopener">PMID: 31442478</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.jmb.2019.08.007" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Robitzki et al. 1990, European Journal of Biochemistry. “Regulated expression and phosphorylation of the 23–26‐kDa ras protein in the sponge Geodia cydonium.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A ras cDNA from the sponge Geodia cydonium was reported to contain five TAG codons suppressed by a glutamine tRNA</div>
+            </td>
+            <td>
+                <div><strong>Regulated expression and phosphorylation of the 23-26-kDa ras protein in the sponge Geodia cydonium</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  European journal of biochemistry
+ (1990)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/2209606/" target="_blank" rel="noopener">PMID: 2209606</a>
+                <a class="pill-link" href="https://doi.org/10.1111/j.1432-1033.1990.tb19253.x" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-NA">EXTERNAL</span>
+            </td>
+            <td>
+              <div style="font-weight:600;">Trapp 2014, doctoral thesis, Université Lyon 1 (in French). “Approches protéomiques pour le développement de biomarqueurs chez l&#39;amphipode d&#39;eau douce Gammarus fossarum: découverte et caractérisation de protéines impliquées dans la fonction reproductrice.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Noted peptides at frame changes or predicted stop codons of a G. fossarum transcriptome that could not be interpreted</div>
+            </td>
+            <td>
+              <div class="muted" style="font-size:12px; margin-top:3px;">No DOI/PMID/PMCID provided (external report/thesis URL); outside automated registry scope.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://theses.fr/2014LYO10337" target="_blank" rel="noopener">Source &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Trapp et al. 2014, Molecular &amp; Cellular Proteomics. “Proteogenomics of Gammarus fossarum to Document the Reproductive System of Amphipods.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Combined RNA sequencing of wild G. fossarum with shotgun proteomics to describe the proteins of the amphipod reproductive system</div>
+            </td>
+            <td>
+                <div><strong>Proteogenomics of Gammarus fossarum to document the reproductive system of amphipods</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Molecular &amp; cellular proteomics : MCP
+ (2014)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/25293947/" target="_blank" rel="noopener">PMID: 25293947</a>
+                <a class="pill-link" href="https://doi.org/10.1074/mcp.m114.038851" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Pánek et al. 2017, BMC Biology. “Nuclear genetic codes with a different meaning of the UAG and the UAA codon.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Contigs with in-frame UAG codons in a Lygus hesperus transcriptome came from a novel rhizarian reading UAG as leucine; PCR on wild bugs suggested a natural inhabitant rather than contamination</div>
+            </td>
+            <td>
+                <div><strong>Nuclear genetic codes with a different meaning of the UAG and the UAA codon</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  BMC biology
+ (2017)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/28193262/" target="_blank" rel="noopener">PMID: 28193262</a>
+                <a class="pill-link" href="https://doi.org/10.1186/s12915-017-0353-y" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-AMBER">AMBER · PREPRINT</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Prati et al. 2024, bioRxiv. “Metacollinia emscheri n. sp., a novel sanguicolous apostome ciliate of freshwater amphipods (Gammarus spp.).”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Described an apostome ciliate in the hemocoel of Gammarus fossarum and G. pulex, surrounding the testis, with no evidence that it entered the organ</div>
+            </td>
+            <td>
+                <div><strong>Metacollinia emscheri  n. sp., a novel sanguicolous apostome ciliate of freshwater amphipods (  Gammarus  spp.)</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  bioRxiv / Preprint
+ (2024)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">AMBER REVIEW: Resolved in europe_pmc as a preprint (non-peer-reviewed or awaiting version check).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://doi.org/10.1101/2024.07.10.602951" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">McGowan et al. 2023, PLoS Genetics. “Identification of a non-canonical ciliate nuclear genetic code where UAA and UAG code for different amino acids.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Reported a ciliate that reads UAA as lysine and UAG as glutamic acid, and reviewed ciliate codes, including Campanella umbellaria and Carchesium polypinum, which read both UAA and UAG as glutamic acid</div>
+            </td>
+            <td>
+                <div><strong>Identification of a non-canonical ciliate nuclear genetic code where UAA and UAG code for different amino acids</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  PLoS genetics
+ (2023)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/37796765/" target="_blank" rel="noopener">PMID: 37796765</a>
+                <a class="pill-link" href="https://doi.org/10.1371/journal.pgen.1010913" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Allen et al. 2022, eLife. “Distinct responses to rare codons in select Drosophila tissues.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In Drosophila, only testis and brain expressed certain reporters rich in rare codons, and optimizing the codons of the young testis-specific gene RpL10Aa disrupted female fertility</div>
+            </td>
+            <td>
+                <div><strong>Distinct responses to rare codons in select &amp;lt;i&amp;gt;Drosophila&amp;lt;/i&amp;gt; tissues</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  eLife
+ (2022)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/35522036/" target="_blank" rel="noopener">PMID: 35522036</a>
+                <a class="pill-link" href="https://doi.org/10.7554/elife.76893" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Qi et al. 2024, Science Advances. “Adaptive advantages of restorative RNA editing in fungi for resolving survival-reproduction trade-offs.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In Fusarium graminearum, premature stops corrected by RNA editing specifically during sexual reproduction were selectively favored over the ancestral amino acid codons</div>
+            </td>
+            <td>
+                <div><strong>Adaptive advantages of restorative RNA editing in fungi for resolving survival-reproduction trade-offs</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Science advances
+ (2024)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/38181075/" target="_blank" rel="noopener">PMID: 38181075</a>
+                <a class="pill-link" href="https://doi.org/10.1126/sciadv.adk6130" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Li et al. 2022, Nature. “A male germ-cell-specific ribosome controls male fertility.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Mouse male germ cells assembled a specialized ribosome containing RPL39L, which regulated the folding of a subset of proteins essential for sperm formation</div>
+            </td>
+            <td>
+                <div><strong>A male germ-cell-specific ribosome controls male fertility</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature
+ (2022)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/36517592/" target="_blank" rel="noopener">PMID: 36517592</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41586-022-05508-0" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Heaphy et al. 2016, Molecular Biology and Evolution. “Novel Ciliate Genetic Code Variants Including the Reassignment of All Three Stop Codons to Sense Codons in Condylostoma magnum.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Transcriptome analysis suggested that all three stop codons of the ciliate Condylostoma magnum specified amino acids at internal positions but terminated translation near mRNA 3′ ends</div>
+            </td>
+            <td>
+                <div><strong>Novel Ciliate Genetic Code Variants Including the Reassignment of All Three Stop Codons to Sense Codons in Condylostoma magnum</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Molecular biology and evolution
+ (2016)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/27501944/" target="_blank" rel="noopener">PMID: 27501944</a>
+                <a class="pill-link" href="https://doi.org/10.1093/molbev/msw166" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Independent Literature Scan -->
+  <section class="card">
+    <h2>4. Independent Literature Scan (PubMed, Europe PMC &amp; OpenAlex)</h2>
+    <p class="muted" style="margin-top:0;">
+      Independent publications and preprints retrieved excluding papers already cited in the Anthropic conjecture card.
+    </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:16%;">Signal</th>
+            <th style="width:46%;">Publication / Preprint</th>
+            <th style="width:20%;">Audit Rationale</th>
+            <th style="width:18%;">Links</th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 16 cites                </div>
+              </td>
+              <td>
+                <strong>Assembly and comparative analysis of the complete mitochondrial genome of three Macadamia species (M. integrifolia, M. ternifolia and M. tetraphylla)</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Niu Y, Lu Y, Song W, He X, Liu Z, Zheng C, Wang S, Shi C, Liu J. · PloS one
+ (2022)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/35503755/" target="_blank" rel="noopener">PMID: 35503755</a>
+                  <a class="pill-link" href="https://doi.org/10.1371/journal.pone.0263545" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 120 cites                </div>
+              </td>
+              <td>
+                <strong>OcculterCut: A Comprehensive Survey of AT-Rich Regions in Fungal Genomes</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Testa AC, Oliver RP, Hane JK. · Genome biology and evolution
+ (2016)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/27289099/" target="_blank" rel="noopener">PMID: 27289099</a>
+                  <a class="pill-link" href="https://doi.org/10.1093/gbe/evw121" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 2 cites                </div>
+              </td>
+              <td>
+                <strong>Molecular Polymorphism in the MTA and MTB Mating Type Genes of Tetrahymena thermophila and Related Asexual Species</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Booth L, Wolfe B, Doerder FP. · The Journal of eukaryotic microbiology
+ (2015)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/25973525/" target="_blank" rel="noopener">PMID: 25973525</a>
+                  <a class="pill-link" href="https://doi.org/10.1111/jeu.12233" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 93 cites                </div>
+              </td>
+              <td>
+                <strong>New insights into the incorporation of natural suppressor tRNAs at stop codons in Saccharomyces cerevisiae</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Blanchet S, Cornu D, Argentini M, Namy O. · Nucleic acids research
+ (2014)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/25056309/" target="_blank" rel="noopener">PMID: 25056309</a>
+                  <a class="pill-link" href="https://doi.org/10.1093/nar/gku663" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 110 cites                </div>
+              </td>
+              <td>
+                <strong>A ubiquitin ligase complex regulates caspase activation during sperm differentiation in Drosophila</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Arama E, Bader M, Rieckhof GE, Steller H. · PLoS biology
+ (2007)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/17880263/" target="_blank" rel="noopener">PMID: 17880263</a>
+                  <a class="pill-link" href="https://doi.org/10.1371/journal.pbio.0050251" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 41 cites                </div>
+              </td>
+              <td>
+                <strong>Expression of apolipoprotein B mRNAs encoding higher- and lower-molecular weight isoproteins in rat liver and intestine</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Tennyson GE, Sabatos CA, Higuchi K, Meglin N, Brewer HB. · Proceedings of the National Academy of Sciences of the United States of America
+ (1989)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/2911593/" target="_blank" rel="noopener">PMID: 2911593</a>
+                  <a class="pill-link" href="https://doi.org/10.1073/pnas.86.2.500" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+        </tbody>
+      </table>
+  </section>
+
+  <!-- Section 5: Protein / Gene Detailed Annotations -->
+  <section class="card">
+    <h2>5. Detailed Protein &amp; Gene Database Profiles (UniProtKB &amp; NCBI Gene)</h2>
+      <div style="border:1px solid var(--slate-200); border-radius:8px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">Glutamine at stop codons</strong>
+            <span class="muted">(Gammarus fossarum)</span>
+          </div>
+          <div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <!-- Section 6: Wet-Lab Validation Roadmap -->
+  <section class="card">
+    <h2>6. Conclusion &amp; Required Wet-Lab Validation Plan</h2>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+      <span class="badge badge-info">Recommended Stage: Initial Functional Wet-Lab Validation</span>
+      <span class="badge badge-NA">Estimated Complexity: High (tRNA biochemistry, synthetic biology, high-res proteomics, 6–12 months)</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Priority Bench Experiments</h3>
+        <ol style="margin:6px 0 8px 20px; padding:0;">
+            <li style="margin-bottom:6px;">Express a defined reporter protein bearing the candidate reassigned codon alongside cognate tRNA/synthetase components in a tractable host or cell-free system, and verify exact residue incorporation by high-resolution LC-MS/MS against synthetic standards.</li>
+            <li style="margin-bottom:6px;">Perform in vitro aminoacylation (tRNA charging) assays and acid-urea Northern blots to confirm specific charging of the candidate tRNA with the proposed amino acid or modified base.</li>
+            <li style="margin-bottom:6px;">Use targeted ribosome profiling or dual-luciferase readthrough/reassignment reporters to quantify decoding efficiency vs. canonical synonymous codons.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Mandatory Controls</h3>
+        <ul>
+            <li>Synonymous canonical codon control reporter expressed in parallel under identical growth/extraction conditions.</li>
+            <li>tRNA anticodon or synthetase active-site point mutant negative control.</li>
+            <li>Synthetic heavy-isotope peptide standard confirming mass shift is genetic incorporation rather than post-translational modification.</li>
+        </ul>
+        <h3>Falsification Criteria (Go / No-Go)</h3>
+        <ul>
+            <li>High-resolution MS/MS shows the observed mass shift stems from chemical/post-translational modification or sample-prep artifact rather than co-translational codon decoding.</li>
+            <li>Candidate tRNA fails to charge or decode the reassigned codon above background misincorporation rates.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Reproducibility & Audit Trail -->
+  <section class="card">
+    <h2>7. Reproducibility &amp; Query Audit Trail</h2>
+    <div class="mono muted" style="font-size:12px; margin-bottom:8px;">
+      Run ID: #13 ·
+      Audited UTC: 2026-12-19 15:37:13 UTC ·
+      Input SHA-256: 193ee076ebc70245bfa554d0ad0a79fb172db1af5e8d788c9f9e5a0c23b73d5d
+    </div>
+    <details>
+      <summary style="cursor:pointer; font-weight:600; color:var(--navy-soft);">
+        Inspect exact API queries executed (3 calls)
+      </summary>
+      <ul class="mono" style="margin-top:8px; font-size:12px; color:var(--slate-700);">
+          <li>EuropePMC batch citation lookup: 12 DOIs, 1 PMCIDs, 0 PMIDs</li>
+          <li>PubMed search: (&#34;Glutamine at stop codons&#34;[Title/Abstract]) AND (&#34;Glutamine at stop codons&#34;)</li>
+          <li>EuropePMC search (incl. preprints): (&#34;Glutamine at stop codons&#34;) AND (&#34;Glutamine at stop codons&#34;)</li>
+      </ul>
+    </details>
+  </section>
+
+  <script>
+    (function () {
+      const backLink = document.getElementById('backToDashboardLink');
+      if (!backLink) return;
+      try {
+        const saved = JSON.parse(sessionStorage.getItem('cca_dashboard_state_v2') || '{}') || {};
+        const params = new URLSearchParams();
+        if (saved.light) params.set('light', saved.light);
+        if (saved.org) params.set('org', saved.org);
+        if (saved.chapter) params.set('chapter', saved.chapter);
+        if (saved.status) params.set('status', saved.status);
+        if (saved.sort && saved.sort !== 'catalog_order') params.set('sort', saved.sort);
+        if (saved.q) params.set('q', saved.q);
+        if (saved.view && saved.view !== 'cards') params.set('view', saved.view);
+        const qs = params.toString();
+        if (qs) backLink.href = '../index.html?' + qs;
+      } catch (_) {}
+    })();
+  </script>
+  </main>
+
+  <footer>
+    100% deterministic scientific audit generated by <strong>Claude Conjectures Auditor v0.2.0</strong>.
+    Verified exclusively against primary scientific registries: PubMed, Europe PMC, Crossref, DataCite, OpenAlex, UniProtKB, NCBI Gene, and ClinVar.
+  </footer>
+</body>
+</html>

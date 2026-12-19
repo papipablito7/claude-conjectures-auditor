@@ -1,6 +1,7 @@
 # Claude Conjectures Auditor
 
-> **Idioma:** [English (`README.md`)](README.md) | **Español**
+> **Idioma:** [English (`README.md`)](README.md) | **Español**  
+> **Panel Interactivo en Vivo (GitHub Pages):** **[https://papipablito7.github.io/claude-conjectures-auditor/](https://papipablito7.github.io/claude-conjectures-auditor/)**
 
 **Pipeline 100% determinista de auditoría científica contra registros primarios oficiales que cubre las 270 hipótesis biológicas del catálogo [Claude Conjectures](https://conjectures.claude.com/) de Anthropic (*Catalog I: Genome Gazing*, diciembre de 2026).**
 

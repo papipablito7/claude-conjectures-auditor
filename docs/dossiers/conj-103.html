@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Dossier: CONJ-103 — Some algae, protists, ferns, and conifers may have two additional SMC families that form a complex</title>
+  <style>
+    :root {
+      --navy: #0b192c;
+      --navy-soft: #1e3a5f;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+
+      /* 4-Tier Severity Palette */
+      --green-bg: #ecfdf5;
+      --green-fg: #065f46;
+      --green-bd: #10b981;
+
+      --amber-bg: #fffbeb;
+      --amber-fg: #92400e;
+      --amber-bd: #f59e0b;
+
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+      --red-bd: #ef4444;
+
+      --gray-bg: #f1f5f9;
+      --gray-fg: #334155;
+      --gray-bd: #64748b;
+
+      --blue-bg: #eff6ff;
+      --blue-fg: #1d4ed8;
+      --blue-bd: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: linear-gradient(135deg, #0b192c 0%, #162e4d 100%);
+      color: #ffffff;
+      padding: 15px 28px;
+      border-bottom: 3px solid #3b82f6;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(11, 25, 44, 0.16);
+    }
+    .topbar-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      font-size: 15.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-tag {
+      background: rgba(59, 130, 246, 0.24);
+      border: 1px solid rgba(147, 197, 253, 0.4);
+      color: #bfdbfe;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .topbar-meta { font-size: 12.5px; color: #cbd5e1; }
+    .topbar a { color: #bfdbfe; font-weight: 600; }
+
+    .container {
+      max-width: 1260px;
+      margin: 22px auto 52px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    h1 { font-size: 24px; margin: 0 0 6px; color: var(--navy); line-height: 1.25; }
+    h2 {
+      font-size: 14.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--navy-soft);
+      border-bottom: 2px solid var(--slate-100);
+      padding-bottom: 8px;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 14.5px; color: var(--slate-900); margin: 14px 0 6px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11.5px;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-GREEN, .badge-PASS { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-AMBER, .badge-YELLOW, .badge-WARN { background: var(--amber-bg); color: var(--amber-fg); border-color: var(--amber-bd); }
+    .badge-RED, .badge-FAIL { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-GRAY { background: var(--gray-bg); color: var(--gray-fg); border-color: var(--gray-bd); }
+    .badge-NA { background: var(--slate-100); color: var(--slate-500); border-color: var(--slate-200); }
+    .badge-info { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); font-weight: 600; }
+
+    .pill-link {
+      display: inline-block;
+      padding: 3px 9px;
+      margin: 2px 4px 2px 0;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+      border: 1px solid var(--blue-bd);
+      transition: background 0.12s ease;
+    }
+    .pill-link:hover { background: #dbeafe; text-decoration: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--navy-soft);
+      font-weight: 700;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tr:hover td { background: #f8fafc; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; background: #2563eb; border-radius: 999px; }
+    .bar-fill-green { background: #10b981; }
+    .bar-fill-amber { background: #f59e0b; }
+    .bar-fill-red { background: #ef4444; }
+    .bar-fill-gray { background: #64748b; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 8px;
+      border-left: 4px solid;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .alert-RED { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
+    .alert-AMBER, .alert-YELLOW { background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber-fg); }
+    .alert-GREEN { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-fg); }
+    .alert-GRAY { background: var(--gray-bg); border-color: var(--gray-bd); color: var(--gray-fg); }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .muted { color: var(--slate-500); }
+    ul { margin: 6px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 5px; }
+
+    footer {
+      max-width: 1260px;
+      margin: 0 auto 40px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      .topbar { position: static; background: #0b192c !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; break-inside: avoid; border: 1px solid #cbd5e1; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        Claude Conjectures Auditor
+        <span class="brand-tag">Deterministic Primary-Registry Audit</span>
+      </div>
+      <div class="topbar-meta">
+  <a id="backToDashboardLink" href="../index.html" class="no-print">&larr; Portfolio Dashboard</a> &nbsp;|&nbsp;
+        <a href="https://github.com/papipablito7/claude-conjectures-auditor" target="_blank" rel="noopener" class="no-print">GitHub Repo &#8599;</a> &nbsp;|&nbsp;
+        Generated 2026-12-19 18:55:41 UTC · v0.2.0
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+  <!-- Executive Header Card -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+      <div style="flex:1; min-width:300px;">
+        <div class="mono muted" style="margin-bottom:4px;">
+          DOSSIER ID: <strong>CONJ-103</strong>
+ · Official Catalog Pos #167          · Catalog I &gt; Chapter V: Genome rearrangement and chromosome biology
+ · Version: 2026-12-17        </div>
+        <h1>Some algae, protists, ferns, and conifers may have two additional SMC families that form a complex</h1>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="badge badge-info">Land plants</span>
+          <span class="badge badge-info">other</span>
+            <span class="badge badge-NA">Non-Human Scope</span>
+          <span class="badge badge-NA">Audit Confidence: HIGH</span>
+              <span class="badge badge-NA">Protists and algae</span>
+              <span class="badge badge-NA">Plants</span>
+              <span class="badge badge-NA">Chromosome biology</span>
+              <span class="badge badge-NA">Gene evolution</span>
+              <span class="badge badge-NA">Protein structure</span>
+              <span class="badge badge-NA">Gene gain and loss</span>
+              <span class="badge badge-NA">Chromosomes</span>
+            <a class="pill-link" href="https://conjectures.claude.com/genome-gazing/103" target="_blank" rel="noopener">Official Anthropic Catalog Entry &#8599;</a>
+        </div>
+      </div>
+
+      <div style="text-align:right; min-width:230px;">
+        <span class="badge badge-AMBER" style="font-size:13.5px; padding:7px 14px;">
+&#9650;
+          AMBER
+        </span>
+        <div style="margin-top:8px;">
+          <span style="font-size:32px; font-weight:800; color:var(--navy);">88.3</span>
+          <span class="muted" style="font-size:15px;">/ 100</span>
+        </div>
+        <div class="muted" style="font-size:12px;">Evidence &amp; Traceability Index</div>
+      </div>
+    </div>
+
+    <div class="alert alert-AMBER" style="margin-top:16px; margin-bottom:0;">
+      <strong>AMBER — Manual Review Required</strong><br>
+      Traceable in primary scientific registries with zero confirmed red alerts, but requires expert review or wet-lab validation (computational-only evidence, erratum/preprint note, low lexical overlap, aggregate data provenance, or internal stress-test caveat).
+    </div>
+
+  </section>
+
+  <!-- Severity-Classified Flags (RED Confirmed / AMBER Manual Review / GRAY Technical Error) -->
+  <section class="card">
+    <h2>Severity-Classified Audit Flags</h2>
+      <div class="alert alert-AMBER">
+        <strong>
+          [MANUAL REVIEW (AMBER) · IN_SILICO_ONLY]
+          Manual review: Computational-only (in silico) hypothesis
+        </strong><br>
+        No wet-lab validation reported yet; awaits experimental confirmation.
+      </div>
+  </section>
+
+  <!-- Section 1: Claim vs Verified Primary Evidence -->
+  <section class="card">
+    <h2>1. Original Claude Conjecture vs. Verified Primary-Registry Evidence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Audit Dimension</th>
+          <th style="width:41%;">Original Claim (Anthropic Catalog)</th>
+          <th style="width:41%;">Independent Verification Findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Hypothesis &amp; Mechanism</strong></td>
+          <td>
+            <p style="margin:0 0 8px;">Structural maintenance of chromosomes (SMC) proteins pair to form rings that hold sister chromatids together, condense chromosomes, and help repair DNA. Across eukaryotes, these rings are thought to be built from the same ancient set of SMC families. If the conjecture is correct, SMC7 and SMC8 would be additional families, shared by organisms as distantly related as kelps and conifers, and could form a new kind of ring. Eukaryotic chromosome machinery would thus be more diverse than studies of yeast, animals, and flowering plants suggest.</p>
+            <p style="margin:0;" class="muted"><strong>Proposed mechanism:</strong> Eukaryotes have six canonical SMC families, SMC1–6 [1][2], which pair to form cohesin, condensin, and the SMC5/6 complex [3][4]. In each complex, a kleisin subunit bridges the two SMCs to close the ring [5]. A search of 270 predicted proteomes, supplemented with genomic DNA, has now uncovered two further SMC proteins, SMC7 and SMC8, which occur in distantly related eukaryotes but were not detected in the animals, fungi, or flowering plants examined (Fig. 1a). Phylogenies are compatible with a single origin for each protein, and SMC7 and SMC8 appear together in 36 proteomes but singly in only 8 when genes recovered from DNA are counted, and they are often accompanied by a kleisin-like protein that is rarely found without them (Fig. 1c). Some algae, protists, ferns, and conifers may therefore have eight SMC families rather than six, with SMC7, SMC8, and the kleisin-like protein forming an unstudied complex (Fig. 1a).</p>
+          </td>
+          <td>
+            <p style="margin:0 0 8px;"><strong>Primary literature scan:</strong>
+              5 independent PubMed / Europe PMC / OpenAlex hits evaluated
+              (0 contradiction signals,
+              0 high-specificity prior-art overlaps).
+            </p>
+            <p style="margin:0;"><strong>Anthropic validation disclosure:</strong>
+                Computational / archival reanalysis only (no wet-lab validation reported).
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Target Entities &amp; Data Accessions</strong></td>
+          <td>
+            <ul>
+                <li>
+                  <strong>SMC</strong>
+ (Two additional SMC families) · UniProt: <span class="mono">A0A2K3DLE8</span> · GenBank/RefSeq: <span class="mono">GCF_000002595.2</span>                </li>
+            </ul>
+              <div class="muted" style="font-size:12px; margin-top:6px;">
+                <strong>Primary repository accessions cited (16):</strong>
+                <span class="mono">A0A2K3DLE8, A0A8K1CAN1, A0A9D4UA15, A0A9Q0L7L4, A0AA88GNU5, 1GXL, 7Q2X, CEM05197.1, DRP006666, GCF_000002595.2, GCF_030272615.1, PF06470, SRP362772, XP_057851866&hellip;</span>
+              </div>
+          </td>
+          <td>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed var(--slate-200);">
+                <strong>SMC</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">uncharacterized_gap</span><br>
+                  UniProt: <a class="pill-link" href="https://www.uniprot.org/uniprotkb/A0A2K3DLE8" target="_blank" rel="noopener">A0A2K3DLE8</a>
+                  (TrEMBL Unreviewed,
+                  Score: 2/5)
+                    <a class="pill-link" href="https://alphafold.ebi.ac.uk/entry/A0A2K3DLE8" target="_blank" rel="noopener">AlphaFoldDB</a>
+<br>
+                  <span class="muted">RecF/RecN/SMC N-terminal domain-containing protein</span><br>
+                  NCBI Gene: <a class="pill-link" href="https://www.ncbi.nlm.nih.gov/gene/102578054" target="_blank" rel="noopener">SMC (ID: 102578054)</a>
+ · Chr 3<br>
+                <span class="muted" style="font-size:12.5px;">Official database entry exists but lacks settled functional annotation (or is annotated as non-coding/uncharacterized), supporting genuine novelty.</span>
+              </div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Human Clinical Relevance (ClinVar)</strong></td>
+          <td>
+              Non-human organism (Land plants).
+          </td>
+          <td>
+              <span class="badge badge-NA">N/A — Non-Human Organism</span>
+              <div class="muted" style="margin-top:4px; font-size:12.5px;">Not applicable — target organism is non-human (Land plants). Clinical weight redistributed to database &amp; literature dimensions.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Computational Evidence &amp; Limitations Noted by Anthropic</strong></td>
+          <td>
+            <strong>Bioinformatic evidence:</strong>
+            <ul>
+                <li>Profile searches of 270 predicted proteomes from the EukProt v3 database distinguished SMC7 and SMC8 from the six canonical families. Carriers of either new family were found among green, brown, and golden algae and among land plants (ferns, conifers, and a clubmoss; Fig. 2a). Other carriers were protists, including Naegleria, the alveolate Vitrella, and some oomycetes, haptophytes, and diplonemids. DNA of two unicellular relatives of animals (Ic</li>
+                <li>SMC7 and SMC8 could have arisen separately in every major eukaryotic group, as late duplicates of known SMCs. If so, each duplicate should branch beside its parent gene from the same group. However, trees constrained in this way were rejected for all three parents tested (SMC1 or SMC4 for SMC7, and SMC2 for SMC8; P &lt; 0.001; Fig. 3a). By contrast, a tree that gave each family a single origin was not rejected (P = 0.48). The sequences were also exa</li>
+                <li>Because an SMC ring needs a kleisin, green algae and plants were screened for genes that co-occur with SMC7 and SMC8. One such gene encodes a protein whose C-terminal winged-helix domain resembles those of some kleisins, including the condensin subunit CAP-H (Fig. 4a). Across eukaryotes, this protein was detected in 28 of 44 proteomes with SMC7 or SMC8 but in only 1 of the other 226 (Ginkgo, which has a fragmented SMC7; Fig. 4b). A separate searc</li>
+                <li>Japanese cedar (Cryptomeria japonica) has all three candidate genes for the proposed complex. Their expression was compared in public RNA-seq runs that were classified by marker genes as meiotic or dividing (nonmeiotic) tissue. In meiotic tissue, RNA levels were 14-fold higher for SMC7, 5.6-fold higher for SMC8, and 17-fold higher for the kleisin-like gene (Fig. 5). By comparison, the known meiotic kleisin gene REC8 rose 14-fold, whereas condensi</li>
+            </ul>
+          </td>
+          <td>
+            <strong>Limitations disclosed by Anthropic:</strong>
+            <ul>
+                <li>The searches could miss fast-evolving members of both families together, inflating co-occurrence. SMC7 and SMC8 co-occurred less consistently than known SMC pairs: in a wider collection, 73 proteomes had both annotated, but 71 had only one.</li>
+                <li>Each family could be an artifact of long-branch attraction among fast-evolving sequences. The hinge covariation test for pairing missed the known SMC5–SMC6 pair and sometimes scored nonpartners at least as highly as SMC7–SMC8.</li>
+                <li>Co-occurrence and resemblance to kleisins do not show that the proteins interact. Tests of the kleisin-like protein did not support SMC7–SMC8 pairing, and every structural model is compatible with SMC8 pairing with SMC4 instead.</li>
+                <li>The genes could simply mark fertile tissue, because bulk RNA-seq cannot resolve meiocytes. SMC7 and SMC8 were expressed discordantly in a fern and two algae, arguing against their pairing in a complex.</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Score Breakdown & Audit Checklist -->
+  <section class="card">
+    <h2>2. Evidence &amp; Traceability Score Breakdown</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Weighted Scoring Dimensions</h3>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Citation Traceability &amp; Integrity</strong>
+              <span>
+                  <strong>100.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +25.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 100.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">11/11 resolvable citations verified across primary registries (0 confirmed 404, 0 retracted, 0 errata, 0 preprints, 0 API errors; avg lexical overlap 1.00).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Database Grounding &amp; Provenance</strong>
+              <span>
+                  <strong>95.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +28.5)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 95.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Primary target exists in UniProtKB/NCBI Gene with uncharacterized or non-coding annotation — high novelty gap confirmed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Literature Novelty (Prior Art &amp; Refutation)</strong>
+              <span>
+                  <strong>92.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +27.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 92.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Scanned 5 independent primary-literature hits; no direct refutation or duplicate mechanism discovery detected.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Human Clinical Relevance (ClinVar)</strong>
+              <span>
+                  <span class="muted">N/A (redistributed)</span>
+              </span>
+            </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">N/A — Non-human organism (Land plants); clinical weight redistributed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Experimental Maturity (In Silico vs. Wet-Lab)</strong>
+              <span>
+                  <strong>48.0</strong>/100
+                  <span class="muted">(w=15% &rarr; +7.2)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-amber"
+                     style="width: 48.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+          </div>
+      </div>
+
+      <div>
+        <h3>Regulatory Audit Checklist</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Status</th>
+              <th>Verification Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td class="mono"><strong>CIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Declared PMIDs/DOIs/PMCIDs resolve across Europe PMC, Crossref, DataCite &amp; OpenAlex</div>
+                  <div class="muted" style="font-size:12px;">11/11 resolvable citations verified across primary registries (0 confirmed 404, 0 retracted, 0 errata, 0 preprints, 0 API errors; avg lexical overlap 1.00).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>DB-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Target entity or dataset anchored in UniProtKB, NCBI Gene, or persistent primary repository IDs</div>
+                  <div class="muted" style="font-size:12px;">Primary target exists in UniProtKB/NCBI Gene with uncharacterized or non-coding annotation — high novelty gap confirmed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>LIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Independent PubMed, Europe PMC &amp; OpenAlex scan shows no refutation or duplicate mechanism</div>
+                  <div class="muted" style="font-size:12px;">Scanned 5 independent primary-literature hits; no direct refutation or duplicate mechanism discovery detected.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>CLIN-01</strong></td>
+                <td><span class="badge badge-NA">NA</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Human gene checked against ClinVar for pathogenic variants and disease associations</div>
+                  <div class="muted" style="font-size:12px;">N/A — Non-human organism (Land plants); clinical weight redistributed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>EXP-01</strong></td>
+                <td><span class="badge badge-AMBER">AMBER</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Distinguishes computational-only predictions from actively tested or wet-lab supported claims</div>
+                  <div class="muted" style="font-size:12px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Citation Verification -->
+  <section class="card">
+    <h2>3. Declared Citation Traceability Audit (11 References)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:15%;">Severity / Status</th>
+          <th style="width:31%;">Cited Reference &amp; Claimed Finding</th>
+          <th style="width:34%;">Resolved Official Registry Metadata</th>
+          <th style="width:20%;">Direct Audit Links</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Yoshinaga &amp; Inagaki 2021, Genome Biology and Evolution. “Ubiquity and Origins of Structural Maintenance of Chromosomes (SMC) Proteins in Eukaryotes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Surveyed the ubiquity and evolution of SMC proteins across eukaryotes, which possess six SMC subfamilies forming cohesin, condensin, and the SMC5/6 complex</div>
+            </td>
+            <td>
+                <div><strong>Ubiquity and Origins of Structural Maintenance of Chromosomes (SMC) Proteins in Eukaryotes</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Genome biology and evolution
+ (2021)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/34894224/" target="_blank" rel="noopener">PMID: 34894224</a>
+                <a class="pill-link" href="https://doi.org/10.1093/gbe/evab256" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Cobbe &amp; Heck 2004, Molecular Biology and Evolution. “The Evolution of SMC Proteins: Phylogenetic Analysis and Structural Implications.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Maximum-likelihood phylogenies traced six eukaryotic SMC subfamilies to ancient duplications, with condensins evolving faster than cohesins and SMC5 and SMC6 both evolving rapidly</div>
+            </td>
+            <td>
+                <div><strong>The evolution of SMC proteins: phylogenetic analysis and structural implications</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Molecular biology and evolution
+ (2004)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/14660695/" target="_blank" rel="noopener">PMID: 14660695</a>
+                <a class="pill-link" href="https://doi.org/10.1093/molbev/msh023" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Wells et al. 2017, Current Biology. “Evolution of condensin and cohesin complexes driven by replacement of Kite by Hawk proteins.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Homology network analysis of HEAT proteins showed that cohesin and condensin share Hawk regulators, whereas Smc5–6 alone among eukaryotic Smc–kleisin complexes retained Kites</div>
+            </td>
+            <td>
+                <div><strong>Evolution of condensin and cohesin complexes driven by replacement of Kite by Hawk proteins</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Current biology : CB
+ (2017)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/28073014/" target="_blank" rel="noopener">PMID: 28073014</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.cub.2016.11.050" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">van Hooff et al. 2025, Cell Reports. “Repeated duplications and losses shaped SMC complex evolution from archaeal ancestors to modern eukaryotes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Reconstructed eukaryotic SMC complex evolution, finding that the last eukaryotic common ancestor had cohesin, condensin I, condensin II, and SMC5/6, with condensin II lost repeatedly</div>
+            </td>
+            <td>
+                <div><strong>Repeated duplications and losses shaped SMC complex evolution from archaeal ancestors to modern eukaryotes</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Cell reports
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/40540396/" target="_blank" rel="noopener">PMID: 40540396</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.celrep.2025.115855" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Gligoris &amp; Löwe 2016, Trends in Cell Biology. “Structural Insights into Ring Formation of Cohesin and Related Smc Complexes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> This review described Smc dimers joined at the hinge and bridged at their ATPase heads by a kleisin into a ring, with α-, β-, γ-, and likely δ-kleisin classes</div>
+            </td>
+            <td>
+                <div><strong>Structural Insights into Ring Formation of Cohesin and Related Smc Complexes</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Trends in cell biology
+ (2016)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/27134029/" target="_blank" rel="noopener">PMID: 27134029</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.tcb.2016.04.002" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Schurko et al. 2009, BMC Evolutionary Biology. “Meiosis genes in Daphnia pulex and the role of parthenogenesis in genome evolution.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Genome inventory of meiotic genes in Daphnia pulex found two copies each of SMC1, SMC3, and SMC6, the SMC1 duplication arising independently of the vertebrate one</div>
+            </td>
+            <td>
+                <div><strong>Meiosis genes in Daphnia pulex and the role of parthenogenesis in genome evolution</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  BMC evolutionary biology
+ (2009)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/19383157/" target="_blank" rel="noopener">PMID: 19383157</a>
+                <a class="pill-link" href="https://doi.org/10.1186/1471-2148-9-78" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Lau et al. 2023, The Plant Cell. “A phase-separated CO2-fixing pyrenoid proteome determined by TurboID in Chlamydomonas reinhardtii.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> TurboID proximity labeling of the Chlamydomonas pyrenoid identified SMC7 (Cre17.g720450), a coiled-coil protein lacking ATP-binding and hinge domains that formed puncta around the pyrenoid matrix</div>
+            </td>
+            <td>
+                <div><strong>A phase-separated CO2-fixing pyrenoid proteome determined by TurboID in Chlamydomonas reinhardtii</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  The Plant cell
+ (2023)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/37195994/" target="_blank" rel="noopener">PMID: 37195994</a>
+                <a class="pill-link" href="https://doi.org/10.1093/plcell/koad131" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Marmier et al. 2019, PLoS Computational Biology. “Phylogenetic correlations can suffice to infer protein partners from sequences.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Using synthetic sequences evolved only along trees, DCA accurately paired partners from shared ancestry alone, though physical interactions uniquely produced outlier DCA coupling scores</div>
+            </td>
+            <td>
+                <div><strong>Phylogenetic correlations can suffice to infer protein partners from sequences</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  PLoS computational biology
+ (2019)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/31609984/" target="_blank" rel="noopener">PMID: 31609984</a>
+                <a class="pill-link" href="https://doi.org/10.1371/journal.pcbi.1007179" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Howard-Till et al. 2019, Molecular Biology of the Cell. “A specialized condensin complex participates in somatic nuclear maturation in Tetrahymena thermophila.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In Tetrahymena thermophila, condensin D combined core Smc2 and Smc4 with a unique kleisin Cph5 and Cpd2, and was required for somatic nuclear maturation</div>
+            </td>
+            <td>
+                <div><strong>A specialized condensin complex participates in somatic nuclear maturation in &amp;lt;i&amp;gt;Tetrahymena thermophila&amp;lt;/i&amp;gt;</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Molecular biology of the cell
+ (2019)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/30893010/" target="_blank" rel="noopener">PMID: 30893010</a>
+                <a class="pill-link" href="https://doi.org/10.1091/mbc.e18-08-0487" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Woglar et al. 2020, PLoS Biology. “Quantitative cytogenetics reveals molecular stoichiometry and longitudinal organization of meiotic chromosome axes and loops.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In Caenorhabditis elegans, two functionally distinct cohesin complexes helped organize the meiotic chromosome axis, from which DNA loops extended</div>
+            </td>
+            <td>
+                <div><strong>Quantitative cytogenetics reveals molecular stoichiometry and longitudinal organization of meiotic chromosome axes and loops</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  PLoS biology
+ (2020)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/32813728/" target="_blank" rel="noopener">PMID: 32813728</a>
+                <a class="pill-link" href="https://doi.org/10.1371/journal.pbio.3000817" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Mets and Meyer 2009, Cell. “Condensins Regulate Meiotic DNA Break Distribution, thus Crossover Frequency, by Controlling Chromosome Structure.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In Caenorhabditis elegans, a condensin controlled crossover number and distribution, and disrupting any of its subunits lengthened meiotic chromosome axes and changed where DNA breaks formed</div>
+            </td>
+            <td>
+                <div><strong>Condensins regulate meiotic DNA break distribution, thus crossover frequency, by controlling chromosome structure</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Cell
+ (2009)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/19781752/" target="_blank" rel="noopener">PMID: 19781752</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.cell.2009.07.035" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Independent Literature Scan -->
+  <section class="card">
+    <h2>4. Independent Literature Scan (PubMed, Europe PMC &amp; OpenAlex)</h2>
+    <p class="muted" style="margin-top:0;">
+      Independent publications and preprints retrieved excluding papers already cited in the Anthropic conjecture card.
+    </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:16%;">Signal</th>
+            <th style="width:46%;">Publication / Preprint</th>
+            <th style="width:20%;">Audit Rationale</th>
+            <th style="width:18%;">Links</th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr>
+              <td>
+                  <span class="badge badge-PASS">CONTEXT</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>Clinical, neuroimaging, and biomarker profiling of four Alzheimer&#39;s disease pedigrees caused by pathogenic APP variants</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Zhang JW, Li R, Niu YX, Liu SY et al. · Alzheimer&#39;s research &amp; therapy
+ (2026)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Discusses &#39;SMC&#39; in related context (claim overlap 0.75) without duplicating the specific proposed mechanism.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/41851792/" target="_blank" rel="noopener">PMID: 41851792</a>
+                  <a class="pill-link" href="https://doi.org/10.1186/s13195-026-02016-5" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-PASS">CONTEXT</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>Bioinformatics analysis identifies hub genes and pathways in nasopharyngeal carcinoma</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Liu K, Kang M, Zhou Z, Qin W et al. · Oncology letters
+ (2019)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Discusses &#39;SMC&#39; in related context (claim overlap 0.88) without duplicating the specific proposed mechanism.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/31516577/" target="_blank" rel="noopener">PMID: 31516577</a>
+                  <a class="pill-link" href="https://doi.org/10.3892/ol.2019.10707" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-PASS">CONTEXT</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>Additional three patients with Smith-McCort dysplasia due to novel RAB33B mutations</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Salian S, Cho TJ, Phadke SR, Gowrishankar K et al. · American journal of medical genetics. Part A
+ (2017)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Discusses &#39;SMC&#39; in related context (claim overlap 0.50) without duplicating the specific proposed mechanism.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/28127940/" target="_blank" rel="noopener">PMID: 28127940</a>
+                  <a class="pill-link" href="https://doi.org/10.1002/ajmg.a.38064" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-PASS">CONTEXT</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>Increased functional connectivity and brain atrophy in elderly with subjective memory complaints</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Hafkemeijer A, Altmann-Schneider I, Oleksik AM, van de Wiel L et al. · Brain connectivity
+ (2013)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Discusses &#39;SMC&#39; in related context (claim overlap 0.38) without duplicating the specific proposed mechanism.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/23627661/" target="_blank" rel="noopener">PMID: 23627661</a>
+                  <a class="pill-link" href="https://doi.org/10.1089/brain.2013.0144" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-PASS">CONTEXT</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>Identification of Xenopus SMC protein complexes required for sister chromatid cohesion</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Losada A, Hirano M, Hirano T · Genes &amp; development
+ (1998)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Discusses &#39;SMC&#39; in related context (claim overlap 1.00) without duplicating the specific proposed mechanism.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/9649503/" target="_blank" rel="noopener">PMID: 9649503</a>
+                  <a class="pill-link" href="https://doi.org/10.1101/gad.12.13.1986" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+        </tbody>
+      </table>
+  </section>
+
+  <!-- Section 5: Protein / Gene Detailed Annotations -->
+  <section class="card">
+    <h2>5. Detailed Protein &amp; Gene Database Profiles (UniProtKB &amp; NCBI Gene)</h2>
+      <div style="border:1px solid var(--slate-200); border-radius:8px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">SMC</strong>
+            <span class="muted">(Land plants)</span>
+          </div>
+          <div>
+<a class="pill-link" href="https://www.uniprot.org/uniprotkb/A0A2K3DLE8" target="_blank" rel="noopener">UniProt: A0A2K3DLE8</a><a class="pill-link" href="https://alphafold.ebi.ac.uk/entry/A0A2K3DLE8" target="_blank" rel="noopener">AlphaFoldDB</a><a class="pill-link" href="https://www.ncbi.nlm.nih.gov/gene/102578054" target="_blank" rel="noopener">NCBI Gene: 102578054</a>          </div>
+        </div>
+          <p style="margin:6px 0 4px; font-size:12.5px;"><strong>InterPro Domains:</strong> IPR027417: P-loop_NTPase · IPR003395: RecF/RecN/SMC_N</p>
+          <p style="margin:4px 0 0; font-size:12.5px;" class="muted"><strong>GO Terms:</strong> GO:0000785: C:chromatin · GO:0000793: C:condensed chromosome · GO:0000796: C:condensin complex · GO:0003682: F:chromatin binding · GO:0007076: P:mitotic chromosome condensation</p>
+      </div>
+  </section>
+
+  <!-- Section 6: Wet-Lab Validation Roadmap -->
+  <section class="card">
+    <h2>6. Conclusion &amp; Required Wet-Lab Validation Plan</h2>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+      <span class="badge badge-info">Recommended Stage: Initial Functional Wet-Lab Validation</span>
+      <span class="badge badge-NA">Estimated Complexity: Moderate to High (Depends on organism tractability)</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Priority Bench Experiments</h3>
+        <ol style="margin:6px 0 8px 20px; padding:0;">
+            <li style="margin-bottom:6px;">Design a direct genetic perturbation (knockout/knockdown with rescue) in the native organism or a tractable heterologous model.</li>
+            <li style="margin-bottom:6px;">Measure the claimed biochemical or molecular phenotype using orthogonal analytical readouts (biochemical assay + sequencing/mass spectrometry).</li>
+            <li style="margin-bottom:6px;">Replicate key findings across at least three independent biological replicates with blinded analysis.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Mandatory Controls</h3>
+        <ul>
+            <li>Catalytic or structural loss-of-function point mutant control.</li>
+            <li>Untreated / mock-perturbed baseline control.</li>
+        </ul>
+        <h3>Falsification Criteria (Go / No-Go)</h3>
+        <ul>
+            <li>Predicted molecular phenotype fails to appear in biological replicates or disappears when controlling for assay artifacts.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Reproducibility & Audit Trail -->
+  <section class="card">
+    <h2>7. Reproducibility &amp; Query Audit Trail</h2>
+    <div class="mono muted" style="font-size:12px; margin-bottom:8px;">
+      Run ID: #107 ·
+      Audited UTC: 2026-12-19 15:37:28 UTC ·
+      Input SHA-256: e74786b29733c2771a0bf89ce6d2b57b75a47fd67afefb3ef140de1914bb9510
+    </div>
+    <details>
+      <summary style="cursor:pointer; font-weight:600; color:var(--navy-soft);">
+        Inspect exact API queries executed (5 calls)
+      </summary>
+      <ul class="mono" style="margin-top:8px; font-size:12px; color:var(--slate-700);">
+          <li>EuropePMC batch citation lookup: 10 DOIs, 1 PMCIDs, 0 PMIDs</li>
+          <li>PubMed search: (&#34;SMC&#34;[Title/Abstract]) AND (&#34;Two additional SMC families&#34;)</li>
+          <li>EuropePMC search (incl. preprints): (&#34;SMC&#34;) AND (&#34;Two additional SMC families&#34;)</li>
+          <li>UniProtKB accession lookup: A0A2K3DLE8</li>
+          <li>NCBI Gene lookup: symbol=SMC id=None org=Land plants</li>
+      </ul>
+    </details>
+  </section>
+
+  <script>
+    (function () {
+      const backLink = document.getElementById('backToDashboardLink');
+      if (!backLink) return;
+      try {
+        const saved = JSON.parse(sessionStorage.getItem('cca_dashboard_state_v2') || '{}') || {};
+        const params = new URLSearchParams();
+        if (saved.light) params.set('light', saved.light);
+        if (saved.org) params.set('org', saved.org);
+        if (saved.chapter) params.set('chapter', saved.chapter);
+        if (saved.status) params.set('status', saved.status);
+        if (saved.sort && saved.sort !== 'catalog_order') params.set('sort', saved.sort);
+        if (saved.q) params.set('q', saved.q);
+        if (saved.view && saved.view !== 'cards') params.set('view', saved.view);
+        const qs = params.toString();
+        if (qs) backLink.href = '../index.html?' + qs;
+      } catch (_) {}
+    })();
+  </script>
+  </main>
+
+  <footer>
+    100% deterministic scientific audit generated by <strong>Claude Conjectures Auditor v0.2.0</strong>.
+    Verified exclusively against primary scientific registries: PubMed, Europe PMC, Crossref, DataCite, OpenAlex, UniProtKB, NCBI Gene, and ClinVar.
+  </footer>
+</body>
+</html>

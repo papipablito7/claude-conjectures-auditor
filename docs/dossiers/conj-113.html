@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Dossier: CONJ-113 — The parasitic worm Neoechinorhynchus agilis may remove hairpin-forming introns from its mRNAs without the spliceosome</title>
+  <style>
+    :root {
+      --navy: #0b192c;
+      --navy-soft: #1e3a5f;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+
+      /* 4-Tier Severity Palette */
+      --green-bg: #ecfdf5;
+      --green-fg: #065f46;
+      --green-bd: #10b981;
+
+      --amber-bg: #fffbeb;
+      --amber-fg: #92400e;
+      --amber-bd: #f59e0b;
+
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+      --red-bd: #ef4444;
+
+      --gray-bg: #f1f5f9;
+      --gray-fg: #334155;
+      --gray-bd: #64748b;
+
+      --blue-bg: #eff6ff;
+      --blue-fg: #1d4ed8;
+      --blue-bd: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: linear-gradient(135deg, #0b192c 0%, #162e4d 100%);
+      color: #ffffff;
+      padding: 15px 28px;
+      border-bottom: 3px solid #3b82f6;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(11, 25, 44, 0.16);
+    }
+    .topbar-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      font-size: 15.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-tag {
+      background: rgba(59, 130, 246, 0.24);
+      border: 1px solid rgba(147, 197, 253, 0.4);
+      color: #bfdbfe;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .topbar-meta { font-size: 12.5px; color: #cbd5e1; }
+    .topbar a { color: #bfdbfe; font-weight: 600; }
+
+    .container {
+      max-width: 1260px;
+      margin: 22px auto 52px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    h1 { font-size: 24px; margin: 0 0 6px; color: var(--navy); line-height: 1.25; }
+    h2 {
+      font-size: 14.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--navy-soft);
+      border-bottom: 2px solid var(--slate-100);
+      padding-bottom: 8px;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 14.5px; color: var(--slate-900); margin: 14px 0 6px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11.5px;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-GREEN, .badge-PASS { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-AMBER, .badge-YELLOW, .badge-WARN { background: var(--amber-bg); color: var(--amber-fg); border-color: var(--amber-bd); }
+    .badge-RED, .badge-FAIL { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-GRAY { background: var(--gray-bg); color: var(--gray-fg); border-color: var(--gray-bd); }
+    .badge-NA { background: var(--slate-100); color: var(--slate-500); border-color: var(--slate-200); }
+    .badge-info { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); font-weight: 600; }
+
+    .pill-link {
+      display: inline-block;
+      padding: 3px 9px;
+      margin: 2px 4px 2px 0;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+      border: 1px solid var(--blue-bd);
+      transition: background 0.12s ease;
+    }
+    .pill-link:hover { background: #dbeafe; text-decoration: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--navy-soft);
+      font-weight: 700;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tr:hover td { background: #f8fafc; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; background: #2563eb; border-radius: 999px; }
+    .bar-fill-green { background: #10b981; }
+    .bar-fill-amber { background: #f59e0b; }
+    .bar-fill-red { background: #ef4444; }
+    .bar-fill-gray { background: #64748b; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 8px;
+      border-left: 4px solid;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .alert-RED { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
+    .alert-AMBER, .alert-YELLOW { background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber-fg); }
+    .alert-GREEN { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-fg); }
+    .alert-GRAY { background: var(--gray-bg); border-color: var(--gray-bd); color: var(--gray-fg); }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .muted { color: var(--slate-500); }
+    ul { margin: 6px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 5px; }
+
+    footer {
+      max-width: 1260px;
+      margin: 0 auto 40px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      .topbar { position: static; background: #0b192c !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; break-inside: avoid; border: 1px solid #cbd5e1; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        Claude Conjectures Auditor
+        <span class="brand-tag">Deterministic Primary-Registry Audit</span>
+      </div>
+      <div class="topbar-meta">
+  <a id="backToDashboardLink" href="../index.html" class="no-print">&larr; Portfolio Dashboard</a> &nbsp;|&nbsp;
+        <a href="https://github.com/papipablito7/claude-conjectures-auditor" target="_blank" rel="noopener" class="no-print">GitHub Repo &#8599;</a> &nbsp;|&nbsp;
+        Generated 2026-12-19 18:55:41 UTC · v0.2.0
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+  <!-- Executive Header Card -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+      <div style="flex:1; min-width:300px;">
+        <div class="mono muted" style="margin-bottom:4px;">
+          DOSSIER ID: <strong>CONJ-113</strong>
+ · Official Catalog Pos #121          · Catalog I &gt; Chapter III: Novelties and oddities in splicing
+ · Version: 2026-12-17        </div>
+        <h1>The parasitic worm Neoechinorhynchus agilis may remove hairpin-forming introns from its mRNAs without the spliceosome</h1>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="badge badge-info">Neoechinorhynchus agilis</span>
+          <span class="badge badge-info">rna_splicing</span>
+            <span class="badge badge-NA">Non-Human Scope</span>
+          <span class="badge badge-NA">Audit Confidence: HIGH</span>
+              <span class="badge badge-NA">Invertebrates</span>
+              <span class="badge badge-NA">RNA processing</span>
+              <span class="badge badge-NA">Splicing and RNA processing</span>
+              <span class="badge badge-NA">Introns and inteins</span>
+              <span class="badge badge-NA">RNA biology</span>
+              <span class="badge badge-NA">Evolutionary genomics</span>
+              <span class="badge badge-NA">non-canonical splicing</span>
+              <span class="badge badge-NA">RNA ligation</span>
+            <a class="pill-link" href="https://conjectures.claude.com/genome-gazing/113" target="_blank" rel="noopener">Official Anthropic Catalog Entry &#8599;</a>
+        </div>
+      </div>
+
+      <div style="text-align:right; min-width:230px;">
+        <span class="badge badge-AMBER" style="font-size:13.5px; padding:7px 14px;">
+&#9650;
+          AMBER
+        </span>
+        <div style="margin-top:8px;">
+          <span style="font-size:32px; font-weight:800; color:var(--navy);">84.4</span>
+          <span class="muted" style="font-size:15px;">/ 100</span>
+        </div>
+        <div class="muted" style="font-size:12px;">Evidence &amp; Traceability Index</div>
+      </div>
+    </div>
+
+    <div class="alert alert-AMBER" style="margin-top:16px; margin-bottom:0;">
+      <strong>AMBER — Manual Review Required</strong><br>
+      Traceable in primary scientific registries with zero confirmed red alerts, but requires expert review or wet-lab validation (computational-only evidence, erratum/preprint note, low lexical overlap, aggregate data provenance, or internal stress-test caveat).
+    </div>
+
+  </section>
+
+  <!-- Severity-Classified Flags (RED Confirmed / AMBER Manual Review / GRAY Technical Error) -->
+  <section class="card">
+    <h2>Severity-Classified Audit Flags</h2>
+      <div class="alert alert-AMBER">
+        <strong>
+          [MANUAL REVIEW (AMBER) · IN_SILICO_ONLY]
+          Manual review: Computational-only (in silico) hypothesis
+        </strong><br>
+        No wet-lab validation reported yet; awaits experimental confirmation.
+      </div>
+  </section>
+
+  <!-- Section 1: Claim vs Verified Primary Evidence -->
+  <section class="card">
+    <h2>1. Original Claude Conjecture vs. Verified Primary-Registry Evidence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Audit Dimension</th>
+          <th style="width:41%;">Original Claim (Anthropic Catalog)</th>
+          <th style="width:41%;">Independent Verification Findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Hypothesis &amp; Mechanism</strong></td>
+          <td>
+            <p style="margin:0 0 8px;">In animals, the spliceosome removes nearly all introns from pre-mRNA. A different route, RNA cleavage followed by ligation, is known to splice XBP1 mRNA and to excise transposons imprecisely from exons. If the conjecture is correct, such a route in a parasitic thorny-headed worm would also remove some introns that fold into hairpins, a large class that includes many transposon remnants. Splicing without the spliceosome could thus have helped some transposons become introns.</p>
+            <p style="margin:0;" class="muted"><strong>Proposed mechanism:</strong> Splicing without the spliceosome is established for XBP1 mRNA [1] and has been proposed for some short human introns [2] and for protist introns with base-paired ends [3][4]. Poly(A) RNA-seq of 74 wild thorny-headed worms (Neoechinorhynchus agilis) [5] now reveals thousands of introns that lack GT-AG ends yet are excised almost exactly. Most are hairpin introns, whose two ends are predicted to base-pair. In rare reads, an unrelated RNA (the whole intron of a tRNA) had been inserted between two exons in place of the original intron (Fig. 1a). Such inserts occurred at 47 non-GT-AG introns, with or without hairpins, but at only one GT-AG intron (Fig. 1b), although GT-AG introns yielded several times as many reads. The inserts indicate that both exons had free ends at once, a state that the spliceosome does not normally produce. The worm may therefore remove some hairpin introns without the spliceosome, by cleaving them at both ends and ligating the exons (Fig. 1a).</p>
+          </td>
+          <td>
+            <p style="margin:0 0 8px;"><strong>Primary literature scan:</strong>
+              11 independent PubMed / Europe PMC / OpenAlex hits evaluated
+              (0 contradiction signals,
+              0 high-specificity prior-art overlaps).
+            </p>
+            <p style="margin:0;"><strong>Anthropic validation disclosure:</strong>
+                Computational / archival reanalysis only (no wet-lab validation reported).
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Target Entities &amp; Data Accessions</strong></td>
+          <td>
+            <ul>
+                <li>
+                  <strong>XBP1</strong>
+ (Hairpin introns in a parasitic worm)                </li>
+            </ul>
+              <div class="muted" style="font-size:12px; margin-top:6px;">
+                <strong>Primary repository accessions cited (25):</strong>
+                <span class="mono">GCA_051530055.1, PRJNA1019015, PRJNA877466, SRR21461437, SRR26106026, SRR26114199, SRR26114201, SRR26114203, SRR26114204, SRR29486907, SRR29530064, SRR32341091, SRR32341092, SRR32341093&hellip;</span>
+              </div>
+          </td>
+          <td>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed var(--slate-200);">
+                <strong>XBP1</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">novel_or_unindexed</span><br>
+                  <span class="muted">Not indexed as a single UniProtKB protein entry.</span><br>
+                <span class="muted" style="font-size:12.5px;">Not indexed as a single UniProtKB/NCBI Gene entry (typical for metagenomic/phage families or non-genomic datasets; verify primary repository accessions).</span>
+              </div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Human Clinical Relevance (ClinVar)</strong></td>
+          <td>
+              Non-human organism (Neoechinorhynchus agilis).
+          </td>
+          <td>
+              <span class="badge badge-NA">N/A — Non-Human Organism</span>
+              <div class="muted" style="margin-top:4px; font-size:12.5px;">Not applicable — target organism is non-human (Neoechinorhynchus agilis). Clinical weight redistributed to database &amp; literature dimensions.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Computational Evidence &amp; Limitations Noted by Anthropic</strong></td>
+          <td>
+            <strong>Bioinformatic evidence:</strong>
+            <ul>
+                <li>In poly(A) RNA-seq of 74 wild worms, 5,063 of 28,814 introns lacked canonical ends (GT-AG, GC-AG, or AT-AC). The two ends were predicted to base-pair into a stem in 78% of these non-GT-AG introns, compared with 2.7% of GT-AG and GC-AG introns (Figs. 1c, 2a) (the 136 AT-AC introns were not scored; at the same cutoff, 96 of them have such a stem). After further filtering, 2,447 of 3,037 non-GT-AG introns had such a stem and were counted as hairpin </li>
+                <li>In 74 N. agilis worms sequenced in one project with one kit, rare reads had a whole tRNA intron inserted between two exons. Such inserts replaced 47 non-GT-AG introns, with or without hairpins, but only one GT-AG intron (Fig. 1b), although GT-AG introns yielded several times as many reads. A second count, which also included pieces of the pre-rRNA spacer ITS2, found at least 38 exact inserts at hairpin introns. At this rate, matched GT-AG introns</li>
+                <li>A spliceosome releases each intron as a lariat, and reads that cross the lariat’s branch often have a mismatch at the branch point. In N. agilis, such mismatched reads occurred at 21 of 5,429 GT-AG introns but at none of 2,705 hairpin introns (Fig. 4). At the GT-AG rate, they would have occurred at 11–19 hairpin introns. However, a stem could hide the branch, and allowing for stems lowered this expectation to only 3–8 introns (Fig. 4). A second t</li>
+                <li>In a small share of N. agilis reads, the outer splice sites of two neighboring introns were joined, so that the exon between them was skipped. Over all 74 worms, skipping reads made up 1.26% of spliced reads at non-GT-AG pairs, compared with 0.07% at canonical pairs and 0.003% at mixed pairs (one non-GT-AG and one canonical intron). Across 62 tested worms, such reads occurred at 697 of 780 pairs of non-GT-AG introns. Had these introns behaved lik</li>
+            </ul>
+          </td>
+          <td>
+            <strong>Limitations disclosed by Anthropic:</strong>
+            <ul>
+                <li>The spliceosome could still act on hairpin introns, because they share a minimum length with GT-AG introns. Antisense RNA also lost 18% of testable non-GT-AG introns, versus 1.3% of canonical introns, possibly through template switching.</li>
+                <li>The free ends could reflect RNA decay or repair rather than routine intron removal. Short inserts were enriched only about twofold at hairpin introns (8- to 13-fold excluding same-gene inserts), versus at least tenfold expected.</li>
+                <li>A divergent spliceosome could escape detection if its lariats were short-lived or hidden. A search not requiring the mismatch found branch-like reads at 3–4 hairpin introns, more than predicted without a spliceosome but near background.</li>
+                <li>Exon skipping is a side product and does not show which machinery routinely removes these introns. The Heterosentis result rests on RNA alone and could reflect template switching by reverse transcriptase.</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Score Breakdown & Audit Checklist -->
+  <section class="card">
+    <h2>2. Evidence &amp; Traceability Score Breakdown</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Weighted Scoring Dimensions</h3>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Citation Traceability &amp; Integrity</strong>
+              <span>
+                  <strong>100.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +25.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 100.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">16/16 resolvable citations verified across primary registries (0 confirmed 404, 0 retracted, 0 errata, 1 preprints, 0 API errors; avg lexical overlap 1.00).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Database Grounding &amp; Provenance</strong>
+              <span>
+                  <strong>82.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +24.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 82.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Anchored by 25 persistent public repository accession(s) (RefSeq/GenBank/SRA/OpenNeuro/PMC/PDB/Ensembl/DOI).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Literature Novelty (Prior Art &amp; Refutation)</strong>
+              <span>
+                  <strong>92.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +27.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 92.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Scanned 11 independent primary-literature hits; no direct refutation or duplicate mechanism discovery detected.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Human Clinical Relevance (ClinVar)</strong>
+              <span>
+                  <span class="muted">N/A (redistributed)</span>
+              </span>
+            </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">N/A — Non-human organism (Neoechinorhynchus agilis); clinical weight redistributed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Experimental Maturity (In Silico vs. Wet-Lab)</strong>
+              <span>
+                  <strong>48.0</strong>/100
+                  <span class="muted">(w=15% &rarr; +7.2)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-amber"
+                     style="width: 48.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+          </div>
+      </div>
+
+      <div>
+        <h3>Regulatory Audit Checklist</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Status</th>
+              <th>Verification Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td class="mono"><strong>CIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Declared PMIDs/DOIs/PMCIDs resolve across Europe PMC, Crossref, DataCite &amp; OpenAlex</div>
+                  <div class="muted" style="font-size:12px;">16/16 resolvable citations verified across primary registries (0 confirmed 404, 0 retracted, 0 errata, 1 preprints, 0 API errors; avg lexical overlap 1.00).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>DB-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Target entity or dataset anchored in UniProtKB, NCBI Gene, or persistent primary repository IDs</div>
+                  <div class="muted" style="font-size:12px;">Anchored by 25 persistent public repository accession(s) (RefSeq/GenBank/SRA/OpenNeuro/PMC/PDB/Ensembl/DOI).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>LIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Independent PubMed, Europe PMC &amp; OpenAlex scan shows no refutation or duplicate mechanism</div>
+                  <div class="muted" style="font-size:12px;">Scanned 11 independent primary-literature hits; no direct refutation or duplicate mechanism discovery detected.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>CLIN-01</strong></td>
+                <td><span class="badge badge-NA">NA</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Human gene checked against ClinVar for pathogenic variants and disease associations</div>
+                  <div class="muted" style="font-size:12px;">N/A — Non-human organism (Neoechinorhynchus agilis); clinical weight redistributed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>EXP-01</strong></td>
+                <td><span class="badge badge-AMBER">AMBER</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Distinguishes computational-only predictions from actively tested or wet-lab supported claims</div>
+                  <div class="muted" style="font-size:12px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Citation Verification -->
+  <section class="card">
+    <h2>3. Declared Citation Traceability Audit (16 References)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:15%;">Severity / Status</th>
+          <th style="width:31%;">Cited Reference &amp; Claimed Finding</th>
+          <th style="width:34%;">Resolved Official Registry Metadata</th>
+          <th style="width:20%;">Direct Audit Links</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Jurkin et al. 2014, The EMBO Journal. “The mammalian tRNA ligase complex mediates splicing of XBP1 mRNA and controls antibody secretion in plasma cells.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Showed that RTCB with its cofactor archease ligated IRE1-cleaved XBP1 mRNA exon halves in unconventional cytoplasmic splicing, and RTCB-deficient mouse plasma cells lacked XBP1s and secreted fewer antibodies</div>
+            </td>
+            <td>
+                <div><strong>The mammalian tRNA ligase complex mediates splicing of XBP1 mRNA and controls antibody secretion in plasma cells</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  The EMBO journal
+ (2014)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/25378478/" target="_blank" rel="noopener">PMID: 25378478</a>
+                <a class="pill-link" href="https://doi.org/10.15252/embj.201490332" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Abebrese et al. 2017, PLoS ONE. “Identification of human short introns.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> RNA-Seq of ten human cell lines identified about 3,000 short introns, enriched for IRE1 sites; non-canonical ones were proposed to be excised by non-spliceosomal enzymes</div>
+            </td>
+            <td>
+                <div><strong>Identification of human short introns</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  PloS one
+ (2017)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/28520720/" target="_blank" rel="noopener">PMID: 28520720</a>
+                <a class="pill-link" href="https://doi.org/10.1371/journal.pone.0175393" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Thakur et al. 2025, RNA. “Splice site diversity and abundance of noncanonical introns in diplonemids (Diplonemea, Euglenozoa).”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Across six diplonemids with near-complete U2 spliceosomal components, most Artemidia and Namystynia introns were noncanonical with base-paired ends, and RNase III-family excision was proposed</div>
+            </td>
+            <td>
+                <div><strong>Splice site diversity and abundance of noncanonical introns in diplonemids (Diplonemea, Euglenozoa)</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  RNA (New York, N.Y.)
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/41027712/" target="_blank" rel="noopener">PMID: 41027712</a>
+                <a class="pill-link" href="https://doi.org/10.1261/rna.080641.125" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Milanowski et al. 2016, BMC Evolutionary Biology. “Intermediate introns in nuclear genes of euglenids – are they a distinct type?”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Analyzing tubB, hsp90, and gapC introns of six Euglena agilis strains, it characterized nonconventional introns with noncanonical borders and end-pairing RNA structures, apparently not spliceosome-excised</div>
+            </td>
+            <td>
+                <div><strong>Intermediate introns in nuclear genes of euglenids - are they a distinct type?</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  BMC evolutionary biology
+ (2016)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/26923034/" target="_blank" rel="noopener">PMID: 26923034</a>
+                <a class="pill-link" href="https://doi.org/10.1186/s12862-016-0620-5" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Cozzarolo et al. 2025, BMC Genomics. “Transcriptional profiles of the fish parasite Neoechinorhynchus agilis (Acanthocephala) emphasize energetic stress in males and high cell-division activity in females.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Sequenced poly(A) RNA from 74 individual Neoechinorhynchus agilis worms from wild mullets (BioProject PRJNA1223661) and found sex-biased expression tied to energy metabolism in males and cell division in females</div>
+            </td>
+            <td>
+                <div><strong>Transcriptional profiles of the fish parasite Neoechinorhynchus agilis (Acanthocephala) emphasize energetic stress in males and high cell-division activity in females</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  BMC genomics
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/41366736/" target="_blank" rel="noopener">PMID: 41366736</a>
+                <a class="pill-link" href="https://doi.org/10.1186/s12864-025-12298-y" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Houseley &amp; Tollervey 2010, PLoS ONE. “Apparent Non-Canonical Trans-Splicing Is Generated by Reverse Transcriptase In Vitro.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> An apparent noncanonical intron in a yeast ncRNA, flanked by short repeats at the base of a predicted hairpin, arose from reverse transcriptase template switching, which also generated apparent trans-splicing, exon shuffles, and sense-antisense fusions in vitro</div>
+            </td>
+            <td>
+                <div><strong>Apparent non-canonical trans-splicing is generated by reverse transcriptase in vitro</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  PloS one
+ (2010)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/20805885/" target="_blank" rel="noopener">PMID: 20805885</a>
+                <a class="pill-link" href="https://doi.org/10.1371/journal.pone.0012271" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-AMBER">AMBER · PREPRINT</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Zhao et al. 2025, bioRxiv (published in Nature). “An RNA Splicing System that Excises Transposons from Animal mRNAs.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Described spliceosome-independent SOS splicing, triggered by paired inverted terminal repeats, which excised DNA transposons from C. elegans mRNAs and from reporter mRNAs in human cells using AKAP17A, CAAP1, and RTCB ligase</div>
+            </td>
+            <td>
+                <div><strong>An RNA Splicing System that Excises Transposons from Animal mRNAs</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  bioRxiv / Preprint
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">AMBER REVIEW: Resolved in europe_pmc as a preprint (non-peer-reviewed or awaiting version check).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://doi.org/10.1101/2025.02.14.638102" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Moldovan et al. 2019, Proceedings of the National Academy of Sciences. “RNA ligation precedes the retrotransposition of U6/LINE-1 chimeric RNA.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Showed that the RNA ligase RTCB can join U6 snRNA to L1 or other cellular RNAs, and that chimeric U6/L1 RNAs occur in human cells</div>
+            </td>
+            <td>
+                <div><strong>RNA ligation precedes the retrotransposition of U6/LINE-1 chimeric RNA</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Proceedings of the National Academy of Sciences of the United States of America
+ (2019)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/31548405/" target="_blank" rel="noopener">PMID: 31548405</a>
+                <a class="pill-link" href="https://doi.org/10.1073/pnas.1805404116" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Gumińska et al. 2021, Journal of Molecular Biology. “A New Type of Circular RNA derived from Nonconventional Introns in Nuclear Genes of Euglenids.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In the Euglena gracilis tubA gene, nonconventional introns were present only as full-length circles, whereas conventional introns were excised as lariats; whether the spliceosome acts was left open</div>
+            </td>
+            <td>
+                <div><strong>A New Type of Circular RNA derived from Nonconventional Introns in Nuclear Genes of Euglenids</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Journal of molecular biology
+ (2021)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/33316270/" target="_blank" rel="noopener">PMID: 33316270</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.jmb.2020.166758" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Gao et al. 2023, BMC Genomics. “The mitochondrial genome of Heterosentis pseudobagri (Wang &amp; Zhang, 1987) Pichelin &amp; Cribb, 1999 reveals novel aspects of tRNA genes evolution in Acanthocephala.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Sequenced the mitogenome of the acanthocephalan Heterosentis pseudobagri and, to confirm its unusual tRNA genes, the transcriptome of a second specimen (BioProject PRJNA877466)</div>
+            </td>
+            <td>
+                <div><strong>The mitochondrial genome of Heterosentis pseudobagri (Wang &amp; Zhang, 1987) Pichelin &amp; Cribb, 1999 reveals novel aspects of tRNA genes evolution in Acanthocephala</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  BMC genomics
+ (2023)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/36864372/" target="_blank" rel="noopener">PMID: 36864372</a>
+                <a class="pill-link" href="https://doi.org/10.1186/s12864-023-09177-9" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Henriet et al. 2019, Current Biology. “Evolution of the U2 Spliceosome for Processing Numerous and Highly Diverse Non-canonical Introns in the Chordate Fritillaria borealis.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The study examined how the U2 spliceosome evolved to process numerous and highly diverse non-canonical introns in the chordate Fritillaria borealis</div>
+            </td>
+            <td>
+                <div><strong>Evolution of the U2 Spliceosome for Processing Numerous and Highly Diverse Non-canonical Introns in the Chordate Fritillaria borealis</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Current biology : CB
+ (2019)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/31543449/" target="_blank" rel="noopener">PMID: 31543449</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.cub.2019.07.092" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Soo et al. 2026, Nucleic Acids Research. “Deployment of non-canonical splicing in tunicate genomes is mediated by divergent U2AF function and changing m6A modification in U1 and U6 snRNA.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In Fritillaria borealis, where 95% of introns are non-GT/AG, duplicated divergent U2AF subunits recognized noncanonical 3′ ends and snRNA m6A patterns shifted within a conserved U2 spliceosome</div>
+            </td>
+            <td>
+                <div><strong>Deployment of non-canonical splicing in tunicate genomes is mediated by divergent U2AF function and changing m6A modification in U1 and U6 snRNA</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nucleic acids research
+ (2026)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/42391048/" target="_blank" rel="noopener">PMID: 42391048</a>
+                <a class="pill-link" href="https://doi.org/10.1093/nar/gkag659" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Huff et al. 2016, Nature. “Mechanism for DNA transposons to generate introns on genomic scales.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In the algae Micromonas pusilla and Aureococcus anophagefferens, short transposons carried one splice site and co-opted the other from gene sequence duplicated on insertion, allowing perfect splicing</div>
+            </td>
+            <td>
+                <div><strong>Mechanism for DNA transposons to generate introns on genomic scales</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature
+ (2016)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/27760113/" target="_blank" rel="noopener">PMID: 27760113</a>
+                <a class="pill-link" href="https://doi.org/10.1038/nature20110" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Arensburger et al. 2011, Genetics. “Phylogenetic and Functional Characterization of the hAT Transposon Superfamily.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The Buster family of hAT transposons, which included active elements from a mosquito and a flour beetle, differed from the Ac family in target-site selection</div>
+            </td>
+            <td>
+                <div><strong>Phylogenetic and functional characterization of the hAT transposon superfamily</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Genetics
+ (2011)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/21368277/" target="_blank" rel="noopener">PMID: 21368277</a>
+                <a class="pill-link" href="https://doi.org/10.1534/genetics.111.126813" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Fujishima et al. 2009, Proceedings of the National Academy of Sciences. “Tri-split tRNA is a transfer RNA made from 3 transcripts that provides insight into the evolution of fragmented tRNAs in archaea.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In the archaeon Caldivirga maquilingensis, separately transcribed tRNA fragments were spliced together, and their intervening sequences closely matched tRNA introns at the same positions in related species</div>
+            </td>
+            <td>
+                <div><strong>Tri-split tRNA is a transfer RNA made from 3 transcripts that provides insight into the evolution of fragmented tRNAs in archaea</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Proceedings of the National Academy of Sciences of the United States of America
+ (2009)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/19190180/" target="_blank" rel="noopener">PMID: 19190180</a>
+                <a class="pill-link" href="https://doi.org/10.1073/pnas.0808246106" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Segni et al. 2008, Proceedings of the National Academy of Sciences. “Cis- and trans-splicing of mRNAs mediated by tRNA sequences in eukaryotic cells.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In Saccharomyces cerevisiae, two pre-mRNAs, each fused to one half of a pre-tRNA, were spliced together at the predicted tRNA sites, producing a chimeric mRNA</div>
+            </td>
+            <td>
+                <div><strong>Cis- and trans-splicing of mRNAs mediated by tRNA sequences in eukaryotic cells</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Proceedings of the National Academy of Sciences of the United States of America
+ (2008)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/18458335/" target="_blank" rel="noopener">PMID: 18458335</a>
+                <a class="pill-link" href="https://doi.org/10.1073/pnas.0800420105" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Independent Literature Scan -->
+  <section class="card">
+    <h2>4. Independent Literature Scan (PubMed, Europe PMC &amp; OpenAlex)</h2>
+    <p class="muted" style="margin-top:0;">
+      Independent publications and preprints retrieved excluding papers already cited in the Anthropic conjecture card.
+    </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:16%;">Signal</th>
+            <th style="width:46%;">Publication / Preprint</th>
+            <th style="width:20%;">Audit Rationale</th>
+            <th style="width:18%;">Links</th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr>
+              <td>
+                  <span class="badge badge-PASS">CONTEXT</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>A eukaryote without tRNA introns</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  van Hoof A, Furuta T, Arur S · RNA (New York, N.Y.)
+ (2025)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Discusses &#39;XBP1&#39; in related context (claim overlap 0.62) without duplicating the specific proposed mechanism.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/40846645/" target="_blank" rel="noopener">PMID: 40846645</a>
+                  <a class="pill-link" href="https://doi.org/10.1261/rna.080669.125" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-PASS">CONTEXT</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>Mammalian IRE1α dynamically and functionally coalesces with stress granules</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Liu S, Zhang X, Yao X, Wang G et al. · Nature cell biology
+ (2024)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Discusses &#39;XBP1&#39; in related context (claim overlap 0.38) without duplicating the specific proposed mechanism.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/38714852/" target="_blank" rel="noopener">PMID: 38714852</a>
+                  <a class="pill-link" href="https://doi.org/10.1038/s41556-024-01418-7" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-PASS">CONTEXT</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>ERα is an RNA-binding protein sustaining tumor cell survival and drug resistance</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Xu Y, Huangyang P, Wang Y, Xue L et al. · Cell
+ (2021)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Discusses &#39;XBP1&#39; in related context (claim overlap 0.50) without duplicating the specific proposed mechanism.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/34559986/" target="_blank" rel="noopener">PMID: 34559986</a>
+                  <a class="pill-link" href="https://doi.org/10.1016/j.cell.2021.08.036" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>Unspliced XBP1 Counteracts β-Catenin to Inhibit Vascular Calcification</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Yang L, Dai R, Wu H, Cai Z et al. · Circulation research
+ (2022)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/34870453/" target="_blank" rel="noopener">PMID: 34870453</a>
+                  <a class="pill-link" href="https://doi.org/10.1161/CIRCRESAHA.121.319745" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 12 cites                </div>
+              </td>
+              <td>
+                <strong>Neuroepigenetic Mechanisms of Action of Ultrashort Peptides in Alzheimer&#39;s Disease</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Ilina A, Khavinson V, Linkova N, Petukhov M. · International journal of molecular sciences
+ (2022)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/35457077/" target="_blank" rel="noopener">PMID: 35457077</a>
+                  <a class="pill-link" href="https://doi.org/10.3390/ijms23084259" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 14 cites                </div>
+              </td>
+              <td>
+                <strong>Protein Kinase C Theta Modulates PCMT1 through hnRNPL to Regulate FOXP3 Stability in Regulatory T Cells</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Ozay EI, Shanthalingam S, Torres JA, Osborne BA, Tew GN, Minter LM. · Molecular therapy : the journal of the American Society of Gene Therapy
+ (2020)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/32592691/" target="_blank" rel="noopener">PMID: 32592691</a>
+                  <a class="pill-link" href="https://doi.org/10.1016/j.ymthe.2020.06.012" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 82 cites                </div>
+              </td>
+              <td>
+                <strong>Viral modulation of cellular RNA alternative splicing: A new key player in virus-host interactions?</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Boudreault S, Roy P, Lemay G, Bisaillon M. · Wiley interdisciplinary reviews. RNA
+ (2019)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/31034770/" target="_blank" rel="noopener">PMID: 31034770</a>
+                  <a class="pill-link" href="https://doi.org/10.1002/wrna.1543" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 46 cites                </div>
+              </td>
+              <td>
+                <strong>Emerging Role of Histone Acetyltransferase in Stem Cells and Cancer</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Trisciuoglio D, Di Martile M, Del Bufalo D. · Stem cells international
+ (2018)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/30651738/" target="_blank" rel="noopener">PMID: 30651738</a>
+                  <a class="pill-link" href="https://doi.org/10.1155/2018/8908751" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 23 cites                </div>
+              </td>
+              <td>
+                <strong>The transcriptional and splicing landscape of intestinal organoids undergoing nutrient starvation or endoplasmic reticulum stress</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Tsalikis J, Pan Q, Tattoli I, Maisonneuve C, Blencowe BJ, Philpott DJ, Girardin SE. · BMC genomics
+ (2016)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/27561422/" target="_blank" rel="noopener">PMID: 27561422</a>
+                  <a class="pill-link" href="https://doi.org/10.1186/s12864-016-2999-1" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 32 cites                </div>
+              </td>
+              <td>
+                <strong>Exon expression profiling reveals stimulus-mediated exon use in neural cells</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  McKee AE, Neretti N, Carvalho LE, Meyer CA, Fox EA, Brodsky AS, Silver PA. · Genome biology
+ (2007)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/17683528/" target="_blank" rel="noopener">PMID: 17683528</a>
+                  <a class="pill-link" href="https://doi.org/10.1186/gb-2007-8-8-r159" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>XBP1 mRNA is induced by ATF6 and spliced by IRE1 in response to ER stress to produce a highly active transcription factor</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Yoshida H, Matsui T, Yamamoto A, Okada T et al. · Cell
+ (2001)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/11779464/" target="_blank" rel="noopener">PMID: 11779464</a>
+                  <a class="pill-link" href="https://doi.org/10.1016/s0092-8674(01)00611-0" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+        </tbody>
+      </table>
+  </section>
+
+  <!-- Section 5: Protein / Gene Detailed Annotations -->
+  <section class="card">
+    <h2>5. Detailed Protein &amp; Gene Database Profiles (UniProtKB &amp; NCBI Gene)</h2>
+      <div style="border:1px solid var(--slate-200); border-radius:8px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">XBP1</strong>
+            <span class="muted">(Neoechinorhynchus agilis)</span>
+          </div>
+          <div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <!-- Section 6: Wet-Lab Validation Roadmap -->
+  <section class="card">
+    <h2>6. Conclusion &amp; Required Wet-Lab Validation Plan</h2>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+      <span class="badge badge-info">Recommended Stage: Initial Functional Wet-Lab Validation</span>
+      <span class="badge badge-NA">Estimated Complexity: High (RNA biology, direct RNA sequencing, immunopeptidomics, 6–12 months)</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Priority Bench Experiments</h3>
+        <ol style="margin:6px 0 8px 20px; padding:0;">
+            <li style="margin-bottom:6px;">Prove intracellular religation (ruling out post-lysis ligation and RT template switching) using spike-in synthetic pre-cleaved RNA reporters added immediately at lysis + RNase-free direct ligation controls.</li>
+            <li style="margin-bottom:6px;">Perform orthogonal RT-independent detection (Northern blot, splint-ligation probe assay, or targeted Nanopore direct RNA sequencing with synthetic positive/negative spike-ins) in poly(I:C) / 2-5A stimulated WT vs. RNASEL-KO and RTCB-KO cells.</li>
+            <li style="margin-bottom:6px;">Test whether religated junction transcripts yield detectable non-genomic peptides via targeted immunopeptidomics (HLA-I elution + PRM-MS) and ribosome profiling with harringtonine/lactimidomycin initiation trapping.</li>
+            <li style="margin-bottom:6px;">Validate disease specificity in matched purified neutrophil cohorts (interferon-high lupus vs. viral infection vs. healthy controls) with rigorous DNase/RNase-inhibitor processing.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Mandatory Controls</h3>
+        <ul>
+            <li>In vitro RNase A / RNase L cleaved naked RNA spiked into lysis buffer as a post-lysis chimera &amp; RT template-switching control.</li>
+            <li>RNASEL catalytically dead mutant (H672N) and double RTCB/RNA ligase depletion.</li>
+            <li>Synthetic RNA molecules containing exact UU/UA deletion junctions to calibrate sequencing/MS sensitivity.</li>
+        </ul>
+        <h3>Falsification Criteria (Go / No-Go)</h3>
+        <ul>
+            <li>Spike-in cleaved RNA generates equivalent UU/UA junction rates during extraction/library preparation, demonstrating a technical artifact.</li>
+            <li>Targeted HLA immunopeptidomics and reporter assays find zero translation across deletion junctions in living cells.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Reproducibility & Audit Trail -->
+  <section class="card">
+    <h2>7. Reproducibility &amp; Query Audit Trail</h2>
+    <div class="mono muted" style="font-size:12px; margin-bottom:8px;">
+      Run ID: #95 ·
+      Audited UTC: 2026-12-19 15:37:26 UTC ·
+      Input SHA-256: 557f2f92f3d7b50ac98a4f191e99ee42d40b962227caea6734d25bb6b0022346
+    </div>
+    <details>
+      <summary style="cursor:pointer; font-weight:600; color:var(--navy-soft);">
+        Inspect exact API queries executed (5 calls)
+      </summary>
+      <ul class="mono" style="margin-top:8px; font-size:12px; color:var(--slate-700);">
+          <li>EuropePMC batch citation lookup: 16 DOIs, 0 PMCIDs, 0 PMIDs</li>
+          <li>PubMed search: (&#34;XBP1&#34;[Title/Abstract]) AND (&#34;Hairpin introns in a parasitic worm&#34; OR &#34;Splicing and RNA processing&#34; OR &#34;Introns and inteins&#34;)</li>
+          <li>EuropePMC search (incl. preprints): (&#34;XBP1&#34;) AND (&#34;Hairpin introns in a parasitic worm&#34; OR &#34;Splicing and RNA processing&#34; OR &#34;Introns and inteins&#34;)</li>
+          <li>UniProtKB search: gene=XBP1 org=Neoechinorhynchus agilis</li>
+          <li>NCBI Gene lookup: symbol=XBP1 id=None org=Neoechinorhynchus agilis</li>
+      </ul>
+    </details>
+  </section>
+
+  <script>
+    (function () {
+      const backLink = document.getElementById('backToDashboardLink');
+      if (!backLink) return;
+      try {
+        const saved = JSON.parse(sessionStorage.getItem('cca_dashboard_state_v2') || '{}') || {};
+        const params = new URLSearchParams();
+        if (saved.light) params.set('light', saved.light);
+        if (saved.org) params.set('org', saved.org);
+        if (saved.chapter) params.set('chapter', saved.chapter);
+        if (saved.status) params.set('status', saved.status);
+        if (saved.sort && saved.sort !== 'catalog_order') params.set('sort', saved.sort);
+        if (saved.q) params.set('q', saved.q);
+        if (saved.view && saved.view !== 'cards') params.set('view', saved.view);
+        const qs = params.toString();
+        if (qs) backLink.href = '../index.html?' + qs;
+      } catch (_) {}
+    })();
+  </script>
+  </main>
+
+  <footer>
+    100% deterministic scientific audit generated by <strong>Claude Conjectures Auditor v0.2.0</strong>.
+    Verified exclusively against primary scientific registries: PubMed, Europe PMC, Crossref, DataCite, OpenAlex, UniProtKB, NCBI Gene, and ClinVar.
+  </footer>
+</body>
+</html>

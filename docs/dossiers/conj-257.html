@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Dossier: CONJ-257 — Many BEL/Pao retrotransposons may use RNA splicing to build their own reverse transcription primers</title>
+  <style>
+    :root {
+      --navy: #0b192c;
+      --navy-soft: #1e3a5f;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+
+      /* 4-Tier Severity Palette */
+      --green-bg: #ecfdf5;
+      --green-fg: #065f46;
+      --green-bd: #10b981;
+
+      --amber-bg: #fffbeb;
+      --amber-fg: #92400e;
+      --amber-bd: #f59e0b;
+
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+      --red-bd: #ef4444;
+
+      --gray-bg: #f1f5f9;
+      --gray-fg: #334155;
+      --gray-bd: #64748b;
+
+      --blue-bg: #eff6ff;
+      --blue-fg: #1d4ed8;
+      --blue-bd: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: linear-gradient(135deg, #0b192c 0%, #162e4d 100%);
+      color: #ffffff;
+      padding: 15px 28px;
+      border-bottom: 3px solid #3b82f6;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(11, 25, 44, 0.16);
+    }
+    .topbar-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      font-size: 15.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-tag {
+      background: rgba(59, 130, 246, 0.24);
+      border: 1px solid rgba(147, 197, 253, 0.4);
+      color: #bfdbfe;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .topbar-meta { font-size: 12.5px; color: #cbd5e1; }
+    .topbar a { color: #bfdbfe; font-weight: 600; }
+
+    .container {
+      max-width: 1260px;
+      margin: 22px auto 52px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    h1 { font-size: 24px; margin: 0 0 6px; color: var(--navy); line-height: 1.25; }
+    h2 {
+      font-size: 14.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--navy-soft);
+      border-bottom: 2px solid var(--slate-100);
+      padding-bottom: 8px;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 14.5px; color: var(--slate-900); margin: 14px 0 6px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11.5px;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-GREEN, .badge-PASS { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-AMBER, .badge-YELLOW, .badge-WARN { background: var(--amber-bg); color: var(--amber-fg); border-color: var(--amber-bd); }
+    .badge-RED, .badge-FAIL { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-GRAY { background: var(--gray-bg); color: var(--gray-fg); border-color: var(--gray-bd); }
+    .badge-NA { background: var(--slate-100); color: var(--slate-500); border-color: var(--slate-200); }
+    .badge-info { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); font-weight: 600; }
+
+    .pill-link {
+      display: inline-block;
+      padding: 3px 9px;
+      margin: 2px 4px 2px 0;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+      border: 1px solid var(--blue-bd);
+      transition: background 0.12s ease;
+    }
+    .pill-link:hover { background: #dbeafe; text-decoration: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--navy-soft);
+      font-weight: 700;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tr:hover td { background: #f8fafc; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; background: #2563eb; border-radius: 999px; }
+    .bar-fill-green { background: #10b981; }
+    .bar-fill-amber { background: #f59e0b; }
+    .bar-fill-red { background: #ef4444; }
+    .bar-fill-gray { background: #64748b; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 8px;
+      border-left: 4px solid;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .alert-RED { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
+    .alert-AMBER, .alert-YELLOW { background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber-fg); }
+    .alert-GREEN { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-fg); }
+    .alert-GRAY { background: var(--gray-bg); border-color: var(--gray-bd); color: var(--gray-fg); }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .muted { color: var(--slate-500); }
+    ul { margin: 6px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 5px; }
+
+    footer {
+      max-width: 1260px;
+      margin: 0 auto 40px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      .topbar { position: static; background: #0b192c !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; break-inside: avoid; border: 1px solid #cbd5e1; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        Claude Conjectures Auditor
+        <span class="brand-tag">Deterministic Primary-Registry Audit</span>
+      </div>
+      <div class="topbar-meta">
+  <a id="backToDashboardLink" href="../index.html" class="no-print">&larr; Portfolio Dashboard</a> &nbsp;|&nbsp;
+        <a href="https://github.com/papipablito7/claude-conjectures-auditor" target="_blank" rel="noopener" class="no-print">GitHub Repo &#8599;</a> &nbsp;|&nbsp;
+        Generated 2026-12-19 18:55:41 UTC · v0.2.0
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+  <!-- Executive Header Card -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+      <div style="flex:1; min-width:300px;">
+        <div class="mono muted" style="margin-bottom:4px;">
+          DOSSIER ID: <strong>CONJ-257</strong>
+ · Official Catalog Pos #205          · Catalog I &gt; Chapter VI: Mobile DNA and gene transfer
+ · Version: 2026-12-17        </div>
+        <h1>Many BEL/Pao retrotransposons may use RNA splicing to build their own reverse transcription primers</h1>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="badge badge-info">Vertebrates</span>
+          <span class="badge badge-info">rna_splicing</span>
+            <span class="badge badge-NA">Non-Human Scope</span>
+          <span class="badge badge-NA">Audit Confidence: HIGH</span>
+              <span class="badge badge-NA">Invertebrates</span>
+              <span class="badge badge-NA">RNA processing</span>
+              <span class="badge badge-NA">Mobile elements</span>
+              <span class="badge badge-NA">Splicing and RNA processing</span>
+              <span class="badge badge-NA">Mobile genetic elements</span>
+              <span class="badge badge-NA">Retroelements</span>
+              <span class="badge badge-NA">Introns and inteins</span>
+            <a class="pill-link" href="https://conjectures.claude.com/genome-gazing/257" target="_blank" rel="noopener">Official Anthropic Catalog Entry &#8599;</a>
+        </div>
+      </div>
+
+      <div style="text-align:right; min-width:230px;">
+        <span class="badge badge-AMBER" style="font-size:13.5px; padding:7px 14px;">
+&#9650;
+          AMBER
+        </span>
+        <div style="margin-top:8px;">
+          <span style="font-size:32px; font-weight:800; color:var(--navy);">82.6</span>
+          <span class="muted" style="font-size:15px;">/ 100</span>
+        </div>
+        <div class="muted" style="font-size:12px;">Evidence &amp; Traceability Index</div>
+      </div>
+    </div>
+
+    <div class="alert alert-AMBER" style="margin-top:16px; margin-bottom:0;">
+      <strong>AMBER — Manual Review Required</strong><br>
+      Traceable in primary scientific registries with zero confirmed red alerts, but requires expert review or wet-lab validation (computational-only evidence, erratum/preprint note, low lexical overlap, aggregate data provenance, or internal stress-test caveat).
+    </div>
+
+  </section>
+
+  <!-- Severity-Classified Flags (RED Confirmed / AMBER Manual Review / GRAY Technical Error) -->
+  <section class="card">
+    <h2>Severity-Classified Audit Flags</h2>
+      <div class="alert alert-AMBER">
+        <strong>
+          [MANUAL REVIEW (AMBER) · IN_SILICO_ONLY]
+          Manual review: Computational-only (in silico) hypothesis
+        </strong><br>
+        No wet-lab validation reported yet; awaits experimental confirmation.
+      </div>
+  </section>
+
+  <!-- Section 1: Claim vs Verified Primary Evidence -->
+  <section class="card">
+    <h2>1. Original Claude Conjecture vs. Verified Primary-Registry Evidence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Audit Dimension</th>
+          <th style="width:41%;">Original Claim (Anthropic Catalog)</th>
+          <th style="width:41%;">Independent Verification Findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Hypothesis &amp; Mechanism</strong></td>
+          <td>
+            <p style="margin:0 0 8px;">Retroviruses and related retrotransposons need a primer to copy their RNA into DNA. Most use a host tRNA, although some prime themselves with the first bases of their transcript. The BEL/Pao retrotransposons of animals are thought to use a tRNA. If the conjecture is correct, many would instead prime themselves, usually with a sequence that spans two exons. Splicing, best known for assembling mRNAs, could thus also build a primer from a retrotransposon’s own RNA.</p>
+            <p style="margin:0;" class="muted"><strong>Proposed mechanism:</strong> BEL/Pao elements are widespread in animals [1][2], and their primer-binding site (PBS) is thought to pair with a tRNA [3][4], such as tRNA-Tyr in the silkworm element Pao [5]. However, some mosquito elements reportedly lack this site, perhaps because they replicate by another mode or use truncated tRNAs [6]. In one frog element, the site is complementary to the adjacent long terminal repeat (LTR) [7]. A similar pairing enables self-priming in Tf1 [8], a yeast retrotransposon with vertebrate relatives [9]. Genome assemblies from corals to frogs now reveal thousands of BEL/Pao copies in which splicing out a predicted LTR intron would create a junction exactly complementary to the PBS (Fig. 1a). When consensus splice sites are required, 10.9% of BEL/Pao PBSs in 258 animal genomes have this match, compared with 0.017% of control sites inside the elements (Fig. 1b). Where tested, most predicted junctions appear in RNA, and the matching PBSs almost never pair fully with a nuclear tRNA’s 3′ e</p>
+          </td>
+          <td>
+            <p style="margin:0 0 8px;"><strong>Primary literature scan:</strong>
+              8 independent PubMed / Europe PMC / OpenAlex hits evaluated
+              (0 contradiction signals,
+              0 high-specificity prior-art overlaps).
+            </p>
+            <p style="margin:0;"><strong>Anthropic validation disclosure:</strong>
+                Computational / archival reanalysis only (no wet-lab validation reported).
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Target Entities &amp; Data Accessions</strong></td>
+          <td>
+            <ul>
+                <li>
+                  <strong>BEL</strong>
+ (Self-priming BEL/Pao retrotransposons) · GenBank/RefSeq: <span class="mono">GCF_000002235.5</span>                </li>
+            </ul>
+              <div class="muted" style="font-size:12px; margin-top:6px;">
+                <strong>Primary repository accessions cited (25):</strong>
+                <span class="mono">DRR244974, DRR244975, DRR244976, DRR244977, DRR244978, DRR249146, DRR249147, DRR249148, DRR249149, DRR249150, DRR249151, DRR249152, ERP172268, GCA_004352715.1&hellip;</span>
+              </div>
+          </td>
+          <td>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed var(--slate-200);">
+                <strong>BEL</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">well_characterized</span><br>
+                  UniProt: <a class="pill-link" href="https://www.uniprot.org/uniprotkb/Q9VHP0" target="_blank" rel="noopener">Q9VHP0</a>
+                  (Swiss-Prot Reviewed,
+                  Score: 5/5)
+                    <a class="pill-link" href="https://alphafold.ebi.ac.uk/entry/Q9VHP0" target="_blank" rel="noopener">AlphaFoldDB</a>
+<br>
+                  <span class="muted">ATP-dependent RNA helicase bel</span><br>
+                  NCBI Gene: <a class="pill-link" href="https://www.ncbi.nlm.nih.gov/gene/150657253" target="_blank" rel="noopener">Bel (ID: 150657253)</a>
+ · Chr 6<br>
+                <span class="muted" style="font-size:12.5px;">Well-annotated Swiss-Prot / NCBI Gene entry; conjecture proposes a non-canonical or secondary mechanism beyond standard annotation.</span>
+              </div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Human Clinical Relevance (ClinVar)</strong></td>
+          <td>
+              Non-human organism (Vertebrates).
+          </td>
+          <td>
+              <span class="badge badge-NA">N/A — Non-Human Organism</span>
+              <div class="muted" style="margin-top:4px; font-size:12.5px;">Not applicable — target organism is non-human (Vertebrates). Clinical weight redistributed to database &amp; literature dimensions.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Computational Evidence &amp; Limitations Noted by Anthropic</strong></td>
+          <td>
+            <strong>Bioinformatic evidence:</strong>
+            <ul>
+                <li>In a survey of 258 animal genomes, 10.9% of BEL/Pao PBSs exactly matched a junction predicted from consensus splice sites in the adjacent LTR, compared with 0.017% of internal control sites (Fig. 2). This enrichment of about 640-fold fell to 27-fold when any GT–AG intron was allowed. In Ty3/mdg4 and Ty1/copia retrotransposons, by contrast, only 1 of 5,952 PBSs matched a consensus junction (Fig. 1b). Reversed controls, the BEL/Pao PBSs read backwa</li>
+                <li>The PBSs of about half of the junction-matched copies were compared with 18,999 nuclear tRNAs. None of these PBSs paired with 11 or more nucleotides at the 3′ end of a tRNA, whereas most conventional, tRNA-type PBSs did (Figs. 1c, 3). A separate analysis of 5,281 junction-matched copies found only one whose PBS matched a tRNA (Fig. 3). Other parts of a tRNA could also serve as primers, given that most PBSs of fungal Helenus elements are complemen</li>
+                <li>Public sequencing runs contained 279 of 302 predicted junctions, compared with 27 of 110 control junctions with similar splice-site scores (Fig. 4a) (25 of the 27 were in Aedes mosquito families). Because genomic copies that lack the intron can mimic splicing, RNA was compared with DNA in 14 species. Although 214 of the 302 junctions did appear in DNA, 166 of the 302 gave at least tenfold more signal in RNA. In zebrafish RNA, 96.5% of long reads </li>
+                <li>To test whether junction-matched elements are related to one another, BEL/Pao families were placed on trees of their reverse transcriptases. In one tree, 84% of the 1,150 junction-matched families lay on a single branch (support 1.0), although they made up only 46% of the families on that branch. Two neighbor-joining trees likewise set most junction-matched families apart from those with a tRNA-type PBS. In the smaller of these trees, 41 of the 5</li>
+            </ul>
+          </td>
+          <td>
+            <strong>Limitations disclosed by Anthropic:</strong>
+            <ul>
+                <li>The excess of shared substitutions could arise without self-priming, from errors at the end of any duplex. The main substitution measure fell short of its prediction, as did two further tests, including one in fish and frogs.</li>
+                <li>A host primer could have been missed because some tRNAs went untested. About half of surveyed copies had neither a tRNA-type PBS nor exact predicted self-pairing, so lacking a tRNA match does not establish self-priming.</li>
+                <li>The splicing pattern is not evidence of self-priming, because zebrafish families with tRNA primer-binding sites share it. A search for the predicted RNA cut in zebrafish was inconclusive: only 6 of 2,461 reads began there.</li>
+                <li>The pairing could have multiple origins, because some junction-matched families grouped separately. Recent insertions on one tree’s main branch reached the expected 50% pairing frequency only under looser matching and among families of known PBS type.</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Score Breakdown & Audit Checklist -->
+  <section class="card">
+    <h2>2. Evidence &amp; Traceability Score Breakdown</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Weighted Scoring Dimensions</h3>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Citation Traceability &amp; Integrity</strong>
+              <span>
+                  <strong>100.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +25.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 100.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">16/16 resolvable citations verified across primary registries (0 confirmed 404, 0 retracted, 0 errata, 0 preprints, 0 API errors; avg lexical overlap 0.99).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Database Grounding &amp; Provenance</strong>
+              <span>
+                  <strong>76.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +22.8)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 76.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Target is well-annotated in UniProtKB/NCBI Gene; conjecture proposes a non-canonical or secondary mechanism.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Literature Novelty (Prior Art &amp; Refutation)</strong>
+              <span>
+                  <strong>92.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +27.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 92.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Scanned 8 independent primary-literature hits; no direct refutation or duplicate mechanism discovery detected.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Human Clinical Relevance (ClinVar)</strong>
+              <span>
+                  <span class="muted">N/A (redistributed)</span>
+              </span>
+            </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">N/A — Non-human organism (Vertebrates); clinical weight redistributed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Experimental Maturity (In Silico vs. Wet-Lab)</strong>
+              <span>
+                  <strong>48.0</strong>/100
+                  <span class="muted">(w=15% &rarr; +7.2)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-amber"
+                     style="width: 48.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+          </div>
+      </div>
+
+      <div>
+        <h3>Regulatory Audit Checklist</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Status</th>
+              <th>Verification Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td class="mono"><strong>CIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Declared PMIDs/DOIs/PMCIDs resolve across Europe PMC, Crossref, DataCite &amp; OpenAlex</div>
+                  <div class="muted" style="font-size:12px;">16/16 resolvable citations verified across primary registries (0 confirmed 404, 0 retracted, 0 errata, 0 preprints, 0 API errors; avg lexical overlap 0.99).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>DB-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Target entity or dataset anchored in UniProtKB, NCBI Gene, or persistent primary repository IDs</div>
+                  <div class="muted" style="font-size:12px;">Target is well-annotated in UniProtKB/NCBI Gene; conjecture proposes a non-canonical or secondary mechanism.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>LIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Independent PubMed, Europe PMC &amp; OpenAlex scan shows no refutation or duplicate mechanism</div>
+                  <div class="muted" style="font-size:12px;">Scanned 8 independent primary-literature hits; no direct refutation or duplicate mechanism discovery detected.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>CLIN-01</strong></td>
+                <td><span class="badge badge-NA">NA</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Human gene checked against ClinVar for pathogenic variants and disease associations</div>
+                  <div class="muted" style="font-size:12px;">N/A — Non-human organism (Vertebrates); clinical weight redistributed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>EXP-01</strong></td>
+                <td><span class="badge badge-AMBER">AMBER</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Distinguishes computational-only predictions from actively tested or wet-lab supported claims</div>
+                  <div class="muted" style="font-size:12px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Citation Verification -->
+  <section class="card">
+    <h2>3. Declared Citation Traceability Audit (17 References)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:15%;">Severity / Status</th>
+          <th style="width:31%;">Cited Reference &amp; Claimed Finding</th>
+          <th style="width:34%;">Resolved Official Registry Metadata</th>
+          <th style="width:20%;">Direct Audit Links</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">de la Chaux &amp; Wagner 2011, BMC Evolutionary Biology. “BEL/Pao retrotransposons in metazoan genomes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A survey of 62 metazoan genomes found 7,861 BEL/Pao elements in 53, forming over 1,725 families in seven superfamilies, including new Dan and Flow, with none in mammals</div>
+            </td>
+            <td>
+                <div><strong>BEL/Pao retrotransposons in metazoan genomes</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  BMC evolutionary biology
+ (2011)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/21639932/" target="_blank" rel="noopener">PMID: 21639932</a>
+                <a class="pill-link" href="https://doi.org/10.1186/1471-2148-11-154" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Frame et al. 2001, Gene. “New BEL-like LTR-retrotransposons in Fugu rubripes, Caenorhabditis elegans, and Drosophila melanogaster.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The study described new BEL-like LTR retrotransposons identified in the pufferfish Fugu rubripes, the nematode Caenorhabditis elegans, and the fruit fly Drosophila melanogaster</div>
+            </td>
+            <td>
+                <div><strong>New BEL-like LTR-retrotransposons in Fugu rubripes, Caenorhabditis elegans, and Drosophila melanogaster</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Gene
+ (2001)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/11223261/" target="_blank" rel="noopener">PMID: 11223261</a>
+                <a class="pill-link" href="https://doi.org/10.1016/s0378-1119(00)00567-9" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Soriano et al. 2021, Journal of General Virology. “ICTV Virus Taxonomy Profile: Belpaoviridae 2021.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> This taxonomy profile of Belpaoviridae described Bel/Pao LTR retrotransposons as carrying an 18-nt primer-binding site complementary to host tRNA-Arg or tRNA-Gly</div>
+            </td>
+            <td>
+                <div><strong>ICTV Virus Taxonomy Profile: Belpaoviridae 2021</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  The Journal of general virology
+ (2021)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/34761738/" target="_blank" rel="noopener">PMID: 34761738</a>
+                <a class="pill-link" href="https://doi.org/10.1099/jgv.0.001688" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Ganko et al. 2001, Genome Research. “Evolutionary History of Cer Elements and Their Impact on the C. elegans Genome.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The study surveyed all LTR retrotransposons (Cer elements) in the Caenorhabditis elegans genome, finding 19 families that clustered by tRNA primer binding site, matching reverse transcriptase phylogenies</div>
+            </td>
+            <td>
+                <div><strong>Evolutionary history of Cer elements and their impact on the C. elegans genome</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Genome research
+ (2001)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/11731497/" target="_blank" rel="noopener">PMID: 11731497</a>
+                <a class="pill-link" href="https://doi.org/10.1101/gr.196201" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Xiong et al. 1993, Nucleic Acids Research. “Pao, a highly divergent retrotransposable element from Bombyx mori containing long terminal repeats with tandem copies of the putative R region.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The study described Pao, a retrotransposon of the silkworm Bombyx mori with long terminal repeats, and a region beside its 5′ LTR complementary to the 3′ end of a Drosophila tRNA-Tyr</div>
+            </td>
+            <td>
+                <div><strong>Pao, a highly divergent retrotransposable element from Bombyx mori containing long terminal repeats with tandem copies of the putative R region</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nucleic acids research
+ (1993)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/8389039/" target="_blank" rel="noopener">PMID: 8389039</a>
+                <a class="pill-link" href="https://doi.org/10.1093/nar/21.9.2117" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Minervini et al. 2009, Gene. “Identification of novel LTR retrotransposons in the genome of Aedes aegypti.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A survey of LTR retrotransposons in Aedes aegypti reported that its ninja-like elements lack a primer-binding site</div>
+            </td>
+            <td>
+                <div><strong>Identification of novel LTR retrotransposons in the genome of Aedes aegypti</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Gene
+ (2009)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/19362135/" target="_blank" rel="noopener">PMID: 19362135</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.gene.2009.03.021" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-NA">EXTERNAL</span>
+            </td>
+            <td>
+              <div style="font-weight:600;">Kapitonov &amp; Jurka 2009, Repbase Reports. “Young families of BEL LTR retrotransposons from the frog genome.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> This entry noted that the first 13 internal bases of frog family BEL-1_XT (entry BEL-1-I_XT) complement its own LTR, in place of a tRNA primer-binding site</div>
+            </td>
+            <td>
+              <div class="muted" style="font-size:12px; margin-top:3px;">No DOI/PMID/PMCID provided (external report/thesis URL); outside automated registry scope.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://girinst.org/2009/vol9/issue9/BEL-1-I_XT.html" target="_blank" rel="noopener">Source &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Levin 1995, Molecular and Cellular Biology. “A Novel Mechanism of Self-Primed Reverse Transcription Defines a New Family of Retroelements.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Mutational analysis showed the Schizosaccharomyces pombe retrotransposon Tf1 primes reverse transcription by pairing its primer-binding site with the first 11 bases of its own transcript, not tRNA</div>
+            </td>
+            <td>
+                <div><strong>A novel mechanism of self-primed reverse transcription defines a new family of retroelements</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Molecular and cellular biology
+ (1995)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/7760826/" target="_blank" rel="noopener">PMID: 7760826</a>
+                <a class="pill-link" href="https://doi.org/10.1128/mcb.15.6.3310" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=0.88</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Butler et al. 2001, Journal of Molecular Evolution. “Vertebrate LTR Retrotransposons of the Tf1/Sushi Group.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The study described vertebrate LTR retrotransposons belonging to the Tf1/sushi group</div>
+            </td>
+            <td>
+                <div><strong>Vertebrate LTR retrotransposons of the Tf1/sushi group</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Journal of molecular evolution
+ (2001)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 0.88).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/11428463/" target="_blank" rel="noopener">PMID: 11428463</a>
+                <a class="pill-link" href="https://doi.org/10.1007/s002390010154" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Kojima 2024, Biology. “Helenus and Ajax, Two Groups of Non-Autonomous LTR Retrotransposons, Represent a New Type of Small RNA Gene-Derived Mobile Elements.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> This bioinformatic survey found most fungal Helenus PBSs complementary to anticodon loops of intron-containing tRNAs as mature spliced sequences, matching Copia partners and Ty5-like priming</div>
+            </td>
+            <td>
+                <div><strong>Helenus and Ajax, Two Groups of Non-Autonomous LTR Retrotransposons, Represent a New Type of Small RNA Gene-Derived Mobile Elements</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Biology
+ (2024)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/38392337/" target="_blank" rel="noopener">PMID: 38392337</a>
+                <a class="pill-link" href="https://doi.org/10.3390/biology13020119" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Levin 1996, Molecular and Cellular Biology. “An Unusual Mechanism of Self-Primed Reverse Transcription Requires the RNase H Domain of Reverse Transcriptase To Cleave an RNA Duplex.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Tf1 RNA was found to be cut between its 11th and 12th bases, at the end of the pairing, and the cut required the RNase H domain of Tf1 reverse transcriptase</div>
+            </td>
+            <td>
+                <div><strong>An unusual mechanism of self-primed reverse transcription requires the RNase H domain of reverse transcriptase to cleave an RNA duplex</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Molecular and cellular biology
+ (1996)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/8816477/" target="_blank" rel="noopener">PMID: 8816477</a>
+                <a class="pill-link" href="https://doi.org/10.1128/mcb.16.10.5645" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Hizi 2008, Journal of Virology. “The Reverse Transcriptase of the Tf1 Retrotransposon Has a Specific Novel Activity for Generating the RNA Self-Primer That Is Functional in cDNA Synthesis.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Recombinant Tf1 reverse transcriptase cut an RNA at the end of a duplex at the 5′ end of Tf1 RNA and extended the resulting primer, an activity lost in a mutant lacking RNase H</div>
+            </td>
+            <td>
+                <div><strong>The reverse transcriptase of the Tf1 retrotransposon has a specific novel activity for generating the RNA self-primer that is functional in cDNA synthesis</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Journal of virology
+ (2008)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/18753200/" target="_blank" rel="noopener">PMID: 18753200</a>
+                <a class="pill-link" href="https://doi.org/10.1128/jvi.01370-08" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Ogura et al. 2005, Genetica. “A rapid decrease in number of the complete ninja element and concomitant increase of the defective element in a strain of Drosophila simulans.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Described complete and defective ninja elements in Drosophila simulans, including three defective clones sharing an 81-bp deletion in both LTRs, possibly from ectopic splicing</div>
+            </td>
+            <td>
+                <div><strong>A rapid decrease in number of the complete ninja element and concomitant increase of the defective element in a strain of Drosophila simulans</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Genetica
+ (2005)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/16011008/" target="_blank" rel="noopener">PMID: 16011008</a>
+                <a class="pill-link" href="https://doi.org/10.1007/s10709-005-0877-x" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Berkhout and Das 2015, Retrovirology. “On the primer binding site mutation that appears and disappears during HIV and SIV replication.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A commentary on HIV and SIV explained that viral progeny inherit the primer-binding site sequence from either the tRNA primer or the viral RNA genome</div>
+            </td>
+            <td>
+                <div><strong>On the primer binding site mutation that appears and disappears during HIV and SIV replication</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Retrovirology
+ (2015)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/26303815/" target="_blank" rel="noopener">PMID: 26303815</a>
+                <a class="pill-link" href="https://doi.org/10.1186/s12977-015-0201-5" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Fennessey et al. 2019, Retrovirology. “Low-level alternative tRNA priming of reverse transcription of HIV-1 and SIV in vivo.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In human plasma, about 0.5% of HIV-1 genomes carried a binding site corresponding to a tRNA whose acceptor stem differs from the usual primer’s by one base</div>
+            </td>
+            <td>
+                <div><strong>Low-level alternative tRNA priming of reverse transcription of HIV-1 and SIV in vivo</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Retrovirology
+ (2019)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/30947720/" target="_blank" rel="noopener">PMID: 30947720</a>
+                <a class="pill-link" href="https://doi.org/10.1186/s12977-019-0473-2" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Schorn et al. 2017, Cell. “LTR-Retrotransposon Control by tRNA-Derived Small RNAs.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Fragments from tRNA 3′ ends targeted the primer-binding site and strongly inhibited the two most active mouse endogenous retrovirus families in retrotransposition assays</div>
+            </td>
+            <td>
+                <div><strong>LTR-Retrotransposon Control by tRNA-Derived Small RNAs</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Cell
+ (2017)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/28666125/" target="_blank" rel="noopener">PMID: 28666125</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.cell.2017.06.013" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Cullen and Schorn 2020, Viruses. “Endogenous Retroviruses Walk a Fine Line between Priming and Silencing.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A review described primer-binding site variation in two mouse endogenous retrovirus families as shaped by a conflict between tRNA priming and evading silencing by tRNA fragments</div>
+            </td>
+            <td>
+                <div><strong>Endogenous Retroviruses Walk a Fine Line between Priming and Silencing</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Viruses
+ (2020)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/32718022/" target="_blank" rel="noopener">PMID: 32718022</a>
+                <a class="pill-link" href="https://doi.org/10.3390/v12080792" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Independent Literature Scan -->
+  <section class="card">
+    <h2>4. Independent Literature Scan (PubMed, Europe PMC &amp; OpenAlex)</h2>
+    <p class="muted" style="margin-top:0;">
+      Independent publications and preprints retrieved excluding papers already cited in the Anthropic conjecture card.
+    </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:16%;">Signal</th>
+            <th style="width:46%;">Publication / Preprint</th>
+            <th style="width:20%;">Audit Rationale</th>
+            <th style="width:18%;">Links</th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr>
+              <td>
+                  <span class="badge badge-PASS">CONTEXT</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>Functional Cross-Talking between Differentially Expressed and Alternatively Spliced Genes in Human Liver Cancer Cells Treated with Berberine</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Sheng Z, Sun Y, Zhu R, Jiao N et al. · PloS one
+ (2015)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Discusses &#39;BEL&#39; in related context (claim overlap 0.50) without duplicating the specific proposed mechanism.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/26606055/" target="_blank" rel="noopener">PMID: 26606055</a>
+                  <a class="pill-link" href="https://doi.org/10.1371/journal.pone.0143742" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-PASS">CONTEXT</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>Characterization of a human foamy virus 170-kilodalton Env-Bet fusion protein generated by alternative splicing</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Lindemann D, Rethwilm A · Journal of virology
+ (1998)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Discusses &#39;BEL&#39; in related context (claim overlap 0.62) without duplicating the specific proposed mechanism.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/9557698/" target="_blank" rel="noopener">PMID: 9557698</a>
+                  <a class="pill-link" href="https://doi.org/10.1128/JVI.72.5.4088-4094.1998" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-PASS">CONTEXT</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>Analysis of TALE superclass homeobox genes (MEIS, PBC, KNOX, Iroquois, TGIF) reveals a novel domain conserved between plants and animals</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Bürglin TR · Nucleic acids research
+ (1997)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Discusses &#39;BEL&#39; in related context (claim overlap 0.38) without duplicating the specific proposed mechanism.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/9336443/" target="_blank" rel="noopener">PMID: 9336443</a>
+                  <a class="pill-link" href="https://doi.org/10.1093/nar/25.21.4173" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-PASS">CONTEXT</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>Identification of the simian foamy virus transcriptional transactivator gene (taf)</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Mergia A, Shaw KE, Pratt-Lowe E, Barry PA et al. · Journal of virology
+ (1991)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Discusses &#39;BEL&#39; in related context (claim overlap 0.62) without duplicating the specific proposed mechanism.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/1851862/" target="_blank" rel="noopener">PMID: 1851862</a>
+                  <a class="pill-link" href="https://doi.org/10.1128/JVI.65.6.2903-2909.1991" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 0 cites                </div>
+              </td>
+              <td>
+                <strong>EHA2024 Hybrid Congress</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Authors n/a · HemaSphere
+ (2024)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11177578/" target="_blank" rel="noopener">View &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 14 cites                </div>
+              </td>
+              <td>
+                <strong>Strategies of tolerance reflected in two North American maple genomes</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  McEvoy SL, Sezen UU, Trouern-Trend A, McMahon SM, Schaberg PG, Yang J, Wegrzyn JL, Swenson NG. · The Plant journal : for cell and molecular biology
+ (2022)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/34967059/" target="_blank" rel="noopener">PMID: 34967059</a>
+                  <a class="pill-link" href="https://doi.org/10.1111/tpj.15657" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 52 cites                </div>
+              </td>
+              <td>
+                <strong>Role of Anillin in Tumour: From a Prognostic Biomarker to a Novel Target</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Tuan NM, Lee CH. · Cancers
+ (2020)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/32560530/" target="_blank" rel="noopener">PMID: 32560530</a>
+                  <a class="pill-link" href="https://doi.org/10.3390/cancers12061600" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>Bcl-x(S) anatagonizes the protective effects of Bcl-x(L)</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Minn AJ, Boise LH, Thompson CB · The Journal of biological chemistry
+ (1996)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/8626425/" target="_blank" rel="noopener">PMID: 8626425</a>
+                  <a class="pill-link" href="https://doi.org/10.1074/jbc.271.11.6306" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+        </tbody>
+      </table>
+  </section>
+
+  <!-- Section 5: Protein / Gene Detailed Annotations -->
+  <section class="card">
+    <h2>5. Detailed Protein &amp; Gene Database Profiles (UniProtKB &amp; NCBI Gene)</h2>
+      <div style="border:1px solid var(--slate-200); border-radius:8px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">BEL</strong>
+            <span class="muted">(Vertebrates)</span>
+          </div>
+          <div>
+<a class="pill-link" href="https://www.uniprot.org/uniprotkb/Q9VHP0" target="_blank" rel="noopener">UniProt: Q9VHP0</a><a class="pill-link" href="https://alphafold.ebi.ac.uk/entry/Q9VHP0" target="_blank" rel="noopener">AlphaFoldDB</a><a class="pill-link" href="https://www.ncbi.nlm.nih.gov/gene/150657253" target="_blank" rel="noopener">NCBI Gene: 150657253</a>          </div>
+        </div>
+          <p style="margin:8px 0 4px;"><strong>UniProt Function:</strong> ATP-dependent RNA helicase that is essential and required for cellular function, larval growth, and for male and female fertility. Also required for RNA interference (RNAi), double-stranded RNA induces potent and specific gene silencing, by acting downstream of dsRNA internalization. RNAi is mediated by the RNA-induced silencing complex (RISC), a sequence-specific, multicomponent nuclease that destroys or silences messenger RNAs homologous to the silencing trigger</p>
+          <p style="margin:6px 0 4px; font-size:12.5px;"><strong>InterPro Domains:</strong> IPR011545: DEAD/DEAH_box_helicase_dom · IPR014001: Helicase_ATP-bd · IPR001650: Helicase_C-like · IPR027417: P-loop_NTPase · IPR000629: RNA-helicase_DEAD-box_CS · IPR014014: RNA_helicase_DEAD_Q_motif</p>
+          <p style="margin:4px 0 0; font-size:12.5px;" class="muted"><strong>GO Terms:</strong> GO:0005737: C:cytoplasm · GO:0005829: C:cytosol · GO:0005739: C:mitochondrion · GO:0043025: C:neuronal cell body · GO:0005634: C:nucleus · GO:0043186: C:P granule · GO:0016442: C:RISC complex · GO:0005524: F:ATP binding · GO:0016887: F:ATP hydrolysis activity · GO:0003729: F:mRNA binding</p>
+      </div>
+  </section>
+
+  <!-- Section 6: Wet-Lab Validation Roadmap -->
+  <section class="card">
+    <h2>6. Conclusion &amp; Required Wet-Lab Validation Plan</h2>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+      <span class="badge badge-info">Recommended Stage: Initial Functional Wet-Lab Validation</span>
+      <span class="badge badge-NA">Estimated Complexity: High (RNA biology, direct RNA sequencing, immunopeptidomics, 6–12 months)</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Priority Bench Experiments</h3>
+        <ol style="margin:6px 0 8px 20px; padding:0;">
+            <li style="margin-bottom:6px;">Prove intracellular religation (ruling out post-lysis ligation and RT template switching) using spike-in synthetic pre-cleaved RNA reporters added immediately at lysis + RNase-free direct ligation controls.</li>
+            <li style="margin-bottom:6px;">Perform orthogonal RT-independent detection (Northern blot, splint-ligation probe assay, or targeted Nanopore direct RNA sequencing with synthetic positive/negative spike-ins) in poly(I:C) / 2-5A stimulated WT vs. RNASEL-KO and RTCB-KO cells.</li>
+            <li style="margin-bottom:6px;">Test whether religated junction transcripts yield detectable non-genomic peptides via targeted immunopeptidomics (HLA-I elution + PRM-MS) and ribosome profiling with harringtonine/lactimidomycin initiation trapping.</li>
+            <li style="margin-bottom:6px;">Validate disease specificity in matched purified neutrophil cohorts (interferon-high lupus vs. viral infection vs. healthy controls) with rigorous DNase/RNase-inhibitor processing.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Mandatory Controls</h3>
+        <ul>
+            <li>In vitro RNase A / RNase L cleaved naked RNA spiked into lysis buffer as a post-lysis chimera &amp; RT template-switching control.</li>
+            <li>RNASEL catalytically dead mutant (H672N) and double RTCB/RNA ligase depletion.</li>
+            <li>Synthetic RNA molecules containing exact UU/UA deletion junctions to calibrate sequencing/MS sensitivity.</li>
+        </ul>
+        <h3>Falsification Criteria (Go / No-Go)</h3>
+        <ul>
+            <li>Spike-in cleaved RNA generates equivalent UU/UA junction rates during extraction/library preparation, demonstrating a technical artifact.</li>
+            <li>Targeted HLA immunopeptidomics and reporter assays find zero translation across deletion junctions in living cells.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Reproducibility & Audit Trail -->
+  <section class="card">
+    <h2>7. Reproducibility &amp; Query Audit Trail</h2>
+    <div class="mono muted" style="font-size:12px; margin-bottom:8px;">
+      Run ID: #209 ·
+      Audited UTC: 2026-12-19 15:37:46 UTC ·
+      Input SHA-256: 1e8b644e3199ea9d5c646a470023009081453760e809c1182bf1f8cba3d1c85e
+    </div>
+    <details>
+      <summary style="cursor:pointer; font-weight:600; color:var(--navy-soft);">
+        Inspect exact API queries executed (5 calls)
+      </summary>
+      <ul class="mono" style="margin-top:8px; font-size:12px; color:var(--slate-700);">
+          <li>EuropePMC batch citation lookup: 14 DOIs, 2 PMCIDs, 0 PMIDs</li>
+          <li>PubMed search: (&#34;BEL&#34;[Title/Abstract]) AND (&#34;Self-priming BEL/Pao retrotransposons&#34; OR &#34;Splicing and RNA processing&#34;)</li>
+          <li>EuropePMC search (incl. preprints): (&#34;BEL&#34;) AND (&#34;Self-priming BEL/Pao retrotransposons&#34; OR &#34;Splicing and RNA processing&#34;)</li>
+          <li>UniProtKB search: gene=BEL org=Vertebrates</li>
+          <li>NCBI Gene lookup: symbol=BEL id=None org=any</li>
+      </ul>
+    </details>
+  </section>
+
+  <script>
+    (function () {
+      const backLink = document.getElementById('backToDashboardLink');
+      if (!backLink) return;
+      try {
+        const saved = JSON.parse(sessionStorage.getItem('cca_dashboard_state_v2') || '{}') || {};
+        const params = new URLSearchParams();
+        if (saved.light) params.set('light', saved.light);
+        if (saved.org) params.set('org', saved.org);
+        if (saved.chapter) params.set('chapter', saved.chapter);
+        if (saved.status) params.set('status', saved.status);
+        if (saved.sort && saved.sort !== 'catalog_order') params.set('sort', saved.sort);
+        if (saved.q) params.set('q', saved.q);
+        if (saved.view && saved.view !== 'cards') params.set('view', saved.view);
+        const qs = params.toString();
+        if (qs) backLink.href = '../index.html?' + qs;
+      } catch (_) {}
+    })();
+  </script>
+  </main>
+
+  <footer>
+    100% deterministic scientific audit generated by <strong>Claude Conjectures Auditor v0.2.0</strong>.
+    Verified exclusively against primary scientific registries: PubMed, Europe PMC, Crossref, DataCite, OpenAlex, UniProtKB, NCBI Gene, and ClinVar.
+  </footer>
+</body>
+</html>

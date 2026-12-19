@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Dossier: CONJ-304 — RNA edits made by ADAR may be inherited as DNA changes in some human retrocopies</title>
+  <style>
+    :root {
+      --navy: #0b192c;
+      --navy-soft: #1e3a5f;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+
+      /* 4-Tier Severity Palette */
+      --green-bg: #ecfdf5;
+      --green-fg: #065f46;
+      --green-bd: #10b981;
+
+      --amber-bg: #fffbeb;
+      --amber-fg: #92400e;
+      --amber-bd: #f59e0b;
+
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+      --red-bd: #ef4444;
+
+      --gray-bg: #f1f5f9;
+      --gray-fg: #334155;
+      --gray-bd: #64748b;
+
+      --blue-bg: #eff6ff;
+      --blue-fg: #1d4ed8;
+      --blue-bd: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: linear-gradient(135deg, #0b192c 0%, #162e4d 100%);
+      color: #ffffff;
+      padding: 15px 28px;
+      border-bottom: 3px solid #3b82f6;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(11, 25, 44, 0.16);
+    }
+    .topbar-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      font-size: 15.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-tag {
+      background: rgba(59, 130, 246, 0.24);
+      border: 1px solid rgba(147, 197, 253, 0.4);
+      color: #bfdbfe;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .topbar-meta { font-size: 12.5px; color: #cbd5e1; }
+    .topbar a { color: #bfdbfe; font-weight: 600; }
+
+    .container {
+      max-width: 1260px;
+      margin: 22px auto 52px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    h1 { font-size: 24px; margin: 0 0 6px; color: var(--navy); line-height: 1.25; }
+    h2 {
+      font-size: 14.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--navy-soft);
+      border-bottom: 2px solid var(--slate-100);
+      padding-bottom: 8px;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 14.5px; color: var(--slate-900); margin: 14px 0 6px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11.5px;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-GREEN, .badge-PASS { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-AMBER, .badge-YELLOW, .badge-WARN { background: var(--amber-bg); color: var(--amber-fg); border-color: var(--amber-bd); }
+    .badge-RED, .badge-FAIL { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-GRAY { background: var(--gray-bg); color: var(--gray-fg); border-color: var(--gray-bd); }
+    .badge-NA { background: var(--slate-100); color: var(--slate-500); border-color: var(--slate-200); }
+    .badge-info { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); font-weight: 600; }
+
+    .pill-link {
+      display: inline-block;
+      padding: 3px 9px;
+      margin: 2px 4px 2px 0;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+      border: 1px solid var(--blue-bd);
+      transition: background 0.12s ease;
+    }
+    .pill-link:hover { background: #dbeafe; text-decoration: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--navy-soft);
+      font-weight: 700;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tr:hover td { background: #f8fafc; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; background: #2563eb; border-radius: 999px; }
+    .bar-fill-green { background: #10b981; }
+    .bar-fill-amber { background: #f59e0b; }
+    .bar-fill-red { background: #ef4444; }
+    .bar-fill-gray { background: #64748b; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 8px;
+      border-left: 4px solid;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .alert-RED { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
+    .alert-AMBER, .alert-YELLOW { background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber-fg); }
+    .alert-GREEN { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-fg); }
+    .alert-GRAY { background: var(--gray-bg); border-color: var(--gray-bd); color: var(--gray-fg); }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .muted { color: var(--slate-500); }
+    ul { margin: 6px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 5px; }
+
+    footer {
+      max-width: 1260px;
+      margin: 0 auto 40px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      .topbar { position: static; background: #0b192c !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; break-inside: avoid; border: 1px solid #cbd5e1; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        Claude Conjectures Auditor
+        <span class="brand-tag">Deterministic Primary-Registry Audit</span>
+      </div>
+      <div class="topbar-meta">
+  <a id="backToDashboardLink" href="../index.html" class="no-print">&larr; Portfolio Dashboard</a> &nbsp;|&nbsp;
+        <a href="https://github.com/papipablito7/claude-conjectures-auditor" target="_blank" rel="noopener" class="no-print">GitHub Repo &#8599;</a> &nbsp;|&nbsp;
+        Generated 2026-12-19 18:55:41 UTC · v0.2.0
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+  <!-- Executive Header Card -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+      <div style="flex:1; min-width:300px;">
+        <div class="mono muted" style="margin-bottom:4px;">
+          DOSSIER ID: <strong>CONJ-304</strong>
+ · Official Catalog Pos #142          · Catalog I &gt; Chapter III: Novelties and oddities in splicing
+ · Version: 2026-12-17        </div>
+        <h1>RNA edits made by ADAR may be inherited as DNA changes in some human retrocopies</h1>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="badge badge-info">Homo sapiens</span>
+          <span class="badge badge-info">rna_splicing</span>
+            <span class="badge badge-info">Human Clinical Scope</span>
+          <span class="badge badge-NA">Audit Confidence: HIGH</span>
+              <span class="badge badge-NA">Vertebrates</span>
+              <span class="badge badge-NA">Humans</span>
+              <span class="badge badge-NA">RNA editing</span>
+              <span class="badge badge-NA">Mobile elements</span>
+              <span class="badge badge-NA">RNA editing and modification</span>
+              <span class="badge badge-NA">Mobile genetic elements</span>
+              <span class="badge badge-NA">Retroelements</span>
+              <span class="badge badge-NA">Mutation</span>
+            <a class="pill-link" href="https://conjectures.claude.com/genome-gazing/304" target="_blank" rel="noopener">Official Anthropic Catalog Entry &#8599;</a>
+        </div>
+      </div>
+
+      <div style="text-align:right; min-width:230px;">
+        <span class="badge badge-AMBER" style="font-size:13.5px; padding:7px 14px;">
+&#9650;
+          AMBER
+        </span>
+        <div style="margin-top:8px;">
+          <span style="font-size:32px; font-weight:800; color:var(--navy);">85.3</span>
+          <span class="muted" style="font-size:15px;">/ 100</span>
+        </div>
+        <div class="muted" style="font-size:12px;">Evidence &amp; Traceability Index</div>
+      </div>
+    </div>
+
+    <div class="alert alert-AMBER" style="margin-top:16px; margin-bottom:0;">
+      <strong>AMBER — Manual Review Required</strong><br>
+      Traceable in primary scientific registries with zero confirmed red alerts, but requires expert review or wet-lab validation (computational-only evidence, erratum/preprint note, low lexical overlap, aggregate data provenance, or internal stress-test caveat).
+    </div>
+
+  </section>
+
+  <!-- Severity-Classified Flags (RED Confirmed / AMBER Manual Review / GRAY Technical Error) -->
+  <section class="card">
+    <h2>Severity-Classified Audit Flags</h2>
+      <div class="alert alert-AMBER">
+        <strong>
+          [MANUAL REVIEW (AMBER) · IN_SILICO_ONLY]
+          Manual review: Computational-only (in silico) hypothesis
+        </strong><br>
+        No wet-lab validation reported yet; awaits experimental confirmation.
+      </div>
+  </section>
+
+  <!-- Section 1: Claim vs Verified Primary Evidence -->
+  <section class="card">
+    <h2>1. Original Claude Conjecture vs. Verified Primary-Registry Evidence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Audit Dimension</th>
+          <th style="width:41%;">Original Claim (Anthropic Catalog)</th>
+          <th style="width:41%;">Independent Verification Findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Hypothesis &amp; Mechanism</strong></td>
+          <td>
+            <p style="margin:0 0 8px;">ADAR enzymes edit double-stranded RNA by converting adenosine (A) to inosine, which is read as guanosine (G). These edits normally disappear with the RNA, but LINE-1 retrotransposons occasionally copy an mRNA back into the genome, creating a retrocopy. If the conjecture is correct, edits from the mRNA would survive in some human retrocopies as A-to-G changes in DNA and could provide a record of past editing. RNA editing would thus be a source of heritable mutation in new gene copies.</p>
+            <p style="margin:0;" class="muted"><strong>Proposed mechanism:</strong> Reverse transcription has been proposed to copy RNA edits into DNA [1][2][3], with possible examples from plant mitochondrial genes [4][5], a provirus [6], Alu repeats [7], and new retrocopies in cultured cells [8]. In human mRNAs, editing by ADAR is widespread where two inverted Alu repeats form a hairpin [3] (Fig. 1a). A search of the human genome now shows that some inherited retrocopies carry excess A-to-G changes in these hairpin sequences. Across 89 putative retrocopies, 11.4% of hairpin adenosines had become G, whereas the complementary T-to-C change affected only 2.4% of thymines (Fig. 1b). Wider surveys of animal genomes link similar changes to the presence of ADAR and to an RNA intermediate. In 96 mammalian assemblies, for example, hairpins copied from RNA (mostly not from identified mRNAs) carried dense A-to-G clusters far more often than hairpins duplicated as DNA. Some human retrocopies may thus carry ADAR edits that were made in an Alu hairpin, reverse transcribed, and th</p>
+          </td>
+          <td>
+            <p style="margin:0 0 8px;"><strong>Primary literature scan:</strong>
+              0 independent PubMed / Europe PMC / OpenAlex hits evaluated
+              (0 contradiction signals,
+              0 high-specificity prior-art overlaps).
+            </p>
+            <p style="margin:0;"><strong>Anthropic validation disclosure:</strong>
+                Computational / archival reanalysis only (no wet-lab validation reported).
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Target Entities &amp; Data Accessions</strong></td>
+          <td>
+            <ul>
+                <li>
+                  <strong>ADAR</strong>
+ (RNA edits in retrocopies) · GenBank/RefSeq: <span class="mono">GCF_000001405.40</span>                </li>
+            </ul>
+              <div class="muted" style="font-size:12px; margin-top:6px;">
+                <strong>Primary repository accessions cited (25):</strong>
+                <span class="mono">GCA_000164785.2, GCA_003704135.2, GCA_016696395.1, GCA_019924945.1, GCA_020226045.1, GCA_020976825.1, GCA_021498475.1, GCA_021653895.1, GCA_028645565.1, GCA_031835075.1, GCA_036325905.1, GCA_903992545.1, GCA_905335845.1, GCA_907164435.1&hellip;</span>
+              </div>
+          </td>
+          <td>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed var(--slate-200);">
+                <strong>ADAR</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">well_characterized</span><br>
+                  UniProt: <a class="pill-link" href="https://www.uniprot.org/uniprotkb/P55265" target="_blank" rel="noopener">P55265</a>
+                  (Swiss-Prot Reviewed,
+                  Score: 5/5)
+                    <a class="pill-link" href="https://alphafold.ebi.ac.uk/entry/P55265" target="_blank" rel="noopener">AlphaFoldDB</a>
+<br>
+                  <span class="muted">Double-stranded RNA-specific adenosine deaminase</span><br>
+                  NCBI Gene: <a class="pill-link" href="https://www.ncbi.nlm.nih.gov/gene/103" target="_blank" rel="noopener">ADAR (ID: 103)</a>
+ · Chr 1<br>
+                <span class="muted" style="font-size:12.5px;">Well-annotated Swiss-Prot / NCBI Gene entry; conjecture proposes a non-canonical or secondary mechanism beyond standard annotation.</span>
+              </div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Human Clinical Relevance (ClinVar)</strong></td>
+          <td>
+              Human biology / translational relevance scope enabled.
+          </td>
+          <td>
+              <strong>Gene:</strong> ADAR ·
+              Total ClinVar submissions: <strong>1803</strong>
+              (Pathogenic: <strong>1568</strong>,
+              Likely Pathogenic: <strong>62</strong>,
+              VUS: 1181)<br>
+                <a class="pill-link" href="https://www.ncbi.nlm.nih.gov/clinvar/?term=ADAR%5Bgene%5D" target="_blank" rel="noopener">ClinVar Records &#8599;</a>
+              <div class="muted" style="margin-top:4px; font-size:12.5px;">ClinVar lists 1568 pathogenic and 62 likely pathogenic variants for ADAR, confirming established human clinical relevance.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Computational Evidence &amp; Limitations Noted by Anthropic</strong></td>
+          <td>
+            <strong>Bioinformatic evidence:</strong>
+            <ul>
+                <li>In 89 putative retrocopies with one or both hairpin arms, 11.4% of parent adenosines in these arms had become G. The complementary T-to-C change served as the control and affected only 2.4% of thymines (Fig. 2). This A-to-G excess (9.0 percentage points, 95% confidence interval 6.3–11.8) persisted in three reanalyses and recurred in a separate set of ape and monkey copies with both arms. By contrast, the excess was small in Alus that are unpaired</li>
+                <li>A ZNF669-like sequence with an Alu hairpin has been copied in rhesus macaque by two routes, retrotransposition and DNA duplication. RNA edits like those proposed for human retrocopies would reach only the copies made through RNA, whereas mutation of the hairpin DNA would affect both kinds of copy. Five copies were recognized as RNA-derived because they end in poly(A) tails at the same polyadenylation site. Consistent with this origin, four are fl</li>
+                <li>The A-to-G excess of human retrocopies also appears in other mammals. One analysis found it in retrocopies of mRNAs and other RNAs from all 39 mammals with enough data, and the excess was clear in 26 of them. In a separate survey of 96 assemblies, RNA-derived copies of any kind were recognized by structural signs of retrotransposition, without regard to their substitutions. About 270 of these copies had both hairpin arms and were young, meaning a</li>
+                <li>Parasitic flatworms (flukes and tapeworms) appear to have lost ADAR. The ADAR gene was not found in any of 43 genomes or 31 gene sets from these parasites, whereas free-living flatworms have two ADAR genes. Losses of this kind provide a natural test of whether clustered A-to-G changes, like those in human retrocopies, depend on the enzyme. The young (recently copied) repeats of flatworms and other animals were therefore searched for runs of at le</li>
+            </ul>
+          </td>
+          <td>
+            <strong>Limitations disclosed by Anthropic:</strong>
+            <ul>
+                <li>Reverse-transcriptase error remains an alternative to copied edits, because new insertions were not compared with and without ADAR. The A-to-G excess in two-arm copies and the editing tests in H9 cells and eggs lose significance without the top 10–14 genes.</li>
+                <li>The comparison rests on one sequence, whose five RNA-derived copies may not come from separately edited molecules. Three copies have a common source and share more A-to-G changes than present-day editing site preferences predict.</li>
+                <li>Apparent A-to-G clusters could reflect G-to-A DNA editing by APOBEC enzymes, as proposed for retrotransposons [11][12]. Most surveyed copies are unclassified fragments or retrotransposon flanks; identified mRNA retrocopies supplied only about a tenth of the changes.</li>
+                <li>The animal comparison rests mostly on one inferred ADAR loss, in parasites that also lost a transposon defense. A test requiring strong evidence from two separate losses failed; a second program showed only a threefold difference in mostly nematode genomes.</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Score Breakdown & Audit Checklist -->
+  <section class="card">
+    <h2>2. Evidence &amp; Traceability Score Breakdown</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Weighted Scoring Dimensions</h3>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Citation Traceability &amp; Integrity</strong>
+              <span>
+                  <strong>100.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +25.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 100.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">16/16 resolvable citations verified across primary registries (0 confirmed 404, 0 retracted, 0 errata, 1 preprints, 0 API errors; avg lexical overlap 0.99).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Database Grounding &amp; Provenance</strong>
+              <span>
+                  <strong>76.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +19.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 76.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Target is well-annotated in UniProtKB/NCBI Gene; conjecture proposes a non-canonical or secondary mechanism.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Literature Novelty (Prior Art &amp; Refutation)</strong>
+              <span>
+                  <strong>92.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +23.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 92.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Scanned 0 independent primary-literature hits; no direct refutation or duplicate mechanism discovery detected.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Human Clinical Relevance (ClinVar)</strong>
+              <span>
+                  <strong>90.0</strong>/100
+                  <span class="muted">(w=15% &rarr; +13.5)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 90.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">High translational relevance: 1568 pathogenic and 62 likely pathogenic ClinVar variants linked to ADAR.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Experimental Maturity (In Silico vs. Wet-Lab)</strong>
+              <span>
+                  <strong>48.0</strong>/100
+                  <span class="muted">(w=10% &rarr; +4.8)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-amber"
+                     style="width: 48.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+          </div>
+      </div>
+
+      <div>
+        <h3>Regulatory Audit Checklist</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Status</th>
+              <th>Verification Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td class="mono"><strong>CIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Declared PMIDs/DOIs/PMCIDs resolve across Europe PMC, Crossref, DataCite &amp; OpenAlex</div>
+                  <div class="muted" style="font-size:12px;">16/16 resolvable citations verified across primary registries (0 confirmed 404, 0 retracted, 0 errata, 1 preprints, 0 API errors; avg lexical overlap 0.99).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>DB-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Target entity or dataset anchored in UniProtKB, NCBI Gene, or persistent primary repository IDs</div>
+                  <div class="muted" style="font-size:12px;">Target is well-annotated in UniProtKB/NCBI Gene; conjecture proposes a non-canonical or secondary mechanism.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>LIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Independent PubMed, Europe PMC &amp; OpenAlex scan shows no refutation or duplicate mechanism</div>
+                  <div class="muted" style="font-size:12px;">Scanned 0 independent primary-literature hits; no direct refutation or duplicate mechanism discovery detected.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>CLIN-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Human gene checked against ClinVar for pathogenic variants and disease associations</div>
+                  <div class="muted" style="font-size:12px;">High translational relevance: 1568 pathogenic and 62 likely pathogenic ClinVar variants linked to ADAR.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>EXP-01</strong></td>
+                <td><span class="badge badge-AMBER">AMBER</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Distinguishes computational-only predictions from actively tested or wet-lab supported claims</div>
+                  <div class="muted" style="font-size:12px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Citation Verification -->
+  <section class="card">
+    <h2>3. Declared Citation Traceability Audit (16 References)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:15%;">Severity / Status</th>
+          <th style="width:31%;">Cited Reference &amp; Claimed Finding</th>
+          <th style="width:34%;">Resolved Official Registry Metadata</th>
+          <th style="width:20%;">Direct Audit Links</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=0.88</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Herbert &amp; Rich 1999, Nature Genetics. “RNA processing and the evolution of eukaryotes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Discussed how RNA processing has shaped the evolution of eukaryotes, and proposed that edited RNA can enter genomes by reverse transcription</div>
+            </td>
+            <td>
+                <div><strong>RNA processing and the evolution of eukaryotes</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature genetics
+ (1999)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 0.88).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/10080177/" target="_blank" rel="noopener">PMID: 10080177</a>
+                <a class="pill-link" href="https://doi.org/10.1038/6780" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Steele &amp; Lindley 2017, DNA Repair. “ADAR deaminase A-to-I editing of DNA and RNA moieties of RNA:DNA hybrids has implications for the mechanism of Ig somatic hypermutation.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Argued that strand-biased A&gt;&gt;T and G&gt;&gt;C somatic hypermutation patterns in B cells are best explained by an RNA/reverse transcriptase mechanism, in which RNA edits, including ADAR A-to-I edits, are copied back into DNA</div>
+            </td>
+            <td>
+                <div><strong>ADAR deaminase A-to-I editing of DNA and RNA moieties of RNA:DNA hybrids has implications for the mechanism of Ig somatic hypermutation</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  DNA repair
+ (2017)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/28482199/" target="_blank" rel="noopener">PMID: 28482199</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.dnarep.2017.04.004" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Athanasiadis et al. 2004, PLoS Biology. “Widespread A-to-I RNA Editing of Alu-Containing mRNAs in the Human Transcriptome.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Found widespread A-to-I editing of paired Alu repeats in human mRNAs, and proposed that read-through transcripts of active Alu elements could be edited in such pairs and then reverse transcribed</div>
+            </td>
+            <td>
+                <div><strong>Widespread A-to-I RNA editing of Alu-containing mRNAs in the human transcriptome</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  PLoS biology
+ (2004)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/15534692/" target="_blank" rel="noopener">PMID: 15534692</a>
+                <a class="pill-link" href="https://doi.org/10.1371/journal.pbio.0020391" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Nugent &amp; Palmer 1991, Cell. “RNA-mediated transfer of the gene coxII from the mitochondrion to the nucleus during flowering plant evolution.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The nuclear coxII gene of cowpea has T at 23 of 30 sites edited from C to U in other plants’ mitochondrial coxII transcripts, so its transfer to the nucleus appears to have involved reverse transcription of an edited RNA</div>
+            </td>
+            <td>
+                <div><strong>RNA-mediated transfer of the gene coxII from the mitochondrion to the nucleus during flowering plant evolution</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Cell
+ (1991)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/1714355/" target="_blank" rel="noopener">PMID: 1714355</a>
+                <a class="pill-link" href="https://doi.org/10.1016/0092-8674(81)90011-8" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Cuenca et al. 2010, BMC Evolutionary Biology. “Are substitution rates and RNA editing correlated?”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Rapid loss of edited sites in mitochondrial genes of some Alismatales was read as indirect evidence of gene conversion by cDNA copies (retroprocessing)</div>
+            </td>
+            <td>
+                <div><strong>Are substitution rates and RNA editing correlated?</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  BMC evolutionary biology
+ (2010)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/21070620/" target="_blank" rel="noopener">PMID: 21070620</a>
+                <a class="pill-link" href="https://doi.org/10.1186/1471-2148-10-349" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Hajjar &amp; Linial 1995, Journal of Virology. “Modification of retroviral RNA by double-stranded RNA adenosine deaminase.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A short stretch of A-to-G changes, limited to complementary sequences in a recombinant provirus, was attributed to editing of double-stranded RNA by an adenosine deaminase before reverse transcription</div>
+            </td>
+            <td>
+                <div><strong>Modification of retroviral RNA by double-stranded RNA adenosine deaminase</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Journal of virology
+ (1995)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/7543593/" target="_blank" rel="noopener">PMID: 7543593</a>
+                <a class="pill-link" href="https://doi.org/10.1128/jvi.69.9.5878-5882.1995" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Anwar et al. 2013, Journal of Virology. “Footprint of APOBEC3 on the Genome of Human Retroelements.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Among about 24,000 human genomic Alu sequences, an A-to-G footprint in the context AA was read as a possible signature of ADAR</div>
+            </td>
+            <td>
+                <div><strong>Footprint of APOBEC3 on the genome of human retroelements</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Journal of virology
+ (2013)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/23698293/" target="_blank" rel="noopener">PMID: 23698293</a>
+                <a class="pill-link" href="https://doi.org/10.1128/jvi.00298-13" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-AMBER">AMBER · PREPRINT</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Mendez-Dorantes et al. 2024, bioRxiv. “Chromosomal rearrangements and instability caused by LINE-1 retrotransposition.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Whole-genome sequencing showed LINE-1 expression caused chromosomal rearrangements, copy-number alterations, and ongoing instability via ORF2p-generated double-strand breaks. Version 1 (Figure S8) also reported ADAR-type changes in 3 of 235 new retrocopies in RPE-1 cells, without an ADAR-free control. The main text of version 2 does not mention these changes</div>
+            </td>
+            <td>
+                <div><strong>Chromosomal rearrangements and instability caused by LINE-1 retrotransposition</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  bioRxiv / Preprint
+ (2024)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">AMBER REVIEW: Resolved in europe_pmc as a preprint (non-peer-reviewed or awaiting version check).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://doi.org/10.1101/2024.12.14.628481" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Uzonyi et al. 2021, Molecular Cell. “Deciphering the principles of the RNA editing code via large-scale systematic probing.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In about 2,000 synthetic constructs, ADAR1 editing was induced 35 base pairs upstream and 30 base pairs downstream of structural disruptions</div>
+            </td>
+            <td>
+                <div><strong>Deciphering the principles of the RNA editing code via large-scale systematic probing</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Molecular cell
+ (2021)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/33905683/" target="_blank" rel="noopener">PMID: 33905683</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.molcel.2021.03.024" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Zambrano-Mila et al. 2023, Nature Communications. “Dissecting the basis for differential substrate specificity of ADAR1 and ADAR2.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In synthetic constructs, editing was induced 35 nucleotides upstream of structural disruptions by ADAR1 and 26 nucleotides upstream by ADAR2</div>
+            </td>
+            <td>
+                <div><strong>Dissecting the basis for differential substrate specificity of ADAR1 and ADAR2</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature communications
+ (2023)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/38081817/" target="_blank" rel="noopener">PMID: 38081817</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41467-023-43633-0" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Zaranek et al. 2010, PLoS Genetics. “A Survey of Genomic Traces Reveals a Common Sequencing Error, RNA Editing, and DNA Editing.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> High-quality mismatch clusters in NCBI traces revealed ADAR A-to-G RNA editing in human and Xenopus tropicalis and APOBEC-type G-to-A DNA editing in retrotransposons, after excluding a G-to-A sequencing artifact</div>
+            </td>
+            <td>
+                <div><strong>A survey of genomic traces reveals a common sequencing error, RNA editing, and DNA editing</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  PLoS genetics
+ (2010)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/20531933/" target="_blank" rel="noopener">PMID: 20531933</a>
+                <a class="pill-link" href="https://doi.org/10.1371/journal.pgen.1000954" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Carmi et al. 2011, Nature Communications. “Large-scale DNA editing of retrotransposons accelerates mammalian genome evolution.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Long clusters of G-to-A mutations in retrotransposon pairs across mammalian genomes and families were attributed to APOBEC3 cytidine deamination rather than random mutagenesis</div>
+            </td>
+            <td>
+                <div><strong>Large-scale DNA editing of retrotransposons accelerates mammalian genome evolution</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature communications
+ (2011)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/22044998/" target="_blank" rel="noopener">PMID: 22044998</a>
+                <a class="pill-link" href="https://doi.org/10.1038/ncomms1525" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Zhang et al. 2023, Cell Reports. “On the origin and evolution of RNA editing in metazoans.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A survey of 22 species of animals and their relatives found that adenosine-to-inosine editing persisted in most animal phyla and primarily targeted double-stranded RNA from evolutionarily young repeats</div>
+            </td>
+            <td>
+                <div><strong>On the origin and evolution of RNA editing in metazoans</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Cell reports
+ (2023)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/36795564/" target="_blank" rel="noopener">PMID: 36795564</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.celrep.2023.112112" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Knisbacher and Levanon 2015, Molecular Biology and Evolution. “DNA Editing of LTR Retrotransposons Reveals the Impact of APOBECs on Vertebrate Genomes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Long terminal repeat retrotransposons of mammals and birds carried APOBEC-type DNA edits, which profoundly damaged reading frames in numerous copies but were also proposed to increase retrotransposon diversity</div>
+            </td>
+            <td>
+                <div><strong>DNA Editing of LTR Retrotransposons Reveals the Impact of APOBECs on Vertebrate Genomes</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Molecular biology and evolution
+ (2016)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/26541172/" target="_blank" rel="noopener">PMID: 26541172</a>
+                <a class="pill-link" href="https://doi.org/10.1093/molbev/msv239" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Sun et al. 2020, Theoretical Biology and Medical Modelling. “Methylation-driven model for analysis of dinucleotide evolution in genomes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A model based on the high mutation rate of methylated CpG to TpG or CpA matched most trends in dinucleotide frequency in ten vertebrate genomes</div>
+            </td>
+            <td>
+                <div><strong>Methylation-driven model for analysis of dinucleotide evolution in genomes</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Theoretical biology &amp; medical modelling
+ (2020)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/32264909/" target="_blank" rel="noopener">PMID: 32264909</a>
+                <a class="pill-link" href="https://doi.org/10.1186/s12976-020-00122-x" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">WONG et al. 2001, RNA. “Substrate recognition by ADAR1 and ADAR2.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In substrates derived from four editing sites, ADAR1 and ADAR2 edited A:C mismatches more efficiently than A:U pairs or A:A and A:G mismatches</div>
+            </td>
+            <td>
+                <div><strong>Substrate recognition by ADAR1 and ADAR2</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  RNA (New York, N.Y.)
+ (2001)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/11421361/" target="_blank" rel="noopener">PMID: 11421361</a>
+                <a class="pill-link" href="https://doi.org/10.1017/s135583820101007x" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Independent Literature Scan -->
+  <section class="card">
+    <h2>4. Independent Literature Scan (PubMed, Europe PMC &amp; OpenAlex)</h2>
+    <p class="muted" style="margin-top:0;">
+      Independent publications and preprints retrieved excluding papers already cited in the Anthropic conjecture card.
+    </p>
+      <p class="muted">No additional un-cited publications matched the high-specificity mechanism queries — supporting novelty.</p>
+  </section>
+
+  <!-- Section 5: Protein / Gene Detailed Annotations -->
+  <section class="card">
+    <h2>5. Detailed Protein &amp; Gene Database Profiles (UniProtKB &amp; NCBI Gene)</h2>
+      <div style="border:1px solid var(--slate-200); border-radius:8px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">ADAR</strong>
+            <span class="muted">(Homo sapiens)</span>
+          </div>
+          <div>
+<a class="pill-link" href="https://www.uniprot.org/uniprotkb/P55265" target="_blank" rel="noopener">UniProt: P55265</a><a class="pill-link" href="https://alphafold.ebi.ac.uk/entry/P55265" target="_blank" rel="noopener">AlphaFoldDB</a><a class="pill-link" href="https://www.ncbi.nlm.nih.gov/gene/103" target="_blank" rel="noopener">NCBI Gene: 103</a>          </div>
+        </div>
+          <p style="margin:8px 0 4px;"><strong>UniProt Function:</strong> Catalyzes the hydrolytic deamination of adenosine to inosine in double-stranded RNA (dsRNA) referred to as A-to-I RNA editing (PubMed:12618436, PubMed:15556947, PubMed:16120648, PubMed:19908260, PubMed:29395325, PubMed:29395326, PubMed:39572551, PubMed:40101712, PubMed:7565688, PubMed:7615504, PubMed:7972084). Edits both cellular (self) and viral (non-self) dsRNAs: can edit RNAs at multiple sites (hyper-editing) or at specific sites (site-specific editing) (PubMed:15858013, PubMed:16475990, PubMed:19908260, PubMed:22278222, PubMed:29395325). The primary role of ADAR is to edit and &#39;mask&#39; cellular dsRNAs, which are frequently produced, and prevent recognition by innate immune receptors, such as IFIH1/MDA5, EIF2AK2/PKR and ZBP1, and autoimmunity (PubMed:17079286, PubMed:19605474, PubMed:19733181, PubMed:29395325, PubMed:29395326, PubMed:41339703). Edits endogenous dsRNAs, often derived from repetitive genetic elements like Alu sequences, creating I:U mismatches that destabilize the double-stranded structure, preventing recognition by IFIH1/MDA5 and EIF2AK2/PKR (PubMed:29395325, PubMed:29395326, PubMed:41339703). Inhibition of EIF2AK2/PKR is required to prevent EIF2AK2/PKR-mediated translation shutdown by endogenous dsRNAs (PubMed:29395325). ADAR-mediated edition also prevents formation of left-handed Z-conformations (Z-RNAs), which otherwise trigger ZBP1 activation and programmed cell death (PubMed:40627395). During viral infections, edits the dsRNA of certain viruses, thereby destabilizing the virus&#39;s genetic structure and impairing its ability to replicate and spread throughout the body (PubMed:15858013, PubMed:16475990, PubMed:19710021, PubMed:21289159, PubMed:22278222). Its viral RNA substrates include: hepatitis C virus (HCV), vesicular stomatitis virus (VSV), measles virus (MV), hepatitis delta virus (HDV), and human immunodeficiency virus type 1 (HIV-1) (PubMed:15858013, PubMed:16475990, PubMed:19710021, PubMed:21289159, PubMed:22278222). Exhibits either a proviral (HDV, MV, VSV and HIV-1) or an antiviral effect (HCV) and this can be editing-dependent (HDV and HCV), editing-independent (VSV and MV) or both (HIV-1) (PubMed:19651874). Impairs HCV replication via RNA editing at multiple sites (PubMed:15858013). Indirectly enhances the replication of MV, VSV and HIV-1 viruses via suppression of EIF2AK2/PKR activation and function (PubMed:21289159). Stimulates both the release and infectivity of HIV-1 viral particles by an editing-dependent mechanism where it associates with viral RNAs and edits adenosines in the 5&#39;UTR and the Rev and Tat coding sequence (PubMed:21289159). Can enhance viral replication of HDV via A-to-I editing at a site designated as amber/W, thereby changing an UAG amber stop codon to an UIG tryptophan (W) codon that permits synthesis of the large delta antigen (L-HDAg) which has a key role in the assembly of viral particles (PubMed:16475990). However, high levels of ADAR inhibit HDV replication (PubMed:16475990) Plays a key role in preventing autoimmunity by editing and &#39;masking&#39; cellular dsRNAs, which are recognized by innate immune receptors In contrast to isoform 1, not able to &#39;mask&#39; cellular dsRNAs, which are recognized by innate immune receptors and prevent autoimmunity</p>
+          <p style="margin:6px 0 4px;"><strong>NCBI Gene Summary:</strong> This gene encodes the enzyme responsible for RNA editing by site-specific deamination of adenosines. This enzyme destabilizes double-stranded RNA through conversion of adenosine to inosine. Mutations in this gene have been associated with dyschromatosis symmetrica hereditaria. Alternative splicing results in multiple transcript variants. [provided by RefSeq, Jul 2010]</p>
+          <p style="margin:6px 0 4px; font-size:12.5px;"><strong>InterPro Domains:</strong> IPR002466: A_deamin · IPR044456: ADAR1_DSRM_1 · IPR044457: ADAR1_DSRM_3 · IPR014720: dsRBD_dom · IPR036388: WH-like_DNA-bd_sf · IPR036390: WH_DNA-bd_sf · IPR042371: Z_dom</p>
+          <p style="margin:4px 0 0; font-size:12.5px;" class="muted"><strong>GO Terms:</strong> GO:0005737: C:cytoplasm · GO:0005829: C:cytosol · GO:0016020: C:membrane · GO:0005739: C:mitochondrion · GO:0005730: C:nucleolus · GO:0005654: C:nucleoplasm · GO:0005634: C:nucleus · GO:0044530: C:supraspliceosomal complex · GO:0003726: F:double-stranded RNA adenosine deaminase activity · GO:0003725: F:double-stranded RNA binding</p>
+      </div>
+  </section>
+
+  <!-- Section 6: Wet-Lab Validation Roadmap -->
+  <section class="card">
+    <h2>6. Conclusion &amp; Required Wet-Lab Validation Plan</h2>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+      <span class="badge badge-info">Recommended Stage: Initial Functional Wet-Lab Validation</span>
+      <span class="badge badge-NA">Estimated Complexity: High (RNA biology, direct RNA sequencing, immunopeptidomics, 6–12 months)</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Priority Bench Experiments</h3>
+        <ol style="margin:6px 0 8px 20px; padding:0;">
+            <li style="margin-bottom:6px;">Prove intracellular religation (ruling out post-lysis ligation and RT template switching) using spike-in synthetic pre-cleaved RNA reporters added immediately at lysis + RNase-free direct ligation controls.</li>
+            <li style="margin-bottom:6px;">Perform orthogonal RT-independent detection (Northern blot, splint-ligation probe assay, or targeted Nanopore direct RNA sequencing with synthetic positive/negative spike-ins) in poly(I:C) / 2-5A stimulated WT vs. RNASEL-KO and RTCB-KO cells.</li>
+            <li style="margin-bottom:6px;">Test whether religated junction transcripts yield detectable non-genomic peptides via targeted immunopeptidomics (HLA-I elution + PRM-MS) and ribosome profiling with harringtonine/lactimidomycin initiation trapping.</li>
+            <li style="margin-bottom:6px;">Validate disease specificity in matched purified neutrophil cohorts (interferon-high lupus vs. viral infection vs. healthy controls) with rigorous DNase/RNase-inhibitor processing. Leverage known clinical/genetic variation in ADAR (ClinVar) to stratify donor cohorts.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Mandatory Controls</h3>
+        <ul>
+            <li>In vitro RNase A / RNase L cleaved naked RNA spiked into lysis buffer as a post-lysis chimera &amp; RT template-switching control.</li>
+            <li>RNASEL catalytically dead mutant (H672N) and double RTCB/RNA ligase depletion.</li>
+            <li>Synthetic RNA molecules containing exact UU/UA deletion junctions to calibrate sequencing/MS sensitivity.</li>
+        </ul>
+        <h3>Falsification Criteria (Go / No-Go)</h3>
+        <ul>
+            <li>Spike-in cleaved RNA generates equivalent UU/UA junction rates during extraction/library preparation, demonstrating a technical artifact.</li>
+            <li>Targeted HLA immunopeptidomics and reporter assays find zero translation across deletion junctions in living cells.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Reproducibility & Audit Trail -->
+  <section class="card">
+    <h2>7. Reproducibility &amp; Query Audit Trail</h2>
+    <div class="mono muted" style="font-size:12px; margin-bottom:8px;">
+      Run ID: #247 ·
+      Audited UTC: 2026-12-19 15:37:57 UTC ·
+      Input SHA-256: 213e6779320e77b61cf5feeb620b029ea65311ca036885666c35cd7c1a574067
+    </div>
+    <details>
+      <summary style="cursor:pointer; font-weight:600; color:var(--navy-soft);">
+        Inspect exact API queries executed (7 calls)
+      </summary>
+      <ul class="mono" style="margin-top:8px; font-size:12px; color:var(--slate-700);">
+          <li>EuropePMC batch citation lookup: 14 DOIs, 0 PMCIDs, 2 PMIDs</li>
+          <li>PubMed search: (&#34;ADAR&#34;[Title/Abstract]) AND (&#34;RNA edits in retrocopies&#34;)</li>
+          <li>EuropePMC search (incl. preprints): (&#34;ADAR&#34;) AND (&#34;RNA edits in retrocopies&#34;)</li>
+          <li>OpenAlex multidisciplinary fallback search: ADAR RNA edits in retrocopies</li>
+          <li>UniProtKB search: gene=ADAR org=Homo sapiens</li>
+          <li>NCBI Gene lookup: symbol=ADAR id=None org=Homo sapiens</li>
+          <li>NCBI ClinVar search: ADAR[Gene Name]</li>
+      </ul>
+    </details>
+  </section>
+
+  <script>
+    (function () {
+      const backLink = document.getElementById('backToDashboardLink');
+      if (!backLink) return;
+      try {
+        const saved = JSON.parse(sessionStorage.getItem('cca_dashboard_state_v2') || '{}') || {};
+        const params = new URLSearchParams();
+        if (saved.light) params.set('light', saved.light);
+        if (saved.org) params.set('org', saved.org);
+        if (saved.chapter) params.set('chapter', saved.chapter);
+        if (saved.status) params.set('status', saved.status);
+        if (saved.sort && saved.sort !== 'catalog_order') params.set('sort', saved.sort);
+        if (saved.q) params.set('q', saved.q);
+        if (saved.view && saved.view !== 'cards') params.set('view', saved.view);
+        const qs = params.toString();
+        if (qs) backLink.href = '../index.html?' + qs;
+      } catch (_) {}
+    })();
+  </script>
+  </main>
+
+  <footer>
+    100% deterministic scientific audit generated by <strong>Claude Conjectures Auditor v0.2.0</strong>.
+    Verified exclusively against primary scientific registries: PubMed, Europe PMC, Crossref, DataCite, OpenAlex, UniProtKB, NCBI Gene, and ClinVar.
+  </footer>
+</body>
+</html>

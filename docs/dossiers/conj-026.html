@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Dossier: CONJ-026 — Human cells may religate and translate mRNAs cleaved by the antiviral enzyme RNase L</title>
+  <style>
+    :root {
+      --navy: #0b192c;
+      --navy-soft: #1e3a5f;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+
+      /* 4-Tier Severity Palette */
+      --green-bg: #ecfdf5;
+      --green-fg: #065f46;
+      --green-bd: #10b981;
+
+      --amber-bg: #fffbeb;
+      --amber-fg: #92400e;
+      --amber-bd: #f59e0b;
+
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+      --red-bd: #ef4444;
+
+      --gray-bg: #f1f5f9;
+      --gray-fg: #334155;
+      --gray-bd: #64748b;
+
+      --blue-bg: #eff6ff;
+      --blue-fg: #1d4ed8;
+      --blue-bd: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: linear-gradient(135deg, #0b192c 0%, #162e4d 100%);
+      color: #ffffff;
+      padding: 15px 28px;
+      border-bottom: 3px solid #3b82f6;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(11, 25, 44, 0.16);
+    }
+    .topbar-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      font-size: 15.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-tag {
+      background: rgba(59, 130, 246, 0.24);
+      border: 1px solid rgba(147, 197, 253, 0.4);
+      color: #bfdbfe;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .topbar-meta { font-size: 12.5px; color: #cbd5e1; }
+    .topbar a { color: #bfdbfe; font-weight: 600; }
+
+    .container {
+      max-width: 1260px;
+      margin: 22px auto 52px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    h1 { font-size: 24px; margin: 0 0 6px; color: var(--navy); line-height: 1.25; }
+    h2 {
+      font-size: 14.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--navy-soft);
+      border-bottom: 2px solid var(--slate-100);
+      padding-bottom: 8px;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 14.5px; color: var(--slate-900); margin: 14px 0 6px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11.5px;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-GREEN, .badge-PASS { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-AMBER, .badge-YELLOW, .badge-WARN { background: var(--amber-bg); color: var(--amber-fg); border-color: var(--amber-bd); }
+    .badge-RED, .badge-FAIL { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-GRAY { background: var(--gray-bg); color: var(--gray-fg); border-color: var(--gray-bd); }
+    .badge-NA { background: var(--slate-100); color: var(--slate-500); border-color: var(--slate-200); }
+    .badge-info { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); font-weight: 600; }
+
+    .pill-link {
+      display: inline-block;
+      padding: 3px 9px;
+      margin: 2px 4px 2px 0;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+      border: 1px solid var(--blue-bd);
+      transition: background 0.12s ease;
+    }
+    .pill-link:hover { background: #dbeafe; text-decoration: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--navy-soft);
+      font-weight: 700;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tr:hover td { background: #f8fafc; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; background: #2563eb; border-radius: 999px; }
+    .bar-fill-green { background: #10b981; }
+    .bar-fill-amber { background: #f59e0b; }
+    .bar-fill-red { background: #ef4444; }
+    .bar-fill-gray { background: #64748b; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 8px;
+      border-left: 4px solid;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .alert-RED { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
+    .alert-AMBER, .alert-YELLOW { background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber-fg); }
+    .alert-GREEN { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-fg); }
+    .alert-GRAY { background: var(--gray-bg); border-color: var(--gray-bd); color: var(--gray-fg); }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .muted { color: var(--slate-500); }
+    ul { margin: 6px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 5px; }
+
+    footer {
+      max-width: 1260px;
+      margin: 0 auto 40px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      .topbar { position: static; background: #0b192c !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; break-inside: avoid; border: 1px solid #cbd5e1; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        Claude Conjectures Auditor
+        <span class="brand-tag">Deterministic Primary-Registry Audit</span>
+      </div>
+      <div class="topbar-meta">
+  <a id="backToDashboardLink" href="../index.html" class="no-print">&larr; Portfolio Dashboard</a> &nbsp;|&nbsp;
+        <a href="https://github.com/papipablito7/claude-conjectures-auditor" target="_blank" rel="noopener" class="no-print">GitHub Repo &#8599;</a> &nbsp;|&nbsp;
+        Generated 2026-12-19 18:55:41 UTC · v0.2.0
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+  <!-- Executive Header Card -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+      <div style="flex:1; min-width:300px;">
+        <div class="mono muted" style="margin-bottom:4px;">
+          DOSSIER ID: <strong>CONJ-026</strong>
+ · Official Catalog Pos #149          · Catalog I &gt; Chapter IV: Extensions of the central dogma
+ · Version: 2026-12-17        </div>
+        <h1>Human cells may religate and translate mRNAs cleaved by the antiviral enzyme RNase L</h1>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="badge badge-info">Homo sapiens</span>
+          <span class="badge badge-info">rna_splicing</span>
+            <span class="badge badge-info">Human Clinical Scope</span>
+          <span class="badge badge-NA">Audit Confidence: HIGH</span>
+              <span class="badge badge-NA">Vertebrates</span>
+              <span class="badge badge-NA">Humans</span>
+              <span class="badge badge-NA">RNA processing</span>
+              <span class="badge badge-NA">Code and translation</span>
+              <span class="badge badge-NA">Immunity and defense</span>
+              <span class="badge badge-NA">Splicing and RNA processing</span>
+              <span class="badge badge-NA">Genetic code and translation</span>
+              <span class="badge badge-NA">Immunity</span>
+            <a class="pill-link" href="https://conjectures.claude.com/genome-gazing/26" target="_blank" rel="noopener">Official Anthropic Catalog Entry &#8599;</a>
+        </div>
+      </div>
+
+      <div style="text-align:right; min-width:230px;">
+        <span class="badge badge-AMBER" style="font-size:13.5px; padding:7px 14px;">
+&#9650;
+          AMBER
+        </span>
+        <div style="margin-top:8px;">
+          <span style="font-size:32px; font-weight:800; color:var(--navy);">85.3</span>
+          <span class="muted" style="font-size:15px;">/ 100</span>
+        </div>
+        <div class="muted" style="font-size:12px;">Evidence &amp; Traceability Index</div>
+      </div>
+    </div>
+
+    <div class="alert alert-AMBER" style="margin-top:16px; margin-bottom:0;">
+      <strong>AMBER — Manual Review Required</strong><br>
+      Traceable in primary scientific registries with zero confirmed red alerts, but requires expert review or wet-lab validation (computational-only evidence, erratum/preprint note, low lexical overlap, aggregate data provenance, or internal stress-test caveat).
+    </div>
+
+  </section>
+
+  <!-- Severity-Classified Flags (RED Confirmed / AMBER Manual Review / GRAY Technical Error) -->
+  <section class="card">
+    <h2>Severity-Classified Audit Flags</h2>
+      <div class="alert alert-AMBER">
+        <strong>
+          [MANUAL REVIEW (AMBER) · IN_SILICO_ONLY]
+          Manual review: Computational-only (in silico) hypothesis
+        </strong><br>
+        No wet-lab validation reported yet; awaits experimental confirmation.
+      </div>
+  </section>
+
+  <!-- Section 1: Claim vs Verified Primary Evidence -->
+  <section class="card">
+    <h2>1. Original Claude Conjecture vs. Verified Primary-Registry Evidence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Audit Dimension</th>
+          <th style="width:41%;">Original Claim (Anthropic Catalog)</th>
+          <th style="width:41%;">Independent Verification Findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Hypothesis &amp; Mechanism</strong></td>
+          <td>
+            <p style="margin:0 0 8px;">RNase L is an antiviral enzyme that cleaves viral RNA and cellular mRNAs into fragments, which are thought to be degraded. If the conjecture is correct, human cells would instead religate some twice-cleaved mRNAs without their middle segment. Ribosomes crossing the new junctions would then translate sequences that the genome does not encode. More speculatively, the resulting peptides could become T cell antigens. A defense known for destroying mRNAs would also create new ones.</p>
+            <p style="margin:0;" class="muted"><strong>Proposed mechanism:</strong> RNase L, which cleaves after UU or UA, drives widespread mRNA decay [1], although some fragments persist and are bound by ribosomes [2][3] (Fig. 1a). Human cells can religate RNA fragments, as shown with RNA-cleaving CRISPR complexes [4][5], and the tRNA ligase RTCB repairs breaks in rRNA and other structured RNAs [6]. Ligation after RNase L cleavage has been proposed for a viral RNA [7], tRNAs [8], and LINE-1 RNA [9], but with at most indirect evidence. Reanalyzed RNA-seq of human A549 lung cells now reveals RNase L-dependent deletions within mRNAs, each leaving a junction between two cleavage sites. Direct RNA sequencing, which reads RNA rather than cDNA, found 703 distinct junctions in coding sequences after RNase L activation, compared with 26 without activation (one library each). Ribosome footprints from one laboratory also spanned such junctions and, in most analyses, were enriched at junction-created stop codons, where translating ribosomes would pause (Fig. 1c). Human cells ma</p>
+          </td>
+          <td>
+            <p style="margin:0 0 8px;"><strong>Primary literature scan:</strong>
+              11 independent PubMed / Europe PMC / OpenAlex hits evaluated
+              (0 contradiction signals,
+              0 high-specificity prior-art overlaps).
+            </p>
+            <p style="margin:0;"><strong>Anthropic validation disclosure:</strong>
+                Computational / archival reanalysis only (no wet-lab validation reported).
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Target Entities &amp; Data Accessions</strong></td>
+          <td>
+            <ul>
+                <li>
+                  <strong>RNASEL</strong>
+ (2-5A-dependent ribonuclease (RNase L)) · UniProt: <span class="mono">Q05823</span>                </li>
+                <li>
+                  <strong>RTCB</strong>
+ (RNA-splicing ligase RtcB homolog) · UniProt: <span class="mono">Q9Y3I0</span>                </li>
+            </ul>
+              <div class="muted" style="font-size:12px; margin-top:6px;">
+                <strong>Primary repository accessions cited (22):</strong>
+                <span class="mono">ERP147561, GSE114238, GSE261866, GSE324550, GSE326770, GSE326777, GSE334869, PRJEB62471, PRJNA1021271, PRJNA1021597, PRJNA1269731, PRJNA510831, PRJNA663848, SRP078450&hellip;</span>
+              </div>
+          </td>
+          <td>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed var(--slate-200);">
+                <strong>RNASEL</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">well_characterized</span><br>
+                  UniProt: <a class="pill-link" href="https://www.uniprot.org/uniprotkb/Q05823" target="_blank" rel="noopener">Q05823</a>
+                  (Swiss-Prot Reviewed,
+                  Score: 5/5)
+                    <a class="pill-link" href="https://alphafold.ebi.ac.uk/entry/Q05823" target="_blank" rel="noopener">AlphaFoldDB</a>
+<br>
+                  <span class="muted">2-5A-dependent ribonuclease</span><br>
+                  NCBI Gene: <a class="pill-link" href="https://www.ncbi.nlm.nih.gov/gene/6041" target="_blank" rel="noopener">RNASEL (ID: 6041)</a>
+ · Chr 1<br>
+                <span class="muted" style="font-size:12.5px;">Well-annotated Swiss-Prot / NCBI Gene entry; conjecture proposes a non-canonical or secondary mechanism beyond standard annotation.</span>
+              </div>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed var(--slate-200);">
+                <strong>RTCB</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">well_characterized</span><br>
+                  UniProt: <a class="pill-link" href="https://www.uniprot.org/uniprotkb/Q9Y3I0" target="_blank" rel="noopener">Q9Y3I0</a>
+                  (Swiss-Prot Reviewed,
+                  Score: 5/5)
+                    <a class="pill-link" href="https://alphafold.ebi.ac.uk/entry/Q9Y3I0" target="_blank" rel="noopener">AlphaFoldDB</a>
+<br>
+                  <span class="muted">RNA-splicing ligase RTCB</span><br>
+                  NCBI Gene: <a class="pill-link" href="https://www.ncbi.nlm.nih.gov/gene/51493" target="_blank" rel="noopener">RTCB (ID: 51493)</a>
+ · Chr 22<br>
+                <span class="muted" style="font-size:12.5px;">Well-annotated Swiss-Prot / NCBI Gene entry; conjecture proposes a non-canonical or secondary mechanism beyond standard annotation.</span>
+              </div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Human Clinical Relevance (ClinVar)</strong></td>
+          <td>
+              Human biology / translational relevance scope enabled.
+          </td>
+          <td>
+              <strong>Gene:</strong> RNASEL ·
+              Total ClinVar submissions: <strong>213</strong>
+              (Pathogenic: <strong>39</strong>,
+              Likely Pathogenic: <strong>5</strong>,
+              VUS: 179)<br>
+                <a class="pill-link" href="https://www.ncbi.nlm.nih.gov/clinvar/?term=RNASEL%5Bgene%5D" target="_blank" rel="noopener">ClinVar Records &#8599;</a>
+              <div class="muted" style="margin-top:4px; font-size:12.5px;">ClinVar lists 39 pathogenic and 5 likely pathogenic variants for RNASEL, confirming established human clinical relevance.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Computational Evidence &amp; Limitations Noted by Anthropic</strong></td>
+          <td>
+            <strong>Bioinformatic evidence:</strong>
+            <ul>
+                <li>Because RNase L cleaves after UU or UA, an mRNA that was cut twice and religated would carry a deletion, with a new junction between two such sites (Fig. 2a). These UU or UA junctions were counted on about 230 abundant mRNAs in one laboratory’s data [1] from cells stimulated with the double-stranded RNA poly(I:C). Two runs from wild-type cells exceeded background by 154 and 203 junctions per 100 million read positions, whereas runs from RNase L k</li>
+                <li>A junction between two RNase L cleavage sites (UU or UA) could arise by ligation or by template switching during reverse transcription, but only ligation would leave it in the RNA strand. In a reanalysis of direct RNA reads [3], wild-type cells given the RNase L activator 2′,5′-oligoadenylate (2-5A) yielded 703 distinct UU or UA junctions in coding sequences, whereas mock-treated cells sequenced to a similar depth yielded only 26 (Fig. 1b). In ce</li>
+                <li>One laboratory’s ribosome profiling data [10] were reanalyzed for footprints that span a junction between two UU or UA cleavage sites. Such footprints revealed 14–94 distinct junctions per run after RNase L activation, compared with 0–3 in mock-treated or RNase L knockout cells. In the same laboratory’s earlier data [2], re-expressing active RNase L in knockout cells restored these footprints, but the catalytically inactive H672N mutant did not (</li>
+                <li>Interferon induces the oligoadenylate synthetase (OAS) enzymes that activate RNase L. Consistent with such activation, junctions between two RNase L cleavage motifs became more frequent in the whole blood of all 21 patients given pegylated interferon for chronic hepatitis B. The increase was about 10-fold by week 5, compared with 1.4- to 1.7-fold for control junctions without the motifs at both sites (Fig. 5a). Likewise, neutrophils from interfer</li>
+            </ul>
+          </td>
+          <td>
+            <strong>Limitations disclosed by Anthropic:</strong>
+            <ul>
+                <li>The knockouts test cleavage rather than joining, so the junctions could reflect ligation after lysis or template switching by reverse transcriptase. Purified RNA cut with RNase A reached the junction rates of the A549 samples.</li>
+                <li>Junctions in extracted RNA could reflect ligation during or after harvest rather than in living cells. An unreplicated knockdown of the RNA ligase RTCB reduced these junctions no more than other junction types.</li>
+                <li>Junction footprints could reflect library artifacts or ligation after lysis rather than joining in cells. Control junctions outside UU or UA cleavage sites also showed stop codon enrichment, even without active RNase L.</li>
+                <li>Deletion junctions do not show ligation or translation in cells, because they could arise during sample preparation. Other lupus cohorts (mostly whole blood) and interferon-treated hepatitis C liver showed no comparable increase in junctions.</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Score Breakdown & Audit Checklist -->
+  <section class="card">
+    <h2>2. Evidence &amp; Traceability Score Breakdown</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Weighted Scoring Dimensions</h3>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Citation Traceability &amp; Integrity</strong>
+              <span>
+                  <strong>100.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +25.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 100.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">16/16 resolvable citations verified across primary registries (0 confirmed 404, 0 retracted, 0 errata, 1 preprints, 0 API errors; avg lexical overlap 0.99).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Database Grounding &amp; Provenance</strong>
+              <span>
+                  <strong>76.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +19.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 76.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Target is well-annotated in UniProtKB/NCBI Gene; conjecture proposes a non-canonical or secondary mechanism.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Literature Novelty (Prior Art &amp; Refutation)</strong>
+              <span>
+                  <strong>92.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +23.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 92.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Scanned 11 independent primary-literature hits; no direct refutation or duplicate mechanism discovery detected.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Human Clinical Relevance (ClinVar)</strong>
+              <span>
+                  <strong>90.0</strong>/100
+                  <span class="muted">(w=15% &rarr; +13.5)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 90.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">High translational relevance: 39 pathogenic and 5 likely pathogenic ClinVar variants linked to RNASEL.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Experimental Maturity (In Silico vs. Wet-Lab)</strong>
+              <span>
+                  <strong>48.0</strong>/100
+                  <span class="muted">(w=10% &rarr; +4.8)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-amber"
+                     style="width: 48.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+          </div>
+      </div>
+
+      <div>
+        <h3>Regulatory Audit Checklist</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Status</th>
+              <th>Verification Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td class="mono"><strong>CIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Declared PMIDs/DOIs/PMCIDs resolve across Europe PMC, Crossref, DataCite &amp; OpenAlex</div>
+                  <div class="muted" style="font-size:12px;">16/16 resolvable citations verified across primary registries (0 confirmed 404, 0 retracted, 0 errata, 1 preprints, 0 API errors; avg lexical overlap 0.99).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>DB-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Target entity or dataset anchored in UniProtKB, NCBI Gene, or persistent primary repository IDs</div>
+                  <div class="muted" style="font-size:12px;">Target is well-annotated in UniProtKB/NCBI Gene; conjecture proposes a non-canonical or secondary mechanism.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>LIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Independent PubMed, Europe PMC &amp; OpenAlex scan shows no refutation or duplicate mechanism</div>
+                  <div class="muted" style="font-size:12px;">Scanned 11 independent primary-literature hits; no direct refutation or duplicate mechanism discovery detected.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>CLIN-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Human gene checked against ClinVar for pathogenic variants and disease associations</div>
+                  <div class="muted" style="font-size:12px;">High translational relevance: 39 pathogenic and 5 likely pathogenic ClinVar variants linked to RNASEL.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>EXP-01</strong></td>
+                <td><span class="badge badge-AMBER">AMBER</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Distinguishes computational-only predictions from actively tested or wet-lab supported claims</div>
+                  <div class="muted" style="font-size:12px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Citation Verification -->
+  <section class="card">
+    <h2>3. Declared Citation Traceability Audit (17 References)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:15%;">Severity / Status</th>
+          <th style="width:31%;">Cited Reference &amp; Claimed Finding</th>
+          <th style="width:34%;">Resolved Official Registry Metadata</th>
+          <th style="width:20%;">Direct Audit Links</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Burke et al. 2019, Molecular Cell. “RNase L Reprograms Translation by Widespread mRNA Turnover Escaped by Antiviral mRNAs.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The study reported that RNase L drove widespread degradation of cellular mRNAs after dsRNA exposure, lowering bulk translation, while antiviral mRNAs escaped this turnover</div>
+            </td>
+            <td>
+                <div><strong>RNase L Reprograms Translation by Widespread mRNA Turnover Escaped by Antiviral mRNAs</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Molecular cell
+ (2019)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/31494035/" target="_blank" rel="noopener">PMID: 31494035</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.molcel.2019.07.029" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Karasik et al. 2021, Nucleic Acids Research. “Activation of the antiviral factor RNase L triggers translation of non-coding mRNA sequences.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Ribosome profiling of RNase L-activated human cells showed cleavage-dependent increases in translation of internal coding-sequence ORFs and UTR ORFs, implicating translation of mRNA decay fragments</div>
+            </td>
+            <td>
+                <div><strong>Activation of the antiviral factor RNase L triggers translation of non-coding mRNA sequences</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nucleic acids research
+ (2021)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/33556964/" target="_blank" rel="noopener">PMID: 33556964</a>
+                <a class="pill-link" href="https://doi.org/10.1093/nar/gkab036" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Karasik et al. 2026, RNA. “Stalled translation on transcripts cleaved by RNase L activates signaling important for innate immunity.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Nanopore and ribosome profiling of RNase L-activated human cells showed persisting, ribosome-bound 3′ mRNA fragments and ribosomes stalled at cleaved ends; the preprint version proposed altORF peptides as possible epitopes</div>
+            </td>
+            <td>
+                <div><strong>Stalled translation on transcripts cleaved by RNase L activates signaling important for innate immunity</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  RNA (New York, N.Y.)
+ (2026)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/41748288/" target="_blank" rel="noopener">PMID: 41748288</a>
+                <a class="pill-link" href="https://doi.org/10.1261/rna.080699.125" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Nemudraia et al. 2024, Science. “Repair of CRISPR-guided RNA breaks enables site-specific RNA excision in human cells.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Site-specific RNA breaks made by type-III CRISPR complexes in human transcripts were repaired in human cells, enabling programmable deletions that restored gene function</div>
+            </td>
+            <td>
+                <div><strong>Repair of CRISPR-guided RNA breaks enables site-specific RNA excision in human cells</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Science (New York, N.Y.)
+ (2024)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/38662916/" target="_blank" rel="noopener">PMID: 38662916</a>
+                <a class="pill-link" href="https://doi.org/10.1126/science.adk5518" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via pubmed · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Colognori et al. 2026, bioRxiv. “Spligation enables programmable chimeric RNA generation in living cells.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In human cells, Streptococcus thermophilus Csm cutting two sites excised RNA segments up to about 300 nucleotides, with RtcB fusion enhancing re-ligation, though cis versus trans ligation was unresolved</div>
+            </td>
+            <td>
+                <div><strong>Spligation enables programmable chimeric RNA generation in living cells</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  bioRxiv : the preprint server for biology
+ (2026)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in pubmed (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/41867802/" target="_blank" rel="noopener">PMID: 41867802</a>
+                <a class="pill-link" href="https://doi.org/10.64898/2026.03.06.709984" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-AMBER">AMBER · PREPRINT</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Wirth et al. 2026, bioRxiv. “Eukaryotic tRNA ligases mediate RNA break repair.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Direct RNA sequencing showed that human RTCB and fungal Trl1 repair breaks in rRNA and other structured RNAs, restoring translation by repaired ribosomes</div>
+            </td>
+            <td>
+                <div><strong>Eukaryotic tRNA ligases mediate RNA break repair</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  bioRxiv / Preprint
+ (2026)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">AMBER REVIEW: Resolved in europe_pmc as a preprint (non-peer-reviewed or awaiting version check).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://doi.org/10.64898/2026.05.26.727988" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Kovanich et al. 2025, Journal of Proteome Research. “Analysis of the Porcine Reproductive and Respiratory Syndrome Virus Nucleocapsid Interactome.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Mapping the PRRSV nucleocapsid interactome found RNA-dependent binding to RTCB, whose knockdown cut viral yield 98-fold, and proposed tRNA ligase repair of RNase L-cleaved viral RNA</div>
+            </td>
+            <td>
+                <div><strong>Analysis of the Porcine Reproductive and Respiratory Syndrome Virus Nucleocapsid Interactome</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Journal of proteome research
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/40994299/" target="_blank" rel="noopener">PMID: 40994299</a>
+                <a class="pill-link" href="https://doi.org/10.1021/acs.jproteome.5c00121" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via pubmed · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Takenaka et al. 2026, bioRxiv. “RNase L Regulates Antiviral Responsiveness through Cleavage of XBP1 mRNA.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The study proposed that RTCB repairs tRNA halves cut by RNase L and found lower RNase L levels after prolonged RTCB knockdown</div>
+            </td>
+            <td>
+                <div><strong>RNase L Regulates Antiviral Responsiveness through Cleavage of XBP1 mRNA</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  bioRxiv : the preprint server for biology
+ (2026)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in pubmed (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/41928978/" target="_blank" rel="noopener">PMID: 41928978</a>
+                <a class="pill-link" href="https://doi.org/10.64898/2026.03.21.713401" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=0.88</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Moldovan et al. 2019, Proceedings of the National Academy of Sciences. “RNA ligation precedes the retrotransposition of U6/LINE-1 chimeric RNA.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The study reported U6 RNA joined to LINE-1 RNA by RTCB, and listed RNase L among four nucleases that could cut the LINE-1 RNA, leaving the nuclease unidentified</div>
+            </td>
+            <td>
+                <div><strong>RNA ligation precedes the retrotransposition of U6/LINE-1 chimeric RNA</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Proceedings of the National Academy of Sciences of the United States of America
+ (2019)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 0.88).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/31548405/" target="_blank" rel="noopener">PMID: 31548405</a>
+                <a class="pill-link" href="https://doi.org/10.1073/pnas.1805404116" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Karasik et al. 2024, Cell Reports. “Endonucleolytic RNA cleavage drives changes in gene expression during the innate immune response.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Matched RNA-seq and ribosome profiling of wild-type and RNASEL-knockout A549 cells showed RNase L cleavage activated ZAKα, JNK, and p38, and altered translation efficiency</div>
+            </td>
+            <td>
+                <div><strong>Endonucleolytic RNA cleavage drives changes in gene expression during the innate immune response</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Cell reports
+ (2024)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/38823018/" target="_blank" rel="noopener">PMID: 38823018</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.celrep.2024.114287" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Najjar et al. 2025, ACR Open Rheumatology. “Altered Protein Structures and Neoepitopes in Lupus Neutrophils From Dysregulated Splicing of Messenger RNA.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The study reported unannotated splice junctions in neutrophils of adults with lupus, some predicted to encode neoepitopes</div>
+            </td>
+            <td>
+                <div><strong>Altered Protein Structures and Neoepitopes in Lupus Neutrophils From Dysregulated Splicing of Messenger RNA</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  ACR open rheumatology
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/39800670/" target="_blank" rel="noopener">PMID: 39800670</a>
+                <a class="pill-link" href="https://doi.org/10.1002/acr2.11770" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-NA">EXTERNAL</span>
+            </td>
+            <td>
+              <div style="font-weight:600;">Nature 2026. “T and B cells recognize splicing-derived neutrophil neoantigens in lupus.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The study reports T cells and IgG that recognize sequences made by aberrant splicing in lupus neutrophils</div>
+            </td>
+            <td>
+              <div class="muted" style="font-size:12px; margin-top:3px;">No DOI/PMID/PMCID provided (external report/thesis URL); outside automated registry scope.</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://www.nature.com/articles/s41586-026-11219-7" target="_blank" rel="noopener">Source &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Bhattacharyya 2014, Frontiers in Microbiology. “Can’t RIDD off viruses.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A review described how mammalian IRE1 used a nuclease domain homologous to that of RNase L both to splice Xbp1 mRNA and to degrade selected transcripts</div>
+            </td>
+            <td>
+                <div><strong>Can&#39;t RIDD off viruses</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Frontiers in microbiology
+ (2014)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/24995003/" target="_blank" rel="noopener">PMID: 24995003</a>
+                <a class="pill-link" href="https://doi.org/10.3389/fmicb.2014.00292" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Li et al. 2018, eLife. “Engineering ER-stress dependent non-conventional mRNA splicing.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> RNA structural features separated Ire1 splicing substrates from decay substrates in two yeasts, and a Schizosaccharomyces pombe cleavage substrate was engineered into a splicing substrate</div>
+            </td>
+            <td>
+                <div><strong>Engineering ER-stress dependent non-conventional mRNA splicing</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  eLife
+ (2018)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/29985129/" target="_blank" rel="noopener">PMID: 29985129</a>
+                <a class="pill-link" href="https://doi.org/10.7554/elife.35388" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Peschek et al. 2015, EMBO Reports. “A conformational RNA zipper promotes intron ejection during non‐conventional XBP1 mRNA splicing.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A conformational change in XBP1 mRNA ejected the intron and zipped the exons into a stem that juxtaposed their ends for ligation, through features conserved across animals</div>
+            </td>
+            <td>
+                <div><strong>A conformational RNA zipper promotes intron ejection during non-conventional XBP1 mRNA splicing</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  EMBO reports
+ (2015)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/26483401/" target="_blank" rel="noopener">PMID: 26483401</a>
+                <a class="pill-link" href="https://doi.org/10.15252/embr.201540955" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Li et al. 2017, eLife. “Ribonuclease L mediates the cell-lethal phenotype of double-stranded RNA editing enzyme ADAR1 deficiency in a human cell line.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In human A549 lung cancer cells, disabling RNASEL rescued the lethality of ADAR1 deletion, suggesting that endogenous double-stranded RNA caused death through the RNase L pathway</div>
+            </td>
+            <td>
+                <div><strong>Ribonuclease L mediates the cell-lethal phenotype of double-stranded RNA editing enzyme ADAR1 deficiency in a human cell line</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  eLife
+ (2017)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/28362255/" target="_blank" rel="noopener">PMID: 28362255</a>
+                <a class="pill-link" href="https://doi.org/10.7554/elife.25687" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Lindley et al. 2024, Science. “Ribozyme-activated mRNA trans-ligation enables large gene delivery to treat muscular dystrophies.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Ribozyme cleavage of two separate mRNAs led to their scarless ligation and translation into full-length protein, an activity that was optimized in mammalian cells</div>
+            </td>
+            <td>
+                <div><strong>Ribozyme-activated mRNA trans-ligation enables large gene delivery to treat muscular dystrophies</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Science (New York, N.Y.)
+ (2024)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/39541470/" target="_blank" rel="noopener">PMID: 39541470</a>
+                <a class="pill-link" href="https://doi.org/10.1126/science.adp8179" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Independent Literature Scan -->
+  <section class="card">
+    <h2>4. Independent Literature Scan (PubMed, Europe PMC &amp; OpenAlex)</h2>
+    <p class="muted" style="margin-top:0;">
+      Independent publications and preprints retrieved excluding papers already cited in the Anthropic conjecture card.
+    </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:16%;">Signal</th>
+            <th style="width:46%;">Publication / Preprint</th>
+            <th style="width:20%;">Audit Rationale</th>
+            <th style="width:18%;">Links</th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr>
+              <td>
+                  <span class="badge badge-PASS">CONTEXT</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>The OAS/RNaseL pathway and its inhibition by viruses</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Drappier M, Sorgeloos F, Michiels T · Virologie (Montrouge, France)
+ (2014)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Discusses &#39;RNASEL&#39; in related context (claim overlap 0.62) without duplicating the specific proposed mechanism.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/33065920/" target="_blank" rel="noopener">PMID: 33065920</a>
+                  <a class="pill-link" href="https://doi.org/10.1684/vir.2014.0578" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-PASS">CONTEXT</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>Structure of the dual enzyme Ire1 reveals the basis for catalysis and regulation in nonconventional RNA splicing</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Lee KP, Dey M, Neculai D, Cao C et al. · Cell
+ (2008)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Discusses &#39;RNASEL&#39; in related context (claim overlap 0.62) without duplicating the specific proposed mechanism.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/18191223/" target="_blank" rel="noopener">PMID: 18191223</a>
+                  <a class="pill-link" href="https://doi.org/10.1016/j.cell.2007.10.057" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-PASS">CONTEXT</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>An alternative spliced RNASEL variant in peripheral blood leukocytes</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Rennert H, Sadowl C, Edwards J, Bantly D et al. · Journal of interferon &amp; cytokine research : the official journal of the International Society for Interferon and Cytokine Research
+ (2006)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Discusses &#39;RNASEL&#39; in related context (claim overlap 0.75) without duplicating the specific proposed mechanism.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/17115900/" target="_blank" rel="noopener">PMID: 17115900</a>
+                  <a class="pill-link" href="https://doi.org/10.1089/jir.2006.26.820" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 1291 cites                </div>
+              </td>
+              <td>
+                <strong>Immunology of COVID-19: Current State of the Science</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Vabret N, Britton GJ, Gruber C, Hegde S, Kim J, Kuksin M, Levantovsky R, Malle L, Moreira A, Park MD, Pia L, Risson E, Saffern M, Salomé B, Esai Selvan M, Spindler MP, Tan J, van der Heide V, Gregory JK, Alexandropoulos K, Bhardwaj N, Brown BD, Greenbaum B, Gümüş ZH, Homann D, Horowitz A, Kamphorst AO, Curotto de Lafaille MA, Mehandru S, Merad M, Samstein RM, Sinai Immunology Review Project. · Immunity
+ (2020)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/32505227/" target="_blank" rel="noopener">PMID: 32505227</a>
+                  <a class="pill-link" href="https://doi.org/10.1016/j.immuni.2020.05.002" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 1080 cites                </div>
+              </td>
+              <td>
+                <strong>Shared and Distinct Functions of Type I and Type III Interferons</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Lazear HM, Schoggins JW, Diamond MS. · Immunity
+ (2019)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/30995506/" target="_blank" rel="noopener">PMID: 30995506</a>
+                  <a class="pill-link" href="https://doi.org/10.1016/j.immuni.2019.03.025" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>Grc3 programs the essential endoribonuclease Las1 for specific RNA cleavage</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Pillon MC, Sobhany M, Borgnia MJ, Williams JG et al. · Proceedings of the National Academy of Sciences of the United States of America
+ (2017)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/28652339/" target="_blank" rel="noopener">PMID: 28652339</a>
+                  <a class="pill-link" href="https://doi.org/10.1073/pnas.1703133114" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>The Role of Phosphodiesterase 12 (PDE12) as a Negative Regulator of the Innate Immune Response and the Discovery of Antiviral Inhibitors</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Wood ER, Bledsoe R, Chai J, Daka P et al. · The Journal of biological chemistry
+ (2015)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/26055709/" target="_blank" rel="noopener">PMID: 26055709</a>
+                  <a class="pill-link" href="https://doi.org/10.1074/jbc.M115.653113" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 717 cites                </div>
+              </td>
+              <td>
+                <strong>Cytosolic sensing of viruses</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Goubau D, Deddouche S, Reis e Sousa C. · Immunity
+ (2013)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/23706667/" target="_blank" rel="noopener">PMID: 23706667</a>
+                  <a class="pill-link" href="https://doi.org/10.1016/j.immuni.2013.05.007" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 1171 cites                </div>
+              </td>
+              <td>
+                <strong>Interferon-stimulated genes and their antiviral effector functions</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Schoggins JW, Rice CM. · Current opinion in virology
+ (2011)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/22328912/" target="_blank" rel="noopener">PMID: 22328912</a>
+                  <a class="pill-link" href="https://doi.org/10.1016/j.coviro.2011.10.008" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 519 cites                </div>
+              </td>
+              <td>
+                <strong>The interferon response circuit: induction and suppression by pathogenic viruses</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Haller O, Kochs G, Weber F. · Virology
+ (2006)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/16364743/" target="_blank" rel="noopener">PMID: 16364743</a>
+                  <a class="pill-link" href="https://doi.org/10.1016/j.virol.2005.09.024" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 495 cites                </div>
+              </td>
+              <td>
+                <strong>The RNA silencing endonuclease Argonaute 2 mediates specific antiviral immunity in Drosophila melanogaster</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  van Rij RP, Saleh MC, Berry B, Foo C, Houk A, Antoniewski C, Andino R. · Genes &amp; development
+ (2006)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/17079687/" target="_blank" rel="noopener">PMID: 17079687</a>
+                  <a class="pill-link" href="https://doi.org/10.1101/gad.1482006" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+        </tbody>
+      </table>
+  </section>
+
+  <!-- Section 5: Protein / Gene Detailed Annotations -->
+  <section class="card">
+    <h2>5. Detailed Protein &amp; Gene Database Profiles (UniProtKB &amp; NCBI Gene)</h2>
+      <div style="border:1px solid var(--slate-200); border-radius:8px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">RNASEL</strong>
+            <span class="muted">(Homo sapiens)</span>
+          </div>
+          <div>
+<a class="pill-link" href="https://www.uniprot.org/uniprotkb/Q05823" target="_blank" rel="noopener">UniProt: Q05823</a><a class="pill-link" href="https://alphafold.ebi.ac.uk/entry/Q05823" target="_blank" rel="noopener">AlphaFoldDB</a><a class="pill-link" href="https://www.ncbi.nlm.nih.gov/gene/6041" target="_blank" rel="noopener">NCBI Gene: 6041</a>          </div>
+        </div>
+          <p style="margin:8px 0 4px;"><strong>UniProt Function:</strong> Endoribonuclease that functions in the interferon (IFN) antiviral response (PubMed:11585831, PubMed:26263979). In INF treated and virus infected cells, RNASEL probably mediates its antiviral effects through a combination of direct cleavage of single-stranded viral RNAs, inhibition of protein synthesis through the degradation of rRNA, induction of apoptosis, and induction of other antiviral genes (PubMed:11585831, PubMed:26263979). RNASEL mediated apoptosis is the result of a JNK-dependent stress-response pathway leading to cytochrome c release from mitochondria and caspase-dependent apoptosis (PubMed:11585831, PubMed:26263979). Therefore, activation of RNASEL could lead to elimination of virus infected cells under some circumstances (PubMed:11585831, PubMed:26263979). In the crosstalk between autophagy and apoptosis proposed to induce autophagy as an early stress response to small double-stranded RNA and at later stages of prolonged stress to activate caspase-dependent proteolytic cleavage of BECN1 to terminate autophagy and promote apoptosis (PubMed:26263979). Might play a central role in the regulation of mRNA turnover (PubMed:11585831). Cleaves 3&#39; of UpNp dimers, with preference for UU and UA sequences, to sets of discrete products ranging from between 4 and 22 nucleotides in length. Involved in intercellular immune signaling (PubMed:40010341). Cross-activated by 2&#39;,5&#39;-oligoadenylates (2-5A) previously generated in RNA virus-infected cells, triggers type I interferon signaling in uninfected neighboring cells to limit local spread of infection (PubMed:40010341)</p>
+          <p style="margin:6px 0 4px;"><strong>NCBI Gene Summary:</strong> This gene encodes a component of the interferon-regulated 2-5A system that functions in the antiviral and antiproliferative roles of interferons. The protein is involved in innate immunity and is active against multiple RNA viruses, including the influenza and SARS-CoV-2 viruses. Mutations in this gene have been associated with predisposition to prostate cancer and this gene is a candidate for the hereditary prostate cancer 1 (HPC1) allele. [provided by RefSeq, Nov 2021]</p>
+          <p style="margin:6px 0 4px; font-size:12.5px;"><strong>InterPro Domains:</strong> IPR002110: Ankyrin_rpt · IPR036770: Ankyrin_rpt-contain_sf · IPR010513: KEN_dom · IPR038357: KEN_sf · IPR011009: Kinase-like_dom_sf · IPR000719: Prot_kinase_dom · IPR042745: RNase-L_RNase</p>
+          <p style="margin:4px 0 0; font-size:12.5px;" class="muted"><strong>GO Terms:</strong> GO:0005829: C:cytosol · GO:0005759: C:mitochondrial matrix · GO:0016363: C:nuclear matrix · GO:0005524: F:ATP binding · GO:0042802: F:identical protein binding · GO:0003723: F:RNA binding · GO:0004521: F:RNA endonuclease activity · GO:0004540: F:RNA nuclease activity · GO:0019843: F:rRNA binding · GO:0051607: P:defense response to virus</p>
+      </div>
+      <div style="border:1px solid var(--slate-200); border-radius:8px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">RTCB</strong>
+            <span class="muted">(Homo sapiens)</span>
+          </div>
+          <div>
+<a class="pill-link" href="https://www.uniprot.org/uniprotkb/Q9Y3I0" target="_blank" rel="noopener">UniProt: Q9Y3I0</a><a class="pill-link" href="https://alphafold.ebi.ac.uk/entry/Q9Y3I0" target="_blank" rel="noopener">AlphaFoldDB</a><a class="pill-link" href="https://www.ncbi.nlm.nih.gov/gene/51493" target="_blank" rel="noopener">NCBI Gene: 51493</a>          </div>
+        </div>
+          <p style="margin:8px 0 4px;"><strong>UniProt Function:</strong> 3&#39;-5&#39; RNA ligase, catalytic subunit of the tRNA-splicing ligase complex (tRNA-LC), which is involved in the enzyme-dependent maturation of intron-containing pre-tRNAs. Functions downstream of the tRNA-splicing endonuclease that removes introns, ligating the two generated halves via phosphodiester bond formation (PubMed:40069351). The ligation reaction, which requires guanosine triphosphate (GTP) and Mn(2+), proceeds through three metal-dependent steps. The first step requires TSLIG1 and involves the guanylylation of RTCB at its active site histidine, forming a covalent GMP-histidine intermediate. Before the second step, RTCB also hydrolyzes the 2&#39;,3&#39;-cyclic phosphate (cP) at the 3&#39; end of the 5&#39; tRNA exon, typically generated by the tRNA-splicing endonuclease, producing a 3&#39; phosphate. The covalently bound GMP is then transferred to this 3&#39; phosphate to form an RNA(3&#39;)-P-P-(5&#39;)G intermediate. In the final step, the 5&#39;-OH of the 3&#39; exon attacks the activated 3&#39; end of the 5&#39; exon, forming a 3&#39;-5&#39; phosphodiester bond and releasing GMP (PubMed:24870230, PubMed:38493148). RTCB also functions in non-canonical, spliceosome-independent, cytoplasmic splicing of XBP1 mRNAs during the unfolded protein response (UPR). Upon endoplasmic reticulum (ER) stress, the endoribonuclease IRE1/ERN1 excises a short intron, generating free exon ends that are aligned by RNA-intrinsic, zipper-like stem-loop structures. These exon ends are then recognized and ligated by RTCB. This splicing event yields the active XBP1s transcription factor, which induces genes required to resolve protein folding defects in the endoplasmic reticulum (PubMed:25378478, PubMed:26483401, PubMed:38493148)</p>
+          <p style="margin:6px 0 4px;"><strong>NCBI Gene Summary:</strong> Enables vinculin binding activity. Contributes to RNA ligase (GTP) activity and protein guanylyltransferase activity. Involved in IRE1-mediated unfolded protein response; mRNA splicing, via endonucleolytic cleavage and ligation; and tRNA exon ligation. Located in cytosol and nucleoplasm. Part of tRNA-splicing ligase complex. Is active in cytoplasm and nucleus. [provided by Alliance of Genome Resources, Jun 2026]</p>
+          <p style="margin:6px 0 4px; font-size:12.5px;"><strong>InterPro Domains:</strong> IPR001233: RtcB · IPR036025: RtcB-like_sf · IPR027513: RtcB_euk</p>
+          <p style="margin:4px 0 0; font-size:12.5px;" class="muted"><strong>GO Terms:</strong> GO:1902494: C:catalytic complex · GO:0005737: C:cytoplasm · GO:0005829: C:cytosol · GO:0005789: C:endoplasmic reticulum membrane · GO:0005635: C:nuclear envelope · GO:0005654: C:nucleoplasm · GO:0005634: C:nucleus · GO:0072669: C:tRNA-splicing ligase complex · GO:0003723: F:RNA binding · GO:0170057: F:RNA ligase (GTP) activity</p>
+      </div>
+  </section>
+
+  <!-- Section 6: Wet-Lab Validation Roadmap -->
+  <section class="card">
+    <h2>6. Conclusion &amp; Required Wet-Lab Validation Plan</h2>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+      <span class="badge badge-info">Recommended Stage: Initial Functional Wet-Lab Validation</span>
+      <span class="badge badge-NA">Estimated Complexity: High (RNA biology, direct RNA sequencing, immunopeptidomics, 6–12 months)</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Priority Bench Experiments</h3>
+        <ol style="margin:6px 0 8px 20px; padding:0;">
+            <li style="margin-bottom:6px;">Prove intracellular religation (ruling out post-lysis ligation and RT template switching) using spike-in synthetic pre-cleaved RNA reporters added immediately at lysis + RNase-free direct ligation controls.</li>
+            <li style="margin-bottom:6px;">Perform orthogonal RT-independent detection (Northern blot, splint-ligation probe assay, or targeted Nanopore direct RNA sequencing with synthetic positive/negative spike-ins) in poly(I:C) / 2-5A stimulated WT vs. RNASEL-KO and RTCB-KO cells.</li>
+            <li style="margin-bottom:6px;">Test whether religated junction transcripts yield detectable non-genomic peptides via targeted immunopeptidomics (HLA-I elution + PRM-MS) and ribosome profiling with harringtonine/lactimidomycin initiation trapping.</li>
+            <li style="margin-bottom:6px;">Validate disease specificity in matched purified neutrophil cohorts (interferon-high lupus vs. viral infection vs. healthy controls) with rigorous DNase/RNase-inhibitor processing. Leverage known clinical/genetic variation in RNASEL (ClinVar) to stratify donor cohorts.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Mandatory Controls</h3>
+        <ul>
+            <li>In vitro RNase A / RNase L cleaved naked RNA spiked into lysis buffer as a post-lysis chimera &amp; RT template-switching control.</li>
+            <li>RNASEL catalytically dead mutant (H672N) and double RTCB/RNA ligase depletion.</li>
+            <li>Synthetic RNA molecules containing exact UU/UA deletion junctions to calibrate sequencing/MS sensitivity.</li>
+        </ul>
+        <h3>Falsification Criteria (Go / No-Go)</h3>
+        <ul>
+            <li>Spike-in cleaved RNA generates equivalent UU/UA junction rates during extraction/library preparation, demonstrating a technical artifact.</li>
+            <li>Targeted HLA immunopeptidomics and reporter assays find zero translation across deletion junctions in living cells.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Reproducibility & Audit Trail -->
+  <section class="card">
+    <h2>7. Reproducibility &amp; Query Audit Trail</h2>
+    <div class="mono muted" style="font-size:12px; margin-bottom:8px;">
+      Run ID: #30 ·
+      Audited UTC: 2026-12-19 15:37:18 UTC ·
+      Input SHA-256: 3b9c40e75bee583e96a8ef9e0f9887bdbca0f9fe21a83351365727b339afb0ab
+    </div>
+    <details>
+      <summary style="cursor:pointer; font-weight:600; color:var(--navy-soft);">
+        Inspect exact API queries executed (10 calls)
+      </summary>
+      <ul class="mono" style="margin-top:8px; font-size:12px; color:var(--slate-700);">
+          <li>EuropePMC batch citation lookup: 11 DOIs, 5 PMCIDs, 0 PMIDs</li>
+          <li>PubMed fallback lookup: PMCID=PMC13001472</li>
+          <li>PubMed fallback lookup: PMCID=PMC13041845</li>
+          <li>PubMed search: (&#34;RNASEL&#34;[Title/Abstract]) AND (&#34;Possible religation of cleaved mRNAs&#34; OR &#34;Splicing and RNA processing&#34; OR &#34;Antiviral defense&#34;)</li>
+          <li>EuropePMC search (incl. preprints): (&#34;RNASEL&#34;) AND (&#34;Possible religation of cleaved mRNAs&#34; OR &#34;Splicing and RNA processing&#34; OR &#34;Antiviral defense&#34;)</li>
+          <li>UniProtKB accession lookup: Q05823</li>
+          <li>NCBI Gene lookup: symbol=RNASEL id=None org=Homo sapiens</li>
+          <li>UniProtKB accession lookup: Q9Y3I0</li>
+          <li>NCBI Gene lookup: symbol=RTCB id=None org=Homo sapiens</li>
+          <li>NCBI ClinVar search: RNASEL[Gene Name]</li>
+      </ul>
+    </details>
+  </section>
+
+  <script>
+    (function () {
+      const backLink = document.getElementById('backToDashboardLink');
+      if (!backLink) return;
+      try {
+        const saved = JSON.parse(sessionStorage.getItem('cca_dashboard_state_v2') || '{}') || {};
+        const params = new URLSearchParams();
+        if (saved.light) params.set('light', saved.light);
+        if (saved.org) params.set('org', saved.org);
+        if (saved.chapter) params.set('chapter', saved.chapter);
+        if (saved.status) params.set('status', saved.status);
+        if (saved.sort && saved.sort !== 'catalog_order') params.set('sort', saved.sort);
+        if (saved.q) params.set('q', saved.q);
+        if (saved.view && saved.view !== 'cards') params.set('view', saved.view);
+        const qs = params.toString();
+        if (qs) backLink.href = '../index.html?' + qs;
+      } catch (_) {}
+    })();
+  </script>
+  </main>
+
+  <footer>
+    100% deterministic scientific audit generated by <strong>Claude Conjectures Auditor v0.2.0</strong>.
+    Verified exclusively against primary scientific registries: PubMed, Europe PMC, Crossref, DataCite, OpenAlex, UniProtKB, NCBI Gene, and ClinVar.
+  </footer>
+</body>
+</html>

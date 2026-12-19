@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Dossier: CONJ-136 — Some bacteria may iodinate specific tryptophan and phenylalanine residues in their proteins</title>
+  <style>
+    :root {
+      --navy: #0b192c;
+      --navy-soft: #1e3a5f;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+
+      /* 4-Tier Severity Palette */
+      --green-bg: #ecfdf5;
+      --green-fg: #065f46;
+      --green-bd: #10b981;
+
+      --amber-bg: #fffbeb;
+      --amber-fg: #92400e;
+      --amber-bd: #f59e0b;
+
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+      --red-bd: #ef4444;
+
+      --gray-bg: #f1f5f9;
+      --gray-fg: #334155;
+      --gray-bd: #64748b;
+
+      --blue-bg: #eff6ff;
+      --blue-fg: #1d4ed8;
+      --blue-bd: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: linear-gradient(135deg, #0b192c 0%, #162e4d 100%);
+      color: #ffffff;
+      padding: 15px 28px;
+      border-bottom: 3px solid #3b82f6;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(11, 25, 44, 0.16);
+    }
+    .topbar-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      font-size: 15.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-tag {
+      background: rgba(59, 130, 246, 0.24);
+      border: 1px solid rgba(147, 197, 253, 0.4);
+      color: #bfdbfe;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .topbar-meta { font-size: 12.5px; color: #cbd5e1; }
+    .topbar a { color: #bfdbfe; font-weight: 600; }
+
+    .container {
+      max-width: 1260px;
+      margin: 22px auto 52px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    h1 { font-size: 24px; margin: 0 0 6px; color: var(--navy); line-height: 1.25; }
+    h2 {
+      font-size: 14.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--navy-soft);
+      border-bottom: 2px solid var(--slate-100);
+      padding-bottom: 8px;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 14.5px; color: var(--slate-900); margin: 14px 0 6px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11.5px;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-GREEN, .badge-PASS { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-AMBER, .badge-YELLOW, .badge-WARN { background: var(--amber-bg); color: var(--amber-fg); border-color: var(--amber-bd); }
+    .badge-RED, .badge-FAIL { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-GRAY { background: var(--gray-bg); color: var(--gray-fg); border-color: var(--gray-bd); }
+    .badge-NA { background: var(--slate-100); color: var(--slate-500); border-color: var(--slate-200); }
+    .badge-info { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); font-weight: 600; }
+
+    .pill-link {
+      display: inline-block;
+      padding: 3px 9px;
+      margin: 2px 4px 2px 0;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+      border: 1px solid var(--blue-bd);
+      transition: background 0.12s ease;
+    }
+    .pill-link:hover { background: #dbeafe; text-decoration: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--navy-soft);
+      font-weight: 700;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tr:hover td { background: #f8fafc; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; background: #2563eb; border-radius: 999px; }
+    .bar-fill-green { background: #10b981; }
+    .bar-fill-amber { background: #f59e0b; }
+    .bar-fill-red { background: #ef4444; }
+    .bar-fill-gray { background: #64748b; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 8px;
+      border-left: 4px solid;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .alert-RED { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
+    .alert-AMBER, .alert-YELLOW { background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber-fg); }
+    .alert-GREEN { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-fg); }
+    .alert-GRAY { background: var(--gray-bg); border-color: var(--gray-bd); color: var(--gray-fg); }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .muted { color: var(--slate-500); }
+    ul { margin: 6px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 5px; }
+
+    footer {
+      max-width: 1260px;
+      margin: 0 auto 40px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      .topbar { position: static; background: #0b192c !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; break-inside: avoid; border: 1px solid #cbd5e1; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        Claude Conjectures Auditor
+        <span class="brand-tag">Deterministic Primary-Registry Audit</span>
+      </div>
+      <div class="topbar-meta">
+  <a id="backToDashboardLink" href="../index.html" class="no-print">&larr; Portfolio Dashboard</a> &nbsp;|&nbsp;
+        <a href="https://github.com/papipablito7/claude-conjectures-auditor" target="_blank" rel="noopener" class="no-print">GitHub Repo &#8599;</a> &nbsp;|&nbsp;
+        Generated 2026-12-19 18:55:41 UTC · v0.2.0
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+  <!-- Executive Header Card -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+      <div style="flex:1; min-width:300px;">
+        <div class="mono muted" style="margin-bottom:4px;">
+          DOSSIER ID: <strong>CONJ-136</strong>
+ · Official Catalog Pos #228          · Catalog I &gt; Chapter VII: Origins of cellular complexity
+ · Version: 2026-12-17        </div>
+        <h1>Some bacteria may iodinate specific tryptophan and phenylalanine residues in their proteins</h1>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="badge badge-info">Rare amino acids</span>
+          <span class="badge badge-info">enzyme_substrate</span>
+            <span class="badge badge-NA">Non-Human Scope</span>
+          <span class="badge badge-NA">Audit Confidence: HIGH</span>
+              <span class="badge badge-NA">Bacteria</span>
+              <span class="badge badge-NA">Enzymes and metabolism</span>
+              <span class="badge badge-NA">Marine</span>
+              <span class="badge badge-NA">Soil</span>
+              <span class="badge badge-NA">Microbiology</span>
+              <span class="badge badge-NA">Proteomics</span>
+              <span class="badge badge-NA">protein iodination</span>
+            <a class="pill-link" href="https://conjectures.claude.com/genome-gazing/136" target="_blank" rel="noopener">Official Anthropic Catalog Entry &#8599;</a>
+        </div>
+      </div>
+
+      <div style="text-align:right; min-width:230px;">
+        <span class="badge badge-AMBER" style="font-size:13.5px; padding:7px 14px;">
+&#9650;
+          AMBER
+        </span>
+        <div style="margin-top:8px;">
+          <span style="font-size:32px; font-weight:800; color:var(--navy);">84.4</span>
+          <span class="muted" style="font-size:15px;">/ 100</span>
+        </div>
+        <div class="muted" style="font-size:12px;">Evidence &amp; Traceability Index</div>
+      </div>
+    </div>
+
+    <div class="alert alert-AMBER" style="margin-top:16px; margin-bottom:0;">
+      <strong>AMBER — Manual Review Required</strong><br>
+      Traceable in primary scientific registries with zero confirmed red alerts, but requires expert review or wet-lab validation (computational-only evidence, erratum/preprint note, low lexical overlap, aggregate data provenance, or internal stress-test caveat).
+    </div>
+
+  </section>
+
+  <!-- Severity-Classified Flags (RED Confirmed / AMBER Manual Review / GRAY Technical Error) -->
+  <section class="card">
+    <h2>Severity-Classified Audit Flags</h2>
+      <div class="alert alert-AMBER">
+        <strong>
+          [MANUAL REVIEW (AMBER) · IN_SILICO_ONLY]
+          Manual review: Computational-only (in silico) hypothesis
+        </strong><br>
+        No wet-lab validation reported yet; awaits experimental confirmation.
+      </div>
+  </section>
+
+  <!-- Section 1: Claim vs Verified Primary Evidence -->
+  <section class="card">
+    <h2>1. Original Claude Conjecture vs. Verified Primary-Registry Evidence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Audit Dimension</th>
+          <th style="width:41%;">Original Claim (Anthropic Catalog)</th>
+          <th style="width:41%;">Independent Verification Findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Hypothesis &amp; Mechanism</strong></td>
+          <td>
+            <p style="margin:0 0 8px;">Protein iodination is best known from the thyroid, which attaches iodine to the aromatic rings of tyrosines in thyroglobulin. Tryptophan and phenylalanine also have aromatic rings, but neither is established as a natural site of iodination in proteins. If the conjecture is correct, some bacteria would iodinate tryptophan, and possibly phenylalanine, at single residues of certain exported proteins. Natural proteins would thus be more chemically diverse than is now recognized.</p>
+            <p style="margin:0;" class="muted"><strong>Proposed mechanism:</strong> Outside the thyroid, iodinated tyrosines and histidines have been found in plant proteins [1] and produced by peroxidases in vitro [2]. In bacteria, the known targets of iodination include small molecules [3][4] and a tryptophan of the peptide darobactin [5]. A 2020 grant report (17H03788) also describes iodotyrosine in a marine bacterium’s haloperoxidase-like protein. A reanalysis of public mass spectra from seawater, cultured bacteria, two soils, and one bog now reveals iodine, mostly on single residues, in bacterial binding proteins and transporters. Accidental iodination would be expected to spare some copies of a protein, yet many of these residues carried iodine whenever they were detected. In seawater, nine tryptophans or phenylalanines were iodinated in all 55 of their spectra, mostly from one dataset (Fig. 1a, b). In six cultures of the marine bacterium Cellulophaga, one tryptophan of the glycan-binding protein SusD was likewise always iodinated, whereas other detected tryptop</p>
+          </td>
+          <td>
+            <p style="margin:0 0 8px;"><strong>Primary literature scan:</strong>
+              5 independent PubMed / Europe PMC / OpenAlex hits evaluated
+              (0 contradiction signals,
+              0 high-specificity prior-art overlaps).
+            </p>
+            <p style="margin:0;"><strong>Anthropic validation disclosure:</strong>
+                Computational / archival reanalysis only (no wet-lab validation reported).
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Target Entities &amp; Data Accessions</strong></td>
+          <td>
+            <ul>
+                <li>
+                  <strong>Iodinated bacterial proteins</strong>
+                </li>
+            </ul>
+              <div class="muted" style="font-size:12px; margin-top:6px;">
+                <strong>Primary repository accessions cited (25):</strong>
+                <span class="mono">1I82, 1KMP, 3QLB, 5HON, 5J6Y, 6E4V, 6ZAZ, 7VEW, GCA_002693325, GCA_002722645, GCA_003972865, GCA_022451045, GCA_938091905, GCA_964508175&hellip;</span>
+              </div>
+          </td>
+          <td>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed var(--slate-200);">
+                <strong>Iodinated bacterial proteins</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">novel_or_unindexed</span><br>
+                  <span class="muted">Not indexed as a single UniProtKB protein entry.</span><br>
+                <span class="muted" style="font-size:12.5px;">Not indexed as a single UniProtKB/NCBI Gene entry (typical for metagenomic/phage families or non-genomic datasets; verify primary repository accessions).</span>
+              </div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Human Clinical Relevance (ClinVar)</strong></td>
+          <td>
+              Non-human organism (Rare amino acids).
+          </td>
+          <td>
+              <span class="badge badge-NA">N/A — Non-Human Organism</span>
+              <div class="muted" style="margin-top:4px; font-size:12.5px;">Not applicable — target organism is non-human (Rare amino acids). Clinical weight redistributed to database &amp; literature dimensions.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Computational Evidence &amp; Limitations Noted by Anthropic</strong></td>
+          <td>
+            <strong>Bioinformatic evidence:</strong>
+            <ul>
+                <li>Public seawater metaproteomes were searched for halogenated peptides, because gene order in bacteria suggests that some exported binding proteins carry a halogen. The search found iodine at nine sites in ABC substrate-binding proteins, lectin-like proteins (LamG, PA14, and CBM9-like), and one TonB-dependent transporter. Fragment ions identified these sites as seven tryptophans and two phenylalanines. Six of the sites carried only iodine and were </li>
+                <li>Public proteomes of the marine bacterium Cellulophaga covered only one of four tryptophans predicted to carry a halogen. This residue, in the glycan-binding protein SusD, was iodinated in all 28 of its spectra from six cultures, whereas 1,552 other tryptophans lacked iodine (Fig. 1c). Such restriction to a predicted site is consistent with iodination by the cells. In three runs of the same strain from a second laboratory, this site was again the </li>
+                <li>Six of the iodinated seawater sites (five tryptophans and one phenylalanine) were mapped onto structural models of close homologs. Each model was superposed on a reference structure of a related protein, whose bound sugar marked the likely binding pocket (Fig. 3a). All six sites lay within 6 Å of the sugar (range, 2.3–5.6 Å). Because iodination could simply favor surface residues, other tryptophans and phenylalanines with similar exposure served </li>
+                <li>Genomes matching the seawater peptides were examined for two protein families that could supply an iodinating enzyme. The first resembles haloperoxidases, which are known halogenating enzymes [10]. Of 11 genomes matched to iodinated peptides, 6 had a vanadium haloperoxidase-like gene (intact in 4). The second family, CRTAC1/UnbV, consists of exported β-propeller proteins. In a separate count, seven of eight genomes that encode an iodinated site h</li>
+            </ul>
+          </td>
+          <td>
+            <strong>Limitations disclosed by Anthropic:</strong>
+            <ul>
+                <li>Sample preparation with iodoacetamide [7], a suspected iodine source [8], could have added the iodine. Replication is undecided: spectra from three other laboratories yielded neither the sites nor their proteins, although two sites recurred elsewhere.</li>
+                <li>The iodine could come from sample preparation rather than the cells, because some samples were treated with iodoacetamide. Eight kinds of bog transporter lacked iodine at the position where six other kinds appeared iodinated.</li>
+                <li>Proximity does not establish function, because a pocket could merely steer reactive iodine toward one aromatic ring. Other reference structures or alignments put some iodinated sites farther from the sugar, up to 13.8 Å.</li>
+                <li>A dedicated, residue-specific enzyme need not exist, because a nonspecific haloperoxidase could add the iodine. The one Chloroflexota genome encoding an iodinated site had no detectable member of the β-propeller family.</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Score Breakdown & Audit Checklist -->
+  <section class="card">
+    <h2>2. Evidence &amp; Traceability Score Breakdown</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Weighted Scoring Dimensions</h3>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Citation Traceability &amp; Integrity</strong>
+              <span>
+                  <strong>100.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +25.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 100.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">14/14 resolvable citations verified across primary registries (0 confirmed 404, 0 retracted, 0 errata, 1 preprints, 0 API errors; avg lexical overlap 1.00).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Database Grounding &amp; Provenance</strong>
+              <span>
+                  <strong>82.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +24.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 82.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Anchored by 25 persistent public repository accession(s) (RefSeq/GenBank/SRA/OpenNeuro/PMC/PDB/Ensembl/DOI).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Literature Novelty (Prior Art &amp; Refutation)</strong>
+              <span>
+                  <strong>92.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +27.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 92.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Scanned 5 independent primary-literature hits; no direct refutation or duplicate mechanism discovery detected.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Human Clinical Relevance (ClinVar)</strong>
+              <span>
+                  <span class="muted">N/A (redistributed)</span>
+              </span>
+            </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">N/A — Non-human organism (Rare amino acids); clinical weight redistributed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Experimental Maturity (In Silico vs. Wet-Lab)</strong>
+              <span>
+                  <strong>48.0</strong>/100
+                  <span class="muted">(w=15% &rarr; +7.2)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-amber"
+                     style="width: 48.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+          </div>
+      </div>
+
+      <div>
+        <h3>Regulatory Audit Checklist</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Status</th>
+              <th>Verification Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td class="mono"><strong>CIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Declared PMIDs/DOIs/PMCIDs resolve across Europe PMC, Crossref, DataCite &amp; OpenAlex</div>
+                  <div class="muted" style="font-size:12px;">14/14 resolvable citations verified across primary registries (0 confirmed 404, 0 retracted, 0 errata, 1 preprints, 0 API errors; avg lexical overlap 1.00).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>DB-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Target entity or dataset anchored in UniProtKB, NCBI Gene, or persistent primary repository IDs</div>
+                  <div class="muted" style="font-size:12px;">Anchored by 25 persistent public repository accession(s) (RefSeq/GenBank/SRA/OpenNeuro/PMC/PDB/Ensembl/DOI).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>LIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Independent PubMed, Europe PMC &amp; OpenAlex scan shows no refutation or duplicate mechanism</div>
+                  <div class="muted" style="font-size:12px;">Scanned 5 independent primary-literature hits; no direct refutation or duplicate mechanism discovery detected.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>CLIN-01</strong></td>
+                <td><span class="badge badge-NA">NA</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Human gene checked against ClinVar for pathogenic variants and disease associations</div>
+                  <div class="muted" style="font-size:12px;">N/A — Non-human organism (Rare amino acids); clinical weight redistributed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>EXP-01</strong></td>
+                <td><span class="badge badge-AMBER">AMBER</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Distinguishes computational-only predictions from actively tested or wet-lab supported claims</div>
+                  <div class="muted" style="font-size:12px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Citation Verification -->
+  <section class="card">
+    <h2>3. Declared Citation Traceability Audit (14 References)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:15%;">Severity / Status</th>
+          <th style="width:31%;">Cited Reference &amp; Claimed Finding</th>
+          <th style="width:34%;">Resolved Official Registry Metadata</th>
+          <th style="width:20%;">Direct Audit Links</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Kiferle et al. 2021, Frontiers in Plant Science. “Evidences for a Nutritional Role of Iodine in Plants.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Re-searching public Arabidopsis thaliana proteomic spectra identified 106 iodinated peptides, mostly at Tyr with five at His, in chloroplast photosynthetic proteins and root peroxidases</div>
+            </td>
+            <td>
+                <div><strong>Evidences for a Nutritional Role of Iodine in Plants</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Frontiers in plant science
+ (2021)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/33679830/" target="_blank" rel="noopener">PMID: 33679830</a>
+                <a class="pill-link" href="https://doi.org/10.3389/fpls.2021.616868" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Jokumsen et al. 2024, Free Radical Biology and Medicine. “Elevated levels of iodide promote peroxidase-mediated protein iodination and inhibit protein chlorination.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Peroxidase/H2O2 systems with rising iodide iodinated anastellin and albumins in vitro, reaching over 20% modification at specific Tyr and His residues of BSA while suppressing chlorination</div>
+            </td>
+            <td>
+                <div><strong>Elevated levels of iodide promote peroxidase-mediated protein iodination and inhibit protein chlorination</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Free radical biology &amp; medicine
+ (2024)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/38663830/" target="_blank" rel="noopener">PMID: 38663830</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.freeradbiomed.2024.04.230" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Gui et al. 2024, Nature Chemical Biology. “Enediyne natural product biosynthesis unified by a diiodotetrayne intermediate.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The study revealed a cryptic role of iodide in enediyne biosynthesis, implicating enzymes E4 and E5 in iodination, and noted no bacterial iodinase had been functionally characterized</div>
+            </td>
+            <td>
+                <div><strong>Enediyne natural product biosynthesis unified by a diiodotetrayne intermediate</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Nature chemical biology
+ (2024)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/38831037/" target="_blank" rel="noopener">PMID: 38831037</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41589-024-01636-y" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Pang &amp; Townsend 2025, Angewandte Chemie International Edition. “Sequential Reconstruction of Calicheamicin γ1I Iodo‐Thiobenzoate by Selective Carrier Protein Trapping Reveals a Flavin‐Dependent Iodinase.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Reconstituted in vitro the iodinated ring of calicheamicin, showing that the flavin-dependent enzyme CalO3 iodinates a precursor tethered to a carrier protein</div>
+            </td>
+            <td>
+                <div><strong>Sequential Reconstruction of Calicheamicin γ&amp;lt;sub&amp;gt;1&amp;lt;/sub&amp;gt; &amp;lt;sup&amp;gt;I&amp;lt;/sup&amp;gt; Iodo-Thiobenzoate by Selective Carrier Protein Trapping Reveals a Flavin-Dependent Iodinase</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Angewandte Chemie (International ed. in English)
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/40540714/" target="_blank" rel="noopener">PMID: 40540714</a>
+                <a class="pill-link" href="https://doi.org/10.1002/anie.202506825" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Kramer et al. 2025, ACS Omega. “Expanding the Range of Darobactin Derivatives by Amber Stop Codon Suppression To Introduce Non-canonical Amino Acids.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Used amber stop codon suppression to install non-canonical phenylalanines at darobactin A position 7, citing earlier work showing DarH brominates or iodinates W1 C-8</div>
+            </td>
+            <td>
+                <div><strong>Expanding the Range of Darobactin Derivatives by Amber Stop Codon Suppression To Introduce Non-canonical Amino Acids</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  ACS omega
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/40385157/" target="_blank" rel="noopener">PMID: 40385157</a>
+                <a class="pill-link" href="https://doi.org/10.1021/acsomega.4c10307" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Müller &amp; Winter 2017, Molecular &amp; Cellular Proteomics. “Systematic Evaluation of Protein Reduction and Alkylation Reveals Massive Unspecific Side Effects by Iodine-containing Reagents.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Comparing 13 reduction and alkylation conditions on HeLa digests, iodine-containing reagents caused extensive offsite alkylation, notably of methionine, cutting in-gel methionine-peptide identifications over 9-fold</div>
+            </td>
+            <td>
+                <div><strong>Systematic Evaluation of Protein Reduction and Alkylation Reveals Massive Unspecific Side Effects by Iodine-containing Reagents</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Molecular &amp; cellular proteomics : MCP
+ (2017)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/28539326/" target="_blank" rel="noopener">PMID: 28539326</a>
+                <a class="pill-link" href="https://doi.org/10.1074/mcp.m116.064048" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Breier et al. 2020, Science Robotics. “Revealing ocean-scale biochemical structure with a deep-diving vertical profiling autonomous vehicle.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Described Clio, a deep-diving autonomous vehicle that surveyed the Sargasso Sea to 1,000 m and returned filtered biomass for genomic and proteomic measurements; the preprint’s methods state alkylation with iodoacetamide</div>
+            </td>
+            <td>
+                <div><strong>Revealing ocean-scale biochemical structure with a deep-diving vertical profiling autonomous vehicle</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Science robotics
+ (2020)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/33239321/" target="_blank" rel="noopener">PMID: 33239321</a>
+                <a class="pill-link" href="https://doi.org/10.1126/scirobotics.abc7104" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-AMBER">AMBER · PREPRINT</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Bagwan et al. 2018, bioRxiv. “Comprehensive quantification of the modified proteome reveals oxidative heart damage in mitochondrial heteroplasmy.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> An open search placed iodine on tryptophan in a mammalian proteome; the authors named iodoacetamide as the most probable source</div>
+            </td>
+            <td>
+                <div><strong>Comprehensive quantification of the modified proteome reveals oxidative heart damage in mitochondrial heteroplasmy</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  bioRxiv / Preprint
+ (2018)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">AMBER REVIEW: Resolved in europe_pmc as a preprint (non-peer-reviewed or awaiting version check).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://doi.org/10.1101/296392" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Kale et al. 2025, ISME Communications. “FISH-FACS proteomics: enhanced label-free quantitative proteome analysis from low cell numbers of uncultured environmental microorganisms.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Combined cell sorting with proteomics of uncultured North Sea bacteria, omitting reduction and alkylation from the direct digestion of sorted cells (PXD057908)</div>
+            </td>
+            <td>
+                <div><strong>FISH-FACS proteomics: enhanced label-free quantitative proteome analysis from low cell numbers of uncultured environmental microorganisms</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  ISME communications
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/40989907/" target="_blank" rel="noopener">PMID: 40989907</a>
+                <a class="pill-link" href="https://doi.org/10.1093/ismeco/ycaf145" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Blasiak &amp; Drennan 2008, Accounts of Chemical Research. “Structural Perspective on Enzymatic Halogenation.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Reviewed structural and mechanistic features of five halogenase classes, emphasizing flavin-dependent, non-heme iron and nucleophilic halogenases and the role of halide-binding sites in selectivity; notes a possibly self-halogenated residue in an algal haloperoxidase</div>
+            </td>
+            <td>
+                <div><strong>Structural perspective on enzymatic halogenation</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Accounts of chemical research
+ (2009)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/18774824/" target="_blank" rel="noopener">PMID: 18774824</a>
+                <a class="pill-link" href="https://doi.org/10.1021/ar800088r" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Tobola et al. 2018, ACS Chemical Biology. “Effect of Noncanonical Amino Acids on Protein–Carbohydrate Interactions: Structure, Dynamics, and Carbohydrate Affinity of a Lectin Engineered with Fluorinated Tryptophan Analogs.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Fluorinated tryptophans engineered into a lectin of the bacterium Ralstonia solanacearum changed its affinity for fucosylated glycans, weakening carbohydrate–aromatic interactions but adding weak hydrogen bonds to sugar hydroxyls</div>
+            </td>
+            <td>
+                <div><strong>Effect of Noncanonical Amino Acids on Protein-Carbohydrate Interactions: Structure, Dynamics, and Carbohydrate Affinity of a Lectin Engineered with Fluorinated Tryptophan Analogs</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  ACS chemical biology
+ (2018)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/29812892/" target="_blank" rel="noopener">PMID: 29812892</a>
+                <a class="pill-link" href="https://doi.org/10.1021/acschembio.8b00377" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Auffinger et al. 2004, Proceedings of the National Academy of Sciences. “Halogen bonds in biological molecules.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A survey of protein and nucleic acid structures identified short contacts between oxygen and carbon-bound halogens, including iodine, as potentially stabilizing interactions that could affect ligand binding</div>
+            </td>
+            <td>
+                <div><strong>Halogen bonds in biological molecules</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Proceedings of the National Academy of Sciences of the United States of America
+ (2004)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/15557000/" target="_blank" rel="noopener">PMID: 15557000</a>
+                <a class="pill-link" href="https://doi.org/10.1073/pnas.0407607101" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">McCall et al. 2014, Cell. “Bromine Is an Essential Trace Element for Assembly of Collagen IV Scaffolds in Tissue Development and Architecture.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Bromide was a required cofactor for forming sulfilimine cross-links in collagen IV, and dietary bromine deficiency was lethal in Drosophila, whereas replenishment restored viability</div>
+            </td>
+            <td>
+                <div><strong>Bromine is an essential trace element for assembly of collagen IV scaffolds in tissue development and architecture</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Cell
+ (2014)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/24906154/" target="_blank" rel="noopener">PMID: 24906154</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.cell.2014.05.009" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Amachi et al. 2007, Applied and Environmental Microbiology. “Hydrogen Peroxide-Dependent Uptake of Iodine by Marine Flavobacteriaceae Bacterium Strain C-21.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> The marine Flavobacteriaceae strain C-21 accumulated iodine in the presence of glucose and iodide, through uptake that depended on hydrogen peroxide</div>
+            </td>
+            <td>
+                <div><strong>Hydrogen peroxide-dependent uptake of iodine by marine Flavobacteriaceae bacterium strain C-21</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Applied and environmental microbiology
+ (2007)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/17933915/" target="_blank" rel="noopener">PMID: 17933915</a>
+                <a class="pill-link" href="https://doi.org/10.1128/aem.01592-07" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Independent Literature Scan -->
+  <section class="card">
+    <h2>4. Independent Literature Scan (PubMed, Europe PMC &amp; OpenAlex)</h2>
+    <p class="muted" style="margin-top:0;">
+      Independent publications and preprints retrieved excluding papers already cited in the Anthropic conjecture card.
+    </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:16%;">Signal</th>
+            <th style="width:46%;">Publication / Preprint</th>
+            <th style="width:20%;">Audit Rationale</th>
+            <th style="width:18%;">Links</th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  OPENALEX · 0 cites                </div>
+              </td>
+              <td>
+                <strong>Site‐Specific Protein Bioconjugation Through Cellular Incorporation of Noncanonical Amino Acids</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Rahul Sarkar, Manas Joshi, Abhishek Chatterjee · Angewandte Chemie International Edition
+ (2026)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/42786784/" target="_blank" rel="noopener">PMID: 42786784</a>
+                  <a class="pill-link" href="https://doi.org/10.1002/anie.1922738" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  OPENALEX · 0 cites                </div>
+              </td>
+              <td>
+                <strong>IODINATED SI-FLUORESCEIN BASED PHOTOSENSITIZER AS A THERANOSTIC AGENT AGAINST HUMAN GLIOBLASTOMA CELLS</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Dilay Kepil, Emrullah Görkem Günbaş, Osman Karaman · OpenMETU (Middle East Technical University)
+ (2024)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://hdl.handle.net/11511/117719" target="_blank" rel="noopener">View &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  OPENALEX · 120 cites                </div>
+              </td>
+              <td>
+                <strong>Seaweed as an alternative protein source: Prospective protein extraction technologies</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Gleison de Souza Celente, Yixing Sui, Parag Acharya · Innovative Food Science &amp; Emerging Technologies
+ (2023)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://doi.org/10.1016/j.ifset.2023.103374" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  OPENALEX · 292 cites                </div>
+              </td>
+              <td>
+                <strong>Protein myristoylation in health and disease</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Megan H. Wright, William P. Heal, David J. Mann, Edward W. Tate · Journal of Chemical Biology
+ (2009)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/19898886/" target="_blank" rel="noopener">PMID: 19898886</a>
+                  <a class="pill-link" href="https://doi.org/10.1007/s12154-009-0032-8" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  OPENALEX · 0 cites                </div>
+              </td>
+              <td>
+                <strong>Tritiated pharmaceuticals from iodinated intermediates</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Arnold A. Liebman, Charles M. Delaney, Richard R. Muccino, Lucia Serico · Transactions of the American Nuclear Society
+ (1983)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="http://www.osti.gov/scitech/biblio/6379729-tritiated-pharmaceuticals-from-iodinated-intermediates" target="_blank" rel="noopener">View &#8599;</a>
+              </td>
+            </tr>
+        </tbody>
+      </table>
+  </section>
+
+  <!-- Section 5: Protein / Gene Detailed Annotations -->
+  <section class="card">
+    <h2>5. Detailed Protein &amp; Gene Database Profiles (UniProtKB &amp; NCBI Gene)</h2>
+      <div style="border:1px solid var(--slate-200); border-radius:8px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">Iodinated bacterial proteins</strong>
+            <span class="muted">(Rare amino acids)</span>
+          </div>
+          <div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <!-- Section 6: Wet-Lab Validation Roadmap -->
+  <section class="card">
+    <h2>6. Conclusion &amp; Required Wet-Lab Validation Plan</h2>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+      <span class="badge badge-info">Recommended Stage: Initial Functional Wet-Lab Validation</span>
+      <span class="badge badge-NA">Estimated Complexity: Moderate (Recombinant protein biochemistry + bacterial genetics, 2–4 months)</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Priority Bench Experiments</h3>
+        <ol style="margin:6px 0 8px 20px; padding:0;">
+            <li style="margin-bottom:6px;">Perform replicated Michaelis-Menten steady-state kinetics (Km, kcat, kcat/Km) of purified enzyme complex against the candidate physiological substrate across physiological concentrations (uM range, not only 10 mM).</li>
+            <li style="margin-bottom:6px;">Confirm reaction products unambiguously via LC-MS/MS and/or NMR rather than TLC co-migration alone, including time-zero (t=0) and time-course sampling.</li>
+            <li style="margin-bottom:6px;">Test physiological pathway genetics in vivo using single and double knockouts of the enzyme, candidate permease, and upstream glycosidase under growth on collagen-derived glycopeptides.</li>
+            <li style="margin-bottom:6px;">Co-crystallize or solve Cryo-EM structure of the catalytically dead mutant bound to the proposed substrate to confirm active-site electrostatic complementarity.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Mandatory Controls</h3>
+        <ul>
+            <li>Catalytic nucleophile active-site knockout mutant (e.g., EbgA E512Q + EbgC).</li>
+            <li>Time-zero (t=0) quenched reaction and no-enzyme buffer-only negative controls.</li>
+            <li>Head-to-head catalytic efficiency benchmark against canonical paralog (LacZ) on both lactose and Gal-Hyl.</li>
+        </ul>
+        <h3>Falsification Criteria (Go / No-Go)</h3>
+        <ul>
+            <li>Catalytic efficiency (kcat/Km) on Gal-Hyl is lower than background promiscuous hydrolysis or fails to support bacterial utilization at physiologically relevant intestinal concentrations.</li>
+            <li>LC-MS/MS reveals cleavage products other than galactose + hydroxylysine or no reproducible cleavage across independent replicates.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Reproducibility & Audit Trail -->
+  <section class="card">
+    <h2>7. Reproducibility &amp; Query Audit Trail</h2>
+    <div class="mono muted" style="font-size:12px; margin-bottom:8px;">
+      Run ID: #115 ·
+      Audited UTC: 2026-12-19 15:37:29 UTC ·
+      Input SHA-256: 68eb730f34d9a5153a89269fa4f2770c0a9522afb5bfe1b97c59b5811fea973d
+    </div>
+    <details>
+      <summary style="cursor:pointer; font-weight:600; color:var(--navy-soft);">
+        Inspect exact API queries executed (4 calls)
+      </summary>
+      <ul class="mono" style="margin-top:8px; font-size:12px; color:var(--slate-700);">
+          <li>EuropePMC batch citation lookup: 11 DOIs, 3 PMCIDs, 0 PMIDs</li>
+          <li>PubMed search: (&#34;Iodinated bacterial proteins&#34;[Title/Abstract]) AND (&#34;Iodinated bacterial proteins&#34; OR &#34;Rare amino acids&#34; OR &#34;Proteomics&#34;)</li>
+          <li>EuropePMC search (incl. preprints): (&#34;Iodinated bacterial proteins&#34;) AND (&#34;Iodinated bacterial proteins&#34; OR &#34;Rare amino acids&#34; OR &#34;Proteomics&#34;)</li>
+          <li>OpenAlex multidisciplinary fallback search: Iodinated bacterial proteins Iodinated bacterial proteins Rare amino acids</li>
+      </ul>
+    </details>
+  </section>
+
+  <script>
+    (function () {
+      const backLink = document.getElementById('backToDashboardLink');
+      if (!backLink) return;
+      try {
+        const saved = JSON.parse(sessionStorage.getItem('cca_dashboard_state_v2') || '{}') || {};
+        const params = new URLSearchParams();
+        if (saved.light) params.set('light', saved.light);
+        if (saved.org) params.set('org', saved.org);
+        if (saved.chapter) params.set('chapter', saved.chapter);
+        if (saved.status) params.set('status', saved.status);
+        if (saved.sort && saved.sort !== 'catalog_order') params.set('sort', saved.sort);
+        if (saved.q) params.set('q', saved.q);
+        if (saved.view && saved.view !== 'cards') params.set('view', saved.view);
+        const qs = params.toString();
+        if (qs) backLink.href = '../index.html?' + qs;
+      } catch (_) {}
+    })();
+  </script>
+  </main>
+
+  <footer>
+    100% deterministic scientific audit generated by <strong>Claude Conjectures Auditor v0.2.0</strong>.
+    Verified exclusively against primary scientific registries: PubMed, Europe PMC, Crossref, DataCite, OpenAlex, UniProtKB, NCBI Gene, and ClinVar.
+  </footer>
+</body>
+</html>

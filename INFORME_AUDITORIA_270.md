@@ -72,6 +72,7 @@ Antes de cerrar esta versión v0.2, un subagente independiente revisó los 270 r
 ---
 
 ## 5. Acceso Directo a los Entregables
-- **Panel interactivo V2.0 (270 conjeturas):** [`reports/index.html`](reports/index.html)
+- **Panel interactivo en vivo (GitHub Pages):** [https://papipablito7.github.io/claude-conjectures-auditor/](https://papipablito7.github.io/claude-conjectures-auditor/)
+- **Panel local / GitHub Pages (`docs/`):** [`docs/index.html`](docs/index.html) | [`reports/index.html`](reports/index.html)
 - **Base de datos SQLite completa:** [`data/audit.db`](data/audit.db)
 - **Documentación y calibración:** [`README.md`](README.md) | [`README.es.md`](README.es.md)

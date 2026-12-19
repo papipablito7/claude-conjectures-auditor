@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Dossier: CONJ-278 — Bacterial defense proteins may use ADAR1-like domains to sense viral Z-DNA</title>
+  <style>
+    :root {
+      --navy: #0b192c;
+      --navy-soft: #1e3a5f;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+
+      /* 4-Tier Severity Palette */
+      --green-bg: #ecfdf5;
+      --green-fg: #065f46;
+      --green-bd: #10b981;
+
+      --amber-bg: #fffbeb;
+      --amber-fg: #92400e;
+      --amber-bd: #f59e0b;
+
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+      --red-bd: #ef4444;
+
+      --gray-bg: #f1f5f9;
+      --gray-fg: #334155;
+      --gray-bd: #64748b;
+
+      --blue-bg: #eff6ff;
+      --blue-fg: #1d4ed8;
+      --blue-bd: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: linear-gradient(135deg, #0b192c 0%, #162e4d 100%);
+      color: #ffffff;
+      padding: 15px 28px;
+      border-bottom: 3px solid #3b82f6;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(11, 25, 44, 0.16);
+    }
+    .topbar-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      font-size: 15.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-tag {
+      background: rgba(59, 130, 246, 0.24);
+      border: 1px solid rgba(147, 197, 253, 0.4);
+      color: #bfdbfe;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .topbar-meta { font-size: 12.5px; color: #cbd5e1; }
+    .topbar a { color: #bfdbfe; font-weight: 600; }
+
+    .container {
+      max-width: 1260px;
+      margin: 22px auto 52px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    h1 { font-size: 24px; margin: 0 0 6px; color: var(--navy); line-height: 1.25; }
+    h2 {
+      font-size: 14.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--navy-soft);
+      border-bottom: 2px solid var(--slate-100);
+      padding-bottom: 8px;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 14.5px; color: var(--slate-900); margin: 14px 0 6px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11.5px;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-GREEN, .badge-PASS { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-AMBER, .badge-YELLOW, .badge-WARN { background: var(--amber-bg); color: var(--amber-fg); border-color: var(--amber-bd); }
+    .badge-RED, .badge-FAIL { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-GRAY { background: var(--gray-bg); color: var(--gray-fg); border-color: var(--gray-bd); }
+    .badge-NA { background: var(--slate-100); color: var(--slate-500); border-color: var(--slate-200); }
+    .badge-info { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); font-weight: 600; }
+
+    .pill-link {
+      display: inline-block;
+      padding: 3px 9px;
+      margin: 2px 4px 2px 0;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue-fg);
+      border: 1px solid var(--blue-bd);
+      transition: background 0.12s ease;
+    }
+    .pill-link:hover { background: #dbeafe; text-decoration: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+    th {
+      background: var(--slate-100);
+      color: var(--navy-soft);
+      font-weight: 700;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tr:hover td { background: #f8fafc; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; background: #2563eb; border-radius: 999px; }
+    .bar-fill-green { background: #10b981; }
+    .bar-fill-amber { background: #f59e0b; }
+    .bar-fill-red { background: #ef4444; }
+    .bar-fill-gray { background: #64748b; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 8px;
+      border-left: 4px solid;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .alert-RED { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-fg); }
+    .alert-AMBER, .alert-YELLOW { background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber-fg); }
+    .alert-GREEN { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-fg); }
+    .alert-GRAY { background: var(--gray-bg); border-color: var(--gray-bd); color: var(--gray-fg); }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .muted { color: var(--slate-500); }
+    ul { margin: 6px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 5px; }
+
+    footer {
+      max-width: 1260px;
+      margin: 0 auto 40px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      .topbar { position: static; background: #0b192c !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; break-inside: avoid; border: 1px solid #cbd5e1; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        Claude Conjectures Auditor
+        <span class="brand-tag">Deterministic Primary-Registry Audit</span>
+      </div>
+      <div class="topbar-meta">
+  <a id="backToDashboardLink" href="../index.html" class="no-print">&larr; Portfolio Dashboard</a> &nbsp;|&nbsp;
+        <a href="https://github.com/papipablito7/claude-conjectures-auditor" target="_blank" rel="noopener" class="no-print">GitHub Repo &#8599;</a> &nbsp;|&nbsp;
+        Generated 2026-12-19 18:55:41 UTC · v0.2.0
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+  <!-- Executive Header Card -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+      <div style="flex:1; min-width:300px;">
+        <div class="mono muted" style="margin-bottom:4px;">
+          DOSSIER ID: <strong>CONJ-278</strong>
+ · Official Catalog Pos #244          · Catalog I &gt; Chapter VII: Origins of cellular complexity
+ · Version: 2026-12-17        </div>
+        <h1>Bacterial defense proteins may use ADAR1-like domains to sense viral Z-DNA</h1>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="badge badge-info">Eukaryote origins</span>
+          <span class="badge badge-info">other</span>
+            <span class="badge badge-NA">Non-Human Scope</span>
+          <span class="badge badge-NA">Audit Confidence: HIGH</span>
+              <span class="badge badge-NA">Bacteria</span>
+              <span class="badge badge-NA">Gene evolution</span>
+              <span class="badge badge-NA">Protein structure</span>
+              <span class="badge badge-NA">Gene gain and loss</span>
+              <span class="badge badge-NA">DNA-binding proteins</span>
+              <span class="badge badge-NA">Protein folds</span>
+              <span class="badge badge-NA">Structural bioinformatics</span>
+            <a class="pill-link" href="https://conjectures.claude.com/genome-gazing/278" target="_blank" rel="noopener">Official Anthropic Catalog Entry &#8599;</a>
+        </div>
+      </div>
+
+      <div style="text-align:right; min-width:230px;">
+        <span class="badge badge-AMBER" style="font-size:13.5px; padding:7px 14px;">
+&#9650;
+          AMBER
+        </span>
+        <div style="margin-top:8px;">
+          <span style="font-size:32px; font-weight:800; color:var(--navy);">88.3</span>
+          <span class="muted" style="font-size:15px;">/ 100</span>
+        </div>
+        <div class="muted" style="font-size:12px;">Evidence &amp; Traceability Index</div>
+      </div>
+    </div>
+
+    <div class="alert alert-AMBER" style="margin-top:16px; margin-bottom:0;">
+      <strong>AMBER — Manual Review Required</strong><br>
+      Traceable in primary scientific registries with zero confirmed red alerts, but requires expert review or wet-lab validation (computational-only evidence, erratum/preprint note, low lexical overlap, aggregate data provenance, or internal stress-test caveat).
+    </div>
+
+  </section>
+
+  <!-- Severity-Classified Flags (RED Confirmed / AMBER Manual Review / GRAY Technical Error) -->
+  <section class="card">
+    <h2>Severity-Classified Audit Flags</h2>
+      <div class="alert alert-AMBER">
+        <strong>
+          [MANUAL REVIEW (AMBER) · IN_SILICO_ONLY]
+          Manual review: Computational-only (in silico) hypothesis
+        </strong><br>
+        No wet-lab validation reported yet; awaits experimental confirmation.
+      </div>
+  </section>
+
+  <!-- Section 1: Claim vs Verified Primary Evidence -->
+  <section class="card">
+    <h2>1. Original Claude Conjecture vs. Verified Primary-Registry Evidence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Audit Dimension</th>
+          <th style="width:41%;">Original Claim (Anthropic Catalog)</th>
+          <th style="width:41%;">Independent Verification Findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Hypothesis &amp; Mechanism</strong></td>
+          <td>
+            <p style="margin:0 0 8px;">The DNA double helix is normally right-handed, but some sequences can adopt a left-handed form called Z-DNA. In animal cells, left-handed DNA and RNA serve as signs of viral infection and are detected by a small protein domain, Zα. A similar domain is found in a few homologs of ZorC, a DNA-binding protein of the antiphage system Zorya, and in helicases and other proteins from many bacterial phyla. Some carriers are encoded in or near defense islands, clusters of antiphage genes. If the conjecture is correct, this domain would allow some bacterial defense proteins to recognize phage DNA in the Z-form. The handedness of DNA could thus be a sign of viral infection in bacteria, as it is in animals.</p>
+            <p style="margin:0;" class="muted"><strong>Proposed mechanism:</strong> Zα is a winged-helix domain of interferon-pathway proteins such as ADAR1 and ZBP1 [1], and it makes its central contacts with Z-DNA through a triad of Asn, Tyr, and Trp residues [2]. Zα-like domains have also been reported in bacteria [3][4][5], but some ArsR-family regulators, which are proposed Z-DNA binders, lack the Asn [6], and Lactobacillus domains that lack both Asn and Tyr failed to bind Z-DNA [7] (Fig. 1a). Predicted structures and sequence profiles now reveal the whole triad in a family of bacterial Zα-like domains. Carriers include a few homologs of ZorC, a DNA-binding protein of the antiphage system Zorya [8], as well as helicases, other ATPases, and nuclease-like proteins. Some loci lie near defense genes, as is typical of defense islands, although not significantly more often than matched controls. Of 34 family members chosen without regard to the triad (excluding those in CapK kinases), 24 had all three residues, whereas none of 1,498 weak matches to the family’s profile</p>
+          </td>
+          <td>
+            <p style="margin:0 0 8px;"><strong>Primary literature scan:</strong>
+              10 independent PubMed / Europe PMC / OpenAlex hits evaluated
+              (0 contradiction signals,
+              0 high-specificity prior-art overlaps).
+            </p>
+            <p style="margin:0;"><strong>Anthropic validation disclosure:</strong>
+                Computational / archival reanalysis only (no wet-lab validation reported).
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Target Entities &amp; Data Accessions</strong></td>
+          <td>
+            <ul>
+                <li>
+                  <strong>ADAR1</strong>
+ (Bacterial Zα-like domains) · UniProt: <span class="mono">A0A009PSZ3</span> · GenBank/RefSeq: <span class="mono">WP_023096322.1</span>                </li>
+            </ul>
+              <div class="muted" style="font-size:12px; margin-top:6px;">
+                <strong>Primary repository accessions cited (15):</strong>
+                <span class="mono">A0A009PSZ3, A0A0K6ILA5, A0A0R2BT23, A0A1I0Y641, A0A1V6HV79, A0A2U9NUF7, A0A2Y9G3B4, A0A6J6L6F9, A0A7W4FGZ6, 1QBJ, 7C0J, PF00035, PF02295, WP_023096322.1&hellip;</span>
+              </div>
+          </td>
+          <td>
+              <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed var(--slate-200);">
+                <strong>ADAR1</strong>
+                <span class="badge badge-NA" style="margin-left:4px;">uncharacterized_gap</span><br>
+                  UniProt: <a class="pill-link" href="https://www.uniprot.org/uniprotkb/A0A009PSZ3" target="_blank" rel="noopener">A0A009PSZ3</a>
+                  (TrEMBL Unreviewed,
+                  Score: 1/5)
+                    <a class="pill-link" href="https://alphafold.ebi.ac.uk/entry/A0A009PSZ3" target="_blank" rel="noopener">AlphaFoldDB</a>
+<br>
+                  <span class="muted">Unknown protein</span><br>
+                <span class="muted" style="font-size:12.5px;">Official database entry exists but lacks settled functional annotation (or is annotated as non-coding/uncharacterized), supporting genuine novelty.</span>
+              </div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Human Clinical Relevance (ClinVar)</strong></td>
+          <td>
+              Non-human organism (Eukaryote origins).
+          </td>
+          <td>
+              <span class="badge badge-NA">N/A — Non-Human Organism</span>
+              <div class="muted" style="margin-top:4px; font-size:12.5px;">Not applicable — target organism is non-human (Eukaryote origins). Clinical weight redistributed to database &amp; literature dimensions.</div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Computational Evidence &amp; Limitations Noted by Anthropic</strong></td>
+          <td>
+            <strong>Bioinformatic evidence:</strong>
+            <ul>
+                <li>Models of five bacterial or metagenomic domains closely matched the Zα domain of seal ZBP1, with structural similarity z-scores of 9.5–10.3 (Figs. 1c, 2b). A separate set of Zα-like models likewise matched the crystal structure of ADAR1 Zα (TM-scores 0.74–0.83; Fig. 2a). However, many proteins share this winged-helix fold, so the case for Z-DNA binding rests on the central contact residues, which in human ADAR1 are Asn173, Tyr177 and Trp195 [2]. </li>
+                <li>The resemblance to Zα extends from structure to sequence: a profile built from 63 Zα-like domains of prokaryotes and metagenomes matched animal Zα (E = 4 × 10⁻¹¹) more strongly than it matched other winged helices (best E = 2 × 10⁻⁴). Domains of this Zα-like family occur in several types of protein, including helicases, helicase–nucleases, GHKL ATPases, CapK kinases, and occasional homologs of ZorC, a DNA-binding anti-phage protein [8]. To count </li>
+                <li>A search of 178,609 prokaryotic genomes found only 721 that encode a Zα-like domain with the Asn–Tyr–Trp triad. This low frequency (0.40% of genomes) agreed with that in an initial set of 19,991 other genomes (0.44%; Fig. 4a). Despite their rarity, triad-bearing domains were present in 735 proteins from 380 genera. Chance could explain no more than about 46 of these domains, and the distribution remained broad under a stricter score cutoff, which</li>
+            </ul>
+          </td>
+          <td>
+            <strong>Limitations disclosed by Anthropic:</strong>
+            <ul>
+                <li>Predicted structures do not establish Z-DNA binding, and the bacterial domains could instead recognize right-handed B-DNA. Three arbitrary three-residue combinations were even more enriched than the triad, and a structure search found weaker-than-predicted enrichment.</li>
+                <li>The resemblance to Zα could reflect convergent evolution [3]. Zα was the best-matching Pfam family for only 6 of 530 triad-bearing domains once the triad was masked, down from 211 of 669 before masking.</li>
+                <li>The exact taxonomic range is uncertain because 12 of the 32 phyla rest on one genome each. A CapK kinase responded normally to mitomycin C after deletion of its atypical Zα-like domain [9].</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Score Breakdown & Audit Checklist -->
+  <section class="card">
+    <h2>2. Evidence &amp; Traceability Score Breakdown</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Weighted Scoring Dimensions</h3>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Citation Traceability &amp; Integrity</strong>
+              <span>
+                  <strong>100.0</strong>/100
+                  <span class="muted">(w=25% &rarr; +25.0)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 100.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">15/15 resolvable citations verified across primary registries (0 confirmed 404, 0 retracted, 0 errata, 1 preprints, 0 API errors; avg lexical overlap 1.00).</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Database Grounding &amp; Provenance</strong>
+              <span>
+                  <strong>95.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +28.5)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 95.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Primary target exists in UniProtKB/NCBI Gene with uncharacterized or non-coding annotation — high novelty gap confirmed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Literature Novelty (Prior Art &amp; Refutation)</strong>
+              <span>
+                  <strong>92.0</strong>/100
+                  <span class="muted">(w=30% &rarr; +27.6)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-green"
+                     style="width: 92.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Scanned 10 independent primary-literature hits; no direct refutation or duplicate mechanism discovery detected.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Human Clinical Relevance (ClinVar)</strong>
+              <span>
+                  <span class="muted">N/A (redistributed)</span>
+              </span>
+            </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">N/A — Non-human organism (Eukaryote origins); clinical weight redistributed.</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+              <strong>Experimental Maturity (In Silico vs. Wet-Lab)</strong>
+              <span>
+                  <strong>48.0</strong>/100
+                  <span class="muted">(w=15% &rarr; +7.2)</span>
+              </span>
+            </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-amber"
+                     style="width: 48.0%;"></div>
+              </div>
+            <div class="muted" style="font-size:12.5px; margin-top:3px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+          </div>
+      </div>
+
+      <div>
+        <h3>Regulatory Audit Checklist</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Status</th>
+              <th>Verification Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td class="mono"><strong>CIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Declared PMIDs/DOIs/PMCIDs resolve across Europe PMC, Crossref, DataCite &amp; OpenAlex</div>
+                  <div class="muted" style="font-size:12px;">15/15 resolvable citations verified across primary registries (0 confirmed 404, 0 retracted, 0 errata, 1 preprints, 0 API errors; avg lexical overlap 1.00).</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>DB-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Target entity or dataset anchored in UniProtKB, NCBI Gene, or persistent primary repository IDs</div>
+                  <div class="muted" style="font-size:12px;">Primary target exists in UniProtKB/NCBI Gene with uncharacterized or non-coding annotation — high novelty gap confirmed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>LIT-01</strong></td>
+                <td><span class="badge badge-PASS">PASS</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Independent PubMed, Europe PMC &amp; OpenAlex scan shows no refutation or duplicate mechanism</div>
+                  <div class="muted" style="font-size:12px;">Scanned 10 independent primary-literature hits; no direct refutation or duplicate mechanism discovery detected.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>CLIN-01</strong></td>
+                <td><span class="badge badge-NA">NA</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Human gene checked against ClinVar for pathogenic variants and disease associations</div>
+                  <div class="muted" style="font-size:12px;">N/A — Non-human organism (Eukaryote origins); clinical weight redistributed.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>EXP-01</strong></td>
+                <td><span class="badge badge-AMBER">AMBER</span></td>
+                <td>
+                  <div style="font-weight:600; font-size:12.5px;">Distinguishes computational-only predictions from actively tested or wet-lab supported claims</div>
+                  <div class="muted" style="font-size:12px;">Purely computational / archival reanalysis (in silico) without new wet-lab experimental validation.</div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Citation Verification -->
+  <section class="card">
+    <h2>3. Declared Citation Traceability Audit (15 References)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:15%;">Severity / Status</th>
+          <th style="width:31%;">Cited Reference &amp; Claimed Finding</th>
+          <th style="width:34%;">Resolved Official Registry Metadata</th>
+          <th style="width:20%;">Direct Audit Links</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Athanasiadis 2012, Seminars in Cell and Developmental Biology. “Zalpha-domains: At the intersection between RNA editing and innate immunity.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> This review described Zα binding left-handed CpG repeats with high affinity and noted that similar domains occur in interferon-pathway proteins throughout vertebrates</div>
+            </td>
+            <td>
+                <div><strong>Zalpha-domains: at the intersection between RNA editing and innate immunity</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Seminars in cell &amp; developmental biology
+ (2012)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/22085847/" target="_blank" rel="noopener">PMID: 22085847</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.semcdb.2011.11.001" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Lee et al. 2018, Molecules. “Thermodynamic Model for B-Z Transition of DNA Induced by Z-DNA Binding Proteins.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Reviewing Z-DNA binding protein complexes, it reported that conserved N173, Y177, and W195 of human ADAR1 Zα, with equivalents in DLM-1, E3L, and DAI, centrally mediate Z-DNA contact</div>
+            </td>
+            <td>
+                <div><strong>Thermodynamic Model for B-Z Transition of DNA Induced by Z-DNA Binding Proteins</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Molecules (Basel, Switzerland)
+ (2018)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/30355979/" target="_blank" rel="noopener">PMID: 30355979</a>
+                <a class="pill-link" href="https://doi.org/10.3390/molecules23112748" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Bartas et al. 2022, International Journal of Molecular Sciences. “Searching for New Z-DNA/Z-RNA Binding Proteins Based on Structural Similarity to Experimentally Validated Zα Domain.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Structural searches found Zα-like folds in bacterial, archaeal, and eukaryotic proteins, which the authors judged mostly unrelated and possibly products of convergent evolution</div>
+            </td>
+            <td>
+                <div><strong>Searching for New Z-DNA/Z-RNA Binding Proteins Based on Structural Similarity to Experimentally Validated Zα Domain</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  International journal of molecular sciences
+ (2022)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/35054954/" target="_blank" rel="noopener">PMID: 35054954</a>
+                <a class="pill-link" href="https://doi.org/10.3390/ijms23020768" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Huang et al. 2019, Frontiers in Genetics. “DprA Is Essential for Natural Competence in Riemerella anatipestifer and Has a Conserved Evolutionary Mechanism.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Bioinformatic analysis assigned Riemerella anatipestifer DprA a C-terminal winged-helix domain labeled Zα; DNA-binding assays used ordinary ssDNA and dsDNA, with no Z-DNA binding tested</div>
+            </td>
+            <td>
+                <div><strong>DprA Is Essential for Natural Competence in Riemerella anatipestifer and Has a Conserved Evolutionary Mechanism</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Frontiers in genetics
+ (2019)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/31156696/" target="_blank" rel="noopener">PMID: 31156696</a>
+                <a class="pill-link" href="https://doi.org/10.3389/fgene.2019.00429" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via crossref · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Nakashima 2019, Journal of Biomedical Science and Engineering. “Presence/Absence of Two Types of Z-DNA Binding Domains in the Genomes of Organisms from Archaea, Bacteria, and Eukaryotes and Its Implications.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A homology survey of 914 bacteria reported the Z-DNA-binding domain family of human ADAR in Firmicutes, Aquificae, Chlorobi, Proteobacteria, and Thermotogae</div>
+            </td>
+            <td>
+                <div><strong>Presence/Absence of Two Types of Z-DNA Binding Domains in the Genomes of Organisms from Archaea, Bacteria, and Eukaryotes and Its Implications</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Journal of Biomedical Science and Engineering
+ (2019)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in crossref (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://doi.org/10.4236/jbise.2019.121001" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Herbert 2024, Royal Society Open Science. “The ancient Z-DNA and Z-RNA specific Zα fold has evolved modern roles in immunity and transcription through the natural selection of flipons.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Sequence and structure searches placed the canonical Zα fold in Capsaspora, animals, and giant viruses, and found a related fold, with arginine replacing asparagine, in a subset of bacterial ArsR-family regulators</div>
+            </td>
+            <td>
+                <div><strong>The ancient Z-DNA and Z-RNA specific Zα fold has evolved modern roles in immunity and transcription through the natural selection of flipons</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Royal Society open science
+ (2024)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/39092141/" target="_blank" rel="noopener">PMID: 39092141</a>
+                <a class="pill-link" href="https://doi.org/10.1098/rsos.240080" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Romero et al. 2024, Journal of Biological Chemistry. “Novel Z-DNA binding domains in giant viruses.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Bacterial Zα-like domains carrying Ser and Asn in place of the key Asn and Tyr contacts neither converted B-DNA or A-RNA to Z-form nor bound pre-stabilized Z-nucleic acids</div>
+            </td>
+            <td>
+                <div><strong>Novel Z-DNA binding domains in giant viruses</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  The Journal of biological chemistry
+ (2024)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/38944123/" target="_blank" rel="noopener">PMID: 38944123</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.jbc.2024.107504" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-AMBER">AMBER · PREPRINT</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Hu et al. 2023, bioRxiv. “Structure and mechanism of Zorya anti-phage defense system.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Cryo-EM and functional studies of type I Zorya showed ZorC binds DNA and ZorD is a nuclease, with all components acting together against phages</div>
+            </td>
+            <td>
+                <div><strong>Structure and mechanism of Zorya anti-phage defense system</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  bioRxiv / Preprint
+ (2023)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">AMBER REVIEW: Resolved in europe_pmc as a preprint (non-peer-reviewed or awaiting version check).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://doi.org/10.1101/2023.12.18.572097" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Chambers et al. 2026, The EMBO Journal. “A DNA damage-activated kinase phosphorylates a transcriptional repressor to control bacterial immune pathway expression.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Deleting CapK’s N-terminal helix-turn-helix domain did not affect mitomycin C-activated reporter expression or CapS phosphorylation</div>
+            </td>
+            <td>
+                <div><strong>A DNA damage-activated kinase phosphorylates a transcriptional repressor to control bacterial immune pathway expression</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  The EMBO journal
+ (2026)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/42265283/" target="_blank" rel="noopener">PMID: 42265283</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s44318-026-00831-y" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Huang and Mrazek 2014, DNA Research. “Assessing Diversity of DNA Structure-Related Sequence Features in Prokaryotic Genomes.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> A survey of prokaryotic genomes found that sequence patterns promoting Z-DNA were generally suppressed, whereas palindromes and inverted repeats were overrepresented</div>
+            </td>
+            <td>
+                <div><strong>Assessing diversity of DNA structure-related sequence features in prokaryotic genomes</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  DNA research : an international journal for rapid publication of reports on genes and genomes
+ (2014)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/24408877/" target="_blank" rel="noopener">PMID: 24408877</a>
+                <a class="pill-link" href="https://doi.org/10.1093/dnares/dst057" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Rahmouni and Wells 1989, Science. “Stabilization of Z DNA in Vivo by Localized Supercoiling.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> In Escherichia coli, CG tracts as short as 12 base pairs formed Z-DNA when cloned upstream of a plasmid’s tet gene, whereas no Z-DNA was detected downstream</div>
+            </td>
+            <td>
+                <div><strong>Stabilization of Z DNA in vivo by localized supercoiling</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Science (New York, N.Y.)
+ (1989)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/2678475/" target="_blank" rel="noopener">PMID: 2678475</a>
+                <a class="pill-link" href="https://doi.org/10.1126/science.2678475" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Kim et al. 1997, Proceedings of the National Academy of Sciences. “Construction of a Z-DNA-specific restriction endonuclease.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> An engineered fusion of human ADAR1 Zα and the FokI nuclease domain cleaved negatively supercoiled (underwound) plasmids only when they contained a Z-DNA-forming insert</div>
+            </td>
+            <td>
+                <div><strong>Construction of a Z-DNA-specific restriction endonuclease</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Proceedings of the National Academy of Sciences of the United States of America
+ (1997)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/9371768/" target="_blank" rel="noopener">PMID: 9371768</a>
+                <a class="pill-link" href="https://doi.org/10.1073/pnas.94.24.12875" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Buzzo et al. 2021, Cell. “Z-form extracellular DNA is a structural component of the bacterial biofilm matrix.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Z-form extracellular DNA accumulated as bacterial biofilms matured and gave the matrix structural integrity, and substances that drive Z-DNA into B-DNA disrupted existing biofilms</div>
+            </td>
+            <td>
+                <div><strong>Z-form extracellular DNA is a structural component of the bacterial biofilm matrix</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Cell
+ (2021)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/34735796/" target="_blank" rel="noopener">PMID: 34735796</a>
+                <a class="pill-link" href="https://doi.org/10.1016/j.cell.2021.10.010" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Evans et al. 2025, npj Biofilms and Microbiomes. “Dental biofilms contain DNase I-resistant Z-DNA and G-quadruplexes but alternative DNase overcomes this resistance.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> Z-DNA in human dental biofilms resisted mammalian DNase I, and an experimental nuclease removed DNase I-resistant DNA from Streptococcus mutans biofilms</div>
+            </td>
+            <td>
+                <div><strong>Dental biofilms contain DNase I-resistant Z-DNA and G-quadruplexes but alternative DNase overcomes this resistance</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  NPJ biofilms and microbiomes
+ (2025)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/40389511/" target="_blank" rel="noopener">PMID: 40389511</a>
+                <a class="pill-link" href="https://doi.org/10.1038/s41522-025-00694-x" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+                <span class="badge badge-PASS">VERIFIED</span>
+                <div class="muted mono" style="margin-top:4px; font-size:11px;">via europe_pmc · ov=1.00</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">Goodman et al. 2011, Mucosal Immunology. “Biofilms can be dispersed by focusing the immune system on a common family of bacterial nucleoid-associated proteins.”</div>
+              <div class="muted" style="font-size:12.5px; margin-top:4px;"><strong>Claim:</strong> DNABII proteins, which shape DNA inside bacteria, were critical for the integrity of DNA-containing biofilm matrices, and antisera against an Escherichia coli DNABII protein disrupted biofilm matrix in vitro</div>
+            </td>
+            <td>
+                <div><strong>Biofilms can be dispersed by focusing the immune system on a common family of bacterial nucleoid-associated proteins</strong></div>
+                <div class="muted" style="font-size:12.5px;">
+                  Mucosal immunology
+ (2011)                </div>
+              <div class="muted" style="font-size:12px; margin-top:3px;">Verified cleanly in europe_pmc (lexical overlap 1.00).</div>
+            </td>
+            <td>
+                <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/21716265/" target="_blank" rel="noopener">PMID: 21716265</a>
+                <a class="pill-link" href="https://doi.org/10.1038/mi.2011.27" target="_blank" rel="noopener">DOI &#8599;</a>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Independent Literature Scan -->
+  <section class="card">
+    <h2>4. Independent Literature Scan (PubMed, Europe PMC &amp; OpenAlex)</h2>
+    <p class="muted" style="margin-top:0;">
+      Independent publications and preprints retrieved excluding papers already cited in the Anthropic conjecture card.
+    </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:16%;">Signal</th>
+            <th style="width:46%;">Publication / Preprint</th>
+            <th style="width:20%;">Audit Rationale</th>
+            <th style="width:18%;">Links</th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr>
+              <td>
+                  <span class="badge badge-PASS">CONTEXT</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>ADAR1 links R-loop homeostasis to ATR activation in replication stress response</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Zhang B, Li Y, Zhang J, Wang Y et al. · Nucleic acids research
+ (2023)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Discusses &#39;ADAR1&#39; in related context (claim overlap 0.75) without duplicating the specific proposed mechanism.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/37831098/" target="_blank" rel="noopener">PMID: 37831098</a>
+                  <a class="pill-link" href="https://doi.org/10.1093/nar/gkad839" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-PASS">CONTEXT</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>Tet2 promotes pathogen infection-induced myelopoiesis through mRNA oxidation</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Shen Q, Zhang Q, Shi Y, Shi Q et al. · Nature
+ (2018)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Discusses &#39;ADAR1&#39; in related context (claim overlap 0.75) without duplicating the specific proposed mechanism.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/29364877/" target="_blank" rel="noopener">PMID: 29364877</a>
+                  <a class="pill-link" href="https://doi.org/10.1038/nature25434" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>ADAR1-mediated RNA editing of SCD1 drives drug resistance and self-renewal in gastric cancer</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Wong TL, Loh JJ, Lu S, Yan HHN et al. · Nature communications
+ (2023)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/37208334/" target="_blank" rel="noopener">PMID: 37208334</a>
+                  <a class="pill-link" href="https://doi.org/10.1038/s41467-023-38581-8" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  PUBMED                </div>
+              </td>
+              <td>
+                <strong>ADAR1 inhibits ZBP1 activation by endogenous Z-RNA</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Minton K · Nature reviews. Genetics
+ (2022)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/35922480/" target="_blank" rel="noopener">PMID: 35922480</a>
+                  <a class="pill-link" href="https://doi.org/10.1038/s41576-022-00525-1" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 748 cites                </div>
+              </td>
+              <td>
+                <strong>How RNA-Binding Proteins Interact with RNA: Molecules and Mechanisms</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Corley M, Burns MC, Yeo GW. · Molecular cell
+ (2020)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/32243832/" target="_blank" rel="noopener">PMID: 32243832</a>
+                  <a class="pill-link" href="https://doi.org/10.1016/j.molcel.2020.03.011" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 1401 cites                </div>
+              </td>
+              <td>
+                <strong>Base editing: precision chemistry on the genome and transcriptome of living cells</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Rees HA, Liu DR. · Nature reviews. Genetics
+ (2018)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/30323312/" target="_blank" rel="noopener">PMID: 30323312</a>
+                  <a class="pill-link" href="https://doi.org/10.1038/s41576-018-0059-1" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 1098 cites                </div>
+              </td>
+              <td>
+                <strong>Functions and regulation of RNA editing by ADAR deaminases</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Nishikura K. · Annual review of biochemistry
+ (2010)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/20192758/" target="_blank" rel="noopener">PMID: 20192758</a>
+                  <a class="pill-link" href="https://doi.org/10.1146/annurev-biochem-060208-105251" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 775 cites                </div>
+              </td>
+              <td>
+                <strong>Origins of specificity in protein-DNA recognition</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Rohs R, Jin X, West SM, Joshi R, Honig B, Mann RS. · Annual review of biochemistry
+ (2010)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/20334529/" target="_blank" rel="noopener">PMID: 20334529</a>
+                  <a class="pill-link" href="https://doi.org/10.1146/annurev-biochem-060408-091030" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 580 cites                </div>
+              </td>
+              <td>
+                <strong>Altered nuclear retention of mRNAs containing inverted repeats in human embryonic stem cells: functional role of a nuclear noncoding RNA</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Chen LL, Carmichael GG. · Molecular cell
+ (2009)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/19716791/" target="_blank" rel="noopener">PMID: 19716791</a>
+                  <a class="pill-link" href="https://doi.org/10.1016/j.molcel.2009.06.027" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                  <span class="badge badge-NA">BACKGROUND</span>
+                <div class="muted" style="font-size:11.5px; margin-top:4px;">
+                  EUROPE_PMC · 1065 cites                </div>
+              </td>
+              <td>
+                <strong>RNA editing by adenosine deaminases that act on RNA</strong><br>
+                <span class="muted" style="font-size:12.5px;">
+                  Bass BL. · Annual review of biochemistry
+ (2002)                </span>
+              </td>
+              <td class="muted" style="font-size:12.5px;">Related biological background retrieved by automated query.</td>
+              <td>
+                  <a class="pill-link" href="https://pubmed.ncbi.nlm.nih.gov/12045112/" target="_blank" rel="noopener">PMID: 12045112</a>
+                  <a class="pill-link" href="https://doi.org/10.1146/annurev.biochem.71.110601.135501" target="_blank" rel="noopener">DOI &#8599;</a>
+              </td>
+            </tr>
+        </tbody>
+      </table>
+  </section>
+
+  <!-- Section 5: Protein / Gene Detailed Annotations -->
+  <section class="card">
+    <h2>5. Detailed Protein &amp; Gene Database Profiles (UniProtKB &amp; NCBI Gene)</h2>
+      <div style="border:1px solid var(--slate-200); border-radius:8px; padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:15px;">ADAR1</strong>
+            <span class="muted">(Eukaryote origins)</span>
+          </div>
+          <div>
+<a class="pill-link" href="https://www.uniprot.org/uniprotkb/A0A009PSZ3" target="_blank" rel="noopener">UniProt: A0A009PSZ3</a><a class="pill-link" href="https://alphafold.ebi.ac.uk/entry/A0A009PSZ3" target="_blank" rel="noopener">AlphaFoldDB</a>          </div>
+        </div>
+      </div>
+  </section>
+
+  <!-- Section 6: Wet-Lab Validation Roadmap -->
+  <section class="card">
+    <h2>6. Conclusion &amp; Required Wet-Lab Validation Plan</h2>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+      <span class="badge badge-info">Recommended Stage: Initial Functional Wet-Lab Validation</span>
+      <span class="badge badge-NA">Estimated Complexity: Moderate to High (Depends on organism tractability)</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Priority Bench Experiments</h3>
+        <ol style="margin:6px 0 8px 20px; padding:0;">
+            <li style="margin-bottom:6px;">Design a direct genetic perturbation (knockout/knockdown with rescue) in the native organism or a tractable heterologous model.</li>
+            <li style="margin-bottom:6px;">Measure the claimed biochemical or molecular phenotype using orthogonal analytical readouts (biochemical assay + sequencing/mass spectrometry).</li>
+            <li style="margin-bottom:6px;">Replicate key findings across at least three independent biological replicates with blinded analysis.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Mandatory Controls</h3>
+        <ul>
+            <li>Catalytic or structural loss-of-function point mutant control.</li>
+            <li>Untreated / mock-perturbed baseline control.</li>
+        </ul>
+        <h3>Falsification Criteria (Go / No-Go)</h3>
+        <ul>
+            <li>Predicted molecular phenotype fails to appear in biological replicates or disappears when controlling for assay artifacts.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Reproducibility & Audit Trail -->
+  <section class="card">
+    <h2>7. Reproducibility &amp; Query Audit Trail</h2>
+    <div class="mono muted" style="font-size:12px; margin-bottom:8px;">
+      Run ID: #251 ·
+      Audited UTC: 2026-12-19 15:37:57 UTC ·
+      Input SHA-256: 8b4c61e9e30cfe38c7305a18992d7d4f2c93435473ee36f3b679dee4ed30b138
+    </div>
+    <details>
+      <summary style="cursor:pointer; font-weight:600; color:var(--navy-soft);">
+        Inspect exact API queries executed (6 calls)
+      </summary>
+      <ul class="mono" style="margin-top:8px; font-size:12px; color:var(--slate-700);">
+          <li>EuropePMC batch citation lookup: 12 DOIs, 3 PMCIDs, 0 PMIDs</li>
+          <li>Crossref lookup: DOI=10.4236/jbise.2019.121001</li>
+          <li>PubMed search: (&#34;ADAR1&#34;[Title/Abstract]) AND (&#34;Bacterial Zα-like domains&#34; OR &#34;DNA-binding proteins&#34;)</li>
+          <li>EuropePMC search (incl. preprints): (&#34;ADAR1&#34;) AND (&#34;Bacterial Zα-like domains&#34; OR &#34;DNA-binding proteins&#34;)</li>
+          <li>UniProtKB accession lookup: A0A009PSZ3</li>
+          <li>NCBI Gene lookup: symbol=ADAR1 id=None org=Eukaryote origins</li>
+      </ul>
+    </details>
+  </section>
+
+  <script>
+    (function () {
+      const backLink = document.getElementById('backToDashboardLink');
+      if (!backLink) return;
+      try {
+        const saved = JSON.parse(sessionStorage.getItem('cca_dashboard_state_v2') || '{}') || {};
+        const params = new URLSearchParams();
+        if (saved.light) params.set('light', saved.light);
+        if (saved.org) params.set('org', saved.org);
+        if (saved.chapter) params.set('chapter', saved.chapter);
+        if (saved.status) params.set('status', saved.status);
+        if (saved.sort && saved.sort !== 'catalog_order') params.set('sort', saved.sort);
+        if (saved.q) params.set('q', saved.q);
+        if (saved.view && saved.view !== 'cards') params.set('view', saved.view);
+        const qs = params.toString();
+        if (qs) backLink.href = '../index.html?' + qs;
+      } catch (_) {}
+    })();
+  </script>
+  </main>
+
+  <footer>
+    100% deterministic scientific audit generated by <strong>Claude Conjectures Auditor v0.2.0</strong>.
+    Verified exclusively against primary scientific registries: PubMed, Europe PMC, Crossref, DataCite, OpenAlex, UniProtKB, NCBI Gene, and ClinVar.
+  </footer>
+</body>
+</html>
